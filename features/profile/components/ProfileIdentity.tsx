@@ -42,7 +42,7 @@ export function ProfileIdentity({ name, handle, badge, bio, website, location, m
       <View style={styles.metaRow}>
         <Text variant="label" tone="primary">@{handle}</Text>
         {badge ? <Badge label={badge.label} tone="primary" icon={badge.icon} /> : null}
-        <CelebrationBadge celebration={celebration} />
+        <CelebrationBadge celebration={celebration} own={ownProfile} />
         <FounderBadge memberNumber={memberNumber} interactive={ownProfile} />
       </View>
       {bio ? <ProfileBio bio={bio} /> : null}

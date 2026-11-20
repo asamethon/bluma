@@ -16,6 +16,7 @@ import { useNavigationTheme } from '@/features/bootstrap/hooks/useNavigationThem
 import { useNotificationRouting } from '@/features/bootstrap/hooks/useNotificationRouting';
 import { useScreenTracking } from '@/features/bootstrap/hooks/useScreenTracking';
 import { useOtaUpdates } from '@/features/updates/hooks/useOtaUpdates';
+import { useCelebrationGate } from '@/features/celebration/hooks/useCelebrationGate';
 import { useMilestoneGate } from '@/features/milestone/hooks/useMilestoneGate';
 import { DeviceBannedScreen } from '@/features/moderation/components/DeviceBannedScreen';
 import { useDeviceBan } from '@/features/moderation/hooks/useDeviceBan';
@@ -57,6 +58,7 @@ function RootLayoutInner() {
   useNotificationRouting(appReady);
   useOtaUpdates(appReady);
   useMilestoneGate(appReady);
+  useCelebrationGate(appReady);
 
   const onLayoutRootView = useCallback(() => {
     if (fontsLoaded) SplashScreen.hideAsync();
@@ -83,6 +85,7 @@ function RootLayoutInner() {
                   <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
                   <Stack.Screen name="+not-found" />
                   <Stack.Screen name="milestone" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+                  <Stack.Screen name="celebration" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                 </Stack>
                 <StatusBar style="auto" />
                 <AuthGateSheet />

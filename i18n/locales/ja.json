@@ -1197,5 +1197,8 @@
     "shareMessage": "Blumaのメンバーが1,000人になりました。私もそのひとりです。一緒に読もう:\n{{url}}",
     "unavailable": "現在お祝いは公開されていません",
     "close": "閉じる"
+  },
+  "celebration": {
+    "openPoster": "ポスターを見る"
   }
 }

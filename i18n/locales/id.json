@@ -1197,5 +1197,8 @@
     "shareMessage": "Bluma sudah punya 1.000 anggota dan aku salah satunya. Ayo baca bareng:\n{{url}}",
     "unavailable": "Perayaan sedang tidak aktif",
     "close": "Tutup"
+  },
+  "celebration": {
+    "openPoster": "Lihat postermu"
   }
 }

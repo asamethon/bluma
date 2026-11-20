@@ -1197,5 +1197,8 @@
     "shareMessage": "وصل Bluma إلى ١٠٠٠ عضو وأنا واحد منهم. تعال نقرأ معًا:\n{{url}}",
     "unavailable": "الاحتفال غير متاح حاليًا",
     "close": "إغلاق"
+  },
+  "celebration": {
+    "openPoster": "شاهد ملصقك"
   }
 }

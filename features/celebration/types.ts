@@ -12,6 +12,8 @@ export interface Celebration {
   mark?: string;
   title: string;
   note: string;
+  /** Tam ekran afiş (https). Varsa doğum günü ilk açılışta bir kez gösterilir. */
+  posterUrl?: string;
   startsAt: number;
   endsAt: number;
 }

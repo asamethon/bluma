@@ -1198,5 +1198,8 @@
     "shareMessage": "Bluma just hit 1,000 members and I'm one of them. Come read with us:\n{{url}}",
     "unavailable": "The celebration isn't live right now",
     "close": "Close"
+  },
+  "celebration": {
+    "openPoster": "See your poster"
   }
 }

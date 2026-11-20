@@ -1,5 +1,8 @@
-import { BloomMark, Sheet, Text } from '@/components/ui';
+import { BloomMark, Button, Sheet, Text } from '@/components/ui';
 import { Fonts, Spacing, alpha, useTheme } from '@/constants/theme';
+import { useRouter } from 'expo-router';
+import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import type { Celebration } from '../types';
 import { useCelebrationInk } from './CelebrationChip';
@@ -10,17 +13,31 @@ import { useCelebrationInk } from './CelebrationChip';
  * aşağı kaydırınca ya da dışına dokununca kapanır. Üst boşluk (tutamak dahil),
  * alt boşluk + güvenli alanla dengelenir: içerik dikeyde ortada durur.
  */
-export function CelebrationSheet({ celebration, visible, onClose }: {
+export function CelebrationSheet({ celebration, visible, own, onClose }: {
   celebration: Celebration;
   visible: boolean;
+  /** Sahibi bakıyorsa afişe geçiş sunulur (afiş ekranı oturumdaki kullanıcınınkini gösterir). */
+  own?: boolean;
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  // Sistem/tam ekran geçişi kapanan modalın üstünde açılırsa yok olur: kapanışı bekle.
+  const openPoster = useRef(false);
   const { colors } = useTheme();
   const ink = useCelebrationInk();
   const rule = alpha(colors.secondary, 0.45);
 
   return (
-    <Sheet visible={visible} onClose={onClose}>
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      onClosed={() => {
+        if (!openPoster.current) return;
+        openPoster.current = false;
+        router.push('/celebration' as never);
+      }}
+    >
       <View style={styles.body}>
         <View style={styles.head}>
           <Text variant="overline" tone="textSecondary" center>{celebration.title}</Text>
@@ -32,6 +49,13 @@ export function CelebrationSheet({ celebration, visible, onClose }: {
           <View style={[styles.rule, { backgroundColor: rule }]} />
         </View>
         <Text variant="bodyLg" center style={styles.note}>{celebration.note}</Text>
+        {own && celebration.posterUrl ? (
+          <Button
+            label={t('celebration.openPoster')}
+            variant="ghost"
+            onPress={() => { openPoster.current = true; onClose(); }}
+          />
+        ) : null}
       </View>
     </Sheet>
   );

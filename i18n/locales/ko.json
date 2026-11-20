@@ -1197,5 +1197,8 @@
     "shareMessage": "Bluma 멤버가 1,000명이 되었고 나도 그중 한 명이에요. 같이 읽어요:\n{{url}}",
     "unavailable": "지금은 축하 이벤트가 진행 중이 아니에요",
     "close": "닫기"
+  },
+  "celebration": {
+    "openPoster": "포스터 보기"
   }
 }

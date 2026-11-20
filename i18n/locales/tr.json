@@ -1197,5 +1197,8 @@
     "shareMessage": "Bluma'da bin kişi olduk ve ben de aralarındayım. Gel, birlikte okuyalım:\n{{url}}",
     "unavailable": "Kutlama şu an yayında değil",
     "close": "Kapat"
+  },
+  "celebration": {
+    "openPoster": "Afişini gör"
   }
 }

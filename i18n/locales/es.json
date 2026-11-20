@@ -1198,5 +1198,8 @@
     "shareMessage": "Bluma llegó a 1.000 miembros y yo soy uno de ellos. Ven a leer con nosotros:\n{{url}}",
     "unavailable": "La celebración no está activa ahora",
     "close": "Cerrar"
+  },
+  "celebration": {
+    "openPoster": "Ver tu póster"
   }
 }

@@ -10,5 +10,6 @@ export function activeCelebration(value: unknown, now: number = Date.now()): Cel
   const start = toMillis(c.startsAt);
   const end = toMillis(c.endsAt);
   if (!start || !end || now < start || now >= end) return null;
+  if (c.posterUrl !== undefined && !/^https:\/\//.test(String(c.posterUrl))) return { ...(c as Celebration), posterUrl: undefined };
   return c as Celebration;
 }

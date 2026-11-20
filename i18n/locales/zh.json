@@ -1197,5 +1197,8 @@
     "shareMessage": "Bluma 已经有 1,000 位成员了，我也是其中之一。一起来读吧：\n{{url}}",
     "unavailable": "庆祝活动当前未开启",
     "close": "关闭"
+  },
+  "celebration": {
+    "openPoster": "查看你的海報"
   }
 }

@@ -9,7 +9,7 @@ import { CelebrationSheet } from './CelebrationSheet';
  * Kişiye özel, bir günlük rozet. Süresi dışında hiçbir şey çizmez.
  * Dokununca rozetin neden orada olduğunu anlatan sayfayı açar.
  */
-export function CelebrationBadge({ celebration }: { celebration?: unknown }) {
+export function CelebrationBadge({ celebration, own }: { celebration?: unknown; own?: boolean }) {
   const [open, setOpen] = useState(false);
   const active = activeCelebration(celebration);
   if (!active) return null;
@@ -25,7 +25,7 @@ export function CelebrationBadge({ celebration }: { celebration?: unknown }) {
       >
         <CelebrationChip label={active.label} mark={active.mark} />
       </Pressable>
-      <CelebrationSheet celebration={active} visible={open} onClose={() => setOpen(false)} />
+      <CelebrationSheet celebration={active} visible={open} own={own} onClose={() => setOpen(false)} />
     </>
   );
 }
