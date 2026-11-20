@@ -94,12 +94,22 @@ async function cleanupConversationComments(db, uid) {
 // Kullanıcının GÖNDERDİĞİ bildirimler. Aldıkları (userId == uid) ayrıca
 // siliniyor; gönderdikleri başkalarının akışında durur ve sadece bir id değil,
 // görünen adı ile profil fotoğrafı URL'ini de taşır.
+// Firestore toplu yazma sınırı 500 işlem; aktif bir yazarın binlerce
+// bildirimi olabiliyor (tek batch "Transaction too big" ile düşüyordu).
+const BATCH_LIMIT = 400;
+
+/** Dokümanları 400'lük parçalar halinde siler. */
+export async function deleteInChunks(db, docs) {
+  for (let i = 0; i < docs.length; i += BATCH_LIMIT) {
+    const batch = db.batch();
+    docs.slice(i, i + BATCH_LIMIT).forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  }
+}
+
 async function cleanupSentNotifications(db, uid) {
   const sent = await db.collection('notifications').where('senderId', '==', uid).get();
-  if (sent.empty) return;
-  const batch = db.batch();
-  sent.docs.forEach((d) => batch.delete(d.ref));
-  await batch.commit();
+  await deleteInChunks(db, sent.docs);
 }
 
 export const TRACE_CLEANUPS = [

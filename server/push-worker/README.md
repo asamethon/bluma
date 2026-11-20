@@ -154,11 +154,19 @@ anahtarı başına sabittir — ikisi de "sil-kur" ile sıfırlanmaz.
 cd /opt/bluma-push-worker
 export GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json
 
-node ban-device.js --devices                       # hesap → cihaz eşlemesi
-node ban-device.js --uid <uid> --reason "hakaret"  # o hesabın cihazını banla
+node ban-device.js --devices                       # hesap → son cihaz eşlemesi
+node ban-device.js --history <uid>                 # hesabın kullandığı TÜM cihazlar
+node ban-device.js --dry-run --uid <uid>           # banlamadan kapsamı göster
+node ban-device.js --uid <uid> --reason "hakaret"  # o hesabın TÜM cihazlarını banla
 node ban-device.js --list                          # aktif banlar
 node ban-device.js --unban --device <deviceId>     # banı kaldır
 ```
+
+Cihazlar iki yerden okunur: `userDevices/{uid}` (son cihaz) ve
+`userDevices/{uid}/deviceHistory/{deviceId}` (uygulama 20 Kasım 2026 OTA'sından
+sonra yazmaya başladı). `--uid` ile ban, hesabın geçmişteki tüm cihazlarına ve
+o cihazlardaki tüm hesaplara uygulanır. **Aynı telefon aynı kişi demek değildir**
+(paylaşılan telefon, arkadaşın hesabı): önce `--dry-run`.
 
 Ban iki katmanda uygulanır: cihaza bağlı Firebase Auth hesapları **devre dışı**
 bırakılır (token anında geçersiz) ve güvenlik kuralları o cihazdan gelen yeni
@@ -175,6 +183,20 @@ Authorization: Bearer <idToken>
 **Önemli:** ban, kullanıcının cihaz kaydına (`userDevices/{uid}`) dayanır. Hesap
 silinince bu kayıt da gider — yani tacizciyi **hesabını silmeden önce** banla,
 sonra sil.
+
+Silme için (uygulamadaki "hesabımı sil" ile aynı akış, geri alınamaz):
+
+```bash
+node delete-account.js --dry-run --uid <uid> --uid <uid2>   # önce özet
+node delete-account.js --yes --uid <uid> --uid <uid2>       # sil
+```
+
+Silmeden önce her hesabın kullanıcı dokümanı, hikâyeleri (bölümler, yorumlar
+dahil) ve pano gönderileri `/root/bluma-silinen/<uid>-<zaman>.json` dosyasına
+yedeklenir (`DELETE_BACKUP_DIR` ile değiştirilebilir). Yedek alınamazsa o hesap
+silinmez.
+
+Vaka kaydı ve adım adım akış: proje dokümanı `claude/bluma-moderasyon.md`.
 
 ## E-posta gönderimi (doğrulama, adres değişikliği, şifre sıfırlama)
 

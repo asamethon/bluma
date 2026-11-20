@@ -15,9 +15,10 @@
 // Konuşma yorumları top-level koleksiyonda olduğu için recursiveDelete'in
 // kapsamına girmez; konuşma başına ayrıca silinirler (yazar panosu gönderileri
 // dahil — bkz. features/conversation/services/conversationDeletion.ts).
-import { TRACE_CLEANUPS } from './cleanupUserTraces.js';
+import { TRACE_CLEANUPS, deleteInChunks } from './cleanupUserTraces.js';
 
-async function deleteAllUserData(auth, db, uid) {
+/** Admin CLI'ı da kullanır (bkz. delete-account.js). */
+export async function deleteAllUserData(auth, db, uid) {
   // İzler kullanıcı dokümanı silinmeden ÖNCE temizlenmeli: following/followers
   // alt koleksiyonları hangi sayaçların düşeceğini söyleyen tek kayıt.
   //
@@ -69,17 +70,14 @@ async function deleteAllUserData(auth, db, uid) {
   // Kullanıcının aldığı bildirimler — kendi alt koleksiyonu değil, top-level
   // koleksiyonda userId ile filtrelenir.
   const notifications = await db.collection('notifications').where('userId', '==', uid).get();
-  if (!notifications.empty) {
-    const batch = db.batch();
-    notifications.docs.forEach((d) => batch.delete(d.ref));
-    await batch.commit();
-  }
+  await deleteInChunks(db, notifications.docs);
 
   await db.collection('userPushTokens').doc(uid).delete().catch(() => {});
   await db.collection('notificationSettings').doc(uid).delete().catch(() => {});
   // Cihaz kaydı gider; cihaz BANI (bannedDevices/{deviceId}) kalır — ban
   // cihaza bağlıdır, hesabı silmek banı kaldırmaz.
-  await db.collection('userDevices').doc(uid).delete().catch(() => {});
+  // Cihaz geçmişi (deviceHistory) alt koleksiyonuyla birlikte.
+  await db.recursiveDelete(db.collection('userDevices').doc(uid)).catch(() => {});
 
   // Kullanıcı dokümanı + tüm alt koleksiyonları.
   await db.recursiveDelete(db.collection('users').doc(uid));

@@ -554,6 +554,18 @@ service cloud.firestore {
         && !exists(/databases/$(database)/documents/bannedDevices/$(request.resource.data.deviceId));
       // Silme yalnızca hesap silme akışında (Admin SDK, kurallara tabi değil).
       allow delete: if false;
+
+      // Hesabın kullandığı TÜM cihazlar (üstteki kayıt yalnızca sonuncuyu
+      // tutar). Doküman id'si = cihaz kimliği; ban bu listeyi kullanır.
+      match /deviceHistory/{deviceId} {
+        allow read: if isAdmin();
+        allow create, update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['deviceId', 'platform', 'model', 'lastSeen'])
+          && request.resource.data.deviceId == deviceId
+          && request.resource.data.lastSeen == request.time
+          && !exists(/databases/$(database)/documents/bannedDevices/$(deviceId));
+        allow delete: if false;
+      }
     }
 
     // Cihaz ban listesi. `get` herkese açık — istemci YALNIZCA kendi cihaz

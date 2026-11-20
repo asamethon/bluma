@@ -3,6 +3,7 @@
   "entry": [
     "announce.js",
     "ban-device.js",
+    "delete-account.js",
     "deactivate-unverified.js",
     "notify-unverified.js",
     "reconcile-counters.js",

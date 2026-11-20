@@ -21,25 +21,28 @@ import { getDeviceId } from './deviceId';
 
 export type DeviceBan = { reason?: string; bannedAt?: unknown };
 
-/** Oturum açan hesabı cihaza bağlar. Ban, hesabı buradan bulur. */
+/**
+ * Oturum açan hesabı cihaza bağlar. Ban, hesabı buradan bulur.
+ *
+ * İki kayıt yazılır: `userDevices/{uid}` (son cihaz) ve
+ * `userDevices/{uid}/deviceHistory/{deviceId}` (hesabın kullandığı TÜM
+ * cihazlar). Ana kayıt yalnızca sonuncuyu tuttuğu için bir hesabın başka
+ * telefonları görünmüyordu (bkz. claude/bluma-moderasyon.md, Vaka 1).
+ * Yazmalar bağımsızdır: geçmiş kuralı henüz deploy edilmemişse ana kayıt
+ * yine yazılır.
+ */
 export async function registerDevice(userId: string) {
-  try {
-    const deviceId = await getDeviceId();
-    await setDoc(
-      doc(getFirestore(), 'userDevices', userId),
-      {
-        userId,
-        deviceId,
-        platform: Platform.OS,
-        model: Device.modelName || null,
-        updatedAt: serverTimestamp(),
-      },
-      { merge: true }
-    );
-  } catch (error) {
+  const deviceId = await getDeviceId().catch(() => null);
+  if (!deviceId) return;
+  const db = getFirestore();
+  const device = { deviceId, platform: Platform.OS, model: Device.modelName || null };
+  await Promise.all([
+    setDoc(doc(db, 'userDevices', userId), { userId, ...device, updatedAt: serverTimestamp() }, { merge: true }),
+    setDoc(doc(db, 'userDevices', userId, 'deviceHistory', deviceId), { ...device, lastSeen: serverTimestamp() }, { merge: true }),
+  ].map(write => write.catch((error: unknown) => {
     // Banlı cihazda kural bu yazmayı reddeder — beklenen durum, sessiz geç.
     logger.debug('Device register skipped:', error);
-  }
+  })));
 }
 
 /** Bu cihaz banlı mı? Banlıysa ban kaydını döner. */

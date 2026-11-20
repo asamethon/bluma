@@ -2,57 +2,84 @@
 //
 // Ban CİHAZA yazılır (bannedDevices/{deviceId}), hesaba değil: hesap silinse
 // de ban durur. İki katmanlı çalışır:
-//   1) O cihaza bağlı Firebase Auth hesapları devre dışı bırakılır — token
-//      anında geçersizleşir, hiçbir istemci yaması bunu aşamaz.
+//   1) O cihazlara bağlı Firebase Auth hesapları devre dışı bırakılır — token
+//      en geç bir saat içinde geçersizleşir, istemci yaması bunu aşamaz.
 //   2) bannedDevices kaydı, güvenlik kurallarındaki onBannedDevice() ile yeni
 //      içerik yazımını ve cihazın yeni hesap kaydını reddeder.
+//
+// Bir hesabın cihazları: userDevices/{uid} (son cihaz) + deviceHistory alt
+// koleksiyonu (kullandığı tüm cihazlar). Bir cihazın hesapları da iki
+// yerden toplanır. Ban, hesabın kullandığı TÜM cihazlara uygulanır.
+//
+// DİKKAT: aynı telefon aynı kişi demek değildir (paylaşılan telefon,
+// arkadaşın hesabı). Önce dryRun ile etkilenecekleri gör.
 //
 // Cihaz kimliği istemcide features/moderation/services/deviceId.ts'te üretilir.
 import { FieldValue } from 'firebase-admin/firestore';
 
-async function deviceIdOfUser(db, uid) {
-  const snap = await db.collection('userDevices').doc(uid).get();
-  return snap.exists ? snap.data().deviceId : null;
+async function devicesOfUser(db, uid) {
+  const ref = db.collection('userDevices').doc(uid);
+  const [main, history] = await Promise.all([ref.get(), ref.collection('deviceHistory').get()]);
+  const ids = new Set(history.docs.map((d) => d.id));
+  if (main.exists && main.data().deviceId) ids.add(main.data().deviceId);
+  return [...ids];
 }
 
 async function accountsOnDevice(db, deviceId) {
-  const snap = await db.collection('userDevices').where('deviceId', '==', deviceId).get();
-  return snap.docs.map((d) => d.id);
+  const [main, history] = await Promise.all([
+    db.collection('userDevices').where('deviceId', '==', deviceId).get(),
+    db.collectionGroup('deviceHistory').where('deviceId', '==', deviceId).get(),
+  ]);
+  return [...new Set([...main.docs.map((d) => d.id), ...history.docs.map((d) => d.ref.parent.parent.id)])];
 }
 
-/** `uid` veya `deviceId` ile banlar. Etkilenen hesapları döner. */
-export async function banDevice(auth, db, { uid, deviceId, reason, byUid }) {
-  const target = deviceId || (uid ? await deviceIdOfUser(db, uid) : null);
-  if (!target) {
+/** Ban'ın kapsamı: hangi cihazlar, hangi hesaplar. */
+export async function planBan(db, { uid, deviceId }) {
+  const devices = deviceId ? [deviceId] : uid ? await devicesOfUser(db, uid) : [];
+  if (!devices.length) {
     throw new Error(uid ? `Kullanıcının cihaz kaydı yok: ${uid}` : 'deviceId veya uid gerekli');
   }
+  const accounts = new Set();
+  for (const id of devices) (await accountsOnDevice(db, id)).forEach((a) => accounts.add(a));
+  return { devices, accounts: [...accounts] };
+}
 
-  await db.collection('bannedDevices').doc(target).set({
-    deviceId: target,
-    reason: reason || null,
-    bannedBy: byUid || 'cli',
-    bannedAt: FieldValue.serverTimestamp(),
-  });
+/** `uid` (tüm cihazları) veya `deviceId` ile banlar. `dryRun` hiçbir şey yazmaz. */
+export async function banDevice(auth, db, { uid, deviceId, reason, byUid, dryRun = false }) {
+  const plan = await planBan(db, { uid, deviceId });
+  if (dryRun) return { dryRun: true, deviceIds: plan.devices, disabledAccounts: plan.accounts };
 
-  const uids = await accountsOnDevice(db, target);
-  for (const accountId of uids) {
+  for (const id of plan.devices) {
+    await db.collection('bannedDevices').doc(id).set({
+      deviceId: id,
+      reason: reason || null,
+      bannedBy: byUid || 'cli',
+      ...(uid ? { sourceUid: uid } : {}),
+      bannedAt: FieldValue.serverTimestamp(),
+    });
+  }
+  for (const accountId of plan.accounts) {
     await auth.updateUser(accountId, { disabled: true }).catch((e) =>
       console.error(`[ban-device] hesap devre dışı bırakılamadı ${accountId}:`, e.message)
     );
   }
-
-  console.log(`[ban-device] banlandı: ${target} (${uids.length} hesap)`);
-  return { deviceId: target, disabledAccounts: uids };
+  console.log(`[ban-device] banlandı: ${plan.devices.join(', ')} (${plan.accounts.length} hesap)`);
+  return { deviceId: plan.devices[0], deviceIds: plan.devices, disabledAccounts: plan.accounts };
 }
 
+/** Banı kaldırır. Başka banlı cihazı da olan hesaplar KAPALI kalır. */
 export async function unbanDevice(auth, db, deviceId) {
   await db.collection('bannedDevices').doc(deviceId).delete();
-  const uids = await accountsOnDevice(db, deviceId);
-  for (const accountId of uids) {
+  const enabled = [];
+  for (const accountId of await accountsOnDevice(db, deviceId)) {
+    const others = (await devicesOfUser(db, accountId)).filter((id) => id !== deviceId);
+    const stillBanned = await Promise.all(others.map((id) => db.collection('bannedDevices').doc(id).get()));
+    if (stillBanned.some((d) => d.exists)) continue;
     await auth.updateUser(accountId, { disabled: false }).catch(() => {});
+    enabled.push(accountId);
   }
-  console.log(`[ban-device] ban kaldırıldı: ${deviceId} (${uids.length} hesap)`);
-  return { deviceId, enabledAccounts: uids };
+  console.log(`[ban-device] ban kaldırıldı: ${deviceId} (${enabled.length} hesap açıldı)`);
+  return { deviceId, enabledAccounts: enabled };
 }
 
 function readJson(req) {
