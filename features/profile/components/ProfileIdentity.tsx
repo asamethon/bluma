@@ -2,6 +2,7 @@ import { Badge, Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import type { Ionicons } from '@expo/vector-icons';
 import { Ionicons as IoniconsIcon } from '@expo/vector-icons';
+import { CelebrationBadge } from '@/features/celebration/components/CelebrationBadge';
 import { FounderBadge } from '@/features/milestone/components/FounderBadge';
 import { Linking, TouchableOpacity, View } from 'react-native';
 import { profileStyles as styles } from '../styles/profileStyles';
@@ -16,6 +17,8 @@ type Props = {
   location?: string;
   /** İlk 1000 üyeye "Kurucu 1000" rozeti; kendi profilinde dokunulabilir. */
   memberNumber?: number;
+  /** Kişiye özel süreli rozet (users/{uid}.celebration); süresi dışında görünmez. */
+  celebration?: unknown;
   ownProfile?: boolean;
 };
 
@@ -23,7 +26,7 @@ type Props = {
  * Profil kimlik künyesi: ad, @kullanıcı + rozet, biyografi. Kendi profilim ve
  * başkasının profili aynı ritmi paylaşsın diye tek bileşende durur.
  */
-export function ProfileIdentity({ name, handle, badge, bio, website, location, memberNumber, ownProfile }: Props) {
+export function ProfileIdentity({ name, handle, badge, bio, website, location, memberNumber, celebration, ownProfile }: Props) {
   const { colors } = useTheme();
 
   const openWebsite = () => {
@@ -39,6 +42,7 @@ export function ProfileIdentity({ name, handle, badge, bio, website, location, m
       <View style={styles.metaRow}>
         <Text variant="label" tone="primary">@{handle}</Text>
         {badge ? <Badge label={badge.label} tone="primary" icon={badge.icon} /> : null}
+        <CelebrationBadge celebration={celebration} />
         <FounderBadge memberNumber={memberNumber} interactive={ownProfile} />
       </View>
       {bio ? <ProfileBio bio={bio} /> : null}

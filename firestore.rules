@@ -217,13 +217,15 @@ service cloud.firestore {
       allow read: if true;
       // `memberNumber` (kayıt sırası, "Kurucu 1000" rozeti) yalnızca Admin SDK ile
       // yazılır (scripts/milestone-1k.cjs): istemci ne oluştururken ne de
-      // güncellerken bu alana dokunabilir.
+      // güncellerken bu alana dokunabilir. `celebration` (kişiye özel süreli
+      // rozet, scripts/celebration) da aynı şekilde yalnızca Admin SDK'dan yazılır.
       allow create: if isOwner(userId) && !blocksPrivateFields(request.resource.data)
-        && !('memberNumber' in request.resource.data);
+        && !('memberNumber' in request.resource.data)
+        && !('celebration' in request.resource.data);
       allow delete: if isOwner(userId);
       allow update: if !blocksPrivateFields(request.resource.data) && (
         (isOwner(userId) && xpChangeAllowed()
-          && preserves(['followersCount', 'followingCount', 'storiesCount', 'memberNumber']))
+          && preserves(['followersCount', 'followingCount', 'storiesCount', 'memberNumber', 'celebration']))
         // Hikâye yayınlama/silme kendi sayacını tek adım oynatır.
         || (isOwner(userId) && isCounterBump('storiesCount'))
         || (isSignedIn() && isCounterBump('followersCount')

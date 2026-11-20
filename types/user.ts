@@ -29,6 +29,8 @@ export interface User {
   storiesCount?: number;
   /** Kayıt sırası; yalnızca admin script'i yazar (scripts/milestone-1k.cjs). */
   memberNumber?: number;
+  /** Kişiye özel süreli rozet; yalnızca admin script'i yazar (scripts/celebration). */
+  celebration?: unknown;
   profileImage?: string;
   coverImage?: string | null;
   privacy?: PrivacySettings;

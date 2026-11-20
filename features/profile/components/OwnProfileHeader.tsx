@@ -91,6 +91,7 @@ export function OwnProfileHeader({ user, stories, topInset, onShare }: Props) {
         website={user.website}
         location={user.location}
         memberNumber={user.memberNumber}
+        celebration={user.celebration}
         ownProfile
       />
 

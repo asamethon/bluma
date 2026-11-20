@@ -103,6 +103,7 @@ export function UserProfileHeader(props: Props) {
         website={user.website}
         location={user.location}
         memberNumber={user.memberNumber}
+        celebration={user.celebration}
         ownProfile={props.ownProfile}
       />
 
