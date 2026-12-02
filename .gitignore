@@ -84,3 +84,7 @@ goldie/build/
 # pazarlama videosu/gorsel ciktilari (uretilen medya, ~10 MB)
 /marketing/
 .claude/settings.local.json
+
+# Claude Design icin cekilen guncel ekran goruntuleri (repoya girmez)
+design-refs/
+chapter-ids-report.json
