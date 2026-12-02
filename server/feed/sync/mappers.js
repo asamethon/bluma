@@ -1,0 +1,78 @@
+// Firestore dokümanı → Postgres satırı. Saf fonksiyonlar: yalnızca
+// `doc.id`, `doc.data()`, `doc.ref.parent.parent.id` ve `doc.createTime`
+// okunur. E-posta ve kimlik alanları bilerek alınmaz.
+
+const BOARD_POLICIES = new Set(['everyone', 'following', 'nobody']);
+
+/** Firestore Timestamp, Date, epoch ms ya da ISO metni → Date | null. */
+function toDate(value) {
+  if (!value) return null;
+  if (typeof value.toDate === 'function') return value.toDate();
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+  if (typeof value === 'number' || typeof value === 'string') {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+  return null;
+}
+
+const text = (value, fallback = null) => (typeof value === 'string' ? value : fallback);
+const count = value => (Number.isFinite(value) && value > 0 ? Math.floor(value) : 0);
+const ownerOf = doc => doc.ref.parent.parent?.id ?? null;
+
+export function userRow(doc) {
+  const data = doc.data();
+  const privacy = data.privacy ?? {};
+  return {
+    id: doc.id,
+    username: text(data.username),
+    display_name: text(data.displayName, ''),
+    profile_image: text(data.profileImage),
+    private_account: privacy.privateAccount === true,
+    discoverable: privacy.discoverable !== false,
+    board_posts: BOARD_POLICIES.has(privacy.boardPosts) ? privacy.boardPosts : 'everyone',
+    created_at: toDate(data.createdAt) ?? toDate(doc.createTime),
+  };
+}
+
+/** users/{follower}/following/{followee} */
+export function followRow(doc) {
+  const follower = ownerOf(doc);
+  if (!follower || follower === doc.id) return null;
+  return { follower_id: follower, followee_id: doc.id, created_at: toDate(doc.data().createdAt) ?? toDate(doc.createTime) };
+}
+
+/** users/{blocker}/blocked/{blocked} */
+export function blockRow(doc) {
+  const blocker = ownerOf(doc);
+  if (!blocker || blocker === doc.id) return null;
+  return { blocker_id: blocker, blocked_id: doc.id, created_at: toDate(doc.data().createdAt) ?? toDate(doc.createTime) };
+}
+
+export function conversationRow(doc) {
+  const data = doc.data();
+  const author = text(data.authorId);
+  if (!author) return null;
+  return {
+    id: doc.id,
+    author_id: author,
+    // Alan HİÇ YOKSA eski istemci: yazarın kendi panosu (types/conversation.ts).
+    board_owner_id: text(data.boardOwnerId) || author,
+    title: text(data.title, ''),
+    content: text(data.content, ''),
+    image: text(data.image),
+    likes_count: count(data.likesCount),
+    comments_count: count(data.commentsCount),
+    is_active: data.isActive !== false,
+    created_at: toDate(data.createdAt) ?? toDate(doc.createTime),
+    updated_at: toDate(data.updatedAt),
+  };
+}
+
+/** Dokümanın satır anahtarı: silme olayında `data()` boş olabilir, yoldan çıkarılır. */
+export const keyOf = {
+  users: doc => [doc.id],
+  follows: doc => [ownerOf(doc), doc.id],
+  blocks: doc => [ownerOf(doc), doc.id],
+  conversations: doc => [doc.id],
+};

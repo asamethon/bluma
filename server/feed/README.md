@@ -1,0 +1,194 @@
+# Bluma Akış servisi (`server/feed`)
+
+v4 Akış'ın sunucusu: Postgres, Firebase ID token doğrulamalı API ve
+Firestore → Postgres yansıtma süreci. Kararın gerekçesi:
+`docs/ALTYAPI-KARARI.md` → "2 Aralık güncellemesi"; kapsam ve uç noktalar:
+`docs/V4-KODLAMA-PLANI.md`.
+
+| Parça | Ne yapar | systemd birimi | Port |
+|---|---|---|---|
+| `index.js` | API (`/health`, `/v1/...`) | `bluma-feed` | 127.0.0.1:8790 |
+| `sync/index.js` | Firestore → Postgres yansıtma | `bluma-feed-sync` | yok |
+| `migrate.js` | Sıralı SQL göçleri (`migrations/`) | elle | yok |
+| `cron/pg-backup.sh` | Gecelik yedek + sunucu dışı kopya | root crontab | yok |
+| `cron/restore-test.sh` | Haftalık geri yükleme denemesi | root crontab | yok |
+
+Görsel servisi, push-worker ve Akış **ayrı birimler**: biri çökerse diğerleri
+sürer. Akış tamamen durursa uygulamanın geri kalanı (okuma, yazma, DM)
+Firestore'dan çalışmaya devam eder.
+
+**Veri sahipliği.** `users`, `follows`, `blocks`, `conversations` tabloları
+Firestore'un aynasıdır: yalnızca sync süreci yazar, API yalnızca okur. E-posta
+ve kimlik alanları yansıtılmaz. Bu tablolara yabancı anahtar bağlanmaz (bkz.
+`migrations/001_mirror.sql`). Akış'ın kendi tabloları (gönderi, yanıt, beğeni,
+...) Faz 2'de yeni göç dosyalarıyla gelir.
+
+**Ortak kod.** Token doğrulama `server/shared/firebaseToken.js` (görsel
+servisiyle aynı dosya). Sunucuda dizin yapısı bu yüzden
+`/opt/bluma-feed/{shared,feed}`.
+
+Plan tek VPS'te de, Akış için ayrı küçük bir VPS'te de aynı adımlarla çalışır;
+ayrı VPS'te push-worker olmadığı için uyarı adımı (§6) o makinede kurulmaz,
+sağlık yoklaması ana VPS'ten `FEED_HEALTH_URL` ile yapılır.
+
+## 1. Postgres
+
+Ubuntu/Debian varsayıldı (`apt` paketindeki ana sürüm yeterli, ≥14):
+
+```bash
+apt install -y postgresql rclone
+sudo -u postgres createuser bluma_feed
+sudo -u postgres createdb -O bluma_feed bluma_feed
+```
+
+Postgres yalnızca yerelden erişilir (varsayılan `listen_addresses = 'localhost'`;
+değiştirme). Servisler Unix soketi + peer kimlik doğrulamasıyla bağlanır:
+systemd birimleri `bluma_feed` sistem kullanıcısıyla koşar ve aynı adlı
+Postgres rolüne parolasız eşlenir, ortamda parola tutulmaz.
+
+Bellek (8 GB VPS, görsel servisi ve nsfw modeli de burada):
+`/etc/postgresql/*/main/conf.d/bluma.conf`
+
+```
+shared_buffers = 512MB
+work_mem = 8MB
+max_connections = 40
+```
+
+## 2. Kod ve bağımlılıklar
+
+```bash
+useradd --system --home /opt/bluma-feed --shell /usr/sbin/nologin bluma_feed
+mkdir -p /opt/bluma-feed
+# yerelden:
+#   rsync -av --exclude node_modules --exclude package-lock.json server/shared server/feed root@SUNUCU:/opt/bluma-feed/
+cd /opt/bluma-feed/feed && npm install --omit=dev
+chown -R bluma_feed:bluma_feed /opt/bluma-feed
+```
+
+Sync, Firestore'u Admin SDK ile okur. push-worker'ın anahtarı kullanılabilir;
+`bluma_feed` kullanıcısına okuma izni ver (anahtarı kopyalama):
+
+```bash
+setfacl -m u:bluma_feed:r /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json
+```
+
+## 3. Göçler
+
+```bash
+cd /opt/bluma-feed/feed
+sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node migrate.js --status
+sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node migrate.js
+```
+
+Yeni şema değişikliği = `migrations/` altına bir sonraki numarayla yeni dosya.
+Uygulanmış dosya **değiştirilmez**. Dağıtımda önce göç, sonra servis yeniden
+başlatılır.
+
+## 4. systemd birimleri
+
+`/etc/systemd/system/bluma-feed.service`:
+
+```ini
+[Unit]
+Description=Bluma Akış API
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+User=bluma_feed
+WorkingDirectory=/opt/bluma-feed/feed
+ExecStart=/usr/bin/node index.js
+Environment=NODE_ENV=production PORT=8790 PGHOST=/var/run/postgresql PGDATABASE=bluma_feed
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`/etc/systemd/system/bluma-feed-sync.service`: aynısı, şu farklarla:
+
+```ini
+Description=Bluma Akış sync (Firestore -> Postgres)
+ExecStart=/usr/bin/node sync/index.js
+Environment=NODE_ENV=production PGHOST=/var/run/postgresql PGDATABASE=bluma_feed GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json
+```
+
+```bash
+systemctl daemon-reload
+systemctl enable --now bluma-feed-sync bluma-feed
+journalctl -u bluma-feed-sync -f     # "tam eşitleme: N satır" satırlarını bekle
+curl -s 127.0.0.1:8790/health        # {"ok":true,...}
+```
+
+Dışarıya açmak için reverse proxy'ye (görsel servisindeki Caddy/nginx) bir
+alan adı ya da yol ekle; servis yalnızca loopback'i dinler.
+
+**Sync davranışı.** Açılışta her kaynağı tam eşitler (Firestore'da olmayan
+satırları siler), sonra canlı dinler. Dinleyici koparsa 10 sn sonra yeniden
+bağlanır ve tekrar tam eşitler. Her açılışta `users` ve takip/engelleme
+listeleri baştan okunur; bunlar Firestore okuması olarak faturalanır, bu
+yüzden sync'i gereksiz yere yeniden başlatma.
+
+**Index notu.** Sync `following` ve `blocked` alt koleksiyonlarını koleksiyon
+grubu olarak, filtre ve sıralama olmadan dinler. Bu sorgu ek index istememeli;
+ilk açılışta `journalctl -u bluma-feed-sync` içinde `FAILED_PRECONDITION`
+görülürse hata mesajındaki bağlantıyla index oluşturulur.
+
+## 5. Yedek ve geri yükleme denemesi (zorunlu)
+
+Sunucu dışı hedef rclone ile: R2 kuruluysa `r2:`, değilse ikinci bir konum
+(SFTP, başka bir bulut). `rclone config` ile uzak tanımla, sonra:
+
+```bash
+cat > /etc/bluma/feed-backup.env <<'EOF'
+BACKUP_REMOTE=r2:bluma-backups/feed
+EOF
+chmod 600 /etc/bluma/feed-backup.env
+
+/opt/bluma-feed/feed/cron/pg-backup.sh      # ilk yedek
+/opt/bluma-feed/feed/cron/restore-test.sh   # ilk geri yükleme denemesi, ELLE bir kez
+```
+
+`restore-test.sh` en yeni yedeği **uzaktan** indirir, geçici bir veritabanına
+yükler, tablo sayılarını canlıyla karşılaştırır ve geçici veritabanını siler.
+Canlı veritabanına dokunmaz. İkisi de başarısız olursa yöneticiye e-posta
+atar (push-worker `cron/alert.js`). Saklama 14 gün (yerel ve uzak).
+
+## 6. Sağlık ve uyarı
+
+`server/push-worker/check-feed-health.js` 5 dakikada bir `/health`'i yoklar.
+Postgres'e ulaşılamıyorsa ya da bir sync kaynağının nabzı 5 dakikadan eskiyse
+`/health` 503 döner. Arızada ilk seferde ve sonra saatte bir e-posta gider.
+
+Cron satırları `server/push-worker/cron/crontab.example` içinde yorumlu
+duruyor; Akış kurulduktan sonra yorumu kaldır ve `cron/install.sh` çalıştır.
+
+## 7. Güncelleme
+
+```bash
+rsync -av --exclude node_modules --exclude package-lock.json server/shared server/feed root@SUNUCU:/opt/bluma-feed/
+ssh root@SUNUCU "cd /opt/bluma-feed/feed && npm install --omit=dev && chown -R bluma_feed:bluma_feed /opt/bluma-feed \
+  && sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node migrate.js \
+  && systemctl restart bluma-feed-sync bluma-feed"
+```
+
+Görsel servisi de `server/shared/firebaseToken.js`'i kullanır: görsel
+servisinin rsync'i `server/` dizininin tamamını kopyaladığı için `shared/`
+oraya da gider.
+
+## Yerelde deneme
+
+```bash
+initdb -D /tmp/feedpg -U feed --auth=trust && pg_ctl -D /tmp/feedpg -o "-p 55432" start
+createdb -h localhost -p 55432 -U feed bluma_feed
+export DATABASE_URL=postgres://feed@localhost:55432/bluma_feed
+node migrate.js
+# Firestore emülatörüne karşı sync:
+firebase emulators:exec --only firestore --project demo-bluma "node sync/index.js"
+```
