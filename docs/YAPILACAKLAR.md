@@ -158,6 +158,7 @@ Bunlar yeni sürüm gönderilmeden ÖNCE bitmeli. Her kural değişikliğinden s
 - Eski format bölümleme tahmini (`app/story/[id].tsx:236`): 2.2 migrasyonu bunu kökten çözer; migrasyonda bölüm sınırlarını elle doğrula (katalog küçükken kolay).
 - `messageThreads` update kuralı: `participants` alanının değiştirilemsini engelle (`onlyChanges` dışında `participants` diff kontrolü).
 - Misafir görüntülenmeleri: 2.7'deki misafir politikasına göre karar ver — sayılacaksa anonim sayaç (sadece `increment`), sayılmayacaksa bilinçli olarak bırak.
+- **Gizlilik'te İngilizce başlık kesiliyor (bir sonraki OTA'da düzelt).** 2 Aralık 2026 aday sınamasında Android'de (Pixel 9a) "Who Can Leave Posts on My Profile" başlığı tek satıra sığmayıp "…on My Pro…" diye kesildi; sağdaki değer ("Everyone") ve ok yer kaplıyor. Türkçe başlık sığıyor. Yer: `features/privacy/components/BoardPostPolicyRow.tsx` → `ListRow` (`title` + `value`), metin `privacy.boardPosts`. Çözüm adayları: başlığın iki satıra kaymasına izin vermek ya da seçili değeri başlığın altına (alt yazı satırına) taşımak; uzun dillerde (de, pt, id) de dene. Kabul: 11 dilde, dar ekranda (Pixel 9a, iPhone SE genişliği) başlık kesilmeden okunuyor.
 
 ---
 
