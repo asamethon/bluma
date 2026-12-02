@@ -32,15 +32,19 @@ steps:
         text: Tekrar hoş geldin
   - await:
       idle: true
+  - echo: "Kimlik bilgileri keyboard yerine paste ile girilir: Turkce donanim klavyesi duzeninde keyboard adimi '@' ve '.' karakterlerini bozuyor."
   - tap:
       text: isim@örnek.com
-  - tool: keyboard
+  - echo: "Odak ve klavye oturmadan yapistirilan metin bos alana dusuyor; once bekle."
+  - wait: 800
+  - tool: paste
     args:
       text: "{{secret:BLUMA_DEMO_EMAIL}}"
   - echo: "Giris ekraninin sifre placeholder'i i18n'den gelmiyor: SignInScreen.tsx icinde sabit yazilmis. auth.passwordPlaceholder (En az 6 karakter) KAYIT ekraninin, burada degil."
   - tap:
       text: "••••••••"
-  - tool: keyboard
+  - wait: 800
+  - tool: paste
     args:
       text: "{{secret:BLUMA_DEMO_PASSWORD}}"
   - echo: Buradaki Giriş Yap walkthrough'daki degil, formun gonder dugmesi.

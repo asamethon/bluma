@@ -1,6 +1,6 @@
 import i18n from '@/i18n';
 import { logger } from '@/utils/logger';
-import { collection, doc, getDoc, getDocs, getFirestore } from '@react-native-firebase/firestore';
+import { doc, getDoc, getFirestore } from '@react-native-firebase/firestore';
 import { createNotification } from './notificationRepository';
 
 async function profileImage(userId: string) {
@@ -10,43 +10,6 @@ async function profileImage(userId: string) {
   } catch {
     // Profil görseli okunamasa da bildirim gönderilir.
     return undefined;
-  }
-}
-
-export async function announceStoryToFollowers(
-  authorId: string,
-  authorName: string,
-  storyId: string,
-  storyTitle: string,
-  kind: 'new_story' | 'new_chapter',
-  chapterNumber?: number,
-) {
-  try {
-    const followers = await getDocs(collection(getFirestore(), 'users', authorId, 'followers'));
-    const titleKey = kind === 'new_story' ? 'notifications.newStoryTitle' : 'notifications.newChapterTitle';
-    const messageKey = kind === 'new_story'
-      ? 'notifications.newStoryMessage'
-      : chapterNumber ? 'notifications.newChapterMessageNumbered' : 'notifications.newChapterMessage';
-    const params = { author: authorName, story: storyTitle, ...(chapterNumber ? { chapter: chapterNumber } : {}) };
-    followers.docs.forEach(follower => {
-      if (!follower.id || follower.id === authorId) return;
-      void createNotification({
-        userId: follower.id,
-        senderId: authorId,
-        type: kind === 'new_story' ? 'story_published' : 'new_chapter',
-        title: i18n.t(titleKey),
-        message: i18n.t(messageKey, params),
-        data: {
-          storyId,
-          storyTitle,
-          ...(chapterNumber ? { chapterNumber: String(chapterNumber) } : {}),
-          i18n: { titleKey, messageKey, params },
-        },
-        isRead: false,
-      });
-    });
-  } catch (error) {
-    logger.error('Announce story to followers error:', error);
   }
 }
 
