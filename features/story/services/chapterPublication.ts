@@ -48,7 +48,7 @@ export async function publishChapterDraft(storyId: string, chapters: StudioChapt
     applyStoryChange(storyId, result.updates);
     if (result.firstPublish) publishSideEffects(user, storyId, result.title);
     else if (result.newChapterNumber) {
-      void notificationActions.announceStoryToFollowers(user.id,
+      void notificationActions.announceStory(user.id,
         user.displayName || user.username || i18n.t('notifications.anAuthorYouFollow'),
         storyId, result.title, 'new_chapter', result.newChapterNumber);
     }

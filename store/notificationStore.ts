@@ -15,15 +15,15 @@ import {
   markAsRead,
   updateNotificationSettings,
 } from '@/features/notifications/services/notificationRepository';
+import { announceStory } from '@/features/notifications/services/storyAnnouncement';
 import {
-  announceStoryToFollowers,
   createCommentNotification,
   createLikeNotification,
   createWelcomeNotification,
 } from '@/features/notifications/services/storyNotifications';
 
 export const notificationActions = {
-  announceStoryToFollowers,
+  announceStory,
   cleanupNotificationsListener,
   createCommentNotification,
   createFollowAcceptedNotification,

@@ -10,7 +10,7 @@ import { documents, resetChapterDatabase, scenario } from './support/chapterFire
 jest.mock('@react-native-firebase/firestore', () => jest.requireActual('./support/chapterFirestore').firestoreMock);
 jest.mock('@/store', () => ({ store: jest.requireActual('./support/chapterFirestore').testStore }));
 jest.mock('@/features/auth/services/emailVerification', () => ({ assertEmailVerified: async () => ({ ok: true }) }));
-jest.mock('@/store/notificationStore', () => ({ notificationActions: { announceStoryToFollowers: jest.fn() } }));
+jest.mock('@/store/notificationStore', () => ({ notificationActions: { announceStory: jest.fn() } }));
 jest.mock('@/features/story/services/storyMutations', () => ({ publishSideEffects: jest.fn() }));
 jest.mock('@/store/storyStore', () => ({ storyActions: { getStoryById: jest.fn(), loadAllChapters: jest.fn() } }));
 jest.mock('@/features/story/services/storyCache', () => ({ forgetStory: jest.fn() }));
@@ -32,7 +32,7 @@ it('yazarın özel taslağı kaydolurken okuyucu gövdesi ve üstveri değişmez
   expect((await getChapter('story', 0))?.content).toBe(first.content);
   expect(await getChapter('story', 1)).toBeNull();
   expect(documents.get('stories/story')).toEqual(before);
-  expect(notificationActions.announceStoryToFollowers).not.toHaveBeenCalled();
+  expect(notificationActions.announceStory).not.toHaveBeenCalled();
   expect(publishSideEffects).not.toHaveBeenCalled();
 });
 
@@ -47,17 +47,17 @@ it('ilk yayın gövdeyi ve üstveriyi kaydeder, sayaç ve duyuru bir kez çalı�
   expect((await publishDraft('story', [first])).success).toBe(true);
   expect(documents.get('users/writer')?.storiesCount).toBe(1);
   expect(publishSideEffects).toHaveBeenCalledTimes(1);
-  expect(notificationActions.announceStoryToFollowers).not.toHaveBeenCalled();
+  expect(notificationActions.announceStory).not.toHaveBeenCalled();
 });
 
 it('yeni bölüm duyurusu yalnızca başarılı açık yayından sonra bir kez gönderilir', async () => {
   await publishDraft('story', [first]);
   await saveDraft('story', [first, second]);
-  expect(notificationActions.announceStoryToFollowers).not.toHaveBeenCalled();
+  expect(notificationActions.announceStory).not.toHaveBeenCalled();
   await publishDraft('story', [first, second]);
-  expect(notificationActions.announceStoryToFollowers).toHaveBeenCalledWith('writer', 'Yazar', 'story', 'Test hikâyesi', 'new_chapter', 2);
+  expect(notificationActions.announceStory).toHaveBeenCalledWith('writer', 'Yazar', 'story', 'Test hikâyesi', 'new_chapter', 2);
   await publishDraft('story', [{ ...first, content: 'Düzeltilmiş metin' }, second]);
-  expect(notificationActions.announceStoryToFollowers).toHaveBeenCalledTimes(1);
+  expect(notificationActions.announceStory).toHaveBeenCalledTimes(1);
 });
 
 it('silinen bölümü yeniden eklemek duyuruyu tekrarlamaz ve bölüm beğenisi korunur', async () => {
@@ -67,7 +67,7 @@ it('silinen bölümü yeniden eklemek duyuruyu tekrarlamaz ve bölüm beğenisi 
   expect(await getChapter('story', 1)).toBeNull();
   await publishDraft('story', [first, second]);
   expect((await getChapter('story', 0))?.likesCount).toBe(7);
-  expect(notificationActions.announceStoryToFollowers).not.toHaveBeenCalled();
+  expect(notificationActions.announceStory).not.toHaveBeenCalled();
 });
 
 it('boş bölüm yayınlanmaz; metin özel taslakta kalır', async () => {
@@ -76,7 +76,7 @@ it('boş bölüm yayınlanmaz; metin özel taslakta kalır', async () => {
   expect((await publishDraft('story', draft)).success).toBe(false);
   expect(await loadChapterDraft('story')).toEqual(draft);
   expect(await loadAllChapters('story')).toEqual([first]);
-  expect(notificationActions.announceStoryToFollowers).not.toHaveBeenCalled();
+  expect(notificationActions.announceStory).not.toHaveBeenCalled();
 });
 
 it('başarısız yayında okuyucu eski sürümü görür; son metin taslaktan kurtarılır', async () => {
@@ -87,7 +87,7 @@ it('başarısız yayında okuyucu eski sürümü görür; son metin taslaktan ku
   expect(await loadChapterDraft('story')).toEqual([first, second]);
   expect(await loadAllChapters('story')).toEqual([first]);
   expect(documents.get('stories/story')).toEqual(before);
-  expect(notificationActions.announceStoryToFollowers).not.toHaveBeenCalled();
+  expect(notificationActions.announceStory).not.toHaveBeenCalled();
 });
 
 it('editör yeniden açıldığında özel taslağı yükler; yayınlanmış sürümü ayrı tutar', async () => {

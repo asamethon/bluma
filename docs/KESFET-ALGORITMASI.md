@@ -359,7 +359,7 @@ Ardından `firebase deploy --only firestore:rules`.
 - [ ] `features/discovery`: servis, `useDiscovery`, `personalize.ts` (+ jest testleri), bölüm bileşenleri
 - [ ] Ana sayfa bölüm 6'daki yapıya geçer; eski 50'lik listener ve `loadDiscoverStories` ana sayfadan kalkar; `nextReads` aday havuzu `discovery/home` kartlarına geçer
 - [ ] Doküman yoksa veya 24 saatten eskiyse eski istemci mantığına geri düşüş
-- [ ] **Yeni bölüm bildirimi okurlara da gider:** bugün `announceStoryToFollowers` yalnızca yazarın takipçilerine gidiyor; hikâyeyi okuyan ama yazarı takip etmeyen okur haber almıyor. Servis `readingProgress` üzerinden okurları bulup bildirim yazar. (Geri getirmenin en güçlü kaldıracı.)
+- [x] **Yeni bölüm bildirimi okurlara da gider:** (2 Ara 2026, `announceStory`: hikâyeyi en az 2 kez açan okurlar, yayın başına en fazla 500) eskiden `announceStoryToFollowers` yalnızca yazarın takipçilerine gidiyor; hikâyeyi okuyan ama yazarı takip etmeyen okur haber almıyor. Servis `readingProgress` üzerinden okurları bulup bildirim yazar. (Geri getirmenin en güçlü kaldıracı.)
 - **Kabul:** 51. hikâye yayınlandığında en eski popüler hikâye hâlâ gündemde/tüm zamanlarda görünebiliyor; ana sayfanın hikâye vitrini tek doküman okumasıyla kuruluyor (Okumaya Devam Et ve takip sorguları hariç).
 
 ### Faz 2: Keşfet ve arama (4-5 gün)

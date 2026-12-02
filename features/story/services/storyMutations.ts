@@ -19,7 +19,7 @@ export async function updateUserStoriesCount(userId: string, delta: number) {
 }
 
 export const publishSideEffects = (user: NonNullable<ReturnType<typeof store.getState>['auth']['user']>, storyId: string, title: string) => {
-  void notificationActions.announceStoryToFollowers(
+  void notificationActions.announceStory(
     user.id,
     user.displayName || user.username || i18n.t('notifications.anAuthorYouFollow'),
     storyId,
