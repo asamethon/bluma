@@ -1,7 +1,7 @@
 import { ProgressBar } from '@/components/ui';
 import { alpha, useTheme } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
-import { getReadingPalette } from '@/store/preferencesStore';
+import { getReadingAccent, getReadingPalette } from '@/store/preferencesStore';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Animated, StatusBar, View } from 'react-native';
@@ -41,9 +41,12 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
   if (guard.blocked) return guard.blocked;
   const story = guard.story;
 
-  const reading = getReadingPalette(readingTheme) || colors;
   const darkReading = readingTheme === 'dark' || readingTheme === 'black'
     || (readingTheme === 'light' && scheme === 'dark');
+  const reading = {
+    ...(getReadingPalette(readingTheme) || colors),
+    ...getReadingAccent(readingTheme, scheme === 'dark' ? 'dark' : 'light'),
+  };
   // Konum üst çubukta, süre bölüm künyesinde durur — ikisi birden tekrar olurdu.
   const chapterLabel = isGuest
     ? t('reader.previewChapter1')
