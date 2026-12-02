@@ -17,7 +17,7 @@
     "local:android": "node scripts/emulators/native.cjs android",
     "typecheck": "tsc --noEmit",
     "lint": "eslint app components features modules __tests__ hooks services store constants contexts utils types config scripts plugins --ext .ts,.tsx,.js,.cjs --max-warnings=0",
-    "deadcode": "knip && knip --directory server && knip --directory server/push-worker && knip --directory server/feed",
+    "deadcode": "knip && knip --directory server && knip --directory server/push-worker",
     "check": "yarn typecheck && yarn lint && yarn deadcode",
     "migrate:chapters": "node ./scripts/migrateChaptersToSubcollection.js",
     "migrate:chapters:dry-run": "node ./scripts/migrateChaptersToSubcollection.js --dry-run",

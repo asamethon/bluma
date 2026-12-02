@@ -182,6 +182,16 @@ Görsel servisi de `server/shared/firebaseToken.js`'i kullanır: görsel
 servisinin rsync'i `server/` dizininin tamamını kopyaladığı için `shared/`
 oraya da gider.
 
+## Ölü kod kontrolü
+
+`yarn deadcode` bu dizini kapsamaz: kök `package.json` betikleri Expo
+fingerprint'ine girer ve değişmeleri OTA'nın mağazadaki binary'ye inmesini
+engeller (2 Aralık 2026'da yaşandı). Elle çalıştır:
+
+```bash
+npx knip --directory server/feed
+```
+
 ## Yerelde deneme
 
 ```bash
