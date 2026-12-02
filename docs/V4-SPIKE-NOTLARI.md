@@ -94,7 +94,8 @@ Native kısım v4 binary'sine girmeli (Faz 1 native iskeleti).
 - **Kod (`features/story/utils/chapterIdentity.ts`):**
   - Hikâye dokümanında `chapterIds` ve `chapterHashes` tutuluyor. Okuyucu kimliği bölüm metninin özetinden çözüyor. Mağazadaki eski sürüm ortadan bölüm silerse kayan içerik özetinden tanınıyor; tanınamazsa bugünkü sıra numaralı yola düşülüyor.
   - Beğeniler `chapterStats/{chapterId}` altında. Yorumlarda ve okuma ilerlemesinde `chapterId` tutuluyor.
-- **Göç:** `server/push-worker/assign-chapter-ids.js`.
+- **Göç:** `server/push-worker/assign-chapter-ids.js` (yalnızca ekler).
+- **Eski beğeniler:** push-worker'daki sürekli dinleyici (`chapterLikeMirror.js`) eski sürümün beğenilerini yeni yola yansıtıyor. OTA'dan önce çalışıyor olmalı.
 - **Sayaçlar:** Paragraf yorumu sayaçları da `chapterStats/{chapterId}` dokümanında olacak.
 
 ## 3. Şarkı arama ve eşleştirme

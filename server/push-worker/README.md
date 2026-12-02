@@ -280,24 +280,61 @@ node ban-device.js --devices                # cihaz banı
 
 Hepsi `--dry-run` destekler; önce onunla çalıştır.
 
-## Bölüm kimliği göçü (`migrate-chapter-ids.js`, `assign-chapter-ids.js`)
+## Bölüm kimliği (`chapterLikeMirror.js`, `assign-chapter-ids.js`)
 
 Bölüme bağlanan her şey (beğeni, yorum, okuma ilerlemesi) bölümün kalıcı
 kimliğine (`sourceId`) bağlanır; ayrıntı `features/story/utils/chapterIdentity.ts`.
+Sunucu kopyası `chapterIdentity.js`: istemciyle BİREBİR aynı kalmalı.
 
 - `migrate-chapter-ids.js`: salt okunur denetim; kaymış/sahipsiz kayıtları raporlar.
 - `assign-chapter-ids.js`: **yalnızca ekler**. sourceId'siz bölüme
   `sourceId = doküman numarası`, hikâyeye `chapterIds`/`chapterHashes`,
-  eski bölüm beğenilerinin `chapterStats/{sourceId}` altına kopyası, yoruma
-  `chapterId`. Varsayılan kuru çalıştırmadır; tekrar çalıştırılabilir.
+  yoruma `chapterId`. Varsayılan kuru çalıştırmadır; tekrar çalıştırılabilir.
+  Beğeni kopyalamaz (aşağıdaki dinleyici yapar).
+- `chapterLikeMirror.js` (worker'ın içinde sürekli çalışır): mağazadaki eski
+  sürümün yazdığı `chapters/{index}/likes/{uid}` kayıtlarını
+  `chapterStats/{chapterId}/likes/{uid}` + `likesCount`'a yansıtır. Tek yönlü,
+  eskiden yeniye. Yansıma kaydı `mirroredFrom` taşır; her yazım transaction
+  içinde "yoksa oluştur + 1" / "bu kayıttan geldiyse sil - 1" olduğu için
+  tekrarlanan olay ya da yeniden başlatma sayacı iki kez oynatmaz. Açılışta
+  `likes` koleksiyon grubunun tamamını okuyup uzlaştırır (kapalıyken kaçanlar);
+  hikâyeye kimlik yazıldığında (yayın ya da göç) o hikâyenin eski beğenilerini
+  yansıtır. Yeni sürümde geri alınan yansıma, eski kayıt durdukça yeniden
+  gelmesin diye `chapterLikeMirrorSkips`'e not düşülür (yalnızca Admin SDK;
+  kuralı yok, istemciye kapalı).
 
-Sıra: önce `firebase deploy --only firestore:rules` (chapterStats kuralı),
-sonra göç, sonra OTA. OTA göçten önce giderse de güvenli: kimlik alanı
-olmayan hikâyede istemci eski yolu kullanır.
+**Maliyet notu:** her worker açılışı bütün `likes` dokümanlarını (hikâye,
+yorum, pano beğenileri dahil) ve `stories`'i bir kez okur. Worker'ı gereksiz
+yeniden başlatma.
+
+### Kurulum sırası (OTA'dan ÖNCE)
+
+1. Kural yayını (main'den): `firebase deploy --only firestore:rules`
+   (`chapterStats` kuralı).
+2. Worker'ı güncelle ve dinleyicinin açıldığını gör:
+
+```bash
+rsync -av --exclude node_modules --exclude package-lock.json server/push-worker/ root@SUNUCU:/opt/bluma-push-worker/
+ssh root@SUNUCU "cd /opt/bluma-push-worker && npm install --omit=dev && systemctl restart bluma-push-worker"
+ssh root@SUNUCU "journalctl -u bluma-push-worker -n 50 | grep chapterLikes"
+# beklenen: "[chapterLikes] uzlaştırma: N eski kayıt, 0 yansıma"
+```
+
+   İlk açılışta `FAILED_PRECONDITION` görülürse (koleksiyon grubu sorgusu
+   index isterse) hata mesajındaki bağlantıyla index oluşturulur.
+
+3. Göç (dinleyici çalışırken):
 
 ```bash
 cd /opt/bluma-push-worker
 export GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json
-node assign-chapter-ids.js --out /root/chapter-ids-plan.json     # kuru
+node assign-chapter-ids.js --out /root/chapter-ids-plan.json          # kuru
 node assign-chapter-ids.js --apply --out /root/chapter-ids-applied.json
+journalctl -u bluma-push-worker -n 200 | grep chapterLikes            # hata yok
 ```
+
+4. Doğrulama: bir hikâyede `chapterStats/{id}.likesCount`, aynı bölümün
+   `chapters/{index}/likes` altındaki kayıt sayısına eşit olmalı (eski
+   `likesCount` alanı zamanla kaymış olabilir; ona göre değil, kayıtlara göre
+   karşılaştır).
+5. OTA.
