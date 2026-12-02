@@ -399,6 +399,39 @@ service cloud.firestore {
         }
       }
 
+      // Bölüm istatistiği, bölümün KALICI kimliğiyle (sourceId): bölüm
+      // dokümanları sıra numarasıyla tutulduğu için orada duran sayaç bölüm
+      // silinince kayıyordu (features/story/utils/chapterIdentity.ts).
+      // Doküman ilk beğeniyle oluşur; okur yalnızca kendi beğeni kaydıyla
+      // birlikte ±1 yazabilir. Yazar hikâyeyi silerken temizler.
+      match /chapterStats/{chapterId} {
+        function likePath() {
+          return /databases/$(database)/documents/stories/$(storyId)/chapterStats/$(chapterId)/likes/$(request.auth.uid);
+        }
+        // Sayaç yalnızca AYNI yazımda kendi beğeni kaydı oluşuyorsa +1,
+        // siliniyorsa -1 oynar: aynı kişi sayacı tekrar tekrar şişiremez.
+        // Bu yolu yalnızca yeni istemci yazdığı için eski sürümlere tanınan
+        // geçiş gevşekliği (counterProof) burada yok.
+        function likeCreatedNow() { return !exists(likePath()) && existsAfter(likePath()); }
+        function likeRemovedNow() { return exists(likePath()) && !existsAfter(likePath()); }
+        allow read: if true;
+        allow create: if isSignedIn()
+          && request.resource.data.keys().hasOnly(['likesCount'])
+          && request.resource.data.likesCount == 1
+          && likeCreatedNow();
+        allow update: if isSignedIn() && isCounterBump('likesCount')
+          && ((bumpBy('likesCount', 1) && likeCreatedNow())
+              || (bumpBy('likesCount', -1) && likeRemovedNow()));
+        allow delete: if isStoryAuthor();
+
+        match /likes/{likeId} {
+          allow read: if true;
+          allow create: if isSignedIn() && likeId == request.auth.uid
+            && request.resource.data.userId == request.auth.uid;
+          allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isStoryAuthor();
+        }
+      }
+
       // Story likes — one may only create/delete their own like (the story
       // author may also clean up while deleting the story).
       match /likes/{likeId} {

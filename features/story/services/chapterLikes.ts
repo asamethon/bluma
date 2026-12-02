@@ -10,16 +10,27 @@ import i18n from '@/i18n';
 import { notificationActions } from '../../../store/notificationStore';
 import { getStoryById } from './storyApi';
 import { logger } from '@/utils/logger';
+import { safeCount } from '@/utils/format';
 
-function chapterRef(storyId: string, chapterIndex: number) {
-  return doc(getFirestore(), 'stories', storyId, 'chapters', String(chapterIndex));
+/**
+ * Bölüm beğenisinin sayacı. Kalıcı kimliği bilinen bölümde
+ * `chapterStats/{chapterId}` (bölüm silinince kaymaz); bilinmiyorsa
+ * (eski hikâye, eski sürümün bozduğu sıra) eski yol `chapters/{index}`.
+ */
+function counterRef(storyId: string, chapterIndex: number, chapterId: string | null) {
+  return chapterId
+    ? doc(getFirestore(), 'stories', storyId, 'chapterStats', chapterId)
+    : doc(getFirestore(), 'stories', storyId, 'chapters', String(chapterIndex));
 }
 
-async function isChapterLiked(storyId: string, chapterIndex: number): Promise<boolean> {
+async function getChapterLike(storyId: string, chapterIndex: number, chapterId: string | null) {
   const { user } = store.getState().auth;
-  if (!user?.id) return false;
-  const snap = await getDoc(doc(collection(chapterRef(storyId, chapterIndex), 'likes'), user.id));
-  return snap.exists();
+  const counter = counterRef(storyId, chapterIndex, chapterId);
+  const [counterSnap, likeSnap] = await Promise.all([
+    getDoc(counter),
+    user?.id ? getDoc(doc(collection(counter, 'likes'), user.id)) : Promise.resolve(null),
+  ]);
+  return { liked: !!likeSnap?.exists(), count: safeCount(counterSnap.data()?.likesCount) };
 }
 
 /**
@@ -27,23 +38,24 @@ async function isChapterLiked(storyId: string, chapterIndex: number): Promise<bo
  * durum dışarıdan gelir; dokunuşlar bölüm başına birleşir ve kayıt ile sayaç
  * tek transaction'da yazılır.
  */
-async function toggleChapterLike(storyId: string, chapterIndex: number, wasLiked: boolean) {
+async function toggleChapterLike(storyId: string, chapterIndex: number, chapterId: string | null, wasLiked: boolean) {
   const { user } = store.getState().auth;
   if (!user?.id) return { success: false };
   const userId = user.id;
 
   try {
-    const chapter = chapterRef(storyId, chapterIndex);
+    const counter = counterRef(storyId, chapterIndex, chapterId);
     const outcome = await setLikeState({
-      key: `chapter:${storyId}:${chapterIndex}`,
+      key: `chapter:${storyId}:${chapterId ?? chapterIndex}`,
       userId,
       desired: !wasLiked,
       previous: wasLiked,
       targets: {
-        counter: chapter,
-        like: doc(collection(chapter, 'likes'), userId),
+        counter,
+        like: doc(collection(counter, 'likes'), userId),
+        counterMayBeMissing: !!chapterId,
       },
-      onLiked: () => void notifyChapterAuthor(storyId, chapterIndex),
+      onLiked: () => void notifyChapterAuthor(storyId, chapterIndex, chapterId),
     });
     return { success: outcome.ok };
   } catch (error) {
@@ -52,7 +64,7 @@ async function toggleChapterLike(storyId: string, chapterIndex: number, wasLiked
   }
 }
 
-async function notifyChapterAuthor(storyId: string, chapterIndex: number) {
+async function notifyChapterAuthor(storyId: string, chapterIndex: number, chapterId: string | null) {
   const { user } = store.getState().auth;
   if (!user?.id) return;
   try {
@@ -73,6 +85,7 @@ async function notifyChapterAuthor(storyId: string, chapterIndex: number) {
         data: {
           storyId,
           chapterIndex: String(chapterIndex),
+          ...(chapterId ? { chapterId } : {}),
           i18n: {
             titleKey: 'notifications.chapterLikedTitle',
             messageKey: 'notifications.chapterLikedMessage',
@@ -87,4 +100,4 @@ async function notifyChapterAuthor(storyId: string, chapterIndex: number) {
   }
 }
 
-export const chapterLikesActions = { isChapterLiked, toggleChapterLike };
+export const chapterLikesActions = { getChapterLike, toggleChapterLike };

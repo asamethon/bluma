@@ -21,6 +21,8 @@ type Props = {
   safeBottom: number;
   guest: boolean;
   chapterIndex: number;
+  /** Bölümün kalıcı kimliği; bilinmiyorsa null (yorumlar sıra numarasıyla süzülür). */
+  chapterId: string | null;
   hasNext: boolean;
   onNext: () => void;
   onShare: () => void;
@@ -37,7 +39,8 @@ export function ReaderBottomBar(props: Props) {
 
   const openComments = () => {
     if (requireAuth('comment')) {
-      router.push(`/story/${props.story.id}/comments?chapter=${props.chapterIndex}` as never);
+      const id = props.chapterId ? `&chapterId=${encodeURIComponent(props.chapterId)}` : '';
+      router.push(`/story/${props.story.id}/comments?chapter=${props.chapterIndex}${id}` as never);
     }
   };
   const like = () => {

@@ -22,6 +22,16 @@ CRON_TZ=Europe/Istanbul
 30 4 1 * *  /opt/bluma-push-worker/cron/bluma-cron.sh reconcile-counters.js
 
 # ---------------------------------------------------------------------------
+# AKIŞ SERVİSİ — server/feed kurulunca aç (bkz. server/feed/README.md §5-6).
+# Kurulmadan açılırsa her biri arıza e-postası üretir.
+#
+# Sağlık yoklaması: arızada ilk seferde ve sonra saatte bir e-posta.
+# */5 * * * *  /opt/bluma-push-worker/cron/bluma-cron.sh check-feed-health.js
+# Gecelik Postgres yedeği (sunucu dışına kopya ile) ve haftalık geri yükleme denemesi.
+# 15 3 * * *   /opt/bluma-feed/feed/cron/pg-backup.sh
+# 0 5 * * 0    /opt/bluma-feed/feed/cron/restore-test.sh
+
+# ---------------------------------------------------------------------------
 # ASKIYA ALMA — HENÜZ AÇMA.
 #
 # Bu satır süresi dolmuş hesapları devre dışı bırakır. Şu sıra tamamlanmadan

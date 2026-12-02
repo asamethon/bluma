@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 import type { Comment } from '@/types';
+import { belongsToChapter } from '../utils/chapterIdentity';
 
 const EMPTY_COMMENTS: Comment[] = [];
 
@@ -34,7 +35,7 @@ const reducer = (state: State, action: Action): State => {
   return { ...state, content: '', replyingTo: null };
 };
 
-export function useComments(storyId: string, chapterIndex?: number) {
+export function useComments(storyId: string, chapterIndex?: number, chapterId?: string) {
   const { t } = useTranslation();
   const currentUser = useAppSelector(state => state.auth.user);
   const comments = useAppSelector(state => state.story.storyComments) || EMPTY_COMMENTS;
@@ -50,8 +51,8 @@ export function useComments(storyId: string, chapterIndex?: number) {
   }, [storyId]);
 
   const visible = useMemo(() => state.filterChapter && chapterIndex !== undefined
-    ? comments.filter(comment => comment.chapterIndex === chapterIndex)
-    : comments, [chapterIndex, comments, state.filterChapter]);
+    ? comments.filter(comment => belongsToChapter(comment, chapterIndex, chapterId))
+    : comments, [chapterId, chapterIndex, comments, state.filterChapter]);
 
   const requireUser = useCallback((messageKey: string) => {
     if (currentUser?.id) return true;
@@ -82,7 +83,7 @@ export function useComments(storyId: string, chapterIndex?: number) {
     dispatch({ type: 'submitting', value: true });
     try {
       const result = await storyActions.addComment(
-        storyId, state.content, state.replyingTo || undefined, chapterIndex,
+        storyId, state.content, state.replyingTo || undefined, chapterIndex, chapterId,
       );
       if (result.success) {
         dispatch({ type: 'submitted' });
@@ -96,7 +97,7 @@ export function useComments(storyId: string, chapterIndex?: number) {
     } finally {
       dispatch({ type: 'submitting', value: false });
     }
-  }, [chapterIndex, requireUser, state.content, state.replyingTo, storyId, t]);
+  }, [chapterId, chapterIndex, requireUser, state.content, state.replyingTo, storyId, t]);
 
   const closeReport = useCallback(() => dispatch({ type: 'report', value: null }), []);
   const report = useCallback((value: Exclude<ReportTarget, null>) => dispatch({ type: 'report', value }), []);

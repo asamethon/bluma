@@ -17,7 +17,7 @@ import { CommentMentionList } from './CommentMentionList';
 import { searchUsers } from '@/features/search/services/userSearch';
 import type { Comment, User } from '@/types';
 
-type Props = { storyId: string; chapter?: string; commentId?: string };
+type Props = { storyId: string; chapter?: string; chapterId?: string; commentId?: string };
 
 const findAuthorName = (comments: Comment[], id: string | null): string | undefined => {
   if (!id) return undefined;
@@ -26,14 +26,14 @@ const findAuthorName = (comments: Comment[], id: string | null): string | undefi
   ), undefined);
 };
 
-export function CommentsScreen({ storyId, chapter, commentId }: Props) {
+export function CommentsScreen({ storyId, chapter, chapterId, commentId }: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const { top } = useSafeAreaInsets();
   const router = useRouter();
   const listRef = useRef<any>(null);
   const chapterIndex = chapter === undefined ? undefined : Number.parseInt(chapter, 10) || 0;
-  const comments = useComments(storyId, chapterIndex);
+  const comments = useComments(storyId, chapterIndex, chapterId || undefined);
   const { report: reportComment } = comments;
   const styles = useMemo(() => createCommentsStyles(colors), [colors]);
   const [autoHighlighted, setAutoHighlighted] = useState<string | null>(null);

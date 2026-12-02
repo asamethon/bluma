@@ -53,3 +53,22 @@ Firestore ──Admin SDK──► VPS: server/discovery ──S3 API──► R
 - D1 fiyatlandırma: https://developers.cloudflare.com/d1/platform/pricing/
 - D1 ücretsiz katman sınırlarının uygulanması (1 Eyl 2026): https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/
 - Cloudflare planları: https://www.cloudflare.com/pricing/
+
+## 2 Aralık güncellemesi: Akış için VPS'te Postgres
+
+12 Ekim'de elenen "VPS'te kendi veritabanı" seçeneği, v4'ün Akış'ı için yeniden açıldı. 14 Kasım'da Firestore'dan kendi sunucuya kademeli geçiş kararı alındı; 2 Aralık'ta ilk parçanın Akış olmasına ve Postgres'te kurulmasına karar verildi. Ayrıntılı plan: `docs/V4-KODLAMA-PLANI.md`.
+
+**Gerekçe.** Takip sekmesi ("takip ettiğim N kişinin gönderileri") Firestore'da `in` sorgusunun 30 değer sınırına takılıyor. Seçenekler ya takipçi başına zaman çizelgesi yazmak (yazma çoğalması, faturayı büyütür) ya da çoklu sorguyu istemcide birleştirmek (sayfalama bozulur). Postgres'te tek JOIN. "Şu an okuyor" sinyali (okuyucu açıkken dakikada bir) de Firestore'da yazma faturasını büyütürdü.
+
+**Kapsam.** Yalnızca Akış'ın kendi verisi Postgres'te yaşar (gönderiler, yanıtlar, beğeni, yeniden paylaşım, anket oyları, etiketler, bölüm bağları, sessize alma, Akış şikâyetleri, Yazara Sor, prömiyer sohbeti, şu an okuyor). Kimlik, profil, takip, engelleme, hikâye, bölüm, okuma ilerlemesi, yorum, DM, bildirim ve profil panosu (`conversations`) Firestore'da kalır; Akış servisi bunları tek yönlü yansıtır, onlara yazmaz. Eski sürümler panoya Firestore'dan yazmaya devam ettiği için pano Firestore'da kalır.
+
+**12 Ekim'deki itirazlara karşı önlemler** (Faz 1'de, isteğe bağlı değil):
+
+| İtiraz | Önlem |
+|---|---|
+| Tek nokta arızası | Akış servisi, sync süreci ve Postgres; görsel servisinden ve push-worker'dan **ayrı systemd birimleri**. Biri çökerse diğerleri sürer. Akış çökerse uygulamanın geri kalanı (okuma, yazma, DM) Firestore'dan çalışmaya devam eder. |
+| Yedek | Gecelik `pg_dump`, sunucu dışına kopya (R2 kuruluysa oraya, değilse ikinci bir konum), 14 günlük saklama. **Geri yükleme bir kez denenir**; denenmemiş yedek yedek sayılmaz. |
+| Bakım ve izleme | `/health` uç noktası, `server/push-worker/cron/alert.js` desenine bağlı uyarı. Şema değişiklikleri `server/feed/migrations/` altında sıralı göç dosyalarıyla, ORM yok. |
+| Aynı VPS'in yükü | Bütçe izin verirse Akış + Postgres için ayrı küçük bir VPS (karar Samet'in). Kod ve kurulum tek VPS'te de çalışacak şekilde yazılır. |
+
+Cloudflare katmanı (yukarıda) bu kararla çelişmez: herkese açık okuma verisi için hâlâ geçerli bir seçenek; Akış kişiye özel olduğu için (takip, sessize alma, engelleme süzgeci) CDN'den sunulamaz.

@@ -30,6 +30,32 @@ export function getReadingPalette(theme: ReadingTheme) {
   }
 }
 
+export type ReadingAccent = { accent: string; accentSoft: string; onAccent: string; onAccentSoft: string };
+
+/**
+ * Okuyucu vurgu rengi (v4: paragraf yorumu, seçim menüsü, bölüm sonu, Ses
+ * paneli). Aydınlık tema uygulamanın açık/koyu şemasını izlediği için şema
+ * de verilir. Aydınlık ve Koyu değerleri uygulamanın primary/primarySoft/
+ * onPrimary token'larıyla aynıdır; Sepya ve Siyah'ın soft tonu vurgunun
+ * zemine %12/%16 karışımıdır. onAccentSoft: soft zemin üstündeki vurgu
+ * metni (her temada ≥ 5,7:1).
+ */
+export function getReadingAccent(theme: ReadingTheme, scheme: 'light' | 'dark'): ReadingAccent {
+  switch (theme) {
+    case 'sepia':
+      return { accent: '#5138B5', accentSoft: '#E0D6D4', onAccent: '#FFFFFF', onAccentSoft: '#5138B5' };
+    case 'dark':
+      return { accent: '#BCAAF6', accentSoft: '#2A2540', onAccent: '#1A1426', onAccentSoft: '#BCAAF6' };
+    case 'black':
+      return { accent: '#BCAAF6', accentSoft: '#1E1B27', onAccent: '#1A1426', onAccentSoft: '#BCAAF6' };
+    case 'light':
+    default:
+      return scheme === 'dark'
+        ? { accent: '#BCAAF6', accentSoft: '#2A2540', onAccent: '#1A1426', onAccentSoft: '#BCAAF6' }
+        : { accent: '#7057D9', accentSoft: '#EEEAFB', onAccent: '#FFFFFF', onAccentSoft: '#5138B5' };
+  }
+}
+
 export const READING_LINE_HEIGHT_MULTIPLIER: Record<ReadingLineSpacing, number> = {
   compact: 1.4,
   normal: 1.7,
