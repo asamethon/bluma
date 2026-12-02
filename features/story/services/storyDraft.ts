@@ -17,7 +17,7 @@ export async function openStory(storyId: string, chapterParam?: string) {
 
   const [published, draft] = await Promise.all([
     story.chaptersInSubcollection
-      ? storyActions.loadAllChapters(storyId)
+      ? storyActions.loadAllChapters(storyId, story)
       : Promise.resolve(splitChapters(story.content, story.chapterTitles)),
     loadChapterDraft(storyId),
   ]);

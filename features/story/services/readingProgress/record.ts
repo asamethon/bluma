@@ -24,16 +24,20 @@ const sync = {
   timers: new Map<string, ReturnType<typeof setTimeout>>(),
 };
 
-async function syncToFirestore(uid: string, storyId: string, chapterIndex: number, scrollRatio: number) {
+async function syncToFirestore(uid: string, storyId: string, chapterIndex: number, scrollRatio: number,
+  chapterId: string | null) {
   const db = getFirestore();
   await setDoc(doc(db, 'users', uid, 'readingProgress', storyId), {
     chapterIndex,
+    // Her zaman yazılır (null dahil): birleştirmede eski bir kimlik kalıp
+    // yeni sıra numarasıyla çelişmesin.
+    chapterId,
     scrollRatio,
     updatedAt: serverTimestamp(),
   }, { merge: true });
 }
 
-function scheduleSync(uid: string, storyId: string, chapterIndex: number, scrollRatio: number) {
+function scheduleSync(uid: string, storyId: string, chapterIndex: number, scrollRatio: number, chapterId: string | null) {
   const key = `${uid}_${storyId}`;
   const pending = sync.timers.get(key);
   if (pending) clearTimeout(pending);
@@ -42,7 +46,7 @@ function scheduleSync(uid: string, storyId: string, chapterIndex: number, scroll
   const write = () => {
     sync.timers.delete(key);
     sync.last.set(key, { chapterIndex, at: Date.now() });
-    syncToFirestore(uid, storyId, chapterIndex, scrollRatio).catch(() => {
+    syncToFirestore(uid, storyId, chapterIndex, scrollRatio, chapterId).catch(() => {
       sync.last.delete(key);
       logger.debug('Reading progress sync to Firestore failed (non-critical, will retry next save)');
     });
@@ -54,13 +58,15 @@ function scheduleSync(uid: string, storyId: string, chapterIndex: number, scroll
   else sync.timers.set(key, setTimeout(write, decision.delayMs));
 }
 
-export async function saveReadingProgress(storyId: string, chapterIndex: number, scrollRatio: number = 0) {
+/** `chapterId`: bölümün kalıcı kimliği; bilinmiyorsa null (bkz. utils/chapterIdentity). */
+export async function saveReadingProgress(storyId: string, chapterIndex: number, scrollRatio: number = 0,
+  chapterId: string | null = null) {
   const { user } = store.getState().auth;
   if (!user?.id) return;
 
-  const payload: ReadingProgress = { storyId, chapterIndex, scrollRatio, updatedAt: Date.now() };
+  const payload: ReadingProgress = { storyId, chapterIndex, chapterId, scrollRatio, updatedAt: Date.now() };
   await AsyncStorage.setItem(localKey(user.id, storyId), JSON.stringify(payload)).catch(() => {});
-  scheduleSync(user.id, storyId, chapterIndex, scrollRatio);
+  scheduleSync(user.id, storyId, chapterIndex, scrollRatio, chapterId);
 }
 
 export async function getReadingProgress(storyId: string): Promise<ReadingProgress | null> {
@@ -78,6 +84,7 @@ export async function getReadingProgress(storyId: string): Promise<ReadingProgre
         return {
           storyId,
           chapterIndex: data.chapterIndex || 0,
+          chapterId: typeof data.chapterId === 'string' ? data.chapterId : null,
           scrollRatio: data.scrollRatio || 0,
           updatedAt: data.updatedAt?.toMillis ? data.updatedAt.toMillis() : 0,
         } as ReadingProgress;

@@ -83,7 +83,7 @@ async function notifyMentions(storyId: string, commentId: string, content: strin
   }
 }
 
-export async function addComment(storyId: string, content: string, parentId?: string, chapterIndex?: number) {
+export async function addComment(storyId: string, content: string, parentId?: string, chapterIndex?: number, chapterId?: string) {
   try {
     const user = store.getState().auth.user;
     if (!user?.id) throw new Error(i18n.t('errors.loginRequired'));
@@ -100,6 +100,7 @@ export async function addComment(storyId: string, content: string, parentId?: st
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
       ...(typeof chapterIndex === 'number' ? { chapterIndex } : {}),
+      ...(chapterId ? { chapterId } : {}),
     });
     await updateDoc(doc(db, 'stories', storyId), { commentsCount: increment(1) });
     void notifyComment(storyId, reference.id, parentId, content, chapterIndex)

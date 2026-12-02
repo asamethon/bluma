@@ -89,6 +89,14 @@ Native kısım v4 binary'sine girmeli (Faz 1 native iskeleti).
   - Ya da yayın transaction'ında sayaç haritasını `sourceId` ile taşımak.
 - Mevcut kayma hatası ayrı bir düzeltme olarak ele alınmalı.
 
+**Uygulandı (2 Ara, Faz 1):**
+- **Kuru çalıştırma (canlı veri):** 348 hikâye, 94'ünde bölüm var. Kesin kaymış 1 hikâye, 2 beğeni ve 0 yorum; şüpheli 1 hikâye ama kaydı yok; sahipsiz kayıt yok; sourceId'siz bölüm 237.
+- **Kod (`features/story/utils/chapterIdentity.ts`):**
+  - Hikâye dokümanında `chapterIds` ve `chapterHashes` tutuluyor. Okuyucu kimliği bölüm metninin özetinden çözüyor. Mağazadaki eski sürüm ortadan bölüm silerse kayan içerik özetinden tanınıyor; tanınamazsa bugünkü sıra numaralı yola düşülüyor.
+  - Beğeniler `chapterStats/{chapterId}` altında. Yorumlarda ve okuma ilerlemesinde `chapterId` tutuluyor.
+- **Göç:** `server/push-worker/assign-chapter-ids.js`.
+- **Sayaçlar:** Paragraf yorumu sayaçları da `chapterStats/{chapterId}` dokümanında olacak.
+
 ## 3. Şarkı arama ve eşleştirme
 
 **iTunes Search API [D]:**

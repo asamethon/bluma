@@ -20,7 +20,19 @@ export type LikeTargets = {
   userLike?: Reference;
   /** Kullanıcı tarafı kopyanın gövdesi (`{ storyId }` gibi). */
   userLikeData?: Record<string, unknown>;
+  /** Sayaç dokümanı henüz olmayabilir (ör. bölüm istatistiği): birleştirerek yazılır. */
+  counterMayBeMissing?: boolean;
 };
+
+type Transaction = Parameters<Parameters<typeof runTransaction>[1]>[0];
+
+function bumpCounter(transaction: Transaction, targets: LikeTargets, delta: 1 | -1) {
+  if (targets.counterMayBeMissing) {
+    transaction.set(targets.counter, { likesCount: increment(delta) }, { merge: true });
+  } else {
+    transaction.update(targets.counter, { likesCount: increment(delta) });
+  }
+}
 
 /** Kayıt zaten istenen durumdaysa hiçbir şey yazılmaz. */
 export const likePlan = (recordExists: boolean, desired: boolean): 'create' | 'remove' | 'none' =>
@@ -55,12 +67,12 @@ async function writeLike(
       if (targets.userLike) {
         transaction.set(targets.userLike, { ...(targets.userLikeData ?? {}), createdAt: serverTimestamp() });
       }
-      transaction.update(targets.counter, { likesCount: increment(1) });
+      bumpCounter(transaction, targets, 1);
       return;
     }
     transaction.delete(targets.like);
     if (targets.userLike) transaction.delete(targets.userLike);
-    transaction.update(targets.counter, { likesCount: increment(-1) });
+    bumpCounter(transaction, targets, -1);
   });
   return applied;
 }

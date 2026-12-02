@@ -8,7 +8,7 @@ import { forgetStory } from './storyCache';
 import { updateUserStoriesCount } from './storyMutations';
 import { forgetDraftSummary } from '@/store/slices/storyDraftSlice';
 
-async function nestedReferences(storyId: string, group: 'chapters' | 'comments') {
+async function nestedReferences(storyId: string, group: 'chapters' | 'chapterStats' | 'comments') {
   const db = getFirestore();
   const documents = await getDocs(collection(db, 'stories', storyId, group));
   return Promise.all(documents.docs.map(async item => {
@@ -37,10 +37,11 @@ export async function deleteStory(storyId: string) {
     const reference = doc(db, 'stories', storyId);
     const story = await getDoc(reference);
     if (!story.exists()) return { success: false, error: i18n.t('story.notFound') };
-    const [likes, views, chapters, comments, drafts] = await Promise.all([
+    const [likes, views, chapters, chapterStats, comments, drafts] = await Promise.all([
       getDocs(collection(db, 'stories', storyId, 'likes')),
       getDocs(collection(db, 'stories', storyId, 'views')),
       nestedReferences(storyId, 'chapters'),
+      nestedReferences(storyId, 'chapterStats'),
       nestedReferences(storyId, 'comments'),
       getDocs(collection(db, 'stories', storyId, 'draftChapters')),
     ]);
@@ -48,6 +49,7 @@ export async function deleteStory(storyId: string) {
       ...likes.docs.map(item => item.ref),
       ...views.docs.map(item => item.ref),
       ...chapters.flat(),
+      ...chapterStats.flat(),
       ...comments.flat(),
       ...drafts.docs.map(item => item.ref),
     ]);

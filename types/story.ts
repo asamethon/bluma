@@ -45,6 +45,10 @@ export interface Story {
   chaptersInSubcollection?: boolean;
   chapterWordCounts?: number[];
   lastNotifiedChapterCount?: number;
+  /** Bölümlerin kalıcı kimlikleri, sırayla (features/story/utils/chapterIdentity.ts). */
+  chapterIds?: string[];
+  /** Her bölüm metninin özeti; eski sürümün kaydırdığı içeriği tanımak için. */
+  chapterHashes?: string[];
 }
 
 export interface Comment {
@@ -58,4 +62,6 @@ export interface Comment {
   parentId?: string;
   replies?: Comment[];
   chapterIndex?: number;
+  /** Bölümün kalıcı kimliği; eski yorumlarda yok (features/story/utils/chapterIdentity.ts). */
+  chapterId?: string;
 }

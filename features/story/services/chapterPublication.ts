@@ -6,6 +6,7 @@ import type { Story } from '@/types';
 import { logger } from '@/utils/logger';
 import { doc, getDocs, getFirestore, increment, runTransaction, serverTimestamp } from '@react-native-firebase/firestore';
 import type { StudioChapter } from '../utils/chapterContent';
+import { chapterIdentityFields } from '../utils/chapterIdentity';
 import { persistChapterDraft } from './chapterDraftStorage';
 import { chapterMetadata, chapterPublication } from './chapterMetadata';
 import { chapterCollection, writeChapterSnapshot } from './chapterWrites';
@@ -35,7 +36,7 @@ export async function publishChapterDraft(storyId: string, chapters: StudioChapt
       const current = snapshot.data() as Story;
       if (current.authorId !== user.id) throw new Error(i18n.t('studio.publishNotAuthor'));
       const publication = chapterPublication(current, chapters.length);
-      const updates = { ...chapterMetadata(chapters), isPublished: true,
+      const updates = { ...chapterMetadata(chapters), ...chapterIdentityFields(chapters), isPublished: true,
         lastNotifiedChapterCount: publication.lastNotifiedChapterCount };
       writeChapterSnapshot(transaction, chaptersRef, chapters, existing);
       transaction.update(ref, { ...updates, updatedAt: serverTimestamp() });

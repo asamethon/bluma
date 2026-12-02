@@ -1,5 +1,6 @@
 import { readParams } from '@/features/discovery/services/feedEvents';
 import { useChapterContent } from './useChapterContent';
+import { useChapterLike } from './useChapterLike';
 import { useReadingReviewMoments } from '@/features/review/hooks/useReadingReviewMoments';
 import { readingProgressActions } from '@/features/story/services/readingProgress';
 import { storyActions } from '@/store/storyStore';
@@ -8,6 +9,7 @@ import type { Story } from '@/types';
 import { getAnalytics, logEvent } from '@react-native-firebase/analytics';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
+import { chapterIndexOf, resolveChapterId } from '../utils/chapterIdentity';
 import { buildReaderParagraphs, estimateReadingMinutes, splitStoryChapters } from '../utils/readerContent';
 
 type Params = {
@@ -34,16 +36,21 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
     chapterCount: story?.chapterTitles?.length || story?.chaptersCount || 1,
     enabled: !isGuest,
   });
-  const {
-    body: chapterBody,
-    like: chapterLike,
-    setLike: setChapterLike,
-    resetCache: resetChapterCache,
-  } = useChapterContent({
+  const { body: chapterBody, bodyIndex, resetCache: resetChapterCache } = useChapterContent({
     storyId,
     chapterIndex,
     enabled: !!story?.chaptersInSubcollection,
-    isGuest,
+  });
+  // Bölümün kalıcı kimliği metinden türetilir (bkz. utils/chapterIdentity).
+  // undefined: metin henüz yok; null: kimlik bilinmiyor, sıra numarası kullanılır.
+  const chapterId = !story?.chaptersInSubcollection
+    ? null
+    : chapterBody === null || bodyIndex !== chapterIndex ? undefined : resolveChapterId(story, chapterIndex, chapterBody);
+  const { like: chapterLike, setLike: setChapterLike } = useChapterLike({
+    storyId,
+    chapterIndex,
+    chapterId,
+    enabled: !!story?.chaptersInSubcollection && !isGuest,
   });
 
   useEffect(() => {
@@ -71,7 +78,10 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
     resumedStoryId.current = storyId;
     void readingProgressActions.getReadingProgress(storyId).then(saved => {
       const maximum = (story.chapterTitles?.length || story.chaptersCount || 1) - 1;
-      if (typeof saved?.chapterIndex === 'number') {
+      // Kimlikle kaydedilmişse bugünkü sırası bulunur (araya bölüm silinmiş olabilir).
+      const byId = chapterIndexOf(story, saved?.chapterId ?? undefined);
+      if (byId !== null) setChapterIndex(byId);
+      else if (typeof saved?.chapterIndex === 'number') {
         setChapterIndex(Math.max(0, Math.min(saved.chapterIndex, maximum)));
       }
       if (saved?.scrollRatio) pendingScrollRatio.current = saved.scrollRatio;
@@ -106,21 +116,22 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
     const scrollable = contentSize.height - layoutMeasurement.height;
     const ratio = scrollable > 0 ? Math.max(0, Math.min(1, contentOffset.y / scrollable)) : 0;
-    void readingProgressActions.saveReadingProgress(storyId, chapterIndex, ratio);
+    void readingProgressActions.saveReadingProgress(storyId, chapterIndex, ratio, chapterId ?? null);
     trackReviewMoment(chapterIndex, ratio);
-  }, [chapterIndex, isGuest, storyId, trackReviewMoment]);
+  }, [chapterId, chapterIndex, isGuest, storyId, trackReviewMoment]);
 
   const toggleChapterLike = useCallback(() => {
     if (!chapterLike) return;
     const previous = chapterLike;
     setChapterLike({ liked: !previous.liked, count: Math.max(0, previous.count + (previous.liked ? -1 : 1)) });
-    void storyActions.toggleChapterLike(storyId, chapterIndex, previous.liked).then(result => {
+    void storyActions.toggleChapterLike(storyId, chapterIndex, chapterId ?? null, previous.liked).then(result => {
       if (!result.success) setChapterLike(previous);
     });
-  }, [chapterIndex, chapterLike, setChapterLike, storyId]);
+  }, [chapterId, chapterIndex, chapterLike, setChapterLike, storyId]);
 
   return {
     chapterBody: content,
+    chapterId: chapterId ?? null,
     chapterIndex,
     chapterLike,
     isChapterLoading,

@@ -279,3 +279,25 @@ node ban-device.js --devices                # cihaz banı
 ```
 
 Hepsi `--dry-run` destekler; önce onunla çalıştır.
+
+## Bölüm kimliği göçü (`migrate-chapter-ids.js`, `assign-chapter-ids.js`)
+
+Bölüme bağlanan her şey (beğeni, yorum, okuma ilerlemesi) bölümün kalıcı
+kimliğine (`sourceId`) bağlanır; ayrıntı `features/story/utils/chapterIdentity.ts`.
+
+- `migrate-chapter-ids.js`: salt okunur denetim; kaymış/sahipsiz kayıtları raporlar.
+- `assign-chapter-ids.js`: **yalnızca ekler**. sourceId'siz bölüme
+  `sourceId = doküman numarası`, hikâyeye `chapterIds`/`chapterHashes`,
+  eski bölüm beğenilerinin `chapterStats/{sourceId}` altına kopyası, yoruma
+  `chapterId`. Varsayılan kuru çalıştırmadır; tekrar çalıştırılabilir.
+
+Sıra: önce `firebase deploy --only firestore:rules` (chapterStats kuralı),
+sonra göç, sonra OTA. OTA göçten önce giderse de güvenli: kimlik alanı
+olmayan hikâyede istemci eski yolu kullanır.
+
+```bash
+cd /opt/bluma-push-worker
+export GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json
+node assign-chapter-ids.js --out /root/chapter-ids-plan.json     # kuru
+node assign-chapter-ids.js --apply --out /root/chapter-ids-applied.json
+```

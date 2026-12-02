@@ -89,6 +89,7 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         safeBottom={insets.bottom}
         guest={isGuest}
         chapterIndex={reader.chapterIndex}
+        chapterId={reader.chapterId}
         hasNext={chapters.hasNext}
         onNext={() => chapters.goTo(reader.chapterIndex + 1)}
         onShare={() => ui.openOverlay('share')}

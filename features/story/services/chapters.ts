@@ -6,6 +6,7 @@ import {
   getDocs,
 } from '@react-native-firebase/firestore';
 import { StudioChapter } from '../utils/chapterContent';
+import { resolveChapterId, type ChapterIdentity } from '../utils/chapterIdentity';
 
 export interface ChapterDoc {
   title: string;
@@ -25,12 +26,20 @@ export async function getChapter(storyId: string, index: number): Promise<Chapte
   return snap.exists() ? (snap.data() as ChapterDoc) : null;
 }
 
-export async function loadAllChapters(storyId: string): Promise<StudioChapter[]> {
+/**
+ * Bölümlerin kimliği önce hikâyedeki kimlik listesinden çözülür: eski sürüm
+ * bölüm silip içeriği kaydırdıysa dokümandaki `sourceId` bayattır.
+ */
+export async function loadAllChapters(storyId: string, identity?: ChapterIdentity): Promise<StudioChapter[]> {
   const snap = await getDocs(chaptersRef(storyId));
   return snap.docs
     .map(d => ({ id: d.id, ...(d.data() as ChapterDoc) }))
     .sort((a, b) => a.order - b.order)
-    .map(d => ({ id: d.sourceId || d.id, title: d.title, content: d.content }));
+    .map((d, index) => ({
+      id: (identity && resolveChapterId(identity, index, d.content)) || d.sourceId || d.id,
+      title: d.title,
+      content: d.content,
+    }));
 }
 
 export const chaptersActions = { getChapter, loadAllChapters };

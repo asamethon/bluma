@@ -9,6 +9,7 @@
     "reconcile-counters.js",
     "send-auth-mail.js",
     "migrate-chapter-ids.js",
+    "assign-chapter-ids.js",
     "check-feed-health.js",
     "cron/alert.js"
   ],
