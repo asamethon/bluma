@@ -1,5 +1,6 @@
 # Android yeniden kurulumda Firebase oturumunu da siler. Bu ilk kare once
-# demo hesabina girer; ayni capture turundaki kalan kareler oturumu devralir.
+# demo hesabina (@bluma_test, secrets: BLUMA_DEMO_*) girer; ayni capture
+# turundaki kalan kareler oturumu devralir.
 steps:
   - launch: com.d4tecompany.bluma
   - await:

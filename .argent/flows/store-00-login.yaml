@@ -1,4 +1,8 @@
-# Kurulum akisi: cihazi demo hesabina bir kez sokar.
+# Kurulum akisi: cihazi demo hesabina (@bluma_test) bir kez sokar.
+#
+# Demo/test hesabi 2 Aralik 2026'dan beri @bluma_test. Oncesinde secrets
+# Samet'in kendi hesabina (@asamethon) giriyordu; magaza gorsellerinde ve
+# testlerde kisisel hesap kullanilmasin.
 #
 # Neden ayri: Firebase oturumu iOS Keychain'de tutuluyor ve uygulama
 # kaldirilinca silinmiyor. goldie her capture oncesi reinstall-app yapiyor,
@@ -12,7 +16,8 @@
 #
 #   argent flow run store-00-login --device <udid>
 #
-# Kimlik bilgileri .argent/secrets.env icinde (gitignore'lu).
+# Kimlik bilgileri .argent/secrets.env icinde (gitignore'lu): BLUMA_DEMO_EMAIL /
+# BLUMA_DEMO_PASSWORD = @bluma_test.
 
 steps:
   - echo: Walkthrough acilir. Uygulama her akis oncesi temiz veriyle kurulur.
