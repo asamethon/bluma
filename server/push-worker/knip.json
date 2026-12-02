@@ -8,6 +8,7 @@
     "notify-unverified.js",
     "reconcile-counters.js",
     "send-auth-mail.js",
+    "migrate-chapter-ids.js",
     "cron/alert.js"
   ],
   "project": ["**/*.js"]
