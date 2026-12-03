@@ -1,0 +1,327 @@
+# VPS kurulum kitabı: Node 22, Postgres 16, Akış servisi, R2 yedeği
+
+4 Aralık 2026. Sunucu: Hostinger KVM2 (`76.13.254.132`), Ubuntu/Debian.
+Komutların hepsi **root** olarak, sunucuda çalıştırılır (`ssh root@SUNUCU`).
+Akış servisinin ayrıntılı tasarımı: [server/feed/README.md](../server/feed/README.md).
+
+Her adımın sonunda **Kontrol** satırı var: beklenen çıktı gelmeden sonraki adıma geçme.
+Bir şey tutmazsa o adımdaki **Geri dönüş** satırını uygula.
+
+| Adım | Ne | Kesinti |
+|---|---|---|
+| 0 | Ön kontrol ve yedek | yok |
+| 1 | Node 20 → 22 | servis başına ~2-5 sn yeniden başlatma |
+| 2 | Postgres 16 | yok |
+| 3 | Akış kodu ve göçler | yok |
+| 4 | systemd birimleri (`bluma-feed`, `bluma-feed-sync`) | yok |
+| 5 | R2 ve gecelik yedek | yok |
+| 6 | Geri yükleme denemesi | yok |
+| 7 | Cron: sağlık uyarısı, yedek, geri yükleme | yok |
+
+---
+
+## 0. Ön kontrol
+
+```bash
+cat /etc/os-release | grep -E '^(NAME|VERSION_ID)='
+df -h / && free -h
+node -v && which node && apt-cache policy nodejs | head -4
+systemctl is-active bluma-image-server bluma-push-worker
+curl -s 127.0.0.1:8788/health; echo; curl -s 127.0.0.1:8789/health; echo
+```
+
+**Kontrol:**
+- Ubuntu 22.04 ya da 24.04 (Debian 12 de olur).
+- Diskte en az 10 GB boş.
+- `node -v` → `v20.x`, `which node` → `/usr/bin/node`; `apt-cache policy` satırında `deb.nodesource.com` görünmeli (Node NodeSource'tan kurulu).
+- İki servis `active`, iki sağlık ucu `{"ok":true}`.
+
+`which node` `/usr/bin/node` değilse (nvm vb.) **dur**: systemd birimleri `/usr/bin/node` kullanıyor, bu kitap o kurulumu varsayıyor.
+
+Yedek (geri dönüş için):
+
+```bash
+mkdir -p /root/yedek-$(date +%F) && cd /root/yedek-$(date +%F)
+cp -a /etc/bluma etc-bluma && cp -a /etc/systemd/system/bluma-* .
+crontab -l > crontab.txt 2>/dev/null; node -v > node-surumu.txt
+```
+
+---
+
+## 1. Node 20 → 22 (kesintisiz yükseltme)
+
+Mantık: `apt` yeni Node'u diske yazar ama **çalışan süreçler eski Node ile çalışmaya devam eder**. Servisler ancak tek tek yeniden başlatılınca yeni sürüme geçer. Önce yeni Node'un görsel servisinin native paketlerini (`sharp`, `@tensorflow/tfjs-node`) yükleyebildiğini kopyada denersin, sonra servisleri sırayla yeniden başlatırsın.
+
+### 1a. Node 22'yi kur
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+apt-get install -y nodejs
+node -v
+```
+
+**Kontrol:** `v22.x`. `systemctl is-active bluma-image-server bluma-push-worker` hâlâ `active` (henüz yeniden başlatılmadılar).
+
+### 1b. Görsel servisini kopyada dene (canlıya dokunmadan)
+
+```bash
+rm -rf /root/img-deneme && cp -a /opt/bluma-image-server /root/img-deneme
+cd /root/img-deneme && npm rebuild
+node -e "require('sharp'); require('@tensorflow/tfjs-node'); console.log('native paketler Node', process.version, 'ile yüklendi')"
+```
+
+**Kontrol:** son satır `native paketler Node v22.x ile yüklendi`. Bir `Error`/`NODE_MODULE_VERSION` hatası görürsen **dur** ve 1d'deki geri dönüşü uygula.
+
+İkisi de N-API kullanıyor, normalde yeniden derleme gerekmiyor; `npm rebuild` güvence için.
+
+### 1c. Servisleri sırayla yeniden başlat
+
+Trafiğin düşük olduğu bir saatte. **push-worker notu:** yeniden başlarken birkaç saniyelik pencerede oluşan bildirimlerin push'u gitmez (worker açılışta eski kayıtları atlar); uygulama içi bildirimler etkilenmez.
+
+```bash
+# 1) push-worker
+cd /opt/bluma-push-worker && npm rebuild
+systemctl restart bluma-push-worker && sleep 5
+systemctl is-active bluma-push-worker; curl -s 127.0.0.1:8789/health; echo
+journalctl -u bluma-push-worker -n 30 --no-pager | grep -E "başladı|chapterLikes|Error"
+```
+
+**Kontrol:**
+- `active`, `{"ok":true}`.
+- Günlükte `Bluma push worker başladı` ve birkaç saniye içinde `[chapterLikes] uzlaştırma: N eski kayıt, M yansıma`.
+- `Error` satırı yok.
+
+```bash
+# 2) görsel servisi
+cd /opt/bluma-image-server && npm rebuild
+systemctl restart bluma-image-server && sleep 10
+systemctl is-active bluma-image-server; curl -s 127.0.0.1:8788/health; echo
+journalctl -u bluma-image-server -n 30 --no-pager | grep -E "nsfw|Error"
+```
+
+**Kontrol:** `active`, `{"ok":true}`, günlükte `nsfw: model yüklendi`. Uygulamadan bir profil fotoğrafı yükle, görünmeli.
+
+Ardından: `rm -rf /root/img-deneme`.
+
+### 1d. Geri dönüş (yalnız sorun çıkarsa)
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+apt-get install -y --allow-downgrades nodejs=20.*
+cd /opt/bluma-image-server && npm rebuild && systemctl restart bluma-image-server
+cd /opt/bluma-push-worker && npm rebuild && systemctl restart bluma-push-worker
+```
+
+---
+
+## 2. Postgres 16
+
+Ubuntu **24.04**'te Postgres 16 varsayılan pakettir:
+
+```bash
+apt-get install -y postgresql-16 postgresql-client-16
+```
+
+Ubuntu **22.04** / Debian 12'de önce resmî PGDG deposu:
+
+```bash
+apt-get install -y postgresql-common && /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+apt-get install -y postgresql-16 postgresql-client-16
+```
+
+Rol, veritabanı ve bellek ayarı:
+
+```bash
+sudo -u postgres createuser bluma_feed
+sudo -u postgres createdb -O bluma_feed bluma_feed
+cat > /etc/postgresql/16/main/conf.d/bluma.conf <<'EOF'
+shared_buffers = 512MB
+work_mem = 8MB
+max_connections = 40
+EOF
+systemctl restart postgresql
+```
+
+**Kontrol:**
+- `pg_lsclusters` → `16 main ... online`.
+- `ss -ltnp | grep 5432` → yalnızca `127.0.0.1:5432` (ve `[::1]`), `0.0.0.0` **olmamalı**.
+- `sudo -u postgres psql -tAc "show shared_buffers"` → `512MB`.
+
+---
+
+## 3. Akış kodu ve göçler
+
+Mac'ten (repo kökünde):
+
+```bash
+rsync -av --exclude node_modules --exclude package-lock.json server/shared server/feed root@76.13.254.132:/opt/bluma-feed/
+```
+
+Sunucuda:
+
+```bash
+useradd --system --home /opt/bluma-feed --shell /usr/sbin/nologin bluma_feed
+cd /opt/bluma-feed/feed && npm install --omit=dev
+chown -R bluma_feed:bluma_feed /opt/bluma-feed
+apt-get install -y acl
+setfacl -m u:bluma_feed:r /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json
+cd /opt/bluma-feed/feed
+sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node migrate.js
+sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node migrate.js --status
+```
+
+**Kontrol:**
+- `ls /opt/bluma-feed` → `feed  shared`.
+- Göç çıktısı `uygulandı: 001_mirror.sql`, `--status` satırında `uygulandı  001_mirror.sql`.
+- `sudo -u bluma_feed test -r /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json && echo okunuyor` → `okunuyor`.
+
+---
+
+## 4. systemd birimleri
+
+İki birim, [server/feed/README.md §4](../server/feed/README.md)'teki içerikle:
+
+- `/etc/systemd/system/bluma-feed.service` (API, `127.0.0.1:8790`)
+- `/etc/systemd/system/bluma-feed-sync.service` (Firestore → Postgres)
+
+```bash
+systemctl daemon-reload
+systemctl enable --now bluma-feed-sync
+journalctl -u bluma-feed-sync -f
+```
+
+**Kontrol (sync):** 1-2 dakika içinde dört satır: `[users] tam eşitleme: N satır`, `[follows] …`, `[blocks] …`, `[conversations] …`. `FAILED_PRECONDITION` görürsen hata mesajındaki bağlantıyla index oluştur, sonra `systemctl restart bluma-feed-sync`. Ctrl+C ile izlemeyi bırak.
+
+```bash
+systemctl enable --now bluma-feed
+sleep 3 && curl -s 127.0.0.1:8790/health; echo
+sudo -u bluma_feed psql -h /var/run/postgresql bluma_feed -c "select count(*) from users"
+```
+
+**Kontrol:** `/health` → `{"ok":true,...}` ve dört kaynağın `ageSeconds` değeri 60'tan küçük. `users` sayısı Firebase'deki kullanıcı sayısına yakın (~850+). `ok:false` ve `stale` listesinde kaynak varsa sync günlüğüne bak.
+
+Dayanıklılık denemesi (isteğe bağlı): `systemctl stop bluma-feed-sync`; 6 dakika sonra `/health` → HTTP 503 ve `stale` dolu; `systemctl start bluma-feed-sync` ile geri döner.
+
+---
+
+## 5. Cloudflare R2 ve gecelik yedek
+
+### 5a. R2 tarafı (Cloudflare panelinde, sen)
+
+1. R2 → **Create bucket** → ad: `bluma-backups`.
+2. R2 → **Manage API tokens** → yeni token: izin **Object Read & Write**, kapsam yalnızca `bluma-backups`.
+3. Elinde dört bilgi olacak: **Account ID**, **Access Key ID**, **Secret Access Key**, endpoint `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`.
+
+### 5b. rclone (sunucuda)
+
+```bash
+apt-get install -y rclone && rclone version | head -1
+rclone config
+```
+
+`rclone config` sorularına verilecek cevaplar (anahtarları **yalnızca bu ekrana** gir; dosyaya ya da sohbete yazma):
+
+| Soru | Cevap |
+|---|---|
+| n/s/q | `n` (yeni) |
+| name | `r2` |
+| Storage | `s3` |
+| provider | `Cloudflare` |
+| env_auth | `false` |
+| access_key_id | **Access Key ID** |
+| secret_access_key | **Secret Access Key** |
+| region | boş bırak (Enter) |
+| endpoint | `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` |
+| acl | `private` |
+| Edit advanced config | `n` |
+
+rclone bunları **`/root/.config/rclone/rclone.conf`** dosyasına yazar (yedek betiği root olarak çalıştığı için doğru yer). Dosyayı kilitle:
+
+```bash
+chmod 600 /root/.config/rclone/rclone.conf
+rclone lsd r2:
+```
+
+**Kontrol:** `rclone lsd r2:` listesinde `bluma-backups` var. Hata `AccessDenied` ise token kapsamını kontrol et.
+
+### 5c. Yedek hedefi ve ilk yedek
+
+```bash
+mkdir -p /etc/bluma
+echo 'BACKUP_REMOTE=r2:bluma-backups/feed' > /etc/bluma/feed-backup.env
+chmod 600 /etc/bluma/feed-backup.env
+/opt/bluma-feed/feed/cron/pg-backup.sh; echo "çıkış=$?"
+rclone lsf r2:bluma-backups/feed
+journalctl -t bluma-feed-backup -n 5 --no-pager
+```
+
+**Kontrol:** `çıkış=0`; `rclone lsf` → `feed-YYYYMMDD-HHMM.dump`; günlükte `yedek tamam: … → r2:bluma-backups/feed`. `ls -l /var/backups/bluma-feed` dosyası `-rw-------`.
+
+---
+
+## 6. Geri yükleme denemesi (ilk kez elle; denenmemiş yedek yedek sayılmaz)
+
+```bash
+/opt/bluma-feed/feed/cron/restore-test.sh; echo "çıkış=$?"
+```
+
+**Kontrol:**
+- `schema_migrations`, `users`, `follows`, `blocks`, `conversations` için `canlı N, geri yüklenen M` satırları; M, N'ye eşit ya da çok yakın.
+- Son satır `geri yükleme denemesi tamam: feed-….dump`, `çıkış=0`.
+- `sudo -u postgres psql -lqt | cut -d'|' -f1 | grep restore` boş (geçici veritabanı silinmiş).
+
+Betik canlı veritabanına dokunmaz; yedeği R2'den indirip geçici `bluma_feed_restore_test` veritabanına yükler.
+
+---
+
+## 7. Cron: sağlık uyarısı, gecelik yedek, haftalık geri yükleme
+
+Uyarı e-postası push-worker'ın `cron/alert.js`'i üzerinden gider. Önce posta yolunun çalıştığını gör:
+
+```bash
+cd /opt/bluma-push-worker && set -a && . /etc/bluma/push-worker.env && set +a
+echo "kurulum denemesi" | node cron/alert.js "VPS kurulum denemesi"
+```
+
+**Kontrol:** `ADMIN_EMAIL` adresine "Bluma cron hatası: VPS kurulum denemesi" konulu posta gelir.
+
+Mac'te `server/push-worker/cron/crontab.example` içindeki **AKIŞ SERVİSİ** bloğunda üç satırın başındaki `# ` işaretini kaldır:
+
+```
+*/5 * * * *  /opt/bluma-push-worker/cron/bluma-cron.sh check-feed-health.js
+15 3 * * *   /opt/bluma-feed/feed/cron/pg-backup.sh
+0 5 * * 0    /opt/bluma-feed/feed/cron/restore-test.sh
+```
+
+Gönder ve kur:
+
+```bash
+rsync -av --exclude node_modules --exclude package-lock.json server/push-worker/ root@76.13.254.132:/opt/bluma-push-worker/
+```
+
+```bash
+/opt/bluma-push-worker/cron/install.sh
+crontab -l | grep -E "feed|check-feed-health"
+```
+
+**Kontrol:** üç satır listede. Önceki crontab'ın yedeği `/etc/bluma/crontab.*.bak` altında.
+
+Sağlık yoklamasını elle dene:
+
+```bash
+/opt/bluma-push-worker/cron/bluma-cron.sh check-feed-health.js; echo "çıkış=$?"
+journalctl -t bluma-cron -n 5 --no-pager
+```
+
+**Kontrol:** servis sağlıklıyken `çıkış=0`. Arıza denemesi (isteğe bağlı): `systemctl stop bluma-feed` → bir sonraki 5 dakikalık turda **tek** uyarı postası gelir, tekrarları saatte bir; `systemctl start bluma-feed` sonrası günlükte `Akış servisi düzeldi.`
+
+---
+
+## Bitiş listesi
+
+- [ ] `node -v` → v22; görsel servisi ve push-worker `active`, sağlık uçları `ok`.
+- [ ] `pg_lsclusters` → 16 online, yalnız localhost.
+- [ ] `bluma-feed` ve `bluma-feed-sync` `active` ve `enabled`; `/health` 200.
+- [ ] R2'de en az bir `feed-*.dump`; geri yükleme denemesi `tamam`.
+- [ ] Crontab'da üç Akış satırı; deneme uyarı postası geldi.
+- [ ] `/root/yedek-<tarih>` duruyor (bir hafta sonra silinebilir).
