@@ -1,3 +1,4 @@
+import type { FirestoreDate } from './firestore';
 import type { User } from './user';
 
 export type StoryCategory =
@@ -45,6 +46,8 @@ export interface Story {
   chaptersInSubcollection?: boolean;
   chapterWordCounts?: number[];
   lastNotifiedChapterCount?: number;
+  /** Silme başladı ama bitmedi: hikâye gizlidir, silme tekrar denenince tamamlanır (storyDeletion.ts). */
+  deletingAt?: FirestoreDate;
   /** Bölümlerin kalıcı kimlikleri, sırayla (features/story/utils/chapterIdentity.ts). */
   chapterIds?: string[];
   /** Her bölüm metninin özeti; eski sürümün kaydırdığı içeriği tanımak için. */
