@@ -1,14 +1,17 @@
 import { Avatar, Text } from '@/components/ui';
-import { Spacing, useTheme } from '@/constants/theme';
+import { useTheme } from '@/constants/theme';
 import { shortTimeAgo } from '@/utils/time';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { EventType, FeedUser } from '../../types';
+import { avatarTint } from '../../utils/feedFormat';
+
+const NAME_SLOT = '\u0000';
 
 const EVENT_ICON: Record<EventType, keyof typeof Ionicons.glyphMap> = {
-  new_story: 'book',
+  new_story: 'sparkles',
   new_chapter: 'document-text',
   story_completed: 'checkmark',
 };
@@ -18,8 +21,13 @@ export function PostAvatar({ user, eventType }: { user: FeedUser; eventType: Eve
   const { colors } = useTheme();
   const router = useRouter();
   return (
-    <Pressable onPress={() => router.push(`/user/${user.id}`)} accessibilityRole="link" accessibilityLabel={user.displayName}>
-      <Avatar uri={user.profileImage ?? undefined} name={user.displayName} size={40} />
+    <Pressable
+      onPress={() => router.push(`/user/${user.id}`)}
+      accessibilityRole="link"
+      accessibilityLabel={user.displayName}
+      style={styles.avatar}
+    >
+      <Avatar uri={user.profileImage ?? undefined} name={user.displayName} size={40} tint={avatarTint(user.id)} />
       {eventType ? (
         <View style={[styles.badge, { backgroundColor: colors.primary, borderColor: colors.background }]}>
           <Ionicons name={EVENT_ICON[eventType]} size={10} color={colors.onPrimary} />
@@ -36,17 +44,21 @@ export function PostHeader({ user, eventType, createdAt }: {
   const { t } = useTranslation();
   const time = shortTimeAgo(createdAt);
   if (eventType) {
+    // Ad kalın, eylem düz: çeviride adın yeri dile göre değişir.
+    const [before, after] = t(`feed.event.${eventType}`, { name: NAME_SLOT }).split(NAME_SLOT);
     return (
-      <Text variant="label" numberOfLines={2} style={styles.header}>
-        {t(`feed.event.${eventType}`, { name: user.displayName })}
-        <Text variant="caption" tone="textLight">{` · ${time}`}</Text>
+      <Text variant="body" numberOfLines={2} style={styles.header}>
+        {before}
+        <Text variant="bodyStrong">{user.displayName}</Text>
+        {after}
+        <Text variant="caption" tone="textSecondary" style={styles.metaSize}>{` · ${time}`}</Text>
       </Text>
     );
   }
   return (
     <View style={[styles.header, styles.row]}>
-      <Text variant="label" numberOfLines={1} style={styles.name}>{user.displayName}</Text>
-      <Text variant="caption" tone="textLight" numberOfLines={1} style={styles.meta}>
+      <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>{user.displayName}</Text>
+      <Text variant="caption" tone="textSecondary" numberOfLines={1} style={[styles.meta, styles.metaSize]}>
         {user.username ? `@${user.username} · ${time}` : time}
       </Text>
     </View>
@@ -58,8 +70,10 @@ const styles = StyleSheet.create({
     position: 'absolute', right: -2, bottom: -2, width: 18, height: 18, borderRadius: 9,
     borderWidth: 2, alignItems: 'center', justifyContent: 'center',
   },
+  avatar: { alignSelf: 'flex-start' },
   header: { marginBottom: 2 },
-  row: { flexDirection: 'row', alignItems: 'baseline', gap: Spacing.xs },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  metaSize: { fontSize: 13 },
   name: { flexShrink: 1 },
   meta: { flexShrink: 2 },
 });

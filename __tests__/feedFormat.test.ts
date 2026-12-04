@@ -1,4 +1,4 @@
-import { pollPercents, pollRemaining, singleMediaRatio } from '@/features/feed/utils/feedFormat';
+import { avatarTint, chapterMinutes, pollPercents, pollRemaining, singleMediaRatio, storyDuration } from '@/features/feed/utils/feedFormat';
 import type { FeedPoll } from '@/features/feed/types';
 
 const poll = (votes: number[], over: Partial<FeedPoll> = {}): FeedPoll => ({
@@ -29,5 +29,30 @@ describe('feedFormat', () => {
     expect(singleMediaRatio({ url: 'x', width: 1000, height: 4000, alt: null })).toBe(0.75);
     expect(singleMediaRatio({ url: 'x', width: 4000, height: 1000, alt: null })).toBe(1.8);
     expect(singleMediaRatio({ url: 'x', width: null, height: null, alt: null })).toBeCloseTo(4 / 3);
+  });
+});
+
+describe('storyDuration', () => {
+  it('120 dakikanın altını dakikayla, üstünü saatle verir', () => {
+    expect(storyDuration(96)).toEqual({ key: 'readingMinutesShort', count: 96 });
+    expect(storyDuration(119)).toEqual({ key: 'readingMinutesShort', count: 119 });
+    expect(storyDuration(180)).toEqual({ key: 'readingHoursShort', count: 3 });
+  });
+  it('boş ya da sıfır süre en az 1 dakika gösterir', () => {
+    expect(storyDuration(0)).toEqual({ key: 'readingMinutesShort', count: 1 });
+  });
+});
+
+describe('chapterMinutes', () => {
+  it('hikâye süresini bölüm sayısına böler, en az 1', () => {
+    expect(chapterMinutes({ readingTime: 96, chaptersCount: 12 })).toBe(8);
+    expect(chapterMinutes({ readingTime: 0, chaptersCount: 0 })).toBe(1);
+  });
+});
+
+describe('avatarTint', () => {
+  it('aynı kimliğe hep aynı rengi verir', () => {
+    expect(avatarTint('demo_mert')).toBe(avatarTint('demo_mert'));
+    expect(avatarTint('demo_mert')).toMatch(/^#[0-9A-Fa-f]{6}$/);
   });
 });

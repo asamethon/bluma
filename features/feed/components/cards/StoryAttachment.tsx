@@ -1,78 +1,93 @@
 import { Button, Text } from '@/components/ui';
-import { StoryCover } from '@/components/ui/story-card/StoryCover';
-import { categoryColor, Motion, Radius, Spacing, useTheme } from '@/constants/theme';
-import { formatCount } from '@/utils/format';
+import { alpha, categoryColor, Motion, Radius, Spacing, useTheme } from '@/constants/theme';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { useStoryMeta } from '../../hooks/useStoryMeta';
+import { trackFeedStoryOpen } from '../../services/feedEvents';
 import type { FeedStory, Post } from '../../types';
-import { coverOf } from '../../utils/feedFormat';
+import { chapterMinutes } from '../../utils/feedFormat';
+import { AttachmentCover } from './AttachmentCover';
 
 type Props = {
   story: FeedStory;
-  /** Yeni bölüm olayında bölüm satırı. */
+  /** Yeni bölüm olayında bölüm kutusu. */
   chapter?: Post['chapter'];
   /** Olay kartlarında "Oku" düğmesi. */
   withRead?: boolean;
 };
 
-/** Gönderiye iliştirilmiş hikâye ya da bölüm (StoryAttachment). +18'de kapak örtülü, işaret görünür. */
+/** Gönderiye iliştirilmiş hikâye (03) ya da olay kartının hikâye/bölüm kutusu (11a-c). */
 export function StoryAttachment({ story, chapter, withRead }: Props) {
-  const { colors } = useTheme();
+  const { colors, borders } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
-  const open = () => router.push(`/story/${story.id}/preview`);
+  const meta = useStoryMeta(story);
+  const open = () => {
+    trackFeedStoryOpen(story.id, withRead ? 'event' : 'attachment');
+    router.push(`/story/${story.id}/preview`);
+  };
   const accent = categoryColor(story.category ?? undefined, colors.primary);
-  const meta = [
-    t('feed.storyChapters', { count: story.chaptersCount }),
-    t('feed.storyViews', { views: formatCount(story.viewsCount) }),
-  ].join(' · ');
+  const genre = story.category ? t(`genres.${story.category}`, story.category) : null;
+  const isChapter = !!chapter?.number;
+  const frame = { borderColor: colors.border, borderWidth: borders.thin, backgroundColor: colors.surface };
 
   return (
     <Pressable
       onPress={open}
       accessibilityRole="button"
       accessibilityLabel={story.title}
-      style={({ pressed }) => [styles.root, { opacity: pressed ? Motion.pressOpacity : 1 }]}
+      style={({ pressed }) => [isChapter ? styles.chapterBox : styles.box, frame, { opacity: pressed ? Motion.pressOpacity : 1 }]}
     >
-      <View>
-        <StoryCover story={coverOf(story)} radius={Radius.sm} style={styles.cover} />
-        {story.isAdult ? (
-          <View
-            style={[StyleSheet.absoluteFill, styles.veil, { backgroundColor: colors.surfaceVariant }]}
-            accessibilityLabel={t('feed.adultCover')}
-          >
-            <Text variant="label" tone="error">18+</Text>
-          </View>
-        ) : null}
-      </View>
-      <View style={styles.copy}>
-        {story.category ? (
-          <Text variant="labelSm" color={accent} numberOfLines={1}>{t(`genres.${story.category}`, story.category)}</Text>
-        ) : null}
-        <Text variant="storyTitle" numberOfLines={2}>{story.title}</Text>
-        {chapter?.number ? (
-          <Text variant="caption" numberOfLines={1}>
+      <AttachmentCover story={story} large={isChapter} />
+      {isChapter && chapter ? (
+        <View style={styles.chapterCopy}>
+          <Text variant="overline" color={accent} numberOfLines={1}>
+            {[genre, story.title].filter(Boolean).join(' · ')}
+          </Text>
+          <Text variant="storyTitle" numberOfLines={2} style={styles.chapterTitle}>
             {chapter.title
               ? t('feed.chapterTitle', { number: chapter.number, title: chapter.title })
               : t('feed.chapterNumber', { number: chapter.number })}
           </Text>
-        ) : (
-          <Text variant="caption" tone="textSecondary" numberOfLines={1}>
-            {story.author.username ? `@${story.author.username}` : story.author.displayName}
-          </Text>
-        )}
-        <Text variant="caption" tone="textLight" numberOfLines={1}>{meta}</Text>
-        {withRead ? <Button label={t('feed.read')} size="sm" onPress={open} style={styles.read} /> : null}
-      </View>
+          <Text variant="caption" tone="textSecondary">{t('feed.readingMinutes', { count: chapterMinutes(story) })}</Text>
+          <View style={styles.flex} />
+          <Button label={t('feed.read')} size="sm" onPress={open} style={styles.chapterRead} />
+        </View>
+      ) : (
+        <>
+          <View style={styles.copy}>
+            <View style={styles.labels}>
+              {genre ? <Text variant="overline" color={accent} numberOfLines={1}>{genre}</Text> : null}
+              {story.isAdult ? (
+                <View style={[styles.adult, { backgroundColor: alpha(colors.error, 0.12) }]}>
+                  <Text variant="labelSm" tone="error">+18</Text>
+                </View>
+              ) : null}
+            </View>
+            <Text variant="storyTitle" numberOfLines={2} style={styles.title}>{story.title}</Text>
+            <Text variant="caption" tone="textSecondary" numberOfLines={1} style={styles.title}>
+              {story.author.username ? `@${story.author.username}` : story.author.displayName}
+            </Text>
+            <Text variant="caption" tone="textSecondary" numberOfLines={1} style={styles.meta}>{meta}</Text>
+          </View>
+          {withRead ? <Button label={t('feed.read')} size="sm" onPress={open} /> : null}
+        </>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flexDirection: 'row', gap: Spacing.md, alignItems: 'flex-start' },
-  cover: { width: 64, height: 96 },
-  veil: { alignItems: 'center', justifyContent: 'center', borderRadius: Radius.sm },
-  copy: { flex: 1, minWidth: 0, gap: 2 },
-  read: { alignSelf: 'flex-start', marginTop: Spacing.sm },
+  box: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, padding: 10, borderRadius: Radius.md },
+  chapterBox: { flexDirection: 'row', gap: Spacing.md, padding: Spacing.md, borderRadius: Radius.lg },
+  copy: { flex: 1, minWidth: 0 },
+  labels: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  adult: { height: 22, paddingHorizontal: 7, borderRadius: Radius.xs, justifyContent: 'center' },
+  title: { marginTop: 2 },
+  meta: { marginTop: Spacing.xs },
+  chapterCopy: { flex: 1, minWidth: 0 },
+  chapterTitle: { marginTop: Spacing.xs },
+  flex: { flex: 1 },
+  chapterRead: { alignSelf: 'flex-end', marginTop: Spacing.sm },
 });

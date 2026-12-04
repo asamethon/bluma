@@ -1238,7 +1238,8 @@
     "gif": "GIF",
     "song": {
       "open": "Open in Apple Music",
-      "label": "Song: {{title}}, {{artist}}"
+      "label": "Song: {{title}}, {{artist}}",
+      "context": "Chapter song · {{story}}, chapter {{number}}"
     },
     "poll": {
       "votes_one": "{{count}} vote",
@@ -1289,6 +1290,8 @@
       "title": "That's all for today",
       "body": "The feed ends, the shelf doesn't. Keep reading from here."
     },
+    "readingMinutesShort": "{{count}} min",
+    "readingHoursShort": "{{count}} h",
     "community": "Community"
   }
 }

@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import type { ChapterLink, FeedUser } from '../../types';
+import { avatarTint } from '../../utils/feedFormat';
 
 /** "Teori" işareti + bağlı bölüm künyesi (TheoryTag + ChapterLinkChip). */
 export function ChapterLinkRow({ link, theory }: { link: ChapterLink; theory: boolean }) {
@@ -35,8 +36,10 @@ export function AuthorLikedMark({ author }: { author: FeedUser | null }) {
   const { t } = useTranslation();
   return (
     <View style={styles.liked}>
-      <Avatar uri={author?.profileImage ?? undefined} name={author?.displayName} size={20} />
-      <Ionicons name="heart" size={12} color={colors.bloom} />
+      <View>
+        <Avatar uri={author?.profileImage ?? undefined} name={author?.displayName} size={20} tint={author ? avatarTint(author.id) : undefined} />
+        <Ionicons name="heart" size={12} color={colors.bloom} style={styles.heart} />
+      </View>
       <Text variant="caption" tone="textSecondary">{t('feed.authorLiked')}</Text>
     </View>
   );
@@ -48,5 +51,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 4, height: 24,
     paddingHorizontal: Spacing.sm, borderRadius: Radius.xs, maxWidth: '100%',
   },
-  liked: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: Spacing.sm },
+  liked: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10 },
+  heart: { position: 'absolute', right: -4, bottom: -3 },
 });

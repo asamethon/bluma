@@ -3,6 +3,7 @@
  * yüzdeleri, görsel ızgarası. Bileşenler hesap yapmaz, buradan okur.
  */
 import type { CoverStory } from '@/components/ui/story-card/StoryCover';
+import { CategoryMeta } from '@/constants/categories';
 import type { FeedMediaItem, FeedPoll, FeedStory } from '../types';
 
 export const coverOf = (story: FeedStory): CoverStory => ({
@@ -50,4 +51,23 @@ export function pollPercents(poll: FeedPoll): number[] {
 export function singleMediaRatio(item: FeedMediaItem): number {
   if (!item.width || !item.height) return 4 / 3;
   return Math.min(Math.max(item.width / item.height, 0.75), 1.8);
+}
+
+/** Hikâye süresi: 120 dakikanın altında "96 dk", üstünde "3 sa" (tasarımdaki kısa biçim). */
+export function storyDuration(minutes: number): { key: 'readingMinutesShort' | 'readingHoursShort'; count: number } {
+  const safe = Math.max(Math.round(minutes || 0), 1);
+  return safe < 120 ? { key: 'readingMinutesShort', count: safe } : { key: 'readingHoursShort', count: Math.round(safe / 60) };
+}
+
+/** Yeni bölüm kartında bölümün tahmini süresi: hikâye süresi / bölüm sayısı (bölüm başına süre sunucuda yok). */
+export const chapterMinutes = (story: Pick<FeedStory, 'readingTime' | 'chaptersCount'>) =>
+  Math.max(Math.round((story.readingTime || 0) / Math.max(story.chaptersCount, 1)), 1);
+
+const AVATAR_TINTS = Object.entries(CategoryMeta).filter(([id]) => id !== 'other').map(([, meta]) => meta.color);
+
+/** Görselsiz avatarın rengi: kimlikten kararlı seçim (tasarımda kişi başına ton). */
+export function avatarTint(userId: string): string {
+  let hash = 0;
+  for (let index = 0; index < userId.length; index += 1) hash = (hash * 31 + userId.charCodeAt(index)) >>> 0;
+  return AVATAR_TINTS[hash % AVATAR_TINTS.length];
 }

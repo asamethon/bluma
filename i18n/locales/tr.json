@@ -1237,7 +1237,8 @@
     "gif": "GIF",
     "song": {
       "open": "Apple Music'te aç",
-      "label": "Şarkı: {{title}}, {{artist}}"
+      "label": "Şarkı: {{title}}, {{artist}}",
+      "context": "Bölüm şarkısı · {{story}}, {{number}}. bölüm"
     },
     "poll": {
       "votes_one": "{{count}} oy",
@@ -1288,6 +1289,8 @@
       "title": "Bugünlük bu kadar",
       "body": "Akış bitse de raf bitmez. Okumaya buradan devam et."
     },
+    "readingMinutesShort": "{{count}} dk",
+    "readingHoursShort": "{{count}} sa",
     "community": "Topluluk"
   }
 }

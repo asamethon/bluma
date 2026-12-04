@@ -1,5 +1,6 @@
 import { Text } from '@/components/ui';
-import { alpha, Motion, Radius, Spacing, useTheme } from '@/constants/theme';
+import { Ionicons } from '@expo/vector-icons';
+import { alpha, Fonts, Motion, Radius, Spacing, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
 import { useAppSelector } from '@/store/hooks';
 import { useTranslation } from 'react-i18next';
@@ -37,8 +38,11 @@ export function PollCard({ postId, poll }: { postId: string; poll: FeedPoll }) {
                 { width: `${percents[index]}%`, backgroundColor: alpha(colors.primary, mine ? 0.22 : 0.1) },
               ]}
             />
-            <Text variant={mine ? 'label' : 'body'} numberOfLines={1} style={styles.label}>{option.label}</Text>
-            <Text variant="label" tone={mine ? 'primary' : 'textSecondary'}>%{percents[index]}</Text>
+            <View style={styles.result}>
+              <Text variant="label" numberOfLines={1} style={[styles.text, styles.shrink, mine && styles.mine]}>{option.label}</Text>
+              {mine ? <Ionicons name="checkmark-circle" size={15} color={colors.primary} /> : null}
+            </View>
+            <Text variant="label" style={[styles.text, mine && styles.mine]}>%{percents[index]}</Text>
           </View>
         ) : (
           <Pressable
@@ -48,14 +52,17 @@ export function PollCard({ postId, poll }: { postId: string; poll: FeedPoll }) {
             accessibilityLabel={t('feed.poll.option', { label: option.label })}
             style={({ pressed }) => [
               styles.option,
-              { borderColor: colors.primary, borderWidth: borders.thin, opacity: pressed ? Motion.pressOpacity : 1 },
+              {
+                backgroundColor: colors.surface, borderColor: colors.borderStrong, borderWidth: borders.hair,
+                opacity: pressed ? Motion.pressOpacity : 1,
+              },
             ]}
           >
-            <Text variant="label" tone="primary" numberOfLines={1} style={styles.label}>{option.label}</Text>
+            <Text variant="label" color={colors.primaryDark} numberOfLines={1} style={[styles.text, styles.label]}>{option.label}</Text>
           </Pressable>
         );
       })}
-      <Text variant="caption" tone="textLight">
+      <Text variant="caption" tone="textSecondary">
         {[
           t('feed.poll.votes', { count: poll.totalVotes }),
           remaining ? t(`feed.poll.${remaining.key}`, 'count' in remaining ? { count: remaining.count } : {}) : null,
@@ -68,8 +75,12 @@ export function PollCard({ postId, poll }: { postId: string; poll: FeedPoll }) {
 const styles = StyleSheet.create({
   root: { gap: Spacing.sm },
   option: {
-    minHeight: 40, borderRadius: Radius.md, overflow: 'hidden', flexDirection: 'row',
-    alignItems: 'center', paddingHorizontal: Spacing.md, gap: Spacing.sm,
+    height: 44, borderRadius: Radius.md, overflow: 'hidden', flexDirection: 'row',
+    alignItems: 'center', paddingHorizontal: 14, gap: Spacing.sm,
   },
   label: { flex: 1 },
+  result: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  shrink: { flexShrink: 1 },
+  text: { fontSize: 14 },
+  mine: { fontFamily: Fonts.sansBold },
 });
