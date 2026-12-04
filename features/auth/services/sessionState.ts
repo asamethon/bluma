@@ -9,6 +9,7 @@ import { logger } from '@/utils/logger';
 import { clearCachedSession, writeCachedSession } from './sessionStorage';
 import { sessionUser } from './sessionIdentity';
 import { resetStoryDrafts } from '@/store/slices/storyDraftSlice';
+import { feedReset } from '@/store/slices/feedSlice';
 
 const listener = { unsubscribe: null as (() => void) | null };
 
@@ -24,6 +25,7 @@ export async function endSession({ asGuest }: { asGuest: boolean }) {
   await clearCachedSession();
   store.dispatch(resetPrivacy());
   store.dispatch(resetStoryDrafts());
+  store.dispatch(feedReset());
   store.dispatch(patchAuth({
     sessionResolved: true,
     isAuthenticated: false,
