@@ -8,6 +8,7 @@ export const searchStyles = StyleSheet.create({
     paddingBottom: Spacing.lg,
     gap: Spacing.xs,
   },
+  back: { marginLeft: -Spacing.sm, marginBottom: Spacing.xs },
   searchBar: { marginHorizontal: Spacing.screenX, marginBottom: Spacing.section },
   section: {
     paddingHorizontal: Spacing.screenX,

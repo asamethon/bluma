@@ -10,7 +10,7 @@
 // durumda olur; prebuild mod'u idempotent olduğu için artık yazma yapmaz.
 const fs = require('node:fs');
 const path = require('node:path');
-const { patchController } = require('../plugins/withIosDetachedWriteTab');
+const { patchController, patchState } = require('../plugins/withIosDetachedWriteTab');
 
 const SCREENS_VERSION = '4.25.2';
 
@@ -27,10 +27,21 @@ function patchReactNativeScreens() {
     throw new Error(`Ayrı Yaz sekmesi yamasını react-native-screens ${version} için gözden geçir (beklenen ${SCREENS_VERSION}).`);
   }
   const file = path.join(path.dirname(metadataPath), 'ios/tabs/host/RNSTabBarController.mm');
-  const original = fs.readFileSync(file, 'utf8');
-  const patched = patchController(original);
-  if (patched === original) return;
-  fs.writeFileSync(file, patched);
+  // Yamasız kopya yanında saklanır: .inc değişince yama ondan yeniden kurulur.
+  // EAS'te de aynı dosyalar oluştuğu için fingerprint iki tarafta aynı kalır.
+  const pristineFile = `${file}.orig`;
+  let current = fs.readFileSync(file, 'utf8');
+  const state = patchState(current);
+  if (state === 'current') return;
+  if (state === 'stale') {
+    if (!fs.existsSync(pristineFile)) {
+      throw new Error('Ayrı Yaz sekmesi yaması bayat ve yamasız kopya yok: `rm -rf node_modules/react-native-screens && yarn install` çalıştır.');
+    }
+    current = fs.readFileSync(pristineFile, 'utf8');
+  } else {
+    fs.writeFileSync(pristineFile, current);
+  }
+  fs.writeFileSync(file, patchController(current));
   console.log('patchNativeDeps: ayrı Yaz sekmesi yaması uygulandı (react-native-screens).');
 }
 

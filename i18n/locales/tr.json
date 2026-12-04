@@ -18,7 +18,8 @@
     "authorUsername": "yazar",
     "thousandSuffix": "b",
     "seeAll": "Tümü",
-    "more": "Daha fazla"
+    "more": "Daha fazla",
+    "back": "Geri"
   },
   "time": {
     "now": "Şimdi",
@@ -653,7 +654,8 @@
     "search": "Ara",
     "write": "Yaz",
     "library": "Kütüphane",
-    "profile": "Profil"
+    "profile": "Profil",
+    "feed": "Akış"
   },
   "chat": {
     "removeFailedTitle": "Mesaj silinemedi",
@@ -1058,6 +1060,12 @@
     "default": {
       "title": "Bluma'ya katıl",
       "sub": "Bunu yapmak için ücretsiz bir hesaba ihtiyacın var."
+    },
+    "feed": {
+      "title": "Sohbete katıl",
+      "sub": "Beğen, yanıtla, teorini paylaş. Akış’ı okumaya devam edebilirsin; katılmak için hesabın saniyeler içinde hazır.",
+      "benefitTheory": "Teorini paylaş",
+      "benefitPremiere": "Prömiyerlere katıl"
     }
   },
   "lists": {
@@ -1200,5 +1208,104 @@
   },
   "celebration": {
     "openPoster": "Afişini gör"
+  },
+  "feed": {
+    "title": "Akış",
+    "tabs": {
+      "forYou": "Senin İçin",
+      "following": "Takip"
+    },
+    "search": "Ara",
+    "signIn": "Giriş yap",
+    "notifications": "Bildirimler",
+    "newPosts_one": "{{count}} yeni gönderi",
+    "newPosts_other": "{{count}} yeni gönderi",
+    "newPostsCapped": "{{count}}+ yeni gönderi",
+    "readMore": "Devamını oku",
+    "reposted": "{{name}} yeniden paylaştı",
+    "event": {
+      "new_story": "{{name}} yeni hikâye yayınladı",
+      "new_chapter": "{{name}} yeni bölüm yayınladı",
+      "story_completed": "{{name}} hikâyesini tamamladı"
+    },
+    "read": "Oku",
+    "chapterTitle": "{{number}}. Bölüm: {{title}}",
+    "chapterNumber": "{{number}}. Bölüm",
+    "readingMinutes": "{{count}} dk okuma",
+    "storyChapters_one": "{{count}} bölüm",
+    "storyChapters_other": "{{count}} bölüm",
+    "storyViews": "{{views}} okunma",
+    "adultCover": "+18 hikâye, kapak gizli",
+    "gif": "GIF",
+    "song": {
+      "open": "Apple Music'te aç",
+      "label": "Şarkı: {{title}}, {{artist}}",
+      "context": "Bölüm şarkısı · {{story}}, {{number}}. bölüm"
+    },
+    "poll": {
+      "votes_one": "{{count}} oy",
+      "votes_other": "{{count}} oy",
+      "daysLeft_one": "{{count}} gün kaldı",
+      "daysLeft_other": "{{count}} gün kaldı",
+      "hoursLeft_one": "{{count}} saat kaldı",
+      "hoursLeft_other": "{{count}} saat kaldı",
+      "minutesLeft": "{{count}} dk kaldı",
+      "closed": "Sonuçlandı",
+      "option": "{{label}} seçeneğine oy ver"
+    },
+    "theory": "Teori",
+    "authorLiked": "Yazar beğendi",
+    "chapterLink": "{{story}} · {{number}}. bölüm",
+    "unavailable": "Bu gönderi artık görüntülenemiyor.",
+    "boardTo": "{{author}}, {{owner}} panosuna yazdı",
+    "actions": {
+      "reply": "Yanıtla",
+      "repost": "Yeniden paylaş",
+      "undoRepost": "Yeniden paylaşımı geri al",
+      "like": "Beğen",
+      "unlike": "Beğeniyi geri al",
+      "share": "Paylaş",
+      "count": "{{label}}, {{count}}"
+    },
+    "share": {
+      "message": "{{name}} Bluma'da paylaştı: {{url}}"
+    },
+    "error": {
+      "title": "Akış şu an gelmedi",
+      "body": "Bağlantın kopmuş gibi görünüyor. İnternetini kontrol edip yeniden dene; indirdiğin bölümler Kitaplık’ta okunmaya hazır.",
+      "retry": "Yeniden dene",
+      "library": "Kitaplığa git",
+      "more": "Devamı yüklenemedi. Yeniden dene"
+    },
+    "followingEmpty": {
+      "title": "Burası biraz sessiz",
+      "body": "Sevdiğin türlerde yazan birkaç kişiyi takip et; yeni bölümleri, teorileri ve prömiyerleri burada ilk sen gör.",
+      "action": "Kimi takip edeceğini bul"
+    },
+    "guestFollowing": {
+      "title": "Takip ettiklerini burada gör",
+      "body": "Hesap açınca takip ettiğin yazarların paylaşımları ve yeni bölümleri burada sıralanır.",
+      "action": "Hesap aç"
+    },
+    "end": {
+      "title": "Bugünlük yeni gönderiler bu kadar",
+      "body": "Bu arada şu raftan bir şey seç, akış sen okurken dolar."
+    },
+    "readingMinutesShort": "{{count}} dk",
+    "suggestion": {
+      "forTaste": "Sana öneri · {{genre}} sevdiğin için",
+      "popular": "Sana öneri · Şu an popüler"
+    },
+    "readingHoursShort": "{{count}} sa",
+    "community": "Topluluk",
+    "authors": {
+      "title": "Sana uygun yazarlar",
+      "follow": "Takip et",
+      "following": "Takiptesin",
+      "stories_one": "{{count}} hikâye",
+      "stories_other": "{{count}} hikâye",
+      "readers": "{{readers}} okur",
+      "more": "Daha fazla yazar keşfet"
+    }
   }
 }

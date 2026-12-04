@@ -5,9 +5,9 @@ import { messagingActions } from '@/store/messagingStore';
 import { notificationActions } from '@/store/notificationStore';
 import { moderationActions } from '@/store/moderationStore';
 import { preferencesActions } from '@/store/preferencesStore';
+import { useStoryVisibility } from '@/features/story/hooks/useStoryVisibility';
 import { useAppSelector } from '@/store/hooks';
 import { storyActions } from '@/store/storyStore';
-import type { Story } from '@/types';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -16,9 +16,6 @@ export function useHomeFeed() {
   const isGuest = useAppSelector(state => state.auth.isGuest);
   const rawStories = useAppSelector(state => state.story.stories);
   const rawFollowing = useAppSelector(state => state.story.followingStories);
-  const blockedIds = useAppSelector(state => state.moderation.blockedUserIds);
-  const matureContent = useAppSelector(state => state.preferences.showMatureContent);
-  const followingIds = useAppSelector(state => state.privacy.followingIds);
   const network = useNetworkStatus();
   const offlineCount = useAppSelector(state => state.story.offlineStories.length);
   const [refreshing, setRefreshing] = useState(false);
@@ -54,18 +51,8 @@ export function useHomeFeed() {
     void readingProgressActions.loadContinueReadingShelf();
   }, [userId]));
 
-  // Ana akış ve takip rafı aynı görünürlük zincirinden geçer: engel → gizli
-  // hesap → moderasyon → +18 tercihi.
-  const visible = useCallback((items: Story[]) => preferencesActions.filterMature(
-    moderationActions.filterHidden(
-      privacyActions.filterPrivateContent(
-        moderationActions.filterBlocked(items, blockedIds),
-        followingIds,
-      ),
-    ),
-    matureContent,
-    isGuest,
-  ), [blockedIds, followingIds, isGuest, matureContent]);
+  // Ana akış ve takip rafı aynı görünürlük zincirinden geçer (useStoryVisibility).
+  const visible = useStoryVisibility();
   const stories = useMemo(() => visible(rawStories), [rawStories, visible]);
   const following = useMemo(() => visible(rawFollowing), [rawFollowing, visible]);
 

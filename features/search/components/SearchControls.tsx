@@ -1,6 +1,7 @@
-import { CategoryChip, SectionHeader, Text, TextField } from '@/components/ui';
+import { CategoryChip, IconButton, SectionHeader, Text, TextField } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter, useSegments } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { searchStyles as styles } from '../styles/searchStyles';
@@ -25,10 +26,16 @@ export function SearchControls({
 }: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const router = useRouter();
+  // Akış açıkken arama sekme değil, başlıktan açılan sayfa: geri düğmesi gerekir.
+  const isPage = useSegments()[0] !== '(tabs)';
 
   return (
     <>
       <View style={[styles.headerRow, { paddingTop: topInset + 16 }]}>
+        {isPage ? (
+          <IconButton icon="chevron-back" size={40} onPress={() => router.back()} accessibilityLabel={t('common.back')} style={styles.back} />
+        ) : null}
         <Text variant="overline" tone="textLight">{t('tabs.search')}</Text>
         <Text variant="display" numberOfLines={1}>{t('tabs.discover')}</Text>
       </View>

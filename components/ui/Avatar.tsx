@@ -13,6 +13,7 @@ export function Avatar({
   size = 36,
   ring,
   shape = "circle",
+  tint,
   style,
 }: {
   uri?: string;
@@ -20,6 +21,8 @@ export function Avatar({
   size?: number;
   ring?: boolean;
   shape?: "circle" | "rounded";
+  /** Baş harf avatarının rengi (varsayılan birincil renk). */
+  tint?: string;
   style?: StyleProp<ViewStyle>;
 }) {
   const { colors, borders } = useTheme();
@@ -39,7 +42,7 @@ export function Avatar({
           width: size,
           height: size,
           borderRadius: radius,
-          backgroundColor: alpha(colors.primary, 0.12),
+          backgroundColor: alpha(tint ?? colors.primary, tint ? 0.16 : 0.12),
           borderWidth: borders.hair,
           borderColor: colors.border,
           alignItems: "center",
@@ -59,7 +62,7 @@ export function Avatar({
         />
       ) : (
         <Text
-          color={colors.primary}
+          color={tint ?? colors.primary}
           style={{
             fontFamily: Fonts.sansBold,
             fontSize: size * 0.38,

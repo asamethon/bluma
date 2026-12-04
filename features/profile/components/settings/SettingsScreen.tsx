@@ -1,6 +1,8 @@
 import { PageHeader, Screen, Switch, Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { createSettingsStyles } from '@/features/profile/styles/settingsStyles';
+import { useSecretTaps } from '@/features/devtools/hooks/useSecretTaps';
+import { isInternalBuild } from '@/features/devtools/utils/internalBuild';
 import { reviewPromptActions } from '@/features/review/services/reviewPrompt';
 import { authActions } from '@/store/authStore';
 import { useAppSelector } from '@/store/hooks';
@@ -46,6 +48,8 @@ export function SettingsScreen() {
     });
   }, [t]);
   const go = useCallback((route: string) => router.push(route as never), [router]);
+  // Gizli kapı: sürüm satırına 5 dokunuş → Native testler (yalnız development/preview).
+  const versionTaps = useSecretTaps(() => go('/dev/native-tests'));
 
   return (
     <Screen style={styles.container}>
@@ -77,7 +81,7 @@ export function SettingsScreen() {
           <SettingsRow icon="cloud-download-outline" label={t('profileScreen.offlineLibrary')} color={colors.primary} onPress={() => go('/profile/offline')} />
           <SettingsRow icon="help-circle-outline" label={t('help.title')} color={colors.primary} onPress={() => go('/help')} />
           <SettingsRow icon="star-outline" label={t('settings.rateUs')} color={colors.primary} onPress={rateApp} />
-          <SettingsRow icon="information-circle-outline" label={t('settings.version')} color={colors.primary} noBorder right={<Text variant="label" tone="textLight">{VERSION_LABEL}</Text>} />
+          <SettingsRow icon="information-circle-outline" label={t('settings.version')} color={colors.primary} noBorder onPress={isInternalBuild ? versionTaps : undefined} right={<Text variant="label" tone="textLight">{VERSION_LABEL}</Text>} />
         </SettingsSection>
       </ScrollView>
     </Screen>

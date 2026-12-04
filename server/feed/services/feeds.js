@@ -82,9 +82,12 @@ export async function newCount(db, viewer, { tab, since }) {
   // Balon avatarları: en yeni 3 farklı kişi.
   const authorIds = [...new Set(rows.map(row => row.author_id).filter(Boolean))].slice(0, 3);
   const { rows: users } = authorIds.length
-    ? await db.query('SELECT id, profile_image FROM users WHERE id = ANY ($1)', [authorIds])
+    ? await db.query('SELECT id, display_name, profile_image FROM users WHERE id = ANY ($1)', [authorIds])
     : { rows: [] };
-  const images = new Map(users.map(user => [user.id, user.profile_image]));
+  // Görselsiz avatar baş harfle çizilir: ad da gider.
+  const byId = new Map(users.map(user => [user.id, user]));
   return { count: rows.length, capped: rows.length === NEW_COUNT_CAP,
-    authors: authorIds.map(id => ({ id, profileImage: images.get(id) ?? null })) };
+    authors: authorIds.map(id => ({
+      id, displayName: byId.get(id)?.display_name ?? '', profileImage: byId.get(id)?.profile_image ?? null,
+    })) };
 }

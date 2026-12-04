@@ -57,6 +57,7 @@ export interface ChapterLink {
   chapterTitle: string | null;
   storyTitle: string | null;
   storyAuthorId: string | null;
+  storyAuthor: FeedUser | null;
 }
 
 export type ReplyPolicy = 'everyone' | 'following' | 'mentioned';
@@ -122,7 +123,7 @@ export interface Page<T = FeedItem> {
 export interface NewCount {
   count: number;
   capped: boolean;
-  authors: { id: string; profileImage: string | null }[];
+  authors: { id: string; displayName?: string; profileImage: string | null }[];
 }
 
 export interface ReplyThread {

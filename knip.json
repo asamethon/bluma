@@ -7,8 +7,7 @@
     "scripts/**/*.{js,cjs}",
     "targets/*/expo-target.config.js",
     "modules/*/index.ts",
-    "features/flags/hooks/useFlag.ts",
-    "features/feed/hooks/*.ts"
+    "features/flags/hooks/useFlag.ts"
   ],
   "project": [
     "**/*.{ts,tsx,js,cjs}",

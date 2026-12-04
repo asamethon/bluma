@@ -1,16 +1,10 @@
 import { authGateSheetStyles as styles } from '@/features/auth/styles/authGateSheetStyles';
 import { BloomMark, Button, Sheet, Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
-import { GATE_REASONS, useGuestGate } from '@/contexts/GuestContext';
+import { DEFAULT_BENEFITS, GATE_REASONS, useGuestGate } from '@/contexts/GuestContext';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
-
-const BENEFITS = [
-  { icon: 'infinite-outline', label: 'authGate.benefitUnlimited' },
-  { icon: 'bookmark-outline', label: 'authGate.benefitLibrary' },
-  { icon: 'people-outline',   label: 'authGate.benefitFollow' },
-];
 
 export function AuthGateSheet() {
   const { gate, closeGate, startAuth } = useGuestGate();
@@ -39,7 +33,7 @@ export function AuthGateSheet() {
         <Text variant="body" tone="textSecondary" style={styles.sub}>{t(reason.sub)}</Text>
 
         <View style={styles.benefits}>
-          {BENEFITS.map(b => (
+          {(reason.benefits ?? DEFAULT_BENEFITS).map(b => (
             <View key={b.label} style={[styles.benefitBox, { backgroundColor: colors.surfaceVariant }]}>
               <Ionicons name={b.icon as any} size={20} color={colors.primary} />
               <Text variant="labelSm" tone="textSecondary" style={styles.benefitLabel}>{t(b.label)}</Text>

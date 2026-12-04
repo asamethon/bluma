@@ -1,4 +1,4 @@
-import i18n from '@/i18n';
+import { shortTimeAgo } from '@/utils/time';
 import type { Notification } from '@/types';
 import type { ComponentProps } from 'react';
 import type { Ionicons } from '@expo/vector-icons';
@@ -23,16 +23,4 @@ const META: Partial<Record<Notification['type'], Meta>> = {
 
 export const notificationMeta = (type: Notification['type']) => META[type] || DEFAULT_META;
 
-export function notificationTimeAgo(timestamp: unknown): string {
-  if (!timestamp) return '';
-  const value = timestamp as { toDate?: () => Date };
-  const then = value.toDate ? value.toDate() : new Date(timestamp as string | number);
-  const minutes = Math.floor((Date.now() - then.getTime()) / 60000);
-  if (minutes < 1) return i18n.t('time.now');
-  if (minutes < 60) return i18n.t('time.minutesShort', { count: minutes });
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return i18n.t('time.hoursShort', { count: hours });
-  const days = Math.floor(hours / 24);
-  if (days < 7) return i18n.t('time.daysShort', { count: days });
-  return i18n.t('time.weeksShort', { count: Math.floor(days / 7) });
-}
+export const notificationTimeAgo = (timestamp: unknown) => shortTimeAgo(timestamp);

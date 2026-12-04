@@ -1,6 +1,7 @@
 import { BloomMark, Button, CategoryChip, Chip, IconButton, Text } from '@/components/ui';
 import { Motion, alpha, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
+import { useFlag } from '@/features/flags/hooks/useFlag';
 import type { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { useAppSelector } from '@/store/hooks';
 import type { User } from '@/types';
@@ -41,6 +42,8 @@ export function HomeHeader(props: Props) {
   const unreadMessages = useAppSelector(state => (
     state.messaging.threads.reduce((total, thread) => total + (thread.unread || 0), 0)
   ));
+  // Akış açıkken Ara sekmesi yok: arama başlıktan açılır.
+  const searchInHeader = useFlag('feed');
   const styles = useMemo(() => createHomeStyles(colors), [colors]);
   const name = props.guest ? t('home.guestReader') : props.user?.displayName?.split(' ')[0] || t('home.reader');
 
@@ -54,6 +57,9 @@ export function HomeHeader(props: Props) {
           <Text variant="overline" tone="textLight">{t(greetingKey(props.guest, new Date().getHours()))}</Text>
 
           <View style={styles.headerActions}>
+            {searchInHeader ? (
+              <IconButton icon="search-outline" onPress={() => router.push('/find')} size={40} accessibilityLabel={t('feed.search')} />
+            ) : null}
             {props.guest ? (
               <Button label={t('auth.signIn')} size="sm" onPress={() => startAuth('signup')} />
             ) : (
