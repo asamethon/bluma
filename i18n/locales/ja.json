@@ -906,7 +906,8 @@
     "gifUnsupported": "このファイルはGIFではありません。",
     "gifError": "GIFをアップロードできませんでした。接続を確認してもう一度お試しください。",
     "gifPickError": "GIFの選択中にエラーが発生しました。",
-    "tooLarge": "ファイルが大きすぎます。"
+    "tooLarge": "ファイルが大きすぎます。",
+    "imageError": "Couldn’t upload the image. Check your connection and try again."
   },
   "legal": {
     "privacyPolicy": "プライバシーポリシー",
@@ -1306,6 +1307,30 @@
       "stories_other": "{{count}} stories",
       "readers": "{{readers}} readers",
       "more": "Discover more writers"
+    },
+    "compose": {
+      "title": "New post",
+      "replyTitle": "Reply",
+      "share": "Post",
+      "placeholder": "What are you reading, what do you think?",
+      "replyPlaceholder": "Write your reply",
+      "visibilityEveryone": "Everyone can see",
+      "visibilityFollowers": "Only your followers can see",
+      "removeChapter": "Remove chapter link",
+      "spoiler": "Contains spoilers",
+      "spoilerNote": "Hidden for those who haven’t read chapter {{number}}",
+      "theory": "Mark as theory",
+      "theoryNote": "Also shows on {{story}}’s Theories page",
+      "error": "Couldn’t share the post. Check your connection and try again.",
+      "tools": {
+        "image": "Add image",
+        "gif": "Add GIF",
+        "story": "Add story",
+        "song": "Add song",
+        "poll": "Add poll",
+        "chapter": "Link to chapter"
+      },
+      "fab": "Post"
     }
   }
 }

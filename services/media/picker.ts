@@ -49,3 +49,23 @@ export const pickStoryGif = () => pick({
   allowsEditing: false,
   quality: 1,
 }, 'mediaUpload.gifPickError');
+
+/** Akış gönderisi: birden çok görsel (en fazla `limit`), sırayla. */
+export async function pickFeedImages(limit: number): Promise<{ uri: string; width: number; height: number }[]> {
+  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (!permission.granted) throw new Error(i18n.t('imageUpload.galleryPermission'));
+  try {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsMultipleSelection: true,
+      selectionLimit: limit,
+      orderedSelection: true,
+      quality: 1,
+    });
+    if (result.canceled) return [];
+    return result.assets.slice(0, limit).map(asset => ({ uri: asset.uri, width: asset.width, height: asset.height }));
+  } catch (error) {
+    logger.error('Feed image pick error:', error);
+    throw new Error(i18n.t('imageUpload.contentError'));
+  }
+}

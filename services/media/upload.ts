@@ -3,6 +3,7 @@ import i18n from '@/i18n';
 import { logger } from '@/utils/logger';
 import { getAuth, getIdToken } from '@react-native-firebase/auth';
 import * as FileSystem from 'expo-file-system/legacy';
+import * as ImageManipulator from 'expo-image-manipulator';
 import { VIDEO_MAX_SECONDS } from './limits';
 
 /**
@@ -35,7 +36,7 @@ const parse = (body: string | undefined): Body => {
   }
 };
 
-async function post(uri: string, endpoint: string, mimeType: string, errorKey: string): Promise<Body> {
+async function post(uri: string, endpoint: string, mimeType: string, errorKey: string, fieldName = 'file'): Promise<Body> {
   const failed = () => new Error(i18n.t(errorKey));
   if (!IMAGE_SERVER_URL) throw failed();
 
@@ -46,7 +47,7 @@ async function post(uri: string, endpoint: string, mimeType: string, errorKey: s
   const response = await FileSystem.uploadAsync(`${IMAGE_SERVER_URL}${endpoint}`, uri, {
     httpMethod: 'POST',
     uploadType: FileSystem.FileSystemUploadType.MULTIPART,
-    fieldName: 'file',
+    fieldName,
     mimeType,
     headers: { Authorization: `Bearer ${idToken}` },
   });
@@ -73,4 +74,15 @@ export async function uploadStoryGif(uri: string): Promise<string> {
   const body = await post(uri, '/upload-gif', 'image/gif', 'mediaUpload.gifError');
   if (typeof body.url !== 'string') throw new Error(i18n.t('mediaUpload.gifError'));
   return body.url;
+}
+
+/** Akış görseli: 1440 px'e küçültülür; yedek yok (sunucu yalnız medya servisinin adresini kabul eder). */
+export async function uploadFeedImage(uri: string): Promise<{ url: string; width: number; height: number }> {
+  const resized = await ImageManipulator.manipulateAsync(uri, [{ resize: { width: 1440 } }], {
+    compress: 0.8,
+    format: ImageManipulator.SaveFormat.JPEG,
+  });
+  const body = await post(resized.uri, '/upload?kind=content', 'image/jpeg', 'mediaUpload.imageError', 'image');
+  if (typeof body.url !== 'string') throw new Error(i18n.t('mediaUpload.imageError'));
+  return { url: body.url, width: resized.width, height: resized.height };
 }

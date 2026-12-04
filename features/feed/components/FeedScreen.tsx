@@ -2,6 +2,7 @@ import { Screen } from '@/components/ui';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import type { FeedTab } from '../types';
+import { ComposeFab } from './ComposeFab';
 import { FeedHeader } from './FeedHeader';
 import { FeedList } from './FeedList';
 
@@ -12,6 +13,7 @@ export default function FeedScreen() {
     <Screen edges={[]} style={styles.root}>
       <FeedHeader tab={tab} onTabChange={setTab} />
       <FeedList key={tab} tab={tab} />
+      <ComposeFab />
     </Screen>
   );
 }

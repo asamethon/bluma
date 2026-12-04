@@ -932,7 +932,8 @@
     "gifUnsupported": "Bu dosya bir GIF değil.",
     "gifError": "GIF yüklenemedi. Bağlantını kontrol edip tekrar dene.",
     "gifPickError": "GIF seçilirken bir hata oluştu.",
-    "tooLarge": "Dosya çok büyük."
+    "tooLarge": "Dosya çok büyük.",
+    "imageError": "Görsel yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },
   "legal": {
     "privacyPolicy": "Gizlilik Politikası",
@@ -1306,6 +1307,30 @@
       "stories_other": "{{count}} hikâye",
       "readers": "{{readers}} okur",
       "more": "Daha fazla yazar keşfet"
+    },
+    "compose": {
+      "title": "Yeni gönderi",
+      "replyTitle": "Yanıt",
+      "share": "Paylaş",
+      "placeholder": "Ne okuyorsun, ne düşünüyorsun?",
+      "replyPlaceholder": "Yanıtını yaz",
+      "visibilityEveryone": "Herkes görebilir",
+      "visibilityFollowers": "Yalnız takipçilerin görebilir",
+      "removeChapter": "Bölüm bağını kaldır",
+      "spoiler": "Spoiler içeriyor",
+      "spoilerNote": "{{number}}. bölümü okumayanlara örtülü görünür",
+      "theory": "Teori olarak işaretle",
+      "theoryNote": "{{story}}’in Teoriler sayfasında da görünür",
+      "error": "Gönderi paylaşılamadı. Bağlantını kontrol edip tekrar dene.",
+      "tools": {
+        "image": "Görsel ekle",
+        "gif": "GIF ekle",
+        "story": "Hikâye ekle",
+        "song": "Şarkı ekle",
+        "poll": "Anket ekle",
+        "chapter": "Bölüme bağla"
+      },
+      "fab": "Gönderi"
     }
   }
 }

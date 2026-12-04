@@ -4,12 +4,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import type { NativeSyntheticEvent, TextLayoutEventData } from 'react-native';
+import { splitBody } from '../../utils/bodyTokens';
 
 const MAX_LINES = 5;
-/** Gövdedeki #etiketler vurgulanır (sunucunun etiket kuralıyla aynı: harf, rakam, _). */
-const TAG = /(#[\p{L}\p{N}_]+)/u;
-const splitTags = (body: string) =>
-  body.split(TAG).filter(Boolean).map(text => ({ text, tag: TAG.test(text) && text.startsWith('#') }));
 /** Bu uzunluğun altındaki metin beş satırı geçemez; ölçüm katmanı hiç kurulmaz. */
 const MEASURE_FROM = 160;
 
@@ -34,8 +31,8 @@ export function PostBody({ body }: { body: string }) {
         </Text>
       ) : null}
       <Text variant="body" numberOfLines={expanded ? undefined : MAX_LINES}>
-        {splitTags(body).map((part, index) =>
-          part.tag ? (
+        {splitBody(body, { mentions: false }).map((part, index) =>
+          part.kind === 'tag' ? (
             <Text key={index} variant="bodyStrong" color={colors.primaryDark}>{part.text}</Text>
           ) : (
             part.text
