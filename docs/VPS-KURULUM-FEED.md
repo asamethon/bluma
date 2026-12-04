@@ -317,6 +317,82 @@ journalctl -t bluma-cron -n 5 --no-pager
 
 ---
 
+## 8. Faz 2: Akış uçları (PR 1 birleşince)
+
+Önce §1-7 bitmiş olmalı. Bu adım kodu günceller, `002_feed.sql` göçünü uygular,
+hikâye aynasını başlatır ve API'yi dışarı açar. Uygulama tarafı uzak bayrak
+(`feed`) kapalıyken bu uçları çağırmaz; açmak ayrı bir karar.
+
+### 8a. Kod ve göç
+
+Mac'ten (repo kökünde, `v4/faz-2` birleştikten sonra):
+
+```bash
+rsync -av --exclude node_modules --exclude package-lock.json --exclude test server/shared server/feed root@76.13.254.132:/opt/bluma-feed/
+```
+
+Sunucuda:
+
+```bash
+cd /opt/bluma-feed/feed && npm install --omit=dev && chown -R bluma_feed:bluma_feed /opt/bluma-feed
+sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node migrate.js
+systemctl restart bluma-feed-sync bluma-feed
+journalctl -u bluma-feed-sync -n 30 --no-pager
+```
+
+**Kontrol:**
+- Göç çıktısı `uygulandı: 002_feed.sql`.
+- Sync günlüğünde `[stories] ilk eşitleme: olay kartı üretilmedi` ve `[stories] tam eşitleme: N satır` (N ≈ yayındaki hikâye sayısı, ~135).
+- `curl -s 127.0.0.1:8790/health` → `ok:true`, `sync` içinde `stories` de var.
+- Günlükte `FAILED_PRECONDITION` ya da alan maskesiyle ilgili bir hata görürsen: index hatasıysa bağlantıdan oluştur; maske hatasıysa `bluma-feed-sync.service`'e `Environment=STORIES_FULL_DOCS=1` ekle, `systemctl daemon-reload && systemctl restart bluma-feed-sync`.
+
+### 8b. API'yi dışarı açmak (nginx + certbot)
+
+Alan adı önerisi `blumafeed.d4tecompany.com` (görsel servisiyle aynı desen); DNS A kaydı
+`76.13.254.132`. Alan adı kararı senin.
+
+`/etc/nginx/sites-available/bluma-feed`:
+
+```nginx
+server {
+    listen 80;
+    server_name blumafeed.d4tecompany.com;
+    client_max_body_size 64k;
+
+    location / {
+        proxy_pass http://127.0.0.1:8790;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+```bash
+ln -s /etc/nginx/sites-available/bluma-feed /etc/nginx/sites-enabled/
+nginx -t && systemctl reload nginx
+certbot --nginx -d blumafeed.d4tecompany.com
+curl -s https://blumafeed.d4tecompany.com/health; echo
+curl -s https://blumafeed.d4tecompany.com/v1/feed/for-you; echo
+```
+
+**Kontrol:** `/health` dışarıdan `ok:true`; `for-you` → `{"items":[],"nextCursor":null}` (henüz gönderi yok; olay kartları yeni bölüm yayınlandıkça gelir).
+
+`X-Forwarded-For` şart: hız sınırı misafirde IP'ye bakar (`app.set('trust proxy', 1)`).
+
+### 8c. Uygulamaya bağlamak
+
+EAS ortamlarına (preview, production) `EXPO_PUBLIC_FEED_API_URL=https://blumafeed.d4tecompany.com`.
+Bayrak açılana kadar uygulama yalnız `/config`'i okur.
+
+### 8d. Geri alma
+
+Uçlar uygulamada bayrağa bağlı: sorun olursa önce `FEATURE_FLAGS`'ten `feed`'i kaldır
+(`systemctl edit bluma-feed`, sonra `systemctl restart bluma-feed`). Göç geri alınmaz;
+`002` yalnız yeni tablo ekler, eski tablolara dokunmaz.
+
+---
+
 ## Bitiş listesi
 
 - [ ] `node -v` → v22; görsel servisi ve push-worker `active`, sağlık uçları `ok`.
@@ -325,3 +401,4 @@ journalctl -t bluma-cron -n 5 --no-pager
 - [ ] R2'de en az bir `feed-*.dump`; geri yükleme denemesi `tamam`.
 - [ ] Crontab'da üç Akış satırı; deneme uyarı postası geldi.
 - [ ] `/root/yedek-<tarih>` duruyor (bir hafta sonra silinebilir).
+- [ ] (Faz 2) `002_feed.sql` uygulandı, `/health`'te `stories` var, API dışarıdan HTTPS ile açılıyor.

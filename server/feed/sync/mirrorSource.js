@@ -11,7 +11,11 @@
 import { keyOf } from './mappers.js';
 import { recordSync, removeRow, replaceAll, upsertRow } from './tables.js';
 
-export function mirrorSource(pool, { source, query, table, toRow }) {
+// `hooks` (isteğe bağlı): yazmadan ÖNCE çağrılır, böylece eski satır hâlâ
+// okunabilir. stories bunu olay kartı üretmek için kullanır (sync/events.js).
+//   full(rows)  → tam eşitlemede, replaceAll'dan önce
+//   upsert(row) → canlı değişiklikte, satır yazılmadan önce
+export function mirrorSource(pool, { source, query, table, toRow, hooks = {} }) {
   const state = { attached: false, generation: 0, queue: Promise.resolve() };
 
   const enqueue = work => {
@@ -23,6 +27,7 @@ export function mirrorSource(pool, { source, query, table, toRow }) {
   const applySnapshot = async (snapshot, isFirst) => {
     if (isFirst) {
       const rows = snapshot.docs.map(toRow).filter(Boolean);
+      if (hooks.full) await hooks.full(rows);
       const removed = await replaceAll(pool, table, rows);
       await recordSync(pool, source, { full: true, rows: rows.length });
       console.log(`[${source}] tam eşitleme: ${rows.length} satır, ${removed} eski satır silindi`);
@@ -35,6 +40,7 @@ export function mirrorSource(pool, { source, query, table, toRow }) {
       }
       const row = toRow(change.doc);
       // Geçersiz hâle gelen doküman (ör. authorId silindi) tablodan çıkar.
+      if (row && hooks.upsert) await hooks.upsert(row);
       if (row) await upsertRow(pool, table, row);
       else await removeRow(pool, table, keyOf[table](change.doc));
     }

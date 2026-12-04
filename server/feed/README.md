@@ -17,11 +17,21 @@ Görsel servisi, push-worker ve Akış **ayrı birimler**: biri çökerse diğer
 sürer. Akış tamamen durursa uygulamanın geri kalanı (okuma, yazma, DM)
 Firestore'dan çalışmaya devam eder.
 
-**Veri sahipliği.** `users`, `follows`, `blocks`, `conversations` tabloları
-Firestore'un aynasıdır: yalnızca sync süreci yazar, API yalnızca okur. E-posta
-ve kimlik alanları yansıtılmaz. Bu tablolara yabancı anahtar bağlanmaz (bkz.
+**Veri sahipliği.** `users`, `follows`, `blocks`, `conversations` ve
+`stories` (yalnız yayındakiler, içeriksiz) tabloları Firestore'un aynasıdır:
+yalnızca sync süreci yazar, API yalnızca okur. E-posta ve kimlik alanları
+yansıtılmaz. Bu tablolara yabancı anahtar bağlanmaz (bkz.
 `migrations/001_mirror.sql`). Akış'ın kendi tabloları (gönderi, yanıt, beğeni,
-...) Faz 2'de yeni göç dosyalarıyla gelir.
+yeniden paylaşım, anket, etiket, sessize alma, şikâyet) `002_feed.sql`'de;
+gerçek kaynakları Postgres. Uçlar ve kurallar: [docs/AKIS-API.md](../../docs/AKIS-API.md).
+
+**Olay kartları.** Sync, hikâye aynasındaki değişikliklerden (yeni hikâye,
+yeni bölüm, tamamlandı) yazar adına `kind = 'event'` gönderisi üretir
+(`sync/events.js`). İlk kurulumdaki tam eşitlemede üretmez.
+
+**Kod düzeni.** `app.js` uçları bağlar; `routes/` HTTP katmanı, `services/`
+sorgular ve transaction'lar, `lib/` saf yardımcılar (doğrulama, görünürlük
+SQL'i, serileştirme). Görünürlük kuralları tek yerde: `lib/visibility.js`.
 
 **Ortak kod.** Token doğrulama `server/shared/firebaseToken.js` (görsel
 servisiyle aynı dosya). Sunucuda dizin yapısı bu yüzden
@@ -191,6 +201,30 @@ engeller (2 Aralık 2026'da yaşandı). Elle çalıştır:
 ```bash
 npx knip --directory server/feed
 ```
+
+## Ortam değişkenleri (API)
+
+| Değişken | Varsayılan | Ne |
+|---|---|---|
+| `FEATURE_FLAGS` | `{}` | `/config` bayrakları, ör. `{"feed":true}` |
+| `MEDIA_ORIGIN` | `https://blumaimg.d4tecompany.com/` | Gönderi görseli yalnız bu önekle kabul edilir |
+| `FOR_YOU_WINDOW_HOURS` | `72` | Senin İçin penceresi |
+| `STORIES_FULL_DOCS` (sync) | yok | `1`: hikâye dinleyicisi alan maskesiz çalışır (canlıda maske reddedilirse) |
+
+## Testler
+
+Ayrı bir test veritabanı gerekir; adında `test` geçmeli, her dosyada şema
+**düşürülüp** yeniden kurulur. Canlı ya da geliştirme veritabanını verme.
+
+```bash
+createdb -h localhost -p 55432 -U feed bluma_feed_test
+cd server/feed && TEST_DATABASE_URL=postgres://feed@localhost:55432/bluma_feed_test npm test
+```
+
+Kapsam: doğrulama, etiket/bahsetme, sıralama formülü ve sayfalama, gizli hesap,
+iki yönlü engel, sessize alma, yanıt izni ve ağaç, silme sayaçları, anket,
+Takip birleşimi (paylaşım + pano), new-count, Gündem/etiket, Teoriler, olay
+kartı farkı ve tekilliği, şikâyet ve moderasyon kuyruğu.
 
 ## Yerelde deneme
 

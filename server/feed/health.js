@@ -6,7 +6,7 @@
 const MAX_HEARTBEAT_AGE_SECONDS = 5 * 60;
 
 /** Sync'in izlediği kaynaklar; biri hiç nabız vermediyse de sağlıksızdır. */
-const SYNC_SOURCES = ['users', 'follows', 'blocks', 'conversations'];
+const SYNC_SOURCES = ['users', 'follows', 'blocks', 'conversations', 'stories'];
 
 export async function readHealth(pool) {
   try {

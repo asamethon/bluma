@@ -69,10 +69,43 @@ export function conversationRow(doc) {
   };
 }
 
+const httpUrl = value => (typeof value === 'string' && /^https?:\/\//.test(value) ? value : null);
+const textArray = (value, max) => (Array.isArray(value)
+  ? value.map(item => (typeof item === 'string' ? item.slice(0, max) : '')) : []);
+
+/**
+ * stories/{id} — yalnız yayındakiler dinlenir (sync/index.js). İçerik
+ * (`content`) ve bölüm metinleri alınmaz. Eski kapaklar base64 olabilir:
+ * yalnız http(s) adresi yansır.
+ */
+export function storyRow(doc) {
+  const data = doc.data();
+  const author = text(data.authorId);
+  if (!author) return null;
+  return {
+    id: doc.id,
+    author_id: author,
+    title: text(data.title, ''),
+    cover_image: httpUrl(data.coverImage),
+    category: text(data.category),
+    chapters_count: count(data.chaptersCount),
+    views_count: count(data.viewsCount),
+    reading_time: count(data.readingTime),
+    is_completed: data.isCompleted === true,
+    is_adult: data.targetAudience === 'adult',
+    is_hidden: data.isHidden === true || Boolean(data.deletingAt),
+    chapter_ids: textArray(data.chapterIds, 128),
+    chapter_titles: textArray(data.chapterTitles, 200),
+    created_at: toDate(data.createdAt) ?? toDate(doc.createTime),
+    updated_at: toDate(data.updatedAt),
+  };
+}
+
 /** Dokümanın satır anahtarı: silme olayında `data()` boş olabilir, yoldan çıkarılır. */
 export const keyOf = {
   users: doc => [doc.id],
   follows: doc => [ownerOf(doc), doc.id],
   blocks: doc => [ownerOf(doc), doc.id],
   conversations: doc => [doc.id],
+  stories: doc => [doc.id],
 };

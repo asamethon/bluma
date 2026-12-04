@@ -9,13 +9,16 @@ const TABLES = {
   blocks: { keys: ['blocker_id', 'blocked_id'], columns: ['blocker_id', 'blocked_id', 'created_at'] },
   conversations: { keys: ['id'], columns: ['id', 'author_id', 'board_owner_id', 'title', 'content', 'image',
     'likes_count', 'comments_count', 'is_active', 'created_at', 'updated_at'] },
+  stories: { keys: ['id'], columns: ['id', 'author_id', 'title', 'cover_image', 'category', 'chapters_count',
+    'views_count', 'reading_time', 'is_completed', 'is_adult', 'is_hidden', 'chapter_ids', 'chapter_titles',
+    'created_at', 'updated_at'] },
 };
 
 function upsertSql(table) {
   const { keys, columns } = TABLES[table];
   const params = columns.map((_, i) => `$${i + 1}`).join(', ');
   const updates = columns.filter(c => !keys.includes(c)).map(c => `${c} = EXCLUDED.${c}`);
-  if (table === 'users') updates.push('synced_at = now()');
+  if (table === 'users' || table === 'stories') updates.push('synced_at = now()');
   const onConflict = updates.length ? `DO UPDATE SET ${updates.join(', ')}` : 'DO NOTHING';
   return `INSERT INTO ${table} (${columns.join(', ')}) VALUES (${params})
           ON CONFLICT (${keys.join(', ')}) ${onConflict}`;

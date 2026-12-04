@@ -1,0 +1,30 @@
+// Hız sınırları. Girişliyse kullanıcı başına (uid), misafirse IP başına.
+// Bellek deposu: tek süreç çalışıyor (systemd birimi), yeniden başlatmada sıfırlanır.
+import rateLimit from 'express-rate-limit';
+
+const limiter = (windowMs, limit, scale) => rateLimit({
+  windowMs,
+  limit: limit * scale,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: req => (req.uid ? `u:${req.uid}` : `ip:${req.ip}`),
+  handler: (_req, res) => res.status(429).json({ error: 'rate_limited' }),
+});
+
+const MIN = 60_000;
+const HOUR = 60 * MIN;
+
+/** `scale`: testlerde sınırları gevşetmek için çarpan (üretimde 1). */
+export function createLimits(scale = 1) {
+  return {
+    // Okuma: Akış ekranı 45 sn'de bir yoklar; sayfalama + detay için bol pay.
+    read: limiter(MIN, 120, scale),
+    // Gönderi ve yanıt: dakikada 5, saatte 30 (spam seli olmasın).
+    postBurst: limiter(MIN, 5, scale),
+    postHourly: limiter(HOUR, 30, scale),
+    // Beğeni, yeniden paylaşım, oy: hızlı dokunuşlar meşru.
+    react: limiter(MIN, 60, scale),
+    mute: limiter(HOUR, 60, scale),
+    report: limiter(24 * HOUR, 30, scale),
+  };
+}
