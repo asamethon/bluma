@@ -10,11 +10,12 @@ const JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken
 /**
  * @param {{ createRemoteJWKSet: Function, jwtVerify: Function }} jose
  * @param {string} projectId Firebase proje kimliği
- * @returns {(req: { headers: Record<string, string | undefined> }) => Promise<string | null>} uid ya da null
+ * @returns {(req: { headers: Record<string, string | undefined> }) => Promise<Record<string, unknown> | null>}
+ *   doğrulanmış token içeriği (sub, admin, ...) ya da null
  */
-export function createFirebaseTokenVerifier(jose, projectId) {
+export function createFirebaseClaimsVerifier(jose, projectId) {
   const jwks = jose.createRemoteJWKSet(new URL(JWKS_URL));
-  return async function verifyFirebaseToken(req) {
+  return async function verifyFirebaseClaims(req) {
     const header = req.headers.authorization || '';
     const token = header.startsWith('Bearer ') ? header.slice(7) : null;
     if (!token) return null;
@@ -23,9 +24,19 @@ export function createFirebaseTokenVerifier(jose, projectId) {
         issuer: `https://securetoken.google.com/${projectId}`,
         audience: projectId,
       });
-      return payload.sub || null;
+      return payload.sub ? payload : null;
     } catch {
       return null;
     }
   };
+}
+
+/**
+ * @param {{ createRemoteJWKSet: Function, jwtVerify: Function }} jose
+ * @param {string} projectId Firebase proje kimliği
+ * @returns {(req: { headers: Record<string, string | undefined> }) => Promise<string | null>} uid ya da null
+ */
+export function createFirebaseTokenVerifier(jose, projectId) {
+  const verifyClaims = createFirebaseClaimsVerifier(jose, projectId);
+  return async req => (await verifyClaims(req))?.sub ?? null;
 }

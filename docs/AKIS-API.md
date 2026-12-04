@@ -1,0 +1,178 @@
+# Akış API sözleşmesi (Faz 2)
+
+Sunucu: `server/feed` (Express + Postgres). Kurulum ve VPS adımları:
+[server/feed/README.md](../server/feed/README.md), [VPS-KURULUM-FEED.md](VPS-KURULUM-FEED.md) §8.
+Kök adres `https://blumaapi.d4tecompany.com`; istemcide `EXPO_PUBLIC_FEED_API_URL` (`constants/config.ts → FEED_API_URL`).
+
+## Genel
+
+- **Kimlik:** `Authorization: Bearer <Firebase ID token>`. "Misafir" yazan uçlar
+  token'sız da çalışır; bozuk ya da süresi geçmiş token misafir sayılmaz → `401`
+  (istemci token'ı yenileyip tekrar dener).
+- **Admin:** token'da `admin: true` custom claim'i (`firestore.rules → isAdmin()` ile aynı).
+- **Hata gövdesi:** `{ "error": "<kod>" }`. Kodlar: `unauthorized` 401, `forbidden` 403,
+  `post_not_found` 404, `profile_private` 403, `reply_not_allowed` 403, `not_owner` 403,
+  `story_unavailable` 422, `chapter_unavailable` 422, `not_a_poll` 422, `poll_closed` 409,
+  `already_voted` 409, `rate_limited` 429, doğrulama hataları 400 (`bad_input`, `bad_cursor`,
+  `body_too_long`, `empty_post`, `attachments_exclusive`, `poll_needs_question`, `bad_poll`,
+  `bad_media`, `bad_song`, `reply_attachment`, `bad_option`, `cannot_mute_self`, `cannot_report_self`).
+- **Sayfalama:** `?limit=` (varsayılan 20, en fazla 50) ve `?cursor=`. Yanıtta
+  `nextCursor` (opak metin; `null` = son sayfa). İmleç başka uca taşınmaz.
+- **Kimlikler** metindir (`"id": "123"`). Zamanlar ISO 8601.
+- **Hız sınırları** (kişi başına; misafirde IP): okuma 120/dk, gönderi+yanıt 5/dk ve 30/sa,
+  beğeni/paylaşım/oy 60/dk, sessize alma 60/sa, şikâyet 30/gün.
+
+## Görünürlük kuralları (sunucu uygular)
+
+| Kural | Nerede |
+|---|---|
+| Silinmiş / moderasyonla kaldırılmış gönderi yok | her yer |
+| Engel iki yönlü (Firestore `users/*/blocked` aynası) | her yer |
+| Gizli hesap: yalnız onaylı takipçiler ve kendisi | Takip, detay, yanıtlar, profil. Senin İçin, etiket, Gündem sayıları ve misafirde **hiç** yok |
+| Sessize alınan kişi / etiket | akış listeleri, yanıtlar, etiket, Teoriler. Doğrudan açılan gönderide uygulanmaz |
+| Pano gönderisi | yalnız Takip'te; yazarını **ya da** pano sahibini takip ediyorsan |
+| Olay kartı | hikâyesi yayında ve gizli değilse |
+
+Spoiler örtüsü **istemcide**: sunucu `chapterLink.chapterNumber`'ı döner; istemci cihazdaki
+okuma ilerlemesiyle karşılaştırır. Okuma ilerlemesi sunucuya gitmez.
+
+## Liste öğesi (bütün listelerde aynı zarf)
+
+```json
+{ "type": "post",   "key": "p:42", "post": Post }
+{ "type": "repost", "key": "r:42:uidIsik", "by": User, "at": "2026-12-09T18:00:00.000Z", "post": Post }
+{ "type": "board",  "key": "b:convId", "board": {
+    "id": "convId", "author": User, "owner": User, "title": "", "content": "Adanın Defteri'ni bitirdim…",
+    "image": null, "likesCount": 3, "commentsCount": 17, "createdAt": "…" } }
+```
+
+`key` FlashList anahtarıdır. Pano gönderisinin beğeni/yorumları Firestore'da kalır (mevcut
+`conversations` servisleri). `owner.id === author.id` ise "A ▸ B" gösterilmez.
+
+## Post
+
+```json
+{
+  "id": "42", "kind": "post", "eventType": null,
+  "author": { "id": "uidEce", "username": "eceokur", "displayName": "Ece", "profileImage": "https://…" },
+  "body": "Üçüncü durakta inen kadın makinistin kızı. #sontren",
+  "tags": ["sontren"],
+  "mentions": [{ "id": "uidMert", "username": "mertyazar" }],
+  "media": { "kind": "image", "items": [{ "url": "https://blumaimg…/a.webp", "width": 1080, "height": 1350, "alt": "Çalışma masası" }] },
+  "story": { "id": "s1", "title": "Son Tren", "coverImage": "https://…", "category": "mystery", "chaptersCount": 12,
+             "viewsCount": 640, "readingTime": 54, "isCompleted": false, "isAdult": false, "author": User },
+  "chapter": null,
+  "quote": null,
+  "song": null,
+  "poll": null,
+  "chapterLink": { "storyId": "s1", "chapterId": "kZ3…", "chapterNumber": 7, "chapterTitle": "Gece Yarısı",
+                   "storyTitle": "Son Tren", "storyAuthorId": "uidMert" },
+  "spoiler": true, "theory": true, "authorLiked": true,
+  "quotedPost": null,
+  "parentId": null, "rootId": null, "depth": 0,
+  "replyPolicy": "everyone", "canReply": true,
+  "counts": { "likes": 88, "replies": 27, "reposts": 6, "quotes": 2 },
+  "viewer": { "liked": true, "reposted": false },
+  "createdAt": "2026-12-09T19:14:00.000Z"
+}
+```
+
+- `kind: "event"`: sistemin ürettiği olay kartı (yazar adına). `eventType`:
+  `new_story` | `new_chapter` | `story_completed`. `story` olayın hikâyesi; yeni bölümde
+  `chapter: { id, number, title }` (eski istemcinin yazdığı hikâyede `id`/`number` null olabilir).
+  Olay kartı normal aksiyonları taşır (beğeni, yanıt, paylaşım). Bu fazda olay kartında yazar notu yok.
+- `story` null ise ek yok **ya da** hikâye artık yayında değil (gönderide hikâye kimliği varsa
+  istemci "Hikâye artık yok" gösterebilir — şu an ayırt edilmiyor).
+- `story.isAdult`: kapak örtülür, 18+ işareti görünür.
+- `quote`: `{ "text": "…" }`; kaynağı `story`.
+- `song`: `{ "provider": "itunes", "trackId": 1, "title": "Gece Treni", "artist": "Kuzey Sesi",
+  "artworkUrl": "https://is1-ssl.mzstatic.com/…", "durationMs": 222000, "appleMusicUrl": "https://music.apple.com/…" }`.
+- `poll`: `{ "options": [{ "label": "Nehir", "votes": 59 }], "totalVotes": 128, "endsAt": "…", "closed": false, "myVote": null }`.
+- `quotedPost`: bir seviye açılmış Post; görünmüyorsa `{ "id": "41", "unavailable": true }`.
+- `authorLiked`: teoriyi bağlı hikâyenin yazarı beğenmiş.
+- `canReply`: izleyici yanıtlayabilir mi (kökün `replyPolicy`'si + engel). Misafirde false.
+
+## Uçlar
+
+### Akış
+
+| Uç | Kimlik | Açıklama |
+|---|---|---|
+| `GET /v1/feed/for-you?cursor=&limit=` | misafir | Herkese açık kök gönderiler ve olay kartları; skor `(b + 2y + p + 1) / (yaş_sa + 2)^1.5`. Önce son 72 saat skor sırasıyla, ardından 30 güne kadar eskiler aynı formülle; imleç iki bölümü kesintisiz taşır. `nextCursor: null` ve az öğe = 30 günde de az içerik → istemci az içerik hâlini (Akis-AzIcerik) gösterir. Öneri kartları istemcide araya girer. |
+| `GET /v1/feed/following?cursor=&limit=` | giriş | Takip ettiklerin + kendin: gönderi, yeniden paylaşım, pano. Kronolojik. |
+| `GET /v1/feed/new-count?tab=for_you\|following&since=<ISO>` | giriş | `{ "count": 6, "capped": false, "authors": [{ "id": "…", "profileImage": "…" }] }`. Kendi gönderilerin sayılmaz, en fazla 99. İstemci yalnız ekran açık ve odaktayken 45 sn'de bir çağırır. |
+
+### Gönderi
+
+**`POST /v1/posts`** (giriş) → `201 { "post": Post }`
+
+```json
+{
+  "body": "Bence üçüncü durakta inen kadın makinistin kızı. #sontren",
+  "replyTo": null,
+  "quotedPostId": null,
+  "media": { "kind": "image", "items": [{ "url": "https://blumaimg.d4tecompany.com/…", "width": 1080, "height": 1350, "alt": "…" }] },
+  "storyId": null,
+  "quote": null,
+  "song": null,
+  "poll": null,
+  "chapterLink": { "storyId": "s1", "chapterId": "kZ3…", "spoiler": true, "theory": true },
+  "replyPolicy": "everyone"
+}
+```
+
+Kurallar:
+- `body` ≤ 500 karakter (kod noktası). Ek yoksa metin zorunlu. `#etiket` ve `@kullanıcı` metinden çıkarılır.
+- **Ek türleri tekil:** `media`, `song`, `poll`, `quote`, `quotedPostId`'den en fazla biri.
+  `storyId` (hikâye eki) yalnız görsellerle birleşir. `chapterLink` her şeyle birleşir.
+- `media`: görsel 1-4 ya da tek GIF; adres medya servisinden (`/upload`, `/upload-gif`) gelmeli.
+  NSFW kontrolü yüklemede yapılır (HTTP 451); "inceleniyor" hâli yok.
+- `poll`: `{ "options": ["…", "…"], "durationHours": 24 | 72 | 168 }`, 2-4 seçenek (≤ 80), soru = `body`.
+- `quote`: `{ "text": "…", "storyId": "s1" }`.
+- `chapterLink.chapterId` bölümün **kalıcı** kimliği (`story.chapterIds`); `theory` yalnız bağlı gönderide.
+- `replyPolicy`: `everyone` (Herkes) | `following` (Takip ettiklerim = yazarın takip ettikleri) | `mentioned` (Bahsettiklerim).
+- **Yanıt** (`replyTo`): yalnız metin ve görsel/GIF. Bölüm bağı ve spoiler kökten miras.
+  En fazla 2 seviye: 3. seviyeye yanıt 2. seviyeye yerleşir ve yanıtlanan kişi `mentions`'a eklenir
+  (istemci metne `@ad` önyazabilir).
+
+| Uç | Kimlik | Yanıt |
+|---|---|---|
+| `GET /v1/posts/:id` | misafir | `{ "post": Post }` |
+| `GET /v1/posts/:id/replies?cursor=` | misafir | `{ "items": [{ "post": Post, "replies": [Post, Post], "moreReplies": 3 }], "nextCursor" }` — doğrudan yanıtlar eskiden yeniye, her birinin altında ilk 2 alt yanıt |
+| `DELETE /v1/posts/:id` | yazar | `204`. Olay kartını yazarı silebilir. |
+| `PATCH /v1/posts/:id` `{ "replyPolicy": "following" }` | yazar | `204` ("Yanıtları kimler yazabilir") |
+| `POST` / `DELETE /v1/posts/:id/like` | giriş | `{ "active": true, "count": 89 }` — idempotent |
+| `POST` / `DELETE /v1/posts/:id/repost` | giriş | `{ "active": true, "count": 7 }` — alıntısız paylaşım; alıntılı = `quotedPostId`'li gönderi |
+| `POST /v1/posts/:id/vote` `{ "option": 1 }` | giriş | `{ "options": […], "totalVotes": 129, "myVote": 1 }`; tek oy, değişmez |
+
+### Etiket, Teoriler, profil
+
+| Uç | Kimlik | Yanıt |
+|---|---|---|
+| `GET /v1/tags/trending` | misafir | `{ "items": [{ "tag": "sontren", "posts24h": 38, "totalPosts": 214, "category": "mystery" }] }` — son 24 saat, en fazla 10 |
+| `GET /v1/tags/:tag?sort=popular\|new&cursor=` | misafir | İlk sayfada `"tag": { "name": "sontren", "totalPosts": 214, "posts24h": 38, "muted": false }` + `items`, `nextCursor` |
+| `GET /v1/stories/:storyId/theories?filter=all\|author_liked\|most_discussed&chapterId=&cursor=` | misafir | `{ "total": 24, "items": […], "nextCursor" }` |
+| `GET /v1/users/:id/posts?cursor=` | misafir | Profil "Gönderiler": kişinin gönderileri + panosuna yazılanlar. Gizli profil ve takipçi değilsen `403 profile_private` |
+
+### Güvenlik
+
+| Uç | Kimlik | Açıklama |
+|---|---|---|
+| `GET /v1/mutes` | giriş | `{ "users": [{ "user": User, "mutedAt" }], "tags": [{ "tag": "kırıkcamlarfinali", "mutedAt" }] }` |
+| `POST /v1/mutes` `{ "userId": "…" }` ya da `{ "tag": "#Etiket" }` | giriş | `201`; karşı tarafa bildirilmez. Engellenenler sekmesi Firestore'dan. |
+| `DELETE /v1/mutes?userId=…` ya da `?tag=…` | giriş | `204` (gövdeyle de kabul) |
+| `POST /v1/reports` `{ "postId": "42", "reason": "harassment", "note": "…" }` | giriş | `201` yeni, `200` daha önce bildirilmiş. `reason`: `spam`, `harassment`, `hate`, `sexual`, `minors`, `violence_self_harm`, `untagged_spoiler`, `other`. `note` ≤ 300. Şikâyetle birlikte engelleme istemcide (Firestore). |
+
+### Moderasyon (admin)
+
+| Uç | Yanıt |
+|---|---|
+| `GET /v1/admin/reports?status=open\|removed\|dismissed&cursor=` | `{ "items": [{ "post": Post, "reports": 2, "reasons": ["hate"], "firstAt", "lastAt", "entries": [{ "reporterId", "reason", "note", "createdAt" }] }] }` — gönderi başına gruplu, en çok bildirilen önce. Kaldırılmış gönderiyi de gösterir. |
+| `POST /v1/admin/posts/:id/resolve` `{ "action": "remove" \| "dismiss" }` | `{ "resolved": 2 }` — gönderinin bütün açık şikâyetleri kapanır; `remove` gönderiyi her yerden kaldırır. |
+
+Şikâyet sonucunun bildirimle kişiye yazılması (tasarım: "24 saat içinde … Bildirimler'de") sunucuda yok:
+moderasyon ekranı (PR 6) sonucu Firestore bildirimi olarak yazar.
+
+### Değişmeyenler
+
+`GET /health`, `GET /config` (`{ "flags": { "feed": true } }`), `GET /v1/me`.
