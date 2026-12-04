@@ -12,6 +12,7 @@ export function ListRow({
   icon,
   iconColor,
   title,
+  titleLines = 1,
   subtitle,
   value,
   right,
@@ -25,6 +26,8 @@ export function ListRow({
   icon?: keyof typeof Ionicons.glyphMap;
   iconColor?: string;
   title: string;
+  /** Uzun dillerde başlık kesilmesin diye satır sayısı (varsayılan 1). */
+  titleLines?: number;
   subtitle?: string;
   value?: string;
   right?: React.ReactNode;
@@ -49,7 +52,7 @@ export function ListRow({
       )}
 
       <View style={styles.copy}>
-        <Text variant="bodyStrong" color={titleColor} numberOfLines={1}>
+        <Text variant="bodyStrong" color={titleColor} numberOfLines={titleLines}>
           {title}
         </Text>
         {!!subtitle && (

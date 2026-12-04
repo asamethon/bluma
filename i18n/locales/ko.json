@@ -442,7 +442,7 @@
     "privateProfileBodyGeneric": "스토리와 목록을 보려면 이 계정을 팔로우하세요.",
     "messagesOff": "{{name}} 님은 팔로우하는 사람에게서만 메시지를 받습니다.",
     "privateProfileRequested": "팔로우 요청을 보냈습니다. 승인 대기 중입니다.",
-    "boardPosts": "내 프로필에 게시물을 남길 수 있는 사람",
+    "boardPosts": "프로필 게시 권한",
     "boardPostsSub": "프로필의 대화 탭에 게시물을 남길 수 있는 사람",
     "boardPostsEveryone": "모든 사람",
     "boardPostsFollowing": "내가 팔로우하는 사람",

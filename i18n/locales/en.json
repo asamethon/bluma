@@ -464,7 +464,7 @@
     "privateProfileBodyGeneric": "Follow this account to see its stories and lists.",
     "messagesOff": "{{name}} only receives messages from people they follow.",
     "privateProfileRequested": "Follow request sent, waiting for approval.",
-    "boardPosts": "Who Can Leave Posts on My Profile",
+    "boardPosts": "Who can post on my profile",
     "boardPostsSub": "Who can leave a post in the Conversations tab on your profile",
     "boardPostsEveryone": "Everyone",
     "boardPostsFollowing": "People I follow",

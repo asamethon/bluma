@@ -442,10 +442,10 @@
     "privateProfileBodyGeneric": "Folge diesem Konto, um Geschichten und Listen zu sehen.",
     "messagesOff": "{{name}} erhält nur Nachrichten von Personen, denen die Person folgt.",
     "privateProfileRequested": "Anfrage gesendet, wartet auf Bestätigung.",
-    "boardPosts": "Wer auf meinem Profil Beiträge hinterlassen darf",
+    "boardPosts": "Wer auf meinem Profil posten darf",
     "boardPostsSub": "Wer im Tab „Gespräche“ deines Profils einen Beitrag hinterlassen darf",
     "boardPostsEveryone": "Alle",
-    "boardPostsFollowing": "Personen, denen ich folge",
+    "boardPostsFollowing": "Gefolgte Personen",
     "boardPostsNobody": "Niemand"
   },
   "coverPicker": {

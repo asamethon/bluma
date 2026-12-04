@@ -442,7 +442,7 @@
     "privateProfileBodyGeneric": "ストーリーとリストを見るにはこのアカウントをフォローしてください。",
     "messagesOff": "{{name}} はフォローしている人からのみメッセージを受け取ります。",
     "privateProfileRequested": "フォローリクエストを送信しました。承認待ちです。",
-    "boardPosts": "プロフィールに投稿を残せる人",
+    "boardPosts": "プロフィールに投稿できる人",
     "boardPostsSub": "プロフィールの「会話」タブに投稿できる人",
     "boardPostsEveryone": "全員",
     "boardPostsFollowing": "フォロー中の人",

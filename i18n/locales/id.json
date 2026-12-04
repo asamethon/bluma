@@ -442,10 +442,10 @@
     "privateProfileBodyGeneric": "Ikuti akun ini untuk melihat cerita dan daftarnya.",
     "messagesOff": "{{name}} hanya menerima pesan dari orang yang diikutinya.",
     "privateProfileRequested": "Permintaan terkirim, menunggu persetujuan.",
-    "boardPosts": "Siapa yang Bisa Meninggalkan Kiriman di Profilku",
+    "boardPosts": "Siapa bisa posting di profilku",
     "boardPostsSub": "Siapa yang bisa meninggalkan kiriman di tab Percakapan di profilmu",
     "boardPostsEveryone": "Semua orang",
-    "boardPostsFollowing": "Orang yang saya ikuti",
+    "boardPostsFollowing": "Yang saya ikuti",
     "boardPostsNobody": "Tidak ada"
   },
   "coverPicker": {
