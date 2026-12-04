@@ -60,7 +60,7 @@
       tab.badgeValue = item.badgeValue;
       tab.accessibilityIdentifier = item.accessibilityIdentifier;
       tab.accessibilityLabel = item.accessibilityLabel;
-#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 260100
+#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 270000
       if (@available(iOS 26.1, *)) tab.selectedImage = item.selectedImage ?: item.image;
 #endif
     }
