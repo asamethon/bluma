@@ -22,7 +22,9 @@ export const FeedRow = memo(function FeedRow({ itemKey }: { itemKey: string }) {
             <Ionicons name="repeat" size={16} color={colors.textSecondary} />
           </View>
           <Text variant="label" tone="textSecondary" numberOfLines={1} style={styles.repostText}>
-            {t('feed.reposted', { name: meta.by.displayName })}
+            {meta.others
+              ? t('feed.repostedMany', { name: meta.by.displayName, count: meta.others })
+              : t('feed.reposted', { name: meta.by.displayName })}
           </Text>
         </View>
       ) : null}

@@ -57,7 +57,7 @@ export async function following(db, viewer, { cursor: raw, limit }) {
 }
 
 const toItemRef = row => ({ type: row.type, postId: row.post_id, actorId: row.actor_id, boardId: row.board_id,
-  key: row.key, at: row.ts });
+  key: row.key, at: row.ts, reposters: row.reposters });
 
 const NEW_COUNT_CAP = 99;
 

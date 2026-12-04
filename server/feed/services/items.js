@@ -15,10 +15,13 @@ const boardVisible = v => `c.is_active AND c.created_at IS NOT NULL
 /**
  * Takip öğeleri CTE'si (`items`). Pano gönderisi Takip'te yalnızca yazarını
  * ya da pano sahibini takip ediyorsan görünür (4 Aralık kararı).
+ * Aynı gönderi bir kez gelir, en yeni olayıyla (gönderinin kendisi ya da en
+ * son yeniden paylaşımı); `reposters` = gönderiyi paylaşan takip edilen sayısı
+ * ("X ve N kişi daha yeniden paylaştı").
  */
 export const followingItemsSql = v => `
 WITH f AS (SELECT followee_id AS id FROM follows WHERE follower_id = ${v} UNION SELECT ${v}::text),
-items AS (
+raw AS (
   SELECT 'post' AS type, p.id AS post_id, p.author_id AS actor_id, NULL::text AS board_id,
          p.created_at AS ts, ${ts('p.created_at')} AS ts_us, 'p:' || p.id AS key
     FROM posts p LEFT JOIN users u ON u.id = p.author_id
@@ -36,6 +39,15 @@ items AS (
     LEFT JOIN users ca ON ca.id = c.author_id LEFT JOIN users co ON co.id = c.board_owner_id
    WHERE (c.author_id IN (SELECT id FROM f) OR c.board_owner_id IN (SELECT id FROM f))
      AND ${boardVisible(v)} AND ${userNotMuted('c.author_id', v)}
+),
+latest AS (
+  SELECT DISTINCT ON (COALESCE(post_id::text, key)) * FROM raw
+   ORDER BY COALESCE(post_id::text, key), ts_us DESC, key DESC
+),
+items AS (
+  SELECT l.*, CASE WHEN l.type = 'repost'
+    THEN (SELECT count(*) FROM raw r WHERE r.type = 'repost' AND r.post_id = l.post_id)::int ELSE 0 END AS reposters
+    FROM latest l
 )`;
 
 /**
@@ -100,7 +112,8 @@ export async function hydrateItems(db, refs, viewer) {
     const post = posts.get(ref.postId);
     if (!post) return [];
     if (ref.type === 'repost') {
-      return [{ type: 'repost', key: ref.key, by: user(ref.actorId), at: ref.at.toISOString(), post }];
+      const others = Math.max(0, (ref.reposters ?? 1) - 1);
+      return [{ type: 'repost', key: ref.key, by: user(ref.actorId), others, at: ref.at.toISOString(), post }];
     }
     return [{ type: 'post', key: ref.key, post }];
   });

@@ -1331,6 +1331,8 @@
         "chapter": "Bölüme bağla"
       },
       "fab": "Gönderi"
-    }
+    },
+    "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
+    "repostedMany_other": "{{name}} ve {{count}} kişi daha yeniden paylaştı"
   }
 }

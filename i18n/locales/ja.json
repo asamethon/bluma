@@ -1331,6 +1331,8 @@
         "chapter": "Link to chapter"
       },
       "fab": "Post"
-    }
+    },
+    "repostedMany_one": "{{name}} and {{count}} other reposted",
+    "repostedMany_other": "{{name}} and {{count}} others reposted"
   }
 }
