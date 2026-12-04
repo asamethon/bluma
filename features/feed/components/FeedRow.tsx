@@ -18,8 +18,10 @@ export const FeedRow = memo(function FeedRow({ itemKey }: { itemKey: string }) {
     <View>
       {meta.type === 'repost' ? (
         <View style={styles.repost}>
-          <Ionicons name="repeat" size={14} color={colors.textSecondary} />
-          <Text variant="caption" tone="textSecondary" numberOfLines={1}>
+          <View style={styles.repostIcon}>
+            <Ionicons name="repeat" size={16} color={colors.textSecondary} />
+          </View>
+          <Text variant="label" tone="textSecondary" numberOfLines={1} style={styles.repostText}>
             {t('feed.reposted', { name: meta.by.displayName })}
           </Text>
         </View>
@@ -31,9 +33,12 @@ export const FeedRow = memo(function FeedRow({ itemKey }: { itemKey: string }) {
 });
 
 const styles = StyleSheet.create({
+  // Tasarımda ikon avatar sütununun sağına yaslı, metin içerik sütununda.
   repost: {
-    flexDirection: 'row', alignItems: 'center', gap: 6,
-    paddingLeft: Spacing.screenX + 40 + Spacing.md, paddingRight: Spacing.screenX, paddingTop: Spacing.md, marginBottom: -Spacing.sm,
+    flexDirection: 'row', alignItems: 'center', gap: Spacing.md,
+    paddingHorizontal: Spacing.screenX, paddingTop: Spacing.md, marginBottom: -Spacing.sm,
   },
+  repostIcon: { width: 40, alignItems: 'flex-end' },
+  repostText: { flex: 1 },
   divider: { marginTop: Spacing.xs },
 });

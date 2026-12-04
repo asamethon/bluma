@@ -12,17 +12,19 @@ import { feedActions } from '../../services/feedActions';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
-function Action({ icon, count, color, label, onPress }: {
-  icon: IconName; count?: number; color: string; label: string; onPress?: () => void;
+export function Action({ icon, count, color, label, onPress, disabled }: {
+  icon: IconName; count?: number; color: string; label: string; onPress?: () => void; disabled?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       hitSlop={6}
       accessibilityRole="button"
+      accessibilityState={disabled ? { disabled } : undefined}
       accessibilityLabel={count ? t('feed.actions.count', { label, count }) : label}
-      style={({ pressed }) => [styles.action, { opacity: pressed ? Motion.pressOpacity : 1 }]}
+      style={({ pressed }) => [actionStyles.action, { opacity: pressed ? Motion.pressOpacity : 1 }]}
     >
       <Ionicons name={icon} size={19} color={color} />
       {count ? <Text variant="caption" color={color}>{formatCount(count)}</Text> : null}
@@ -53,7 +55,7 @@ export const PostActions = memo(function PostActions({ postId }: { postId: strin
   };
 
   return (
-    <View style={styles.row}>
+    <View style={actionStyles.row}>
       {/* Yanıt ve detay ekranı PR 4'te bağlanır. */}
       <Action icon="chatbubble-outline" count={counts.replies} color={colors.textSecondary} label={t('feed.actions.reply')} />
       <Action
@@ -75,7 +77,7 @@ export const PostActions = memo(function PostActions({ postId }: { postId: strin
   );
 });
 
-const styles = StyleSheet.create({
+export const actionStyles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between', marginTop: Spacing.xs, marginLeft: -Spacing.sm },
   action: { minWidth: 44, height: 44, flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: Spacing.sm },
 });

@@ -40,7 +40,7 @@ export function PollCard({ postId, poll }: { postId: string; poll: FeedPoll }) {
             />
             <View style={styles.result}>
               <Text variant="label" numberOfLines={1} style={[styles.text, styles.shrink, mine && styles.mine]}>{option.label}</Text>
-              {mine ? <Ionicons name="checkmark-circle" size={15} color={colors.primary} /> : null}
+              {mine ? <Ionicons name="checkmark" size={16} color={colors.primaryDark} /> : null}
             </View>
             <Text variant="label" style={[styles.text, mine && styles.mine]}>%{percents[index]}</Text>
           </View>
