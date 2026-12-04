@@ -86,6 +86,11 @@
               "scheme": "https",
               "host": "bluma-dc10e.web.app",
               "pathPrefix": "/user"
+            },
+            {
+              "scheme": "https",
+              "host": "bluma-dc10e.web.app",
+              "pathPrefix": "/d/"
             }
           ],
           "category": [
