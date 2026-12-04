@@ -3,6 +3,8 @@ import { Spacing, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { useAuthorSuggestions } from '../../hooks/useAuthorSuggestions';
+import { SuggestedAuthors } from './SuggestedAuthors';
 import { StyleSheet, View } from 'react-native';
 
 /** Tasarımdaki üç satır: düz metin, metin + görsel, düz metin (satır genişlikleri %). */
@@ -55,20 +57,41 @@ export function FeedError({ onRetry }: { onRetry: () => void }) {
   );
 }
 
-/** Takip boş: suçlamaz, davet eder. Misafirde aynı yer giriş kapısıdır. */
+/** Takip boş: suçlamaz, davet eder; altında zevke uygun yazarlar. Misafirde aynı yer giriş kapısıdır. */
 export function FollowingEmpty({ guest }: { guest: boolean }) {
   const { t } = useTranslation();
-  const router = useRouter();
   const { startAuth } = useGuestGate();
-  const copy = guest ? 'feed.guestFollowing' : 'feed.followingEmpty';
+  if (guest) {
+    return (
+      <EmptyState
+        icon="people-outline"
+        title={t('feed.guestFollowing.title')}
+        description={t('feed.guestFollowing.body')}
+        actionLabel={t('feed.guestFollowing.action')}
+        onAction={() => startAuth('signup')}
+      />
+    );
+  }
+  return <MemberFollowingEmpty />;
+}
+
+function MemberFollowingEmpty() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const authors = useAuthorSuggestions();
+  // Önerilecek yazar yoksa keşfe giden tek düğme kalır.
+  const fallback = authors.length ? {} : { actionLabel: t('feed.followingEmpty.action'), onAction: () => router.push('/find') };
   return (
-    <EmptyState
-      icon="people-outline"
-      title={t(`${copy}.title`)}
-      description={t(`${copy}.body`)}
-      actionLabel={t(`${copy}.action`)}
-      onAction={guest ? () => startAuth('signup') : () => router.push('/find')}
-    />
+    <View>
+      <EmptyState
+        icon="people-outline"
+        title={t('feed.followingEmpty.title')}
+        description={t('feed.followingEmpty.body')}
+        style={styles.followingEmpty}
+        {...fallback}
+      />
+      {authors.length ? <SuggestedAuthors authors={authors} /> : null}
+    </View>
   );
 }
 
@@ -98,6 +121,7 @@ const styles = StyleSheet.create({
   skeletonCopy: { flex: 1, gap: 10 },
   skeletonMedia: { marginTop: Spacing.xs },
   skeletonActions: { flexDirection: 'row', justifyContent: 'space-between', maxWidth: 255, marginTop: Spacing.md },
+  followingEmpty: { paddingTop: Spacing.xxl, paddingBottom: Spacing.xl },
   errorActions: { flexDirection: 'row', gap: Spacing.sm },
   more: { alignItems: 'center', paddingVertical: Spacing.lg },
   endTitle: { gap: Spacing.xs, paddingHorizontal: Spacing.screenX, paddingTop: Spacing.section },

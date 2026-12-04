@@ -1279,8 +1279,8 @@
       "more": "Couldn't load more. Try again"
     },
     "followingEmpty": {
-      "title": "People you follow show up here",
-      "body": "Follow writers and readers to see their posts and new chapters here, in order.",
+      "title": "It's a little quiet here",
+      "body": "Follow a few writers in the genres you love and be the first to see new chapters, theories and premieres here.",
       "action": "Find people to follow"
     },
     "guestFollowing": {
@@ -1298,6 +1298,15 @@
       "popular": "For you · Popular right now"
     },
     "readingHoursShort": "{{count}} h",
-    "community": "Community"
+    "community": "Community",
+    "authors": {
+      "title": "Writers for you",
+      "follow": "Follow",
+      "following": "Following",
+      "stories_one": "{{count}} story",
+      "stories_other": "{{count}} stories",
+      "readers": "{{readers}} readers",
+      "more": "Discover more writers"
+    }
   }
 }

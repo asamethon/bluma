@@ -1278,8 +1278,8 @@
       "more": "Devamı yüklenemedi. Yeniden dene"
     },
     "followingEmpty": {
-      "title": "Takip ettiklerin burada",
-      "body": "Yazarları ve okurları takip et; paylaşımları ve yeni bölümleri sırayla burada görürsün.",
+      "title": "Burası biraz sessiz",
+      "body": "Sevdiğin türlerde yazan birkaç kişiyi takip et; yeni bölümleri, teorileri ve prömiyerleri burada ilk sen gör.",
       "action": "Kimi takip edeceğini bul"
     },
     "guestFollowing": {
@@ -1297,6 +1297,15 @@
       "popular": "Sana öneri · Şu an popüler"
     },
     "readingHoursShort": "{{count}} sa",
-    "community": "Topluluk"
+    "community": "Topluluk",
+    "authors": {
+      "title": "Sana uygun yazarlar",
+      "follow": "Takip et",
+      "following": "Takiptesin",
+      "stories_one": "{{count}} hikâye",
+      "stories_other": "{{count}} hikâye",
+      "readers": "{{readers}} okur",
+      "more": "Daha fazla yazar keşfet"
+    }
   }
 }
