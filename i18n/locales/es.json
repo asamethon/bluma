@@ -1306,8 +1306,9 @@
       "following": "Following",
       "stories_one": "{{count}} story",
       "stories_other": "{{count}} stories",
-      "readers": "{{readers}} readers",
-      "more": "Discover more writers"
+      "more": "Discover more writers",
+      "followers_one": "{{formatted}} follower",
+      "followers_other": "{{formatted}} followers"
     },
     "compose": {
       "title": "New post",

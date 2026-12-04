@@ -1305,8 +1305,9 @@
       "following": "Takiptesin",
       "stories_one": "{{count}} hikâye",
       "stories_other": "{{count}} hikâye",
-      "readers": "{{readers}} okur",
-      "more": "Daha fazla yazar keşfet"
+      "more": "Daha fazla yazar keşfet",
+      "followers_one": "{{formatted}} takipçi",
+      "followers_other": "{{formatted}} takipçi"
     },
     "compose": {
       "title": "Yeni gönderi",

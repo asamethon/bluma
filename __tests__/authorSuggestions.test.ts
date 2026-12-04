@@ -17,7 +17,7 @@ describe('pickAuthors', () => {
       { exclude: new Set() },
     );
     expect(out.map(a => a.user.id)).toEqual(['mert', 'defne']);
-    expect(out[0]).toMatchObject({ category: 'mystery', storiesCount: 2, readers: 200 });
+    expect(out[0]).toMatchObject({ category: 'mystery', storiesCount: null, followersCount: null });
   });
 
   it('kendini ve takip ettiklerini çıkarır, sınırı uygular', () => {
@@ -26,11 +26,10 @@ describe('pickAuthors', () => {
     expect(out.map(a => a.user.id)).toEqual(['c', 'd', 'e']);
   });
 
-  it('yazar dokümanındaki hikâye sayısı havuzdan büyükse onu kullanır', () => {
-    const out = pickAuthors(
-      [story('1', 'zeynep', { author: { id: 'zeynep', displayName: 'Zeynep', storiesCount: 3 } as Story['author'] })],
-      { exclude: new Set() },
-    );
-    expect(out[0].storiesCount).toBe(3);
+  it('sayılar yalnız yazar dokümanından; havuzdan tahmin yok', () => {
+    const author = { id: 'zeynep', displayName: 'Zeynep', storiesCount: 3, followersCount: 120 } as Story['author'];
+    const out = pickAuthors([story('1', 'zeynep', { author }), story('2', 'zeynep', { author })], { exclude: new Set() });
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ storiesCount: 3, followersCount: 120 });
   });
 });
