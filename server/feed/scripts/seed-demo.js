@@ -104,8 +104,9 @@ async function main() {
     // Işık, Mert'in gönderisini yeniden paylaştı (07).
     if (ids.premiere) await client.query("INSERT INTO reposts (post_id, user_id, created_at) VALUES ($1,'demo_isik',$2)", [ids.premiere, ago(30)]);
 
-    // 08 Pano: Işık izleyicinin (yoksa Defne'nin) panosuna yazdı. Pano yalnız Takip'te.
-    await client.query(
+    // 08 Pano: Işık izleyicinin (yoksa Defne'nin) panosuna yazdı. Pano yalnız Takip'te;
+    // boş Takip (no-follows) çekiminde pano da olmamalı.
+    if (opts.scenario !== 'no-follows') await client.query(
       `INSERT INTO conversations (id, author_id, board_owner_id, content, likes_count, comments_count, created_at, updated_at)
        VALUES ('demo_board', 'demo_isik', $1, $2, 17, 3, $3, $3)`,
       [opts.viewer ?? 'demo_defne', 'Adanın Defteri’ni bitirdim, önerin için çok sağ ol! Sıradaki önerin ne, korkuya hazırım.', ago(300)]);
