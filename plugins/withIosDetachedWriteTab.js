@@ -1,13 +1,25 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { withDangerousMod } = require('expo/config-plugins');
 
-const MARKER = '// === Bluma detached write tab ===';
 const METHODS = fs.readFileSync(path.join(__dirname, 'ios/DetachedWriteTab.inc'), 'utf8');
+const MARKER_PREFIX = '// === Bluma detached write tab';
+// İşaret yamanın içeriğine bağlı: .inc değişince eski yama "bayat" sayılır
+// (yoksa yerel node_modules eski yamada kalır, EAS'in fingerprint'i tutmaz).
+const MARKER = `${MARKER_PREFIX} ${crypto.createHash('sha1').update(METHODS).digest('hex').slice(0, 12)} ===`;
 const CHILDREN = '[self setViewControllers:_tabScreenControllers animated:[[self viewControllers] count] != 0];';
 
+/** Yamalı dosya güncel mi, bayat mı (eski .inc ile yamalanmış), yoksa yamasız mı. */
+function patchState(source) {
+  if (source.includes(MARKER)) return 'current';
+  return source.includes(MARKER_PREFIX) ? 'stale' : 'pristine';
+}
+
 function patchController(source) {
-  if (source.includes(MARKER)) return source;
+  const state = patchState(source);
+  if (state === 'current') return source;
+  if (state === 'stale') throw new Error('Ayrı Yaz sekmesi yaması bayat: scripts/patchNativeDeps.cjs yamasız kopyadan yeniden uygular.');
   for (const anchor of [CHILDREN, '#pragma mark - Public API', '  [self updateTabBarA11yIfNeeded];']) {
     if (!source.includes(anchor)) throw new Error(`Ayrı Yaz sekmesi native uyumluluğu değişti: ${anchor}`);
   }
@@ -31,3 +43,4 @@ module.exports = config => withDangerousMod(config, ['ios', cfg => {
   return cfg;
 }]);
 module.exports.patchController = patchController;
+module.exports.patchState = patchState;
