@@ -32,7 +32,7 @@ export function ComposeBody({ body, onChange, placeholder, children }: {
         </Text>
         <View>
           {/* Görünen katman: yüksekliği o belirler. Etiketler yalnız renklenir; kalın yazı imleci kaydırırdı. */}
-          <Text style={[styles.input, { color: colors.text }]} accessible={false}>
+          <Text style={[styles.input, { color: colors.text }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             {splitBody(body).map((part, index) =>
               part.kind === 'text' ? part.text : (
                 <Text key={index} style={[styles.input, { color: colors.primaryDark }]}>{part.text}</Text>

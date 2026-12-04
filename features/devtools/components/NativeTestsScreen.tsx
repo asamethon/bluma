@@ -38,6 +38,12 @@ export function NativeTestsScreen() {
         <MusicPanel music={music} />
         <AmbiencePanel ambience={ambience} />
         <WidgetPanel />
+        <TestSection title="Gönderi yazma alanı">
+          <Text variant="caption" tone="textSecondary">
+            Akış kapalıyken de açılır. Yazmayı dene; Paylaş bu build’de Akış servisine ulaşmaz.
+          </Text>
+          <Button label="Yeni gönderi ekranını aç" icon="create-outline" onPress={() => router.push('/post/compose')} />
+        </TestSection>
       </ScrollView>
     </Screen>
   );
