@@ -18,7 +18,8 @@
     "authorUsername": "작가",
     "thousandSuffix": "천",
     "seeAll": "전체 보기",
-    "more": "더 보기"
+    "more": "더 보기",
+    "back": "Back"
   },
   "time": {
     "now": "지금",
@@ -631,7 +632,8 @@
     "search": "검색",
     "write": "글쓰기",
     "library": "보관함",
-    "profile": "프로필"
+    "profile": "프로필",
+    "feed": "Feed"
   },
   "errors": {
     "boundaryTitle": "문제가 발생했습니다",
@@ -1032,6 +1034,10 @@
     "default": {
       "title": "Bluma에 함께하기",
       "sub": "이 작업을 하려면 무료 계정이 필요합니다."
+    },
+    "feed": {
+      "title": "Join the conversation",
+      "sub": "Create a free account to like, reply and share. It only takes seconds."
     }
   },
   "lists": {
@@ -1200,5 +1206,87 @@
   },
   "celebration": {
     "openPoster": "포스터 보기"
+  },
+  "feed": {
+    "title": "Feed",
+    "tabs": {
+      "forYou": "For You",
+      "following": "Following"
+    },
+    "search": "Search",
+    "signIn": "Sign in",
+    "notifications": "Notifications",
+    "newPosts_one": "{{count}} new post",
+    "newPosts_other": "{{count}} new posts",
+    "newPostsCapped": "{{count}}+ new posts",
+    "readMore": "Read more",
+    "reposted": "{{name}} reposted",
+    "event": {
+      "new_story": "{{name}} published a new story",
+      "new_chapter": "{{name}} published a new chapter",
+      "story_completed": "{{name}} completed their story"
+    },
+    "read": "Read",
+    "chapterTitle": "Chapter {{number}}: {{title}}",
+    "chapterNumber": "Chapter {{number}}",
+    "readingMinutes": "{{count}} min read",
+    "storyChapters_one": "{{count}} chapter",
+    "storyChapters_other": "{{count}} chapters",
+    "storyViews": "{{views}} reads",
+    "adultCover": "18+ story, cover hidden",
+    "gif": "GIF",
+    "song": {
+      "open": "Open in Apple Music",
+      "label": "Song: {{title}}, {{artist}}"
+    },
+    "poll": {
+      "votes_one": "{{count}} vote",
+      "votes_other": "{{count}} votes",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_other": "{{count}} days left",
+      "hoursLeft_one": "{{count}} hour left",
+      "hoursLeft_other": "{{count}} hours left",
+      "minutesLeft": "{{count}} min left",
+      "closed": "Final results",
+      "option": "Vote for {{label}}"
+    },
+    "theory": "Theory",
+    "authorLiked": "Liked by the author",
+    "chapterLink": "{{story}} · chapter {{number}}",
+    "unavailable": "This post is no longer available.",
+    "boardTo": "{{author}} wrote on {{owner}}'s board",
+    "actions": {
+      "reply": "Reply",
+      "repost": "Repost",
+      "undoRepost": "Undo repost",
+      "like": "Like",
+      "unlike": "Unlike",
+      "share": "Share",
+      "count": "{{label}}, {{count}}"
+    },
+    "share": {
+      "message": "{{name}} shared on Bluma: {{url}}"
+    },
+    "error": {
+      "title": "Couldn't load the feed",
+      "body": "Check your connection and try again. Your downloaded stories are in your Library.",
+      "retry": "Try again",
+      "library": "Go to Library",
+      "more": "Couldn't load more. Try again"
+    },
+    "followingEmpty": {
+      "title": "People you follow show up here",
+      "body": "Follow writers and readers to see their posts and new chapters here, in order.",
+      "action": "Find people to follow"
+    },
+    "guestFollowing": {
+      "title": "See the people you follow",
+      "body": "Once you have an account, posts and new chapters from writers you follow appear here.",
+      "action": "Create an account"
+    },
+    "end": {
+      "title": "That's all for today",
+      "body": "The feed ends, the shelf doesn't. Keep reading from here."
+    }
   }
 }

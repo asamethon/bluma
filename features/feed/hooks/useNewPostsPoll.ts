@@ -15,7 +15,8 @@ export const NEW_COUNT_INTERVAL_MS = 45_000;
 
 export function useNewPostsPoll(tab: FeedTab) {
   const list = tabList(tab);
-  const hasBaseline = useAppSelector(s => !!s.feed.lists[list]?.newestAt);
+  // Uç girişli kullanıcı ister; misafirde yoklama yok.
+  const hasBaseline = useAppSelector(s => !s.auth.isGuest && !!s.feed.lists[list]?.newestAt);
 
   useFocusEffect(useCallback(() => {
     if (!hasBaseline) return undefined;
@@ -26,8 +27,8 @@ export function useNewPostsPoll(tab: FeedTab) {
     };
     const start = (immediate: boolean) => {
       stop();
-      if (immediate) void feedActions.refreshNewCount(tab, list);
-      timer = setInterval(() => void feedActions.refreshNewCount(tab, list), NEW_COUNT_INTERVAL_MS);
+      if (immediate) void feedActions.refreshNewCount(tab);
+      timer = setInterval(() => void feedActions.refreshNewCount(tab), NEW_COUNT_INTERVAL_MS);
     };
     if (AppState.currentState === 'active') start(false);
     const sub = AppState.addEventListener('change', next => (next === 'active' ? start(true) : stop()));
@@ -35,5 +36,5 @@ export function useNewPostsPoll(tab: FeedTab) {
       sub.remove();
       stop();
     };
-  }, [tab, list, hasBaseline]));
+  }, [tab, hasBaseline]));
 }

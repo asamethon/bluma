@@ -10,6 +10,7 @@ export function BlumaClassicTabs() {
     >
       <Tabs.Screen name="index" />
       <Tabs.Screen name="search" />
+      <Tabs.Screen name="feed" />
       <Tabs.Screen name="write" />
       <Tabs.Screen name="library" />
       <Tabs.Screen name="profile" />

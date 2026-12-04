@@ -33,9 +33,11 @@ interface FeedState {
   items: Record<string, ItemMeta>;
   lists: Record<string, ListState>;
   newCounts: Partial<Record<FeedTab, NewCount>>;
+  /** Sekme listesi kaydırılmış mı: başındaysa yeni gönderiler balonsuz, sessizce eklenir. */
+  scrolled: Partial<Record<FeedTab, boolean>>;
 }
 
-const initialState: FeedState = { posts: {}, items: {}, lists: {}, newCounts: {} };
+const initialState: FeedState = { posts: {}, items: {}, lists: {}, newCounts: {}, scrolled: {} };
 
 export const emptyList: ListState = {
   keys: [], cursor: null, status: 'idle', error: null, exhausted: false, newestAt: null,
@@ -150,6 +152,9 @@ const feedSlice = createSlice({
     newCountCleared(state, action: PayloadAction<FeedTab>) {
       delete state.newCounts[action.payload];
     },
+    scrollChanged(state, action: PayloadAction<{ tab: FeedTab; scrolled: boolean }>) {
+      state.scrolled[action.payload.tab] = action.payload.scrolled;
+    },
     /** Çıkışta ya da hesap değişince: başka hesabın "beğendim" durumları kalmasın. */
     feedReset() {
       return initialState;
@@ -169,6 +174,6 @@ export function pollWithVote(poll: FeedPoll, option: number): FeedPoll {
 
 export const {
   listRequested, listReceived, listFailed, postUpserted, postPrepended, postsRemoved, listKeysRestored,
-  reactionApplied, reactionSettled, pollSet, newCountReceived, newCountCleared, feedReset,
+  reactionApplied, reactionSettled, pollSet, newCountReceived, newCountCleared, scrollChanged, feedReset,
 } = feedSlice.actions;
 export default feedSlice.reducer;

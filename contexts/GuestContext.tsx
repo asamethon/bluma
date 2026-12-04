@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useAppSelector } from '@/store/hooks';
 
-export type GateReason = 'follow' | 'like' | 'save' | 'comment' | 'write' | 'read' | 'default';
+export type GateReason = 'follow' | 'like' | 'save' | 'comment' | 'write' | 'read' | 'feed' | 'default';
 
 interface GuestContextValue {
   requireAuth: (reason: GateReason, onSuccess?: () => void) => boolean;
@@ -27,6 +27,7 @@ export const GATE_REASONS: Record<GateReason, { icon: string; title: string; sub
   comment: { icon: 'chatbubble-ellipses', title: 'authGate.comment.title', sub: 'authGate.comment.sub' },
   write:   { icon: 'create',              title: 'authGate.write.title',   sub: 'authGate.write.sub' },
   read:    { icon: 'book',               title: 'authGate.read.title',    sub: 'authGate.read.sub' },
+  feed:    { icon: 'people',             title: 'authGate.feed.title',    sub: 'authGate.feed.sub' },
   default: { icon: 'leaf',               title: 'authGate.default.title', sub: 'authGate.default.sub' },
 };
 

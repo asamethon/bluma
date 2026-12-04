@@ -5,8 +5,16 @@ import { Image } from 'expo-image';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Text } from '../Text';
 
+/** Kapağın kullandığı alanlar; Akış'ın hafif hikâye özeti de bunu karşılar. */
+export type CoverStory = Pick<Story, 'id' | 'isCompleted' | 'chaptersCount'> & {
+  coverImage?: string | null;
+  category?: string | null;
+  targetAudience?: Story['targetAudience'];
+  isPremium?: boolean;
+};
+
 type Props = {
-  story: Story;
+  story: CoverStory;
   radius?: number;
   showChapterBadge?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -15,7 +23,7 @@ type Props = {
 /** Tüm hikâye kartlarının ortak, kitap hissi veren kapak yüzeyi. */
 export function StoryCover({ story, radius = Radius.md, showChapterBadge = true, style }: Props) {
   const { colors, borders } = useTheme();
-  const accent = categoryColor(story.category, colors.primary);
+  const accent = categoryColor(story.category ?? undefined, colors.primary);
 
   return (
     <View

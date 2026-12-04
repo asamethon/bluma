@@ -1,0 +1,65 @@
+import { Avatar, Text } from '@/components/ui';
+import { Spacing, useTheme } from '@/constants/theme';
+import { shortTimeAgo } from '@/utils/time';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, View } from 'react-native';
+import type { EventType, FeedUser } from '../../types';
+
+const EVENT_ICON: Record<EventType, keyof typeof Ionicons.glyphMap> = {
+  new_story: 'book',
+  new_chapter: 'document-text',
+  story_completed: 'checkmark',
+};
+
+/** Avatar kolonu: olay kartında köşede küçük ikon rozeti. */
+export function PostAvatar({ user, eventType }: { user: FeedUser; eventType: EventType | null }) {
+  const { colors } = useTheme();
+  const router = useRouter();
+  return (
+    <Pressable onPress={() => router.push(`/user/${user.id}`)} accessibilityRole="link" accessibilityLabel={user.displayName}>
+      <Avatar uri={user.profileImage ?? undefined} name={user.displayName} size={40} />
+      {eventType ? (
+        <View style={[styles.badge, { backgroundColor: colors.primary, borderColor: colors.background }]}>
+          <Ionicons name={EVENT_ICON[eventType]} size={10} color={colors.onPrimary} />
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
+
+/** Künye: "Ad @kullanıcı · 25 dk" ya da olayda "Zeynep yeni hikâye yayınladı · 8 sa". */
+export function PostHeader({ user, eventType, createdAt }: {
+  user: FeedUser; eventType: EventType | null; createdAt: string;
+}) {
+  const { t } = useTranslation();
+  const time = shortTimeAgo(createdAt);
+  if (eventType) {
+    return (
+      <Text variant="label" numberOfLines={2} style={styles.header}>
+        {t(`feed.event.${eventType}`, { name: user.displayName })}
+        <Text variant="caption" tone="textLight">{` · ${time}`}</Text>
+      </Text>
+    );
+  }
+  return (
+    <View style={[styles.header, styles.row]}>
+      <Text variant="label" numberOfLines={1} style={styles.name}>{user.displayName}</Text>
+      <Text variant="caption" tone="textLight" numberOfLines={1} style={styles.meta}>
+        {user.username ? `@${user.username} · ${time}` : time}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  badge: {
+    position: 'absolute', right: -2, bottom: -2, width: 18, height: 18, borderRadius: 9,
+    borderWidth: 2, alignItems: 'center', justifyContent: 'center',
+  },
+  header: { marginBottom: 2 },
+  row: { flexDirection: 'row', alignItems: 'baseline', gap: Spacing.xs },
+  name: { flexShrink: 1 },
+  meta: { flexShrink: 2 },
+});

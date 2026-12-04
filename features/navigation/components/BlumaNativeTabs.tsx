@@ -1,4 +1,5 @@
 import { useTheme } from "@/constants/theme";
+import { useFlag } from "@/features/flags/hooks/useFlag";
 import { useNativeTabGate } from "@/features/navigation/hooks/useNativeTabGate";
 import { NativeTabs } from "expo-router/unstable-native-tabs";
 import { useTranslation } from "react-i18next";
@@ -39,6 +40,8 @@ export function BlumaNativeTabs() {
   const { colors, typography, alpha } = useTheme();
   const { t } = useTranslation();
   const { isWriteDisabled, screenListeners } = useNativeTabGate();
+  // v4: Akış, Ara sekmesinin yerini alır; arama başlıktan açılan sayfa olur (app/find.tsx).
+  const feedEnabled = useFlag("feed");
   const isAndroid = Platform.OS === "android";
   const hasDetachedWrite = Platform.OS === "ios" && Number.parseInt(String(Platform.Version), 10) >= 26;
   // Router doğrudan Trigger öğesini okur; ayrı bir bileşene sarmak sekmeyi gizler.
@@ -93,10 +96,20 @@ export function BlumaNativeTabs() {
         <NativeTabs.Trigger.Label>{t("tabs.home")}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="search">
-        <NativeTabs.Trigger.Icon sf="magnifyingglass" md="search" />
-        <NativeTabs.Trigger.Label>{t("tabs.search")}</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
+      {feedEnabled ? (
+        <NativeTabs.Trigger name="feed" testID="tab-feed">
+          <NativeTabs.Trigger.Icon
+            sf={{ default: "person.2", selected: "person.2.fill" }}
+            md={{ default: "group", selected: "group" }}
+          />
+          <NativeTabs.Trigger.Label>{t("tabs.feed")}</NativeTabs.Trigger.Label>
+        </NativeTabs.Trigger>
+      ) : (
+        <NativeTabs.Trigger name="search">
+          <NativeTabs.Trigger.Icon sf="magnifyingglass" md="search" />
+          <NativeTabs.Trigger.Label>{t("tabs.search")}</NativeTabs.Trigger.Label>
+        </NativeTabs.Trigger>
+      )}
 
       {hasDetachedWrite ? null : writeTab}
 

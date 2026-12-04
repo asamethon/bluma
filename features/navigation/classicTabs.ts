@@ -2,7 +2,7 @@ import type { Ionicons } from "@expo/vector-icons";
 import type { ComponentProps } from "react";
 
 export type ClassicTabDefinition = {
-  name: "index" | "search" | "write" | "library" | "profile";
+  name: "index" | "search" | "feed" | "write" | "library" | "profile";
   title: string;
   icon?: ComponentProps<typeof Ionicons>["name"];
   iconOutline?: ComponentProps<typeof Ionicons>["name"];
@@ -42,5 +42,13 @@ export const CLASSIC_TABS: ClassicTabDefinition[] = [
     iconOutline: "person-outline",
   },
 ];
+
+/** v4: Akış bayrağı açıkken Ara'nın yuvasına geçer. */
+export const CLASSIC_FEED_TAB: ClassicTabDefinition = {
+  name: "feed",
+  title: "tabs.feed",
+  icon: "people",
+  iconOutline: "people-outline",
+};
 
 export const CLASSIC_TAB_BAR_MAX_WIDTH = 480;

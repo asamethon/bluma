@@ -6,12 +6,12 @@
  */
 import { store } from '@/store';
 import {
-  type LoadMode, listFailed, listReceived, listRequested, listKeysRestored, newCountReceived, pollSet,
-  pollWithVote, postPrepended, postUpserted, postsRemoved, reactionApplied, reactionSettled,
+  type LoadMode, listFailed, listReceived, listRequested, listKeysRestored, newCountCleared, newCountReceived, pollSet,
+  pollWithVote, postPrepended, postUpserted, postsRemoved, reactionApplied, reactionSettled, scrollChanged,
 } from '@/store/slices/feedSlice';
 import { logger } from '@/utils/logger';
 import type { FeedTab, NewPostInput, Page, Post, ReportReason } from '../types';
-import { listKeys } from '../utils/listKeys';
+import { listKeys, tabList } from '../utils/listKeys';
 import { createReactionQueue } from '../utils/reactionQueue';
 import { feedApi } from './feedApi';
 import { FeedApiError } from './feedHttp';
@@ -31,6 +31,18 @@ async function removeThen(removal: Parameters<typeof postsRemoved>[0], send: () 
   }
 }
 const VIEWER_KEY = { like: 'liked', repost: 'reposted' } as const;
+
+/** Sekme listelerinin sayfa çekicileri (modül düzeyi, stabil). */
+export const tabFetchers: Record<FeedTab, (cursor: string | null) => Promise<Page>> = {
+  for_you: cursor => feedApi.forYou({ cursor }),
+  following: cursor => feedApi.following({ cursor }),
+};
+
+/** Sekmeyi baştan yükle ve balonu kapat (çekip yenileme, balona dokunma, liste başında yeni gönderi). */
+function refreshTab(tab: FeedTab) {
+  store.dispatch(newCountCleared(tab));
+  return loadList(tabList(tab), tabFetchers[tab], 'refresh');
+}
 
 /** Bir listeyi yükler. Aynı liste zaten yükleniyorsa ya da bittiyse "more" yok sayılır. */
 async function loadList(list: string, fetchPage: (cursor: string | null) => Promise<Page>, mode: LoadMode) {
@@ -60,6 +72,9 @@ const reactions = createReactionQueue({
 
 export const feedActions = {
   loadList,
+
+  /** Dokunma anında güncel gönderi (render'a bağlanmadan). */
+  peek: (postId: string): Post | undefined => store.getState().feed.posts[postId],
 
   /** Beğen / beğeniyi geri al (kind: like) ya da yeniden paylaş (kind: repost). */
   toggleReaction(postId: string, kind: 'like' | 'repost') {
@@ -111,12 +126,25 @@ export const feedActions = {
 
   report: (postId: string, reason: ReportReason, note?: string) => feedApi.report(postId, reason, note),
 
-  /** Balon sayısı: listedeki en yeni öğeden bu yana. Hata sessizce yutulur (bir sonraki yoklama). */
-  async refreshNewCount(tab: FeedTab, list: string) {
-    const since = store.getState().feed.lists[list]?.newestAt;
+  refreshTab,
+
+  /** Kaydırma eşiği geçilince (yalnız değişimde yazar; her kaydırma karesinde değil). */
+  setScrolled(tab: FeedTab, scrolled: boolean) {
+    if (!!store.getState().feed.scrolled[tab] !== scrolled) store.dispatch(scrollChanged({ tab, scrolled }));
+  },
+
+  /**
+   * Yeni gönderi yoklaması: listedeki en yeni öğeden bu yana. Liste başındaysan
+   * balon çıkmaz, liste sessizce yenilenir. Hata yutulur (bir sonraki yoklama).
+   */
+  async refreshNewCount(tab: FeedTab) {
+    const since = store.getState().feed.lists[tabList(tab)]?.newestAt;
     if (!since) return;
     try {
-      store.dispatch(newCountReceived({ tab, value: await feedApi.newCount(tab, since) }));
+      const value = await feedApi.newCount(tab, since);
+      if (!value.count) return;
+      if (!store.getState().feed.scrolled[tab]) await refreshTab(tab);
+      else store.dispatch(newCountReceived({ tab, value }));
     } catch (error) {
       logger.debug('[feed] new-count alınamadı:', error);
     }
