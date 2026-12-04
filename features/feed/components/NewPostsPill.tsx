@@ -5,10 +5,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { FeedTab } from '../types';
+import { avatarTint } from '../utils/feedFormat';
 
 /** "6 yeni gönderi" balonu (NewPostsPill): yalnız liste kaydırılmışken görünür. */
 export function NewPostsPill({ tab, onPress }: { tab: FeedTab; onPress: () => void }) {
-  const { colors } = useTheme();
+  const { colors, shadows } = useTheme();
   const { t } = useTranslation();
   const value = useAppSelector(s => s.feed.newCounts[tab]);
   if (!value?.count) return null;
@@ -21,22 +22,24 @@ export function NewPostsPill({ tab, onPress }: { tab: FeedTab; onPress: () => vo
         onPress={onPress}
         accessibilityRole="button"
         accessibilityLabel={label}
-        style={({ pressed }) => [styles.pill, { backgroundColor: colors.primary, opacity: pressed ? Motion.pressOpacity : 1 }]}
+        style={({ pressed }) => [styles.pill, shadows.md, { backgroundColor: colors.primary, opacity: pressed ? Motion.pressOpacity : 1 }]}
       >
-        <Ionicons name="arrow-up" size={14} color={colors.onPrimary} />
         {value.authors.length ? (
           <View style={styles.avatars}>
             {value.authors.slice(0, 3).map((author, index) => (
               <Avatar
                 key={author.id}
                 uri={author.profileImage ?? undefined}
-                size={20}
+                name={author.displayName}
+                tint={avatarTint(author.id)}
+                size={26}
                 style={index ? styles.overlap : undefined}
               />
             ))}
           </View>
         ) : null}
-        <Text variant="label" color={colors.onPrimary}>{label}</Text>
+        <Ionicons name="arrow-up" size={17} color={colors.onPrimary} style={styles.arrow} />
+        <Text variant="bodyStrong" color={colors.onPrimary}>{label}</Text>
       </Pressable>
     </View>
   );
@@ -45,9 +48,10 @@ export function NewPostsPill({ tab, onPress }: { tab: FeedTab; onPress: () => vo
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', top: Spacing.sm, left: 0, right: 0, alignItems: 'center', zIndex: 2 },
   pill: {
-    flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, height: 36,
-    paddingHorizontal: Spacing.md, borderRadius: Radius.pill,
+    flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, height: 38,
+    paddingLeft: 6, paddingRight: Spacing.lg, borderRadius: Radius.pill,
   },
-  avatars: { flexDirection: 'row' },
-  overlap: { marginLeft: -6 },
+  avatars: { flexDirection: 'row', marginRight: Spacing.xs },
+  overlap: { marginLeft: -8 },
+  arrow: { marginLeft: Spacing.xs },
 });

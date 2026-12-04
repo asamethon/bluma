@@ -100,7 +100,7 @@ okuma ilerlemesiyle karşılaştırır. Okuma ilerlemesi sunucuya gitmez.
 |---|---|---|
 | `GET /v1/feed/for-you?cursor=&limit=` | misafir | Herkese açık kök gönderiler ve olay kartları; skor `(b + 2y + p + 1) / (yaş_sa + 2)^1.5`. Önce son 72 saat skor sırasıyla, ardından 30 güne kadar eskiler aynı formülle; imleç iki bölümü kesintisiz taşır. `nextCursor: null` ve az öğe = 30 günde de az içerik → istemci az içerik hâlini (Akis-AzIcerik) gösterir. Öneri kartları istemcide araya girer. |
 | `GET /v1/feed/following?cursor=&limit=` | giriş | Takip ettiklerin + kendin: gönderi, yeniden paylaşım, pano. Kronolojik. |
-| `GET /v1/feed/new-count?tab=for_you\|following&since=<ISO>` | giriş | `{ "count": 6, "capped": false, "authors": [{ "id": "…", "profileImage": "…" }] }`. Kendi gönderilerin sayılmaz, en fazla 99. İstemci yalnız ekran açık ve odaktayken 45 sn'de bir çağırır. |
+| `GET /v1/feed/new-count?tab=for_you\|following&since=<ISO>` | giriş | `{ "count": 6, "capped": false, "authors": [{ "id": "…", "displayName": "…", "profileImage": "…" }] }`. Kendi gönderilerin sayılmaz, en fazla 99. İstemci yalnız ekran açık ve odaktayken 45 sn'de bir çağırır. |
 
 ### Gönderi
 
