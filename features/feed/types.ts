@@ -57,6 +57,7 @@ export interface ChapterLink {
   chapterTitle: string | null;
   storyTitle: string | null;
   storyAuthorId: string | null;
+  storyAuthor: FeedUser | null;
 }
 
 export type ReplyPolicy = 'everyone' | 'following' | 'mentioned';

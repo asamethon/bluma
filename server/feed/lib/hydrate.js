@@ -15,6 +15,7 @@ SELECT p.*,
   su.username AS su_username, su.display_name AS su_display_name, su.profile_image AS su_profile_image,
   ls.title AS ls_title, ls.author_id AS ls_author_id, ls.chapters_count AS ls_chapters,
   ls.chapter_ids AS ls_chapter_ids, ls.chapter_titles AS ls_chapter_titles,
+  lsu.username AS lsu_username, lsu.display_name AS lsu_display_name, lsu.profile_image AS lsu_profile_image,
   (SELECT json_agg(json_build_object('label', o.label, 'votes', o.votes_count) ORDER BY o.idx)
      FROM poll_options o WHERE o.post_id = p.id) AS poll_options,
   (SELECT pv.idx FROM poll_votes pv WHERE pv.post_id = p.id AND pv.user_id = $2) AS my_vote,
@@ -36,6 +37,7 @@ LEFT JOIN users u ON u.id = p.author_id
 LEFT JOIN stories s ON s.id = p.story_id
 LEFT JOIN users su ON su.id = s.author_id
 LEFT JOIN stories ls ON ls.id = p.link_story_id
+LEFT JOIN users lsu ON lsu.id = ls.author_id
 LEFT JOIN posts rt ON rt.id = COALESCE(p.root_id, p.id)
 WHERE p.id = ANY ($1::bigint[])`;
 

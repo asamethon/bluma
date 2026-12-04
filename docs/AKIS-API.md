@@ -66,7 +66,7 @@ okuma ilerlemesiyle karşılaştırır. Okuma ilerlemesi sunucuya gitmez.
   "song": null,
   "poll": null,
   "chapterLink": { "storyId": "s1", "chapterId": "kZ3…", "chapterNumber": 7, "chapterTitle": "Gece Yarısı",
-                   "storyTitle": "Son Tren", "storyAuthorId": "uidMert" },
+                   "storyTitle": "Son Tren", "storyAuthorId": "uidMert", "storyAuthor": User },
   "spoiler": true, "theory": true, "authorLiked": true,
   "quotedPost": null,
   "parentId": null, "rootId": null, "depth": 0,

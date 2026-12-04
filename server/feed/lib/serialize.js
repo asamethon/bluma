@@ -49,6 +49,10 @@ function chapterLink(row) {
     chapterTitle: number ? row.ls_chapter_titles?.[number - 1] ?? null : null,
     storyTitle: row.ls_title ?? null,
     storyAuthorId: row.ls_author_id ?? null,
+    // "Yazar beğendi" işareti avatar ve adı buradan çizer.
+    storyAuthor: row.ls_author_id
+      ? userRef(row.ls_author_id, row.lsu_username, row.lsu_display_name, row.lsu_profile_image)
+      : null,
   };
 }
 
