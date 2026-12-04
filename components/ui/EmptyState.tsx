@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Radius, Spacing, alpha, useTheme } from "@/constants/theme";
@@ -17,6 +18,7 @@ export function EmptyState({
   tone,
   compact,
   style,
+  children,
 }: {
   icon?: keyof typeof Ionicons.glyphMap;
   title: string;
@@ -26,6 +28,8 @@ export function EmptyState({
   tone?: string;
   compact?: boolean;
   style?: StyleProp<ViewStyle>;
+  /** Birden çok aksiyon gerekiyorsa (ör. birincil + kaçış) tek düğmenin yerine. */
+  children?: ReactNode;
 }) {
   const { colors } = useTheme();
   const tint = tone ?? colors.primary;
@@ -46,6 +50,7 @@ export function EmptyState({
       {!!actionLabel && onAction && (
         <Button label={actionLabel} onPress={onAction} size="sm" variant="outline" style={styles.action} />
       )}
+      {children ? <View style={styles.action}>{children}</View> : null}
     </View>
   );
 }

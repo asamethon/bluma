@@ -1037,7 +1037,9 @@
     },
     "feed": {
       "title": "Join the conversation",
-      "sub": "Create a free account to like, reply and share. It only takes seconds."
+      "sub": "Like, reply, share your theories. You can keep reading Feed; your account is ready in seconds.",
+      "benefitTheory": "Share your theory",
+      "benefitPremiere": "Join premieres"
     }
   },
   "lists": {
@@ -1269,8 +1271,8 @@
       "message": "{{name}} shared on Bluma: {{url}}"
     },
     "error": {
-      "title": "Couldn't load the feed",
-      "body": "Check your connection and try again. Your downloaded stories are in your Library.",
+      "title": "The feed didn't load",
+      "body": "Looks like you're offline. Check your connection and try again; chapters you downloaded are ready in your Library.",
       "retry": "Try again",
       "library": "Go to Library",
       "more": "Couldn't load more. Try again"

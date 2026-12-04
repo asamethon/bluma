@@ -20,14 +20,29 @@ const GuestContext = createContext<GuestContextValue>({
 
 export const useGuestGate = () => useContext(GuestContext);
 
-export const GATE_REASONS: Record<GateReason, { icon: string; title: string; sub: string }> = {
+type GateBenefit = { icon: string; label: string };
+/** Varsayılan üç fayda; bir neden kendi listesini verebilir (Akış: sohbet odaklı). */
+export const DEFAULT_BENEFITS: GateBenefit[] = [
+  { icon: 'infinite-outline', label: 'authGate.benefitUnlimited' },
+  { icon: 'bookmark-outline', label: 'authGate.benefitLibrary' },
+  { icon: 'people-outline',   label: 'authGate.benefitFollow' },
+];
+
+export const GATE_REASONS: Record<GateReason, { icon: string; title: string; sub: string; benefits?: GateBenefit[] }> = {
   follow:  { icon: 'person-add',          title: 'authGate.follow.title',  sub: 'authGate.follow.sub' },
   like:    { icon: 'heart',               title: 'authGate.like.title',    sub: 'authGate.like.sub' },
   save:    { icon: 'bookmark',            title: 'authGate.save.title',    sub: 'authGate.save.sub' },
   comment: { icon: 'chatbubble-ellipses', title: 'authGate.comment.title', sub: 'authGate.comment.sub' },
   write:   { icon: 'create',              title: 'authGate.write.title',   sub: 'authGate.write.sub' },
   read:    { icon: 'book',               title: 'authGate.read.title',    sub: 'authGate.read.sub' },
-  feed:    { icon: 'people',             title: 'authGate.feed.title',    sub: 'authGate.feed.sub' },
+  feed:    {
+    icon: 'chatbubbles', title: 'authGate.feed.title', sub: 'authGate.feed.sub',
+    benefits: [
+      { icon: 'bulb-outline',     label: 'authGate.feed.benefitTheory' },
+      { icon: 'people-outline',   label: 'authGate.benefitFollow' },
+      { icon: 'calendar-outline', label: 'authGate.feed.benefitPremiere' },
+    ],
+  },
   default: { icon: 'leaf',               title: 'authGate.default.title', sub: 'authGate.default.sub' },
 };
 

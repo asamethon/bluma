@@ -5,19 +5,27 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+/** Tasarımdaki üç satır: düz metin, metin + görsel, düz metin (satır genişlikleri %). */
+const SKELETON_ROWS: { lines: `${number}%`[]; media: boolean }[] = [
+  { lines: ['38%', '92%', '70%'], media: false },
+  { lines: ['38%', '95%', '86%', '40%'], media: true },
+  { lines: ['38%', '92%', '70%'], media: false },
+];
+
 /** İskelet: başlık ve sekmeler gerçek, yalnız liste iskelet. Parıltı yok, sabit ton. */
 export function FeedSkeleton() {
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {[0, 1, 2].map(row => (
-        <View key={row}>
+      {SKELETON_ROWS.map((row, index) => (
+        <View key={index}>
           <View style={styles.skeletonRow}>
             <Skeleton width={40} height={40} radius={20} />
             <View style={styles.skeletonCopy}>
-              <Skeleton width="45%" height={12} />
-              <Skeleton width="100%" height={12} />
-              <Skeleton width="80%" height={12} />
-              <Skeleton width="100%" height={140} style={styles.skeletonMedia} />
+              {row.lines.map((width, line) => <Skeleton key={line} width={width} height={12} />)}
+              {row.media ? <Skeleton width="100%" height={150} radius={16} style={styles.skeletonMedia} /> : null}
+              <View style={styles.skeletonActions}>
+                {[0, 1, 2, 3].map(action => <Skeleton key={action} width={22} height={12} />)}
+              </View>
             </View>
           </View>
           <Divider />
@@ -29,19 +37,21 @@ export function FeedSkeleton() {
 
 /** Hata: ne oldu + ne yapılır; ikincil aksiyon okumaya kaçış (Kitaplık). */
 export function FeedError({ onRetry }: { onRetry: () => void }) {
+  const { colors } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
   return (
-    <View>
-      <EmptyState
-        icon="cloud-offline-outline"
-        title={t('feed.error.title')}
-        description={t('feed.error.body')}
-        actionLabel={t('feed.error.retry')}
-        onAction={onRetry}
-      />
-      <Button label={t('feed.error.library')} variant="ghost" onPress={() => router.push('/library')} style={styles.escape} />
-    </View>
+    <EmptyState
+      icon="cloud-offline-outline"
+      tone={colors.textSecondary}
+      title={t('feed.error.title')}
+      description={t('feed.error.body')}
+    >
+      <View style={styles.errorActions}>
+        <Button label={t('feed.error.retry')} icon="refresh" onPress={onRetry} />
+        <Button label={t('feed.error.library')} variant="outline" onPress={() => router.push('/library')} />
+      </View>
+    </EmptyState>
   );
 }
 
@@ -85,9 +95,10 @@ export function FeedEndTitle() {
 
 const styles = StyleSheet.create({
   skeletonRow: { flexDirection: 'row', gap: Spacing.md, padding: Spacing.screenX },
-  skeletonCopy: { flex: 1, gap: Spacing.sm },
+  skeletonCopy: { flex: 1, gap: 10 },
   skeletonMedia: { marginTop: Spacing.xs },
-  escape: { alignSelf: 'center', marginTop: -Spacing.xl },
+  skeletonActions: { flexDirection: 'row', justifyContent: 'space-between', maxWidth: 255, marginTop: Spacing.md },
+  errorActions: { flexDirection: 'row', gap: Spacing.sm },
   more: { alignItems: 'center', paddingVertical: Spacing.lg },
   endTitle: { gap: Spacing.xs, paddingHorizontal: Spacing.screenX, paddingTop: Spacing.section },
 });

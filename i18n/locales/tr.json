@@ -1062,8 +1062,10 @@
       "sub": "Bunu yapmak için ücretsiz bir hesaba ihtiyacın var."
     },
     "feed": {
-      "title": "Akış'a katıl",
-      "sub": "Beğenmek, yanıtlamak ve paylaşmak için ücretsiz bir hesap aç. Saniyeler sürer."
+      "title": "Sohbete katıl",
+      "sub": "Beğen, yanıtla, teorini paylaş. Akış’ı okumaya devam edebilirsin; katılmak için hesabın saniyeler içinde hazır.",
+      "benefitTheory": "Teorini paylaş",
+      "benefitPremiere": "Prömiyerlere katıl"
     }
   },
   "lists": {
@@ -1269,8 +1271,8 @@
       "message": "{{name}} Bluma'da paylaştı: {{url}}"
     },
     "error": {
-      "title": "Akış yüklenemedi",
-      "body": "Bağlantını kontrol edip yeniden dene. İndirdiğin hikâyeleri Kitaplık'ta okuyabilirsin.",
+      "title": "Akış şu an gelmedi",
+      "body": "Bağlantın kopmuş gibi görünüyor. İnternetini kontrol edip yeniden dene; indirdiğin bölümler Kitaplık’ta okunmaya hazır.",
       "retry": "Yeniden dene",
       "library": "Kitaplığa git",
       "more": "Devamı yüklenemedi. Yeniden dene"
