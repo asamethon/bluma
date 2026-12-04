@@ -1,32 +1,42 @@
 // Senin İçin, Takip ve yeni gönderi sayısı.
 import { decodeCursor, encodeCursor } from '../lib/cursor.js';
-import { FOR_YOU_WINDOW_HOURS, scoreSql } from '../lib/ranking.js';
+import { FOR_YOU_FALLBACK_DAYS, FOR_YOU_WINDOW_HOURS, scoreSql } from '../lib/ranking.js';
 import { discoverable } from '../lib/visibility.js';
 import { followingItemsSql, hydrateItems } from './items.js';
 
-/** Senin İçin: son 72 saatin herkese açık kök gönderileri, skora göre. */
+/**
+ * Senin İçin: herkese açık kök gönderiler ve olay kartları, iki bölüm:
+ *   0) son 72 saat, skora göre
+ *   1) 72 saat - 30 gün arası, aynı formülle (sessiz günlerde akış bitmesin)
+ * Tek sorgu, tek imleç: (bölüm, skor, id) sırası bölüm sınırında kesintisiz.
+ * 30 günde de az içerik varsa liste erken biter; istemci az içerik hâlini gösterir.
+ */
 export async function forYou(db, viewer, { cursor: raw, limit }) {
-  const cursor = decodeCursor(raw, { asOf: 'string', s: 'number', id: 'number' });
+  const cursor = decodeCursor(raw, { asOf: 'string', seg: 'number', s: 'number', id: 'number' });
   const asOf = cursor ? new Date(cursor.asOf) : new Date();
   if (Number.isNaN(asOf.getTime())) return { items: [], nextCursor: null };
   const { rows } = await db.query(
-    `SELECT c.id, c.score FROM (
-       SELECT p.id, ${scoreSql('p', '$2::timestamptz')} AS score
+    `SELECT c.id, c.seg, c.score FROM (
+       SELECT p.id, ${scoreSql('p', '$2::timestamptz')} AS score,
+              CASE WHEN p.created_at > $2::timestamptz - make_interval(hours => $3) THEN 0 ELSE 1 END AS seg
          FROM posts p LEFT JOIN users u ON u.id = p.author_id
         WHERE p.depth = 0
-          AND p.created_at > $2::timestamptz - make_interval(hours => $3)
+          AND p.created_at > $2::timestamptz - make_interval(days => $4)
           AND p.created_at <= $2::timestamptz
           AND ${discoverable('p', 'u', '$1')}) c
-      WHERE $4::float8 IS NULL OR (c.score, c.id) < ($4::float8, $5::bigint)
-      ORDER BY c.score DESC, c.id DESC
-      LIMIT $6`,
-    [viewer, asOf, FOR_YOU_WINDOW_HOURS, cursor?.s ?? null, cursor?.id ?? null, limit],
+      WHERE $5::int IS NULL OR c.seg > $5::int
+         OR (c.seg = $5::int AND (c.score, c.id) < ($6::float8, $7::bigint))
+      ORDER BY c.seg, c.score DESC, c.id DESC
+      LIMIT $8`,
+    [viewer, asOf, FOR_YOU_WINDOW_HOURS, FOR_YOU_FALLBACK_DAYS, cursor?.seg ?? null, cursor?.s ?? null,
+      cursor?.id ?? null, limit],
   );
   const items = await hydrateItems(db, rows.map(row => ({ type: 'post', postId: row.id, key: `p:${row.id}` })), viewer);
   const last = rows.at(-1);
   return {
     items,
-    nextCursor: rows.length === limit ? encodeCursor({ asOf: asOf.toISOString(), s: last.score, id: last.id }) : null,
+    nextCursor: rows.length === limit
+      ? encodeCursor({ asOf: asOf.toISOString(), seg: last.seg, s: last.score, id: last.id }) : null,
   };
 }
 

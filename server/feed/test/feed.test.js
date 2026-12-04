@@ -17,18 +17,26 @@ before(async () => {
 after(async () => { await api.close(); await pool.end(); });
 
 describe('Senin İçin', () => {
-  it('skor sırası: taze ve etkileşimli üstte, 72 saatten eski yok, sayfalar kopyasız', async () => {
-    const old = await post(api.call, 'su', 'eski');
+  it('önce 72 saat skor sırasıyla, sonra 30 güne kadar eskiler; imleç bölüm sınırında kesintisiz', async () => {
+    const ancient = await post(api.call, 'su', 'çok eski');
+    await seed.age(pool, ancient.id, 40 * 24);
+    const tenDays = await post(api.call, 'su', 'on günlük');
+    await seed.age(pool, tenDays.id, 10 * 24);
+    const old = await post(api.call, 'su', 'eski ama çok beğenilmiş');
     await seed.age(pool, old.id, 80);
+    await pool.query('UPDATE posts SET likes_count = 500 WHERE id = $1', [Number(old.id)]);
     const day = await post(api.call, 'su', 'dünden');
     await seed.age(pool, day.id, 24);
     const popular = await post(api.call, 'su', 'popüler');
     await seed.age(pool, popular.id, 5);
     await pool.query('UPDATE posts SET likes_count = 40, replies_count = 5 WHERE id = $1', [Number(popular.id)]);
     const fresh = await post(api.call, 'su', 'taze');
+
     const all = ids((await api.call('GET', '/v1/feed/for-you?limit=50', { as: 'ali' })).body);
-    assert.ok(!all.includes(old.id));
-    assert.deepEqual(all.filter(id => [popular.id, fresh.id, day.id].includes(id)), [popular.id, fresh.id, day.id]);
+    assert.ok(!all.includes(ancient.id), '30 günden eski gelmez');
+    // 80 saatlik gönderinin skoru tazeden yüksek ama 72 saatlik bölümden sonra gelir.
+    assert.deepEqual(all.filter(id => [popular.id, fresh.id, day.id, old.id, tenDays.id].includes(id)),
+      [popular.id, fresh.id, day.id, old.id, tenDays.id]);
 
     const seen = [];
     let cursor = '';

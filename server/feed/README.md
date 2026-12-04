@@ -208,7 +208,8 @@ npx knip --directory server/feed
 |---|---|---|
 | `FEATURE_FLAGS` | `{}` | `/config` bayrakları, ör. `{"feed":true}` |
 | `MEDIA_ORIGIN` | `https://blumaimg.d4tecompany.com/` | Gönderi görseli yalnız bu önekle kabul edilir |
-| `FOR_YOU_WINDOW_HOURS` | `72` | Senin İçin penceresi |
+| `FOR_YOU_WINDOW_HOURS` | `72` | Senin İçin'in ilk (taze) bölümü |
+| `FOR_YOU_FALLBACK_DAYS` | `30` | Taze bölüm bitince akış bu güne kadar eskilerle sürer |
 | `STORIES_FULL_DOCS` (sync) | yok | `1`: hikâye dinleyicisi alan maskesiz çalışır (canlıda maske reddedilirse) |
 
 ## Testler

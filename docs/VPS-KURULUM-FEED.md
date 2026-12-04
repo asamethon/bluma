@@ -348,15 +348,15 @@ journalctl -u bluma-feed-sync -n 30 --no-pager
 
 ### 8b. API'yi dışarı açmak (nginx + certbot)
 
-Alan adı önerisi `blumafeed.d4tecompany.com` (görsel servisiyle aynı desen); DNS A kaydı
-`76.13.254.132`. Alan adı kararı senin.
+Alan adı `blumaapi.d4tecompany.com` (4 Aralık kararı: sunucu ileride Akış'tan fazlasını
+taşıyacak). DNS A kaydı `76.13.254.132`.
 
-`/etc/nginx/sites-available/bluma-feed`:
+`/etc/nginx/sites-available/bluma-api`:
 
 ```nginx
 server {
     listen 80;
-    server_name blumafeed.d4tecompany.com;
+    server_name blumaapi.d4tecompany.com;
     client_max_body_size 64k;
 
     location / {
@@ -369,11 +369,11 @@ server {
 ```
 
 ```bash
-ln -s /etc/nginx/sites-available/bluma-feed /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/bluma-api /etc/nginx/sites-enabled/
 nginx -t && systemctl reload nginx
-certbot --nginx -d blumafeed.d4tecompany.com
-curl -s https://blumafeed.d4tecompany.com/health; echo
-curl -s https://blumafeed.d4tecompany.com/v1/feed/for-you; echo
+certbot --nginx -d blumaapi.d4tecompany.com
+curl -s https://blumaapi.d4tecompany.com/health; echo
+curl -s https://blumaapi.d4tecompany.com/v1/feed/for-you; echo
 ```
 
 **Kontrol:** `/health` dışarıdan `ok:true`; `for-you` → `{"items":[],"nextCursor":null}` (henüz gönderi yok; olay kartları yeni bölüm yayınlandıkça gelir).
@@ -382,7 +382,7 @@ curl -s https://blumafeed.d4tecompany.com/v1/feed/for-you; echo
 
 ### 8c. Uygulamaya bağlamak
 
-EAS ortamlarına (preview, production) `EXPO_PUBLIC_FEED_API_URL=https://blumafeed.d4tecompany.com`.
+EAS ortamlarına (preview, production) `EXPO_PUBLIC_FEED_API_URL=https://blumaapi.d4tecompany.com`.
 Bayrak açılana kadar uygulama yalnız `/config`'i okur.
 
 ### 8d. Geri alma
@@ -390,6 +390,45 @@ Bayrak açılana kadar uygulama yalnız `/config`'i okur.
 Uçlar uygulamada bayrağa bağlı: sorun olursa önce `FEATURE_FLAGS`'ten `feed`'i kaldır
 (`systemctl edit bluma-feed`, sonra `systemctl restart bluma-feed`). Göç geri alınmaz;
 `002` yalnız yeni tablo ekler, eski tablolara dokunmaz.
+
+---
+
+## 9. Bölüm kimliği göçü: v4 yayınından önce ve sonra haftada bir
+
+Akış'ta bölüme bağlama ve spoiler örtüsü bölümün **kalıcı** kimliğine dayanır.
+Eski sürümün yazdığı hikâyelerde bu kimlik yok. `assign-chapter-ids.js` (push-worker)
+**yalnız eksik olanı ekler**, hiçbir alanı silmez ya da değiştirmez; tekrar çalıştırmak
+güvenli:
+
+- bölümde `sourceId` yoksa → doküman numarası
+- hikâyede `chapterIds` alanı **hiç yoksa** → `chapterIds` + `chapterHashes`
+- yorumda `chapterId` yoksa → bölüm sırasından
+
+**Ne zaman:** v4 mağazaya çıkmadan önce bir kez, sonra eski sürüm kullanıcıları azalana
+kadar haftada bir. Ön koşul: push-worker çalışıyor olmalı (bölüm beğenilerini
+`chapterLikeMirror.js` yansıtır).
+
+```bash
+cd /tmp
+# 1) Kuru çalıştırma: hiçbir şey yazmaz, ne yazacağını söyler
+sudo -u bluma-push env GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json \
+  node /opt/bluma-push-worker/assign-chapter-ids.js --out /tmp/chapter-ids-plan.json
+# 2) Tablo makulse uygula
+sudo -u bluma-push env GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json \
+  node /opt/bluma-push-worker/assign-chapter-ids.js --apply --out /tmp/chapter-ids-applied.json
+```
+
+**Kontrol:** ikinci çalıştırmadan hemen sonra kuru çalıştırmayı tekrarla; `storyIdentityWrites`,
+`sourceIdsAssigned` ve `commentChapterIds` sıfır olmalı.
+
+**Bilinen sınır:** kimlik listesi bir kez yazılmış bir hikâyeye eski sürüm sonradan bölüm
+eklerse liste bayatlar (`chapterIds` sayısı ≠ `chaptersCount`). Betik var olan listeye
+dokunmadığı için bunu düzeltmez; yazar yeni sürümden bir kez yayınladığında liste
+yenilenir. O arada o hikâyenin yeni bölümlerine bağlanılamaz ve olay kartında bölüm
+numarası boş kalır. Kuru çalıştırma bu hikâyeleri ayrıca saymaz.
+
+**Maliyet:** her çalıştırma bütün hikâyeleri, bölümlerini ve yorumlarını okur (birkaç bin
+Firestore okuması). Haftada bir yeterli; daha sık çalıştırma.
 
 ---
 
@@ -401,4 +440,5 @@ Uçlar uygulamada bayrağa bağlı: sorun olursa önce `FEATURE_FLAGS`'ten `feed
 - [ ] R2'de en az bir `feed-*.dump`; geri yükleme denemesi `tamam`.
 - [ ] Crontab'da üç Akış satırı; deneme uyarı postası geldi.
 - [ ] `/root/yedek-<tarih>` duruyor (bir hafta sonra silinebilir).
+- [ ] (Faz 2) Bölüm kimliği göçü v4 yayınından önce çalıştı (§9); haftalık hatırlatma kuruldu.
 - [ ] (Faz 2) `002_feed.sql` uygulandı, `/health`'te `stories` var, API dışarıdan HTTPS ile açılıyor.
