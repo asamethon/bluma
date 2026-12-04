@@ -1,0 +1,170 @@
+/**
+ * Akış API tipleri. Sözleşme: docs/AKIS-API.md (server/feed/lib/serialize.js).
+ * Kimlikler metindir, zamanlar ISO 8601.
+ */
+
+export interface FeedUser {
+  id: string;
+  username: string | null;
+  displayName: string;
+  profileImage: string | null;
+}
+
+export interface FeedStory {
+  id: string;
+  title: string;
+  coverImage: string | null;
+  category: string | null;
+  chaptersCount: number;
+  viewsCount: number;
+  readingTime: number;
+  isCompleted: boolean;
+  /** +18: kapak örtülür, işaret görünür. */
+  isAdult: boolean;
+  author: FeedUser;
+}
+
+export interface FeedMediaItem {
+  url: string;
+  width: number | null;
+  height: number | null;
+  alt: string | null;
+}
+
+export interface FeedSong {
+  provider: 'itunes';
+  trackId: number;
+  title: string;
+  artist: string;
+  artworkUrl: string;
+  durationMs: number | null;
+  appleMusicUrl: string | null;
+}
+
+export interface FeedPoll {
+  options: { label: string; votes: number }[];
+  totalVotes: number;
+  endsAt: string | null;
+  closed: boolean;
+  myVote: number | null;
+}
+
+export interface ChapterLink {
+  storyId: string;
+  chapterId: string;
+  /** 1 tabanlı bugünkü sıra; bilinmiyorsa null (spoiler kararı istemcide). */
+  chapterNumber: number | null;
+  chapterTitle: string | null;
+  storyTitle: string | null;
+  storyAuthorId: string | null;
+}
+
+export type ReplyPolicy = 'everyone' | 'following' | 'mentioned';
+export type EventType = 'new_story' | 'new_chapter' | 'story_completed';
+
+export interface UnavailablePost {
+  id: string;
+  unavailable: true;
+}
+
+export interface Post {
+  id: string;
+  kind: 'post' | 'event';
+  eventType: EventType | null;
+  author: FeedUser;
+  body: string;
+  tags: string[];
+  mentions: { id: string; username: string | null }[];
+  media: { kind: 'image' | 'gif'; items: FeedMediaItem[] } | null;
+  story: FeedStory | null;
+  chapter: { id: string | null; number: number | null; title: string | null } | null;
+  quote: { text: string } | null;
+  song: FeedSong | null;
+  poll: FeedPoll | null;
+  chapterLink: ChapterLink | null;
+  spoiler: boolean;
+  theory: boolean;
+  authorLiked: boolean;
+  quotedPost: Post | UnavailablePost | null;
+  parentId: string | null;
+  rootId: string | null;
+  depth: number;
+  replyPolicy: ReplyPolicy;
+  canReply: boolean;
+  counts: { likes: number; replies: number; reposts: number; quotes: number };
+  viewer: { liked: boolean; reposted: boolean };
+  createdAt: string;
+}
+
+export interface BoardPost {
+  id: string;
+  author: FeedUser;
+  owner: FeedUser;
+  title: string;
+  content: string;
+  image: string | null;
+  likesCount: number;
+  commentsCount: number;
+  createdAt: string;
+}
+
+/** Sunucudan gelen liste öğesi (bütün listelerde aynı zarf). */
+export type FeedItem =
+  | { type: 'post'; key: string; post: Post }
+  | { type: 'repost'; key: string; by: FeedUser; at: string; post: Post }
+  | { type: 'board'; key: string; board: BoardPost };
+
+export interface Page<T = FeedItem> {
+  items: T[];
+  nextCursor: string | null;
+}
+
+export interface NewCount {
+  count: number;
+  capped: boolean;
+  authors: { id: string; profileImage: string | null }[];
+}
+
+export interface ReplyThread {
+  post: Post;
+  replies: Post[];
+  moreReplies: number;
+}
+
+export interface TrendingTag {
+  tag: string;
+  posts24h: number;
+  totalPosts: number;
+  category: string | null;
+}
+
+export interface TagHeader {
+  name: string;
+  totalPosts: number;
+  posts24h: number;
+  muted: boolean;
+}
+
+export type ReportReason = 'spam' | 'harassment' | 'hate' | 'sexual' | 'minors' | 'violence_self_harm'
+  | 'untagged_spoiler' | 'other';
+
+export interface MuteList {
+  users: { user: FeedUser; mutedAt: string }[];
+  tags: { tag: string; mutedAt: string }[];
+}
+
+/** POST /v1/posts gövdesi. */
+export interface NewPostInput {
+  body: string;
+  replyTo?: string;
+  quotedPostId?: string;
+  media?: { kind: 'image' | 'gif'; items: { url: string; width?: number; height?: number; alt?: string }[] };
+  storyId?: string;
+  quote?: { text: string; storyId: string };
+  song?: Omit<FeedSong, 'provider'>;
+  poll?: { options: string[]; durationHours: 24 | 72 | 168 };
+  chapterLink?: { storyId: string; chapterId: string; spoiler: boolean; theory: boolean };
+  replyPolicy?: ReplyPolicy;
+}
+
+export type FeedTab = 'for_you' | 'following';
