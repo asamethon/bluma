@@ -4,7 +4,10 @@
     "app/**/*.{ts,tsx}",
     "plugins/**/*.js",
     "goldie/*.config.ts",
-    "scripts/**/*.{js,cjs}"
+    "scripts/**/*.{js,cjs}",
+    "targets/*/expo-target.config.js",
+    "modules/*/index.ts",
+    "features/flags/hooks/useFlag.ts"
   ],
   "project": [
     "**/*.{ts,tsx,js,cjs}",

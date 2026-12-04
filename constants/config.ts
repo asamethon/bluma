@@ -4,6 +4,12 @@ export const IMAGE_SERVER_URL = isLocalFirebase ? '' : 'https://blumaimg.d4tecom
 
 export const API_SERVER_URL = isLocalFirebase ? '' : 'https://bluma-api.d4tecompany.com';
 
+/**
+ * Akış servisi (server/feed). Uzak bayraklar `GET /config`'ten okunur. Adres
+ * EAS ortam değişkeninden gelir; tanımsızsa bayraklar varsayılanda (kapalı) kalır.
+ */
+export const FEED_API_URL = isLocalFirebase ? '' : process.env.EXPO_PUBLIC_FEED_API_URL?.trim().replace(/\/$/, '') || '';
+
 export const SUPPORT_EMAIL = 'asamethon@gmail.com';
 
 export const PRIVACY_POLICY_URL = 'https://sites.google.com/view/bluma-privacy-policy';

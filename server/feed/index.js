@@ -4,6 +4,7 @@
 // /tags, ...) Faz 2'de eklenir.
 //
 //   GET /health   → 200 { ok: true, ... } | 503 (Postgres yok ya da sync durmuş)
+//   GET /config   → { flags: {...} } uzak bayraklar (herkese açık, kimliksiz)
 //   GET /v1/me    → Authorization: Bearer <idToken>; yansıyan profil ve sayılar
 import express from 'express';
 import rateLimit from 'express-rate-limit';
@@ -33,6 +34,22 @@ const apiLimiter = rateLimit({
 app.get('/health', async (_req, res) => {
   const health = await readHealth(pool);
   res.status(health.ok ? 200 : 503).json(health);
+});
+
+// Uzak bayraklar: systemd biriminde FEATURE_FLAGS='{"feed":true}' gibi JSON.
+// Bozuk JSON hiçbir bayrağı açmaz. İstemci bilmediği bayrağı yok sayar.
+const FLAGS = (() => {
+  try {
+    const parsed = JSON.parse(process.env.FEATURE_FLAGS || '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    console.error('[config] FEATURE_FLAGS okunamadı, bütün bayraklar kapalı.');
+    return {};
+  }
+})();
+
+app.get('/config', apiLimiter, (_req, res) => {
+  res.set('Cache-Control', 'public, max-age=60').json({ flags: FLAGS });
 });
 
 app.use('/v1', apiLimiter, requireUser);

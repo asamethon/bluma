@@ -3,6 +3,7 @@ import authReducer from './slices/authSlice';
 import challengeReducer from './slices/challengeSlice';
 import chatReducer from './slices/chatSlice';
 import conversationReducer from './slices/conversationSlice';
+import flagsReducer from './slices/flagsSlice';
 import messagingReducer from './slices/messagingSlice';
 import milestoneReducer from './slices/milestoneSlice';
 import moderationReducer from './slices/moderationSlice';
@@ -28,6 +29,7 @@ export const store = configureStore({
     conversation: conversationReducer,
     messaging: messagingReducer,
     milestone: milestoneReducer,
+    flags: flagsReducer,
   },
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({

@@ -52,10 +52,16 @@
           "ja",
           "ko",
           "zh-Hant"
-        ]
+        ],
+        "NSAppleMusicUsageDescription": "Bölümün şarkısını Apple Music ile çalabilmek için müzik kitaplığına erişim gerekir."
       },
       "appleTeamId": "RUXJ98MZ8W",
-      "appStoreUrl": "https://apps.apple.com/app/id6749180146?action=write-review"
+      "appStoreUrl": "https://apps.apple.com/app/id6749180146?action=write-review",
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.asamethon.bluma"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -152,9 +158,11 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Sesli mesaj gönderebilmen için mikrofona erişim gerekir."
+          "microphonePermission": "Sesli mesaj gönderebilmen için mikrofona erişim gerekir.",
+          "enableBackgroundPlayback": true
         }
-      ]
+      ],
+      "@bacons/apple-targets"
     ],
     "experiments": {
       "typedRoutes": true

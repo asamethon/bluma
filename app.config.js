@@ -19,6 +19,8 @@ module.exports = ({ config }) => {
     ios: {
       ...config.ios,
       bundleIdentifier: 'com.asamethon.bluma.local',
+      // Widget ve uygulama aynı App Group'u paylaşır (targets/widget).
+      entitlements: { ...config.ios.entitlements, 'com.apple.security.application-groups': ['group.com.asamethon.bluma.local'] },
       googleServicesFile: './config/local-firebase/GoogleService-Info.emulator.plist',
       associatedDomains: [],
       usesAppleSignIn: false,

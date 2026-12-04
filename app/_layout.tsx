@@ -16,6 +16,7 @@ import { useNavigationTheme } from '@/features/bootstrap/hooks/useNavigationThem
 import { useNotificationRouting } from '@/features/bootstrap/hooks/useNotificationRouting';
 import { useScreenTracking } from '@/features/bootstrap/hooks/useScreenTracking';
 import { useOtaUpdates } from '@/features/updates/hooks/useOtaUpdates';
+import { useRemoteFlags } from '@/features/flags/hooks/useRemoteFlags';
 import { useCelebrationGate } from '@/features/celebration/hooks/useCelebrationGate';
 import { useMilestoneGate } from '@/features/milestone/hooks/useMilestoneGate';
 import { DeviceBannedScreen } from '@/features/moderation/components/DeviceBannedScreen';
@@ -57,6 +58,7 @@ function RootLayoutInner() {
   useScreenTracking();
   useNotificationRouting(appReady);
   useOtaUpdates(appReady);
+  useRemoteFlags(appReady);
   useMilestoneGate(appReady);
   useCelebrationGate(appReady);
 
