@@ -1287,10 +1287,14 @@
       "action": "Create an account"
     },
     "end": {
-      "title": "That's all for today",
-      "body": "The feed ends, the shelf doesn't. Keep reading from here."
+      "title": "That's all the new posts for today",
+      "body": "Meanwhile, pick something from this shelf; the feed fills up while you read."
     },
     "readingMinutesShort": "{{count}} min",
+    "suggestion": {
+      "forTaste": "For you · Because you like {{genre}}",
+      "popular": "For you · Popular right now"
+    },
     "readingHoursShort": "{{count}} h",
     "community": "Community"
   }

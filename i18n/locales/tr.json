@@ -1286,10 +1286,14 @@
       "action": "Hesap aç"
     },
     "end": {
-      "title": "Bugünlük bu kadar",
-      "body": "Akış bitse de raf bitmez. Okumaya buradan devam et."
+      "title": "Bugünlük yeni gönderiler bu kadar",
+      "body": "Bu arada şu raftan bir şey seç, akış sen okurken dolar."
     },
     "readingMinutesShort": "{{count}} dk",
+    "suggestion": {
+      "forTaste": "Sana öneri · {{genre}} sevdiğin için",
+      "popular": "Sana öneri · Şu an popüler"
+    },
     "readingHoursShort": "{{count}} sa",
     "community": "Topluluk"
   }
