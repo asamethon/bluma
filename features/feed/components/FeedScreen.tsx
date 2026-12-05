@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import type { FeedTab } from '../types';
 import { ComposeFab } from './ComposeFab';
 import { FeedHeader } from './FeedHeader';
+import { UndoToast } from '@/features/safety/components/UndoToast';
 import { FeedList } from './FeedList';
 
 /** Akış sekmesi: başlık + sekmeye göre liste. Sekme seçimi ekrana özel geçici durum. */
@@ -14,6 +15,7 @@ export default function FeedScreen() {
       <FeedHeader tab={tab} onTabChange={setTab} />
       <FeedList key={tab} tab={tab} />
       <ComposeFab />
+      <UndoToast />
     </Screen>
   );
 }

@@ -1,6 +1,7 @@
 import { Avatar, Divider, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { FollowButton } from '@/features/social/components/FollowButton';
+import { PostMoreButton } from '@/features/safety/components/PostMoreButton';
 import { useAppSelector } from '@/store/hooks';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -33,6 +34,7 @@ export function DetailPost({ postId }: { postId: string }) {
           </View>
         </Pressable>
         <FollowButton userId={author.id} source="post_detail" />
+        <PostMoreButton postId={post.id} />
       </View>
       {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
       <SpoilerGate postId={post.id}>

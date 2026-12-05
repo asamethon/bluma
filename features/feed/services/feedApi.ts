@@ -5,7 +5,7 @@
 import { FEED_API_URL } from '@/constants/config';
 import { getAuth, getIdToken } from '@react-native-firebase/auth';
 import type {
-  FeedItem, FeedTab, MuteList, NewCount, NewPostInput, Page, Post, ReplyPolicy, ReplyThread, ReportReason,
+  FeedItem, FeedTab, MuteList, NewCount, NewPostInput, Page, Post, ReplyPolicy, ReplyThread, ReportQueueItem, ReportReason,
   TagHeader, TrendingTag,
 } from '../types';
 import { createFeedHttp } from './feedHttp';
@@ -56,4 +56,9 @@ export const feedApi = {
     request<void>('DELETE', '/v1/mutes', { query: target, ...required }),
   report: (postId: string, reason: ReportReason, note?: string) =>
     request<{ ok: true }>('POST', '/v1/reports', { body: { postId, reason, note }, ...required }),
+
+  reportQueue: (query: PageQuery & { status?: 'open' | 'removed' | 'dismissed' }) =>
+    request<Page<ReportQueueItem>>('GET', '/v1/admin/reports', { query, ...required }),
+  resolveReports: (postId: string, action: 'remove' | 'dismiss') =>
+    request<{ resolved: number }>('POST', `/v1/admin/posts/${enc(postId)}/resolve`, { body: { action }, ...required }),
 };

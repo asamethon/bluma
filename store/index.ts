@@ -7,6 +7,7 @@ import feedReducer from './slices/feedSlice';
 import feedThreadsReducer from './slices/feedThreadSlice';
 import spoilerReducer from './slices/spoilerSlice';
 import discoverReducer from './slices/discoverSlice';
+import safetyReducer from './slices/safetySlice';
 import flagsReducer from './slices/flagsSlice';
 import messagingReducer from './slices/messagingSlice';
 import milestoneReducer from './slices/milestoneSlice';
@@ -38,6 +39,7 @@ export const store = configureStore({
     feedThreads: feedThreadsReducer,
     spoiler: spoilerReducer,
     discover: discoverReducer,
+    safety: safetyReducer,
   },
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({

@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, View } from 'react-native';
 import { LanguageSettings } from './LanguageSettings';
 import { SettingsRow } from './SettingsRow';
+import { useIsAdmin } from '@/features/safety/hooks/useIsAdmin';
 import { SettingsSection } from './SettingsSection';
 
 /** Destek yazışmasında sürüm sorabilmek için gerçek binary sürümü; Expo Go'da manifest'e düşer. */
@@ -47,6 +48,7 @@ export function SettingsScreen() {
       if (!opened) Alert.alert(t('common.error'), t('settings.rateUsFailed'));
     });
   }, [t]);
+  const isAdmin = useIsAdmin();
   const go = useCallback((route: string) => router.push(route as never), [router]);
   // Gizli kapı: sürüm satırına 5 dokunuş → Native testler (yalnız development/preview).
   const versionTaps = useSecretTaps(() => go('/dev/native-tests'));
@@ -60,6 +62,8 @@ export function SettingsScreen() {
           <SettingsRow icon="person-circle-outline" label={t('profileScreen.editProfile')} color={colors.primary} onPress={() => go('/profile/edit')} />
           <SettingsRow icon="list-outline" label={t('lists.myLists')} color={colors.primary} onPress={() => go('/profile/lists')} />
           <SettingsRow icon="lock-closed-outline" label={t('privacy.title')} color={colors.primary} onPress={() => go('/profile/privacy')} />
+          <SettingsRow icon="volume-mute-outline" label={t('safety.muted.settingsRow')} color={colors.primary} onPress={() => go('/profile/muted')} />
+          {isAdmin ? <SettingsRow icon="shield-outline" label={t('safety.queue.title')} color={colors.primary} onPress={() => go('/admin/reports')} /> : null}
           {isEmailAccount ? <SettingsRow icon="mail-outline" label={t('emailVerify.screenTitle')} color={colors.primary} onPress={() => go('/profile/verify-email')} /> : null}
           <SettingsRow icon="log-out-outline" label={t('profileScreen.signOut')} color={colors.error} noBorder onPress={signOut} />
         </SettingsSection>
