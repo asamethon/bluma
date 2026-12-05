@@ -11,7 +11,7 @@ import type { BoardPost, FeedItem, FeedPoll, FeedTab, FeedUser, NewCount, Page, 
  */
 export type ItemMeta =
   | { type: 'post'; postId: string }
-  | { type: 'repost'; postId: string; by: FeedUser; at: string }
+  | { type: 'repost'; postId: string; by: FeedUser; others: number; at: string }
   | { type: 'board'; board: BoardPost };
 
 export type ListStatus = 'idle' | 'loading' | 'refreshing' | 'loadingMore' | 'error';
@@ -48,7 +48,7 @@ const itemTime = (item: FeedItem) =>
 
 const toMeta = (item: FeedItem): ItemMeta =>
   item.type === 'post' ? { type: 'post', postId: item.post.id }
-    : item.type === 'repost' ? { type: 'repost', postId: item.post.id, by: item.by, at: item.at }
+    : item.type === 'repost' ? { type: 'repost', postId: item.post.id, by: item.by, others: item.others ?? 0, at: item.at }
       : { type: 'board', board: item.board };
 
 const metaPostId = (meta: ItemMeta | undefined) => (meta && meta.type !== 'board' ? meta.postId : null);
@@ -73,13 +73,19 @@ const feedSlice = createSlice({
         if (item.type !== 'board') state.posts[item.post.id] = item.post;
         state.items[item.key] = toMeta(item);
       }
-      const incoming = page.items.map(item => item.key);
-      if (mode === 'more') {
-        const seen = new Set(list.keys);
-        list.keys.push(...incoming.filter(key => !seen.has(key)));
-      } else {
-        list.keys = incoming;
-      }
+      // Aynı gönderi listede bir kez: sayfalar arasında ya da sayfa içinde ikinci
+      // kez gelen (aynı post id'li) öğe atlanır; ilk görünen (daha yeni) kalır.
+      const keep = mode === 'more' ? list.keys : [];
+      const seenKeys = new Set(keep);
+      const seenPosts = new Set(keep.map(key => metaPostId(state.items[key])).filter(Boolean));
+      const incoming = page.items.filter(item => {
+        const postId = item.type === 'board' ? null : item.post.id;
+        if (seenKeys.has(item.key) || (postId && seenPosts.has(postId))) return false;
+        seenKeys.add(item.key);
+        if (postId) seenPosts.add(postId);
+        return true;
+      }).map(item => item.key);
+      list.keys = mode === 'more' ? [...list.keys, ...incoming] : incoming;
       // ISO zamanları metin olarak karşılaştırılabilir. Yenilemede baştan hesaplanır.
       list.newestAt = page.items.map(itemTime).reduce<string | null>(
         (max, time) => (!max || time > max ? time : max), mode === 'more' ? list.newestAt : null);
@@ -95,6 +101,9 @@ const feedSlice = createSlice({
     },
     postUpserted(state, action: PayloadAction<Post>) {
       state.posts[action.payload.id] = action.payload;
+    },
+    postsUpserted(state, action: PayloadAction<Post[]>) {
+      for (const post of action.payload) state.posts[post.id] = post;
     },
     /** Yeni gönderiyi listenin başına koyar (kendi gönderin anında görünür). */
     postPrepended(state, action: PayloadAction<{ list: string; post: Post }>) {
@@ -173,7 +182,7 @@ export function pollWithVote(poll: FeedPoll, option: number): FeedPoll {
 }
 
 export const {
-  listRequested, listReceived, listFailed, postUpserted, postPrepended, postsRemoved, listKeysRestored,
+  listRequested, listReceived, listFailed, postUpserted, postsUpserted, postPrepended, postsRemoved, listKeysRestored,
   reactionApplied, reactionSettled, pollSet, newCountReceived, newCountCleared, scrollChanged, feedReset,
 } = feedSlice.actions;
 export default feedSlice.reducer;

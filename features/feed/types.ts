@@ -112,7 +112,7 @@ export interface BoardPost {
 /** Sunucudan gelen liste öğesi (bütün listelerde aynı zarf). */
 export type FeedItem =
   | { type: 'post'; key: string; post: Post }
-  | { type: 'repost'; key: string; by: FeedUser; at: string; post: Post }
+  | { type: 'repost'; key: string; by: FeedUser; /** Aynı gönderiyi paylaşan diğer takip edilenler. */ others?: number; at: string; post: Post }
   | { type: 'board'; key: string; board: BoardPost };
 
 export interface Page<T = FeedItem> {

@@ -1,0 +1,117 @@
+import { Screen } from '@/components/ui';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useComposer } from '../../hooks/useComposer';
+import { bodyLength, toolEnabled, type Tool } from '../../utils/composeDraft';
+import { ChapterLinkFields } from './ChapterLinkFields';
+import { ChapterLinkSheet } from './ChapterLinkSheet';
+import { ComposeBody } from './ComposeBody';
+import { ComposeHeader } from './ComposeHeader';
+import { SongCard } from '../cards/SongCard';
+import { StoryAttachment } from '../cards/StoryAttachment';
+import { ComposeToolbar } from './ComposeToolbar';
+import { MediaStrip } from './MediaStrip';
+import { PollEditor } from './PollEditor';
+import { SongSheet } from './SongSheet';
+import { StoryPickerSheet } from './StoryPickerSheet';
+import { toFeedStory } from '../../utils/toFeedStory';
+
+const POST_TOOLS: Tool[] = ['image', 'gif', 'story', 'song', 'poll', 'chapter'];
+const REPLY_TOOLS: Tool[] = ['image', 'gif'];
+type SheetName = 'story' | 'song' | 'chapter';
+
+/** Yeni gönderi / yanıt: başlık, metin + ekler, klavyenin üstünde araç şeridi. */
+export default function ComposeScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { replyTo } = useLocalSearchParams<{ replyTo?: string }>();
+  const composer = useComposer({ replyTo });
+  const { draft } = composer;
+  const [sheet, setSheet] = useState<SheetName | null>(null);
+  const closeSheet = () => setSheet(null);
+
+  const onTool = (tool: Tool) => {
+    if (tool === 'image') void composer.addImages();
+    else if (tool === 'gif') void composer.addGif();
+    else if (tool === 'poll') composer.startPoll();
+    else setSheet(tool);
+  };
+  const storyCard = draft.story
+    ? <StoryAttachment story={draft.story} onRemove={() => composer.setStory(null)} />
+    : null;
+  const submit = async () => {
+    if (await composer.submit()) router.back();
+  };
+
+  return (
+    <Screen edges={['top', 'bottom']} style={styles.root}>
+      <ComposeHeader
+        title={t(replyTo ? 'feed.compose.replyTitle' : 'feed.compose.title')}
+        ready={composer.ready}
+        sending={composer.sending}
+        onCancel={() => router.back()}
+        onSubmit={submit}
+      />
+      <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView style={styles.root} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          <ComposeBody
+            body={draft.body}
+            onChange={composer.setBody}
+            placeholder={t(replyTo ? 'feed.compose.replyPlaceholder' : 'feed.compose.placeholder')}
+          >
+            {draft.media ? (
+              <MediaStrip
+                media={draft.media}
+                onRemove={composer.removeMedia}
+                onAlt={composer.setAlt}
+                footer={storyCard}
+              />
+            ) : storyCard ? <View style={styles.story}>{storyCard}</View> : null}
+            {draft.song ? (
+              <View style={styles.story}><SongCard song={draft.song} onRemove={() => composer.setSong(null)} /></View>
+            ) : null}
+            {draft.poll ? (
+              <PollEditor
+                options={draft.poll.options}
+                duration={draft.poll.durationHours}
+                onOption={composer.setPollOption}
+                onDuration={composer.setPollDuration}
+                onRemove={composer.removePoll}
+              />
+            ) : null}
+            {draft.chapterLink ? (
+              <ChapterLinkFields
+                link={draft.chapterLink}
+                onRemove={() => composer.setChapterLink(null)}
+                onSpoiler={composer.setSpoiler}
+                onTheory={composer.setTheory}
+              />
+            ) : null}
+          </ComposeBody>
+        </ScrollView>
+        <ComposeToolbar
+          tools={replyTo ? REPLY_TOOLS : POST_TOOLS}
+          isEnabled={tool => toolEnabled(draft, tool)}
+          onTool={onTool}
+          length={bodyLength(draft.body)}
+        />
+      </KeyboardAvoidingView>
+      <ChapterLinkSheet
+        visible={sheet === 'chapter'}
+        preferredStoryId={draft.chapterLink?.storyId ?? draft.story?.id ?? null}
+        onLink={composer.setChapterLink}
+        onClose={closeSheet}
+      />
+      <SongSheet visible={sheet === 'song'} selectedId={draft.song?.trackId ?? null} onPick={composer.setSong} onClose={closeSheet} />
+      <StoryPickerSheet visible={sheet === 'story'} onPick={story => composer.setStory(toFeedStory(story))} onClose={closeSheet} />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  content: { paddingBottom: 24 },
+  story: { marginTop: 12 },
+});

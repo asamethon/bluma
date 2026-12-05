@@ -34,6 +34,19 @@ describe('feedSlice', () => {
     expect(state.lists.forYou.newestAt).toBe('2026-12-02T00:00:00.000Z');
   });
 
+  it('aynı gönderi farklı öğeyle (yeniden paylaşım) gelse de listede bir kez', () => {
+    const repost = (p: Post, by: string, others = 0) =>
+      ({ type: 'repost' as const, key: `r:${p.id}:${by}`, by: user(by), others, at: '2026-12-03T00:00:00.000Z', post: p });
+    const received = (items: Page['items'], mode: 'initial' | 'more') => (state: ReturnType<typeof reducer>) =>
+      reducer(reducer(state, listRequested({ list: 'following', mode })),
+        listReceived({ list: 'following', mode, page: { items, nextCursor: 'c' } }));
+    let state = received([repost(post('1'), 'ece', 2), { type: 'post', key: 'p:1', post: post('1') }, { type: 'post', key: 'p:2', post: post('2') }], 'initial')(reducer(undefined, { type: 'init' }));
+    expect(state.lists.following.keys).toEqual(['r:1:ece', 'p:2']);
+    expect(state.items['r:1:ece']).toMatchObject({ type: 'repost', others: 2 });
+    state = received([repost(post('2'), 'su'), { type: 'post', key: 'p:3', post: post('3') }], 'more')(state);
+    expect(state.lists.following.keys).toEqual(['r:1:ece', 'p:2', 'p:3']);
+  });
+
   it('yenileme listeyi değiştirir ve newestAt baştan hesaplanır', () => {
     let state = load([post('1', { createdAt: '2026-12-03T00:00:00.000Z' })])();
     state = load([post('2')], 'initial')(state);

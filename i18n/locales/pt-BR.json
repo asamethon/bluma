@@ -907,7 +907,8 @@
     "gifUnsupported": "Este arquivo não é um GIF.",
     "gifError": "Não foi possível enviar o GIF. Verifique sua conexão e tente novamente.",
     "gifPickError": "Ocorreu um erro ao selecionar o GIF.",
-    "tooLarge": "O arquivo é muito grande."
+    "tooLarge": "O arquivo é muito grande.",
+    "imageError": "Couldn’t upload the image. Check your connection and try again."
   },
   "legal": {
     "privacyPolicy": "Política de privacidade",
@@ -1305,8 +1306,106 @@
       "following": "Following",
       "stories_one": "{{count}} story",
       "stories_other": "{{count}} stories",
-      "readers": "{{readers}} readers",
-      "more": "Discover more writers"
+      "more": "Discover more writers",
+      "followers_one": "{{formatted}} follower",
+      "followers_other": "{{formatted}} followers"
+    },
+    "compose": {
+      "title": "New post",
+      "replyTitle": "Reply",
+      "share": "Post",
+      "placeholder": "What are you reading, what do you think?",
+      "replyPlaceholder": "Write your reply",
+      "visibilityEveryone": "Everyone can see",
+      "visibilityFollowers": "Only your followers can see",
+      "removeChapter": "Remove chapter link",
+      "spoiler": "Contains spoilers",
+      "spoilerNote": "Hidden for those who haven’t read chapter {{number}}",
+      "theory": "Mark as theory",
+      "theoryNote": "Also shows on {{story}}’s Theories page",
+      "error": "Couldn’t share the post. Check your connection and try again.",
+      "tools": {
+        "image": "Add image",
+        "gif": "Add GIF",
+        "story": "Add story",
+        "song": "Add song",
+        "poll": "Add poll",
+        "chapter": "Link to chapter"
+      },
+      "fab": "Post",
+      "poll": {
+        "title": "Poll",
+        "remove": "Remove",
+        "option": "Option {{number}}",
+        "durationLabel": "Length",
+        "duration": {
+          "24": "1 day",
+          "72": "3 days",
+          "168": "1 week"
+        },
+        "note": "Polls can’t include images or songs; you can link a chapter."
+      },
+      "removeMedia": "Remove image",
+      "removeStory": "Remove story",
+      "mediaNote_one": "{{count}}/{{max}} image · Images are reviewed automatically before posting.",
+      "mediaNote_other": "{{count}}/{{max}} images · Images are reviewed automatically before posting.",
+      "mediaNoteGif": "GIFs are reviewed automatically before posting.",
+      "alt": {
+        "add": "+ Description",
+        "edit": "Description ✓",
+        "title": "Image description",
+        "subtitle": "Screen readers read this to people who can’t see the image.",
+        "placeholder": "e.g. Four books stacked on top of each other"
+      },
+      "storyPicker": {
+        "title": "Add a story",
+        "subtitle": "Attach a story you’re reading or wrote.",
+        "empty": "No stories you’re reading or have published yet."
+      },
+      "removeSong": "Remove song",
+      "song": {
+        "title": "Add a song",
+        "placeholder": "Search songs or artists",
+        "add": "Add",
+        "selected": "Selected",
+        "empty": "No results",
+        "error": "Search isn't available right now, try again in a bit.",
+        "note": "Readers listen their own way: open it in Apple Music, YouTube or Spotify.",
+        "attribution": "Search results provided courtesy of iTunes."
+      },
+      "chapterPicker": {
+        "title": "Link to a chapter",
+        "progress": "You've read {{read}}/{{total}} chapters",
+        "own_one": "{{count}} chapter · your story",
+        "own_other": "{{count}} chapters · your story",
+        "change": "Change",
+        "question": "Which chapter are you talking about?",
+        "locked": "Not read yet",
+        "spoilerNote": "On by default when linking",
+        "link": "Link to chapter {{number}}",
+        "empty": "No chapters to link. Stories you start reading will show up here."
+      }
+    },
+    "repostedMany_one": "{{name}} and {{count}} other reposted",
+    "repostedMany_other": "{{name}} and {{count}} others reposted",
+    "detail": {
+      "title": "Post",
+      "stats": {
+        "likes_one": "like",
+        "likes_other": "likes",
+        "reposts_one": "repost",
+        "reposts_other": "reposts",
+        "quotes_one": "quote",
+        "quotes_other": "quotes"
+      },
+      "authorBadge": "Author",
+      "moreReplies_one": "{{count}} more reply",
+      "moreReplies_other": "{{count}} more replies",
+      "replyLinked": "Your reply will also be linked to {{link}}",
+      "repliesClosed": "Replies are turned off for this post",
+      "missing": "This post is no longer available",
+      "error": "Couldn't load the post",
+      "send": "Send reply"
     }
   }
 }

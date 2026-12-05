@@ -932,7 +932,8 @@
     "gifUnsupported": "Bu dosya bir GIF değil.",
     "gifError": "GIF yüklenemedi. Bağlantını kontrol edip tekrar dene.",
     "gifPickError": "GIF seçilirken bir hata oluştu.",
-    "tooLarge": "Dosya çok büyük."
+    "tooLarge": "Dosya çok büyük.",
+    "imageError": "Görsel yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },
   "legal": {
     "privacyPolicy": "Gizlilik Politikası",
@@ -1304,8 +1305,106 @@
       "following": "Takiptesin",
       "stories_one": "{{count}} hikâye",
       "stories_other": "{{count}} hikâye",
-      "readers": "{{readers}} okur",
-      "more": "Daha fazla yazar keşfet"
+      "more": "Daha fazla yazar keşfet",
+      "followers_one": "{{formatted}} takipçi",
+      "followers_other": "{{formatted}} takipçi"
+    },
+    "compose": {
+      "title": "Yeni gönderi",
+      "replyTitle": "Yanıt",
+      "share": "Paylaş",
+      "placeholder": "Ne okuyorsun, ne düşünüyorsun?",
+      "replyPlaceholder": "Yanıtını yaz…",
+      "visibilityEveryone": "Herkes görebilir",
+      "visibilityFollowers": "Yalnız takipçilerin görebilir",
+      "removeChapter": "Bölüm bağını kaldır",
+      "spoiler": "Spoiler içeriyor",
+      "spoilerNote": "{{number}}. bölümü okumayanlara örtülü görünür",
+      "theory": "Teori olarak işaretle",
+      "theoryNote": "{{story}}’in Teoriler sayfasında da görünür",
+      "error": "Gönderi paylaşılamadı. Bağlantını kontrol edip tekrar dene.",
+      "tools": {
+        "image": "Görsel ekle",
+        "gif": "GIF ekle",
+        "story": "Hikâye ekle",
+        "song": "Şarkı ekle",
+        "poll": "Anket ekle",
+        "chapter": "Bölüme bağla"
+      },
+      "fab": "Gönderi",
+      "poll": {
+        "title": "Anket",
+        "remove": "Kaldır",
+        "option": "{{number}}. seçenek",
+        "durationLabel": "Süre",
+        "duration": {
+          "24": "1 gün",
+          "72": "3 gün",
+          "168": "1 hafta"
+        },
+        "note": "Anketli gönderiye görsel ya da şarkı eklenmez; bölüme bağlayabilirsin."
+      },
+      "removeMedia": "Görseli kaldır",
+      "removeStory": "Hikâyeyi kaldır",
+      "mediaNote_one": "{{count}}/{{max}} görsel · Görseller paylaşmadan önce otomatik incelenir.",
+      "mediaNote_other": "{{count}}/{{max}} görsel · Görseller paylaşmadan önce otomatik incelenir.",
+      "mediaNoteGif": "GIF paylaşmadan önce otomatik incelenir.",
+      "alt": {
+        "add": "+ Açıklama",
+        "edit": "Açıklama ✓",
+        "title": "Görsel açıklaması",
+        "subtitle": "Görseli göremeyenler için ekran okuyucu bunu okur.",
+        "placeholder": "Ör. Üst üste dizilmiş dört kitap"
+      },
+      "storyPicker": {
+        "title": "Hikâye ekle",
+        "subtitle": "Okuduğun ya da yazdığın bir hikâyeyi gönderine iliştir.",
+        "empty": "Okumaya başladığın ya da yayımladığın bir hikâye yok."
+      },
+      "removeSong": "Şarkıyı kaldır",
+      "song": {
+        "title": "Şarkı ekle",
+        "placeholder": "Şarkı ya da sanatçı ara",
+        "add": "Ekle",
+        "selected": "Seçildi",
+        "empty": "Sonuç bulunamadı",
+        "error": "Arama şu an yapılamadı, biraz sonra tekrar dene.",
+        "note": "Okurlar şarkıyı kendi seçtikleri yoldan dinler: Apple Music, YouTube ya da Spotify’da aç.",
+        "attribution": "Arama sonuçları iTunes’un katkısıyla (provided courtesy of iTunes)."
+      },
+      "chapterPicker": {
+        "title": "Bölüme bağla",
+        "progress": "{{read}}/{{total}} bölüm okudun",
+        "own_one": "{{count}} bölüm · senin hikâyen",
+        "own_other": "{{count}} bölüm · senin hikâyen",
+        "change": "Değiştir",
+        "question": "Hangi bölümden sonrasını konuşuyorsun?",
+        "locked": "Henüz okumadın",
+        "spoilerNote": "Bağlayınca varsayılan olarak açık",
+        "link": "{{number}}. bölüme bağla",
+        "empty": "Bağlanacak bölüm yok. Bir hikâye okumaya başladığında burada görünür."
+      }
+    },
+    "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
+    "repostedMany_other": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
+    "detail": {
+      "title": "Gönderi",
+      "stats": {
+        "likes_one": "beğeni",
+        "likes_other": "beğeni",
+        "reposts_one": "yeniden paylaşım",
+        "reposts_other": "yeniden paylaşım",
+        "quotes_one": "alıntı",
+        "quotes_other": "alıntı"
+      },
+      "authorBadge": "Yazar",
+      "moreReplies_one": "{{count}} yanıt daha",
+      "moreReplies_other": "{{count}} yanıt daha",
+      "replyLinked": "Yanıtın da {{link}}e bağlı olur",
+      "repliesClosed": "Bu gönderiye yanıt verilemiyor",
+      "missing": "Bu gönderi artık yok",
+      "error": "Gönderi yüklenemedi",
+      "send": "Yanıtı gönder"
     }
   }
 }

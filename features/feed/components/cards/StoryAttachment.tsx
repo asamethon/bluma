@@ -1,5 +1,6 @@
 import { Button, Text } from '@/components/ui';
 import { alpha, categoryColor, Motion, Radius, Spacing, useTheme } from '@/constants/theme';
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -15,10 +16,12 @@ type Props = {
   chapter?: Post['chapter'];
   /** Olay kartlarında "Oku" düğmesi. */
   withRead?: boolean;
+  /** Oluşturma ekranında: kart gezinmez, köşede × ile kaldırılır. */
+  onRemove?: () => void;
 };
 
 /** Gönderiye iliştirilmiş hikâye (03) ya da olay kartının hikâye/bölüm kutusu (11a-c). */
-export function StoryAttachment({ story, chapter, withRead }: Props) {
+export function StoryAttachment({ story, chapter, withRead, onRemove }: Props) {
   const { colors, borders } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
@@ -34,8 +37,9 @@ export function StoryAttachment({ story, chapter, withRead }: Props) {
 
   return (
     <Pressable
-      onPress={open}
-      accessibilityRole="button"
+      onPress={onRemove ? undefined : open}
+      disabled={!!onRemove}
+      accessibilityRole={onRemove ? undefined : 'button'}
       accessibilityLabel={story.title}
       style={({ pressed }) => [isChapter ? styles.chapterBox : styles.box, frame, { opacity: pressed ? Motion.pressOpacity : 1 }]}
     >
@@ -72,6 +76,11 @@ export function StoryAttachment({ story, chapter, withRead }: Props) {
             <Text variant="caption" tone="textSecondary" numberOfLines={1} style={styles.meta}>{meta}</Text>
           </View>
           {withRead ? <Button label={t('feed.read')} size="sm" onPress={open} /> : null}
+          {onRemove ? (
+            <Pressable onPress={onRemove} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('feed.compose.removeStory')} style={styles.remove}>
+              <Ionicons name="close" size={20} color={colors.textSecondary} />
+            </Pressable>
+          ) : null}
         </>
       )}
     </Pressable>
@@ -90,4 +99,5 @@ const styles = StyleSheet.create({
   chapterTitle: { marginTop: Spacing.xs },
   flex: { flex: 1 },
   chapterRead: { alignSelf: 'flex-end', marginTop: Spacing.sm },
+  remove: { alignSelf: 'flex-start', padding: 2 },
 });

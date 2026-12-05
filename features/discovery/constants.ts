@@ -24,5 +24,5 @@ export type FeedSource =
   | 'search';
 
 /** Takip butonunun bulunduğu yer. */
-/** feed_empty: boş Takip'teki "Sana uygun yazarlar". */
-export type FollowSource = 'search' | 'profile' | 'reader' | 'feed_empty';
+/** feed_empty: boş Takip'teki "Sana uygun yazarlar"; post_detail: gönderi detayı künyesi. */
+export type FollowSource = 'search' | 'profile' | 'reader' | 'feed_empty' | 'post_detail';

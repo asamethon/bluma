@@ -5,6 +5,7 @@ import { formatCount } from '@/utils/format';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { memo } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import type { AuthorSuggestion } from '../../utils/authorSuggestions';
@@ -42,6 +43,12 @@ function AuthorFollow({ userId }: { userId: string }) {
   );
 }
 
+/** Yalnız gerçek sayaçlar: yoksa tür tek başına kalır. */
+const statsOf = (author: AuthorSuggestion, t: TFunction) => [
+  author.storiesCount ? t('feed.authors.stories', { count: author.storiesCount }) : null,
+  author.followersCount ? t('feed.authors.followers', { count: author.followersCount, formatted: formatCount(author.followersCount) }) : null,
+].filter(Boolean).map(part => ` · ${part}`).join('');
+
 const AuthorRow = memo(function AuthorRow({ author }: { author: AuthorSuggestion }) {
   const { colors, borders } = useTheme();
   const { t } = useTranslation();
@@ -60,7 +67,7 @@ const AuthorRow = memo(function AuthorRow({ author }: { author: AuthorSuggestion
             <Text variant="caption" color={categoryColor(author.category, colors.primary)} style={styles.genre}>
               {t(`genres.${author.category}`, author.category)}
             </Text>
-            {` · ${t('feed.authors.stories', { count: author.storiesCount })} · ${t('feed.authors.readers', { readers: formatCount(author.readers) })}`}
+            {statsOf(author, t)}
           </Text>
         </View>
       </Pressable>

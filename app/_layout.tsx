@@ -88,6 +88,7 @@ function RootLayoutInner() {
                   <Stack.Screen name="+not-found" />
                   <Stack.Screen name="milestone" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                   <Stack.Screen name="celebration" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+                  <Stack.Screen name="post/compose" options={{ presentation: 'fullScreenModal' }} />
                 </Stack>
                 <StatusBar style="auto" />
                 <AuthGateSheet />

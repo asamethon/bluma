@@ -40,13 +40,16 @@ okuma ilerlemesiyle karşılaştırır. Okuma ilerlemesi sunucuya gitmez.
 
 ```json
 { "type": "post",   "key": "p:42", "post": Post }
-{ "type": "repost", "key": "r:42:uidIsik", "by": User, "at": "2026-12-09T18:00:00.000Z", "post": Post }
+{ "type": "repost", "key": "r:42:uidIsik", "by": User, "others": 2, "at": "2026-12-09T18:00:00.000Z", "post": Post }
 { "type": "board",  "key": "b:convId", "board": {
     "id": "convId", "author": User, "owner": User, "title": "", "content": "Adanın Defteri'ni bitirdim…",
     "image": null, "likesCount": 3, "commentsCount": 17, "createdAt": "…" } }
 ```
 
-`key` FlashList anahtarıdır. Pano gönderisinin beğeni/yorumları Firestore'da kalır (mevcut
+`key` FlashList anahtarıdır. Takip'te aynı gönderi bir kez gelir, en yeni olayıyla (gönderinin
+kendisi ya da en son yeniden paylaşımı); `others` = gönderiyi yeniden paylaşan diğer takip
+edilenlerin sayısı ("Işık ve 2 kişi daha yeniden paylaştı"). İstemci sayfalar arasında aynı
+post id'yi ayrıca süzer. Pano gönderisinin beğeni/yorumları Firestore'da kalır (mevcut
 `conversations` servisleri). `owner.id === author.id` ise "A ▸ B" gösterilmez.
 
 ## Post

@@ -93,6 +93,34 @@ describe('Takip', () => {
     const forYou = (await api.call('GET', `/v1/feed/new-count?since=${since}`, { as: 'ali' })).body;
     assert.equal(forYou.count, 2);
   });
+
+  it('aynı gönderi bir kez, en yeni olayıyla; paylaşan takip edilen sayısı', async () => {
+    const target = await post(api.call, 'ece', 'tekrar etmemeli');
+    const keysOf = async () => (await api.call('GET', '/v1/feed/following', { as: 'ali' })).body.items
+      .filter(item => item.post?.id === target.id);
+    assert.deepEqual((await keysOf()).map(item => item.key), [`p:${target.id}`]);
+
+    await seed.follow(pool, 'ali', 'mert');
+    await api.call('POST', `/v1/posts/${target.id}/repost`, { as: 'mert' });
+    await api.call('POST', `/v1/posts/${target.id}/repost`, { as: 'baran' }); // takip edilmiyor: sayılmaz
+    let items = await keysOf();
+    assert.deepEqual(items.map(item => item.key), [`r:${target.id}:mert`]);
+    assert.equal(items[0].others, 0);
+
+    await seed.follow(pool, 'ali', 'su');
+    await api.call('POST', `/v1/posts/${target.id}/repost`, { as: 'su' });
+    items = await keysOf();
+    assert.deepEqual(items.map(item => item.key), [`r:${target.id}:su`]);
+    assert.equal(items[0].others, 1);
+
+    // Balon da aynı gönderiyi bir kez sayar.
+    const since = new Date(Date.now() - 60_000).toISOString();
+    const count = (await api.call('GET', `/v1/feed/new-count?tab=following&since=${since}`, { as: 'ali' })).body;
+    const fresh = (await api.call('GET', '/v1/feed/following', { as: 'ali' })).body.items
+      .filter(item => new Date(item.at ?? item.post?.createdAt ?? item.board?.createdAt) > new Date(since)
+        && (item.by?.id ?? item.post?.author.id ?? item.board?.author.id) !== 'ali');
+    assert.equal(count.count, fresh.length);
+  });
 });
 
 describe('etkileşim', () => {
