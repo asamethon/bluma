@@ -3,7 +3,7 @@ import { Fonts, Spacing, useTheme } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { splitBody } from '../../utils/bodyTokens';
 import { MAX_BODY } from '../../utils/composeDraft';
 import { avatarTint } from '../../utils/feedFormat';
@@ -14,9 +14,9 @@ import { avatarTint } from '../../utils/feedFormat';
  * (çocuklu TextInput yapıştırmada ve yükseklikte güvenilmez).
  * Ekler (bölüm çipi, anket, medya) `children` ile metnin altına dizilir.
  */
-export function ComposeBody({ body, onChange, placeholder, children }: {
+export function ComposeBody({ body, onChange, placeholder, onSelectionChange, selection, children }: {
   body: string; onChange: (text: string) => void; placeholder: string; children?: ReactNode;
-}) {
+} & Pick<TextInputProps, 'onSelectionChange' | 'selection'>) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const userId = useAppSelector(s => s.auth.user?.id ?? '');
@@ -45,6 +45,8 @@ export function ComposeBody({ body, onChange, placeholder, children }: {
           <TextInput
             value={body}
             onChangeText={onChange}
+            onSelectionChange={onSelectionChange}
+            selection={selection}
             placeholder={placeholder}
             placeholderTextColor={colors.textLight}
             multiline

@@ -72,7 +72,7 @@ useradd --system --home /opt/bluma-feed --shell /usr/sbin/nologin bluma_feed
 mkdir -p /opt/bluma-feed
 # yerelden:
 #   rsync -av --exclude node_modules --exclude package-lock.json server/shared server/feed root@SUNUCU:/opt/bluma-feed/
-cd /opt/bluma-feed/feed && npm install --omit=dev
+cd /opt/bluma-feed/feed && npm ci --omit=dev
 chown -R bluma_feed:bluma_feed /opt/bluma-feed
 ```
 
@@ -183,8 +183,8 @@ duruyor; Akış kurulduktan sonra yorumu kaldır ve `cron/install.sh` çalışt�
 
 ## 7. Güncelleme
 
-Mac'te, repo içinde: belirli bir commit'ten `git archive` ile temiz kopya, rsync, `npm
-install`, göç, yeniden başlatma, sağlık kontrolü. Ayrıntı ve geri dönüş:
+Mac'te, repo içinde: belirli bir commit'ten `git archive` ile temiz kopya, rsync, `npm ci`
+(`package-lock.json` repoda), göç, yeniden başlatma, sağlık kontrolü. Ayrıntı ve geri dönüş:
 [docs/VPS-KURULUM-FEED.md §10](../../docs/VPS-KURULUM-FEED.md).
 
 ```bash

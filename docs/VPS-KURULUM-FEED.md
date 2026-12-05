@@ -197,7 +197,7 @@ Sunucuda:
 
 ```bash
 useradd --system --home /opt/bluma-feed --shell /usr/sbin/nologin bluma_feed
-cd /opt/bluma-feed/feed && npm install --omit=dev
+cd /opt/bluma-feed/feed && npm ci --omit=dev
 chown -R bluma_feed:bluma_feed /opt/bluma-feed
 apt-get install -y acl
 setfacl -m u:bluma_feed:r /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json
@@ -375,7 +375,7 @@ rsync -av --exclude node_modules --exclude package-lock.json --exclude test serv
 Sunucuda:
 
 ```bash
-cd /opt/bluma-feed/feed && npm install --omit=dev && chown -R bluma_feed:bluma_feed /opt/bluma-feed
+cd /opt/bluma-feed/feed && npm ci --omit=dev && chown -R bluma_feed:bluma_feed /opt/bluma-feed
 sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node migrate.js
 systemctl restart bluma-feed-sync bluma-feed
 journalctl -u bluma-feed-sync -n 30 --no-pager
@@ -477,7 +477,8 @@ Firestore okuması). Haftada bir yeterli; daha sık çalıştırma.
 
 Mac'te, repo içinde. Belirli bir commit'ten temiz kopya alır (commit'lenmemiş değişiklik
 gitmez), sunucudaki kopyayı `/opt/bluma-feed.prev`'e yedekler, rsync eder (commit'te
-olmayan dosyalar sunucudan da silinir; `node_modules` korunur), `npm install`, göç,
+olmayan dosyalar sunucudan da silinir), `npm ci` (repodaki `package-lock.json`'la birebir aynı
+ağaç), göç,
 iki servisi yeniden başlatır ve `/health`'i içeriden ve dışarıdan bekler.
 
 ```bash

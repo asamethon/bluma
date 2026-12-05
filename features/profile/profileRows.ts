@@ -13,7 +13,9 @@ export type ProfileRow =
   | { key: 'empty'; kind: 'empty' }
   | { key: string; kind: 'skeleton' }
   | { key: string; kind: 'story'; story: Story }
-  | { key: string; kind: 'conversation'; conversation: Conversation };
+  | { key: string; kind: 'conversation'; conversation: Conversation }
+  /** Akış gönderisi (Gönderiler sekmesi); anahtar feed listesindeki öğe anahtarı. */
+  | { key: string; kind: 'post' };
 
 type Params = {
   tab: ProfileTab;
@@ -26,6 +28,8 @@ type Params = {
    * panom, başkasının profilinde onun panosu (izin varsa).
    */
   composer?: boolean;
+  /** Verildiyse ikinci sekme "Gönderiler": konuşmalar yerine bu Akış öğeleri. */
+  posts?: string[] | null;
 };
 
 const SKELETON_COUNT = 3;
@@ -34,13 +38,18 @@ const SKELETON_COUNT = 3;
 export const skeletonRows = (): ProfileRow[] =>
   Array.from({ length: SKELETON_COUNT }, (_, index) => ({ key: `sk-${index}`, kind: 'skeleton' as const }));
 
-export function buildProfileRows({ tab, stories, conversations, loading, composer }: Params): ProfileRow[] {
+export function buildProfileRows({ tab, stories, conversations, loading, composer, posts }: Params): ProfileRow[] {
   const rows: ProfileRow[] = [{ key: 'tabs', kind: 'tabs' }];
   if (composer && tab === 'conversations') rows.push({ key: 'composer', kind: 'composer' });
 
   if (tab === 'stories') {
     if (stories.length > 0) {
       for (const story of stories) rows.push({ key: `s-${story.id}`, kind: 'story', story });
+      return rows;
+    }
+  } else if (posts) {
+    if (posts.length > 0) {
+      for (const key of posts) rows.push({ key, kind: 'post' });
       return rows;
     }
   } else if (conversations.length > 0) {

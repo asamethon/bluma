@@ -304,7 +304,8 @@
     "authorNoStories": "この作者はまだストーリーを公開していません。",
     "authorNoMessages": "この作者はまだメッセージを共有していません。",
     "unblock": "ブロック解除",
-    "block": "ブロック"
+    "block": "ブロック",
+    "authorNoPosts": "No posts yet."
   },
   "editProfile": {
     "nameUsernameRequired": "名前とユーザー名は必須項目です。",
@@ -743,7 +744,11 @@
     "boardMessagePlaceholder": "ボードにメッセージを残す...",
     "boardMessageShared": "メッセージをボードに投稿しました。",
     "deleteBoardPostConfirm": "この投稿をボードから削除しますか？コメントもあわせて削除されます。",
-    "conversationOptionsTitle": "投稿の操作"
+    "conversationOptionsTitle": "投稿の操作",
+    "postsTab": "Posts",
+    "postPrompt": "Share something with your readers...",
+    "noPosts": "You haven't posted yet",
+    "sharePost": "Share a post"
   },
   "challengesScreen": {
     "title": "チャレンジ",
@@ -1387,7 +1392,9 @@
         "spoilerNote": "On by default when linking",
         "link": "Link to chapter {{number}}",
         "empty": "No chapters to link. Stories you start reading will show up here."
-      }
+      },
+      "tagPosts_one": "{{count}} post",
+      "tagPosts_other": "{{count}} posts"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

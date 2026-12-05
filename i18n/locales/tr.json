@@ -326,7 +326,8 @@
     "authorNoStories": "Bu yazar henüz hikaye yayınlamamış.",
     "authorNoMessages": "Bu yazar henüz mesaj paylaşmamış.",
     "unblock": "Engeli kaldır",
-    "block": "Engelle"
+    "block": "Engelle",
+    "authorNoPosts": "Henüz gönderi yok."
   },
   "editProfile": {
     "nameUsernameRequired": "Ad ve kullanıcı adı alanları zorunludur.",
@@ -769,7 +770,11 @@
     "boardMessagePlaceholder": "Panoya bir mesaj bırak...",
     "boardMessageShared": "Mesajın panoya bırakıldı!",
     "deleteBoardPostConfirm": "Bu gönderi panondan kaldırılsın mı? Yorumlarıyla birlikte silinir.",
-    "conversationOptionsTitle": "Gönderi seçenekleri"
+    "conversationOptionsTitle": "Gönderi seçenekleri",
+    "postsTab": "Gönderiler",
+    "postPrompt": "Okurlarınla bir şey paylaş...",
+    "noPosts": "Henüz gönderi paylaşmadın",
+    "sharePost": "Gönderi paylaş"
   },
   "challengesScreen": {
     "title": "Görevler",
@@ -1387,7 +1392,9 @@
         "spoilerNote": "Bağlayınca varsayılan olarak açık",
         "link": "{{number}}. bölüme bağla",
         "empty": "Bağlanacak bölüm yok. Bir hikâye okumaya başladığında burada görünür."
-      }
+      },
+      "tagPosts_one": "{{count}} gönderi",
+      "tagPosts_other": "{{count}} gönderi"
     },
     "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
     "repostedMany_other": "{{name}} ve {{count}} kişi daha yeniden paylaştı",

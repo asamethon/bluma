@@ -304,7 +304,8 @@
     "authorNoStories": "此作者还没有发布故事。",
     "authorNoMessages": "此作者还没有分享消息。",
     "unblock": "解除屏蔽",
-    "block": "屏蔽"
+    "block": "屏蔽",
+    "authorNoPosts": "No posts yet."
   },
   "editProfile": {
     "nameUsernameRequired": "姓名和用户名为必填项。",
@@ -743,7 +744,11 @@
     "boardMessagePlaceholder": "在留言板上留言……",
     "boardMessageShared": "你的留言已发布到留言板！",
     "deleteBoardPostConfirm": "要从你的留言板移除这条留言吗？其评论也会一并删除。",
-    "conversationOptionsTitle": "留言选项"
+    "conversationOptionsTitle": "留言选项",
+    "postsTab": "Posts",
+    "postPrompt": "Share something with your readers...",
+    "noPosts": "You haven't posted yet",
+    "sharePost": "Share a post"
   },
   "challengesScreen": {
     "title": "挑战",
@@ -1387,7 +1392,9 @@
         "spoilerNote": "On by default when linking",
         "link": "Link to chapter {{number}}",
         "empty": "No chapters to link. Stories you start reading will show up here."
-      }
+      },
+      "tagPosts_one": "{{count}} post",
+      "tagPosts_other": "{{count}} posts"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

@@ -304,7 +304,8 @@
     "authorNoStories": "Este autor ainda não publicou nenhuma história.",
     "authorNoMessages": "Este autor ainda não compartilhou nenhuma mensagem.",
     "unblock": "Desbloquear",
-    "block": "Bloquear"
+    "block": "Bloquear",
+    "authorNoPosts": "No posts yet."
   },
   "editProfile": {
     "nameUsernameRequired": "Os campos de nome e nome de usuário são obrigatórios.",
@@ -743,7 +744,11 @@
     "boardMessagePlaceholder": "Deixe uma mensagem no mural...",
     "boardMessageShared": "Sua mensagem foi publicada no mural!",
     "deleteBoardPostConfirm": "Remover esta publicação do seu mural? Os comentários também serão excluídos.",
-    "conversationOptionsTitle": "Opções da publicação"
+    "conversationOptionsTitle": "Opções da publicação",
+    "postsTab": "Posts",
+    "postPrompt": "Share something with your readers...",
+    "noPosts": "You haven't posted yet",
+    "sharePost": "Share a post"
   },
   "challengesScreen": {
     "title": "Desafios",
@@ -1388,7 +1393,9 @@
         "spoilerNote": "On by default when linking",
         "link": "Link to chapter {{number}}",
         "empty": "No chapters to link. Stories you start reading will show up here."
-      }
+      },
+      "tagPosts_one": "{{count}} post",
+      "tagPosts_other": "{{count}} posts"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

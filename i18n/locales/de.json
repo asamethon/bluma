@@ -304,7 +304,8 @@
     "authorNoStories": "Dieser Autor hat noch keine Geschichten veröffentlicht.",
     "authorNoMessages": "Dieser Autor hat noch keine Nachrichten geteilt.",
     "unblock": "Entsperren",
-    "block": "Blockieren"
+    "block": "Blockieren",
+    "authorNoPosts": "No posts yet."
   },
   "editProfile": {
     "nameUsernameRequired": "Die Felder Name und Nutzername sind erforderlich.",
@@ -743,7 +744,11 @@
     "boardMessagePlaceholder": "Hinterlasse eine Nachricht an der Pinnwand ...",
     "boardMessageShared": "Deine Nachricht wurde an der Pinnwand hinterlassen!",
     "deleteBoardPostConfirm": "Diesen Beitrag von deiner Pinnwand entfernen? Die Kommentare werden ebenfalls gelöscht.",
-    "conversationOptionsTitle": "Beitragsoptionen"
+    "conversationOptionsTitle": "Beitragsoptionen",
+    "postsTab": "Posts",
+    "postPrompt": "Share something with your readers...",
+    "noPosts": "You haven't posted yet",
+    "sharePost": "Share a post"
   },
   "challengesScreen": {
     "title": "Herausforderungen",
@@ -1388,7 +1393,9 @@
         "spoilerNote": "On by default when linking",
         "link": "Link to chapter {{number}}",
         "empty": "No chapters to link. Stories you start reading will show up here."
-      }
+      },
+      "tagPosts_one": "{{count}} post",
+      "tagPosts_other": "{{count}} posts"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

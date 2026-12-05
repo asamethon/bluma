@@ -12,7 +12,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import { FeedRow } from '@/features/feed/components/FeedRow';
 import { useConversationMenu } from '../hooks/useConversationMenu';
+import { useProfilePosts } from '../hooks/useProfilePosts';
 import { useUserProfileModel } from '../hooks/useUserProfileModel';
 import { pinnedThreshold } from '../profileLayout';
 import { buildProfileRows, skeletonRows, tabLabel, type ProfileRow, type ProfileTab } from '../profileRows';
@@ -35,6 +37,7 @@ export function UserProfileScreen({ profileId }: { profileId: string }) {
   const model = useUserProfileModel(profileId);
   const { user, content, tab, guest, setImageUri, setTab, startAuth } = model;
   const menu = useConversationMenu();
+  const posts = useProfilePosts(profileId, tab === 'conversations');
 
   // Panoya yazma: misafir önce girişe yönlenir.
   const openBoardComposer = useCallback(() => {
@@ -70,10 +73,11 @@ export function UserProfileScreen({ profileId }: { profileId: string }) {
       value={tab}
       onChange={(next: ProfileTab) => setTab(next)}
       pinned={isPinned}
+      postsMode={!!posts}
       storiesLabel={tabLabel(t('userProfile.storiesTab'), content.stories.length)}
-      conversationsLabel={tabLabel(t('userProfile.conversationsTab'), content.conversations.length)}
+      conversationsLabel={posts ? t('profileScreen.postsTab') : tabLabel(t('userProfile.conversationsTab'), content.conversations.length)}
     />
-  ), [content.conversations.length, content.stories.length, setTab, t, tab]);
+  ), [content.conversations.length, content.stories.length, posts, setTab, t, tab]);
 
   // Gizli hesapta içerik yerine kilit künyesi durur: sekme de gösterilmez.
   // Erişim kontrolü sürerken sekme yerine iskelet gösterilir ki ekran boş kalmasın.
@@ -84,15 +88,17 @@ export function UserProfileScreen({ profileId }: { profileId: string }) {
       tab,
       stories: content.stories,
       conversations: content.conversations,
-      loading: tab === 'stories' ? content.storiesLoading : content.conversationsLoading,
+      loading: tab === 'stories' ? content.storiesLoading : posts ? posts.loading : content.conversationsLoading,
       composer: model.canPostToBoard,
+      posts: posts?.keys,
     });
-  }, [content, model.access.checking, model.access.locked, model.canPostToBoard, tab]);
+  }, [content, model.access.checking, model.access.locked, model.canPostToBoard, posts, tab]);
 
   const renderItem = useCallback<ListRenderItem<ProfileRow>>(({ item }) => {
     if (item.kind === 'tabs') return tabs();
     if (item.kind === 'skeleton') return <View style={styles.tabRow}><SkeletonRow /></View>;
-    if (item.kind === 'empty') return <UserProfileEmptyState tab={tab} />;
+    if (item.kind === 'empty') return <UserProfileEmptyState tab={tab} posts={!!posts} />;
+    if (item.kind === 'post') return <FeedRow itemKey={item.key} />;
     if (item.kind === 'composer') {
       return <ProfileComposePrompt onPress={openBoardComposer} label={t('profileScreen.boardMessagePlaceholder')} />;
     }
@@ -106,7 +112,7 @@ export function UserProfileScreen({ profileId }: { profileId: string }) {
         onConversationMenu={menu.open}
       />
     );
-  }, [menu.open, openBoardComposer, openConversation, openStory, setImageUri, t, tab, tabs]);
+  }, [menu.open, openBoardComposer, openConversation, openStory, posts, setImageUri, t, tab, tabs]);
 
   if (model.isLoading) {
     return (
@@ -132,6 +138,8 @@ export function UserProfileScreen({ profileId }: { profileId: string }) {
         getItemType={row => row.kind}
         renderItem={renderItem}
         onScroll={onScroll}
+        onEndReached={tab === 'conversations' ? posts?.loadMore : undefined}
+        onEndReachedThreshold={0.6}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
