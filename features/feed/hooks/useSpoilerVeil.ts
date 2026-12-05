@@ -1,6 +1,7 @@
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { postRevealed, postVeiled } from '@/store/slices/spoilerSlice';
 import { useCallback, useEffect } from 'react';
+import { trackSpoilerReveal } from '../services/feedEvents';
 import { ensureProgress } from '../services/spoilerProgress';
 import { isVeiled } from '../utils/spoiler';
 
@@ -15,6 +16,7 @@ export function useSpoilerVeil(postId: string) {
   const chapterNumber = useAppSelector(s => s.feed.posts[postId]?.chapterLink?.chapterNumber ?? null);
   const storyAuthorId = useAppSelector(s => s.feed.posts[postId]?.chapterLink?.storyAuthorId ?? null);
   const spoiler = useAppSelector(s => !!s.feed.posts[postId]?.spoiler);
+  const theory = useAppSelector(s => !!s.feed.posts[postId]?.theory);
   const authorId = useAppSelector(s => s.feed.posts[postId]?.author.id ?? '');
   const viewerId = useAppSelector(s => s.auth.user?.id ?? null);
   const reached = useAppSelector(s => (storyId ? s.spoiler.reached[storyId] : undefined));
@@ -28,7 +30,10 @@ export function useSpoilerVeil(postId: string) {
     if (needsProgress && storyId) void ensureProgress(storyId);
   }, [needsProgress, storyId]);
 
-  const reveal = useCallback(() => dispatch(postRevealed(postId)), [dispatch, postId]);
+  const reveal = useCallback(() => {
+    dispatch(postRevealed(postId));
+    trackSpoilerReveal(postId, theory);
+  }, [dispatch, postId, theory]);
   const hide = useCallback(() => dispatch(postVeiled(postId)), [dispatch, postId]);
 
   return {

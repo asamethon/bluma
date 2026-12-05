@@ -304,7 +304,8 @@
     "authorNoStories": "لم ينشر هذا الكاتب أي قصص بعد.",
     "authorNoMessages": "لم يشارك هذا الكاتب أي رسائل بعد.",
     "unblock": "إلغاء الحظر",
-    "block": "حظر"
+    "block": "حظر",
+    "authorNoPosts": "No posts yet."
   },
   "editProfile": {
     "nameUsernameRequired": "حقلا الاسم واسم المستخدم مطلوبان.",
@@ -743,7 +744,11 @@
     "boardMessagePlaceholder": "اترك رسالة على اللوحة...",
     "boardMessageShared": "تم نشر رسالتك على اللوحة!",
     "deleteBoardPostConfirm": "هل تريد إزالة هذا المنشور من لوحتك؟ ستُحذف تعليقاته أيضًا.",
-    "conversationOptionsTitle": "خيارات المنشور"
+    "conversationOptionsTitle": "خيارات المنشور",
+    "postsTab": "Posts",
+    "postPrompt": "Share something with your readers...",
+    "noPosts": "You haven't posted yet",
+    "sharePost": "Share a post"
   },
   "challengesScreen": {
     "title": "التحديات",

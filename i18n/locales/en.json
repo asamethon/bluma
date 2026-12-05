@@ -326,7 +326,8 @@
     "authorNoStories": "This author hasn't published any stories yet.",
     "authorNoMessages": "This author hasn't shared any messages yet.",
     "unblock": "Unblock",
-    "block": "Block"
+    "block": "Block",
+    "authorNoPosts": "No posts yet."
   },
   "editProfile": {
     "nameUsernameRequired": "The name and username fields are required.",
@@ -765,7 +766,11 @@
     "boardMessagePlaceholder": "Leave a message on the board...",
     "boardMessageShared": "Your message was posted to the board!",
     "deleteBoardPostConfirm": "Remove this post from your board? Its comments are deleted too.",
-    "conversationOptionsTitle": "Post options"
+    "conversationOptionsTitle": "Post options",
+    "postsTab": "Posts",
+    "postPrompt": "Share something with your readers...",
+    "noPosts": "You haven't posted yet",
+    "sharePost": "Share a post"
   },
   "challengesScreen": {
     "title": "Challenges",

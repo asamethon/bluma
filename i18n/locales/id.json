@@ -304,7 +304,8 @@
     "authorNoStories": "Penulis ini belum menerbitkan cerita apa pun.",
     "authorNoMessages": "Penulis ini belum membagikan pesan apa pun.",
     "unblock": "Buka blokir",
-    "block": "Blokir"
+    "block": "Blokir",
+    "authorNoPosts": "No posts yet."
   },
   "editProfile": {
     "nameUsernameRequired": "Kolom nama dan nama pengguna wajib diisi.",
@@ -743,7 +744,11 @@
     "boardMessagePlaceholder": "Tinggalkan pesan di papan...",
     "boardMessageShared": "Pesanmu sudah dikirim ke papan!",
     "deleteBoardPostConfirm": "Hapus kiriman ini dari papanmu? Komentarnya juga akan dihapus.",
-    "conversationOptionsTitle": "Opsi kiriman"
+    "conversationOptionsTitle": "Opsi kiriman",
+    "postsTab": "Posts",
+    "postPrompt": "Share something with your readers...",
+    "noPosts": "You haven't posted yet",
+    "sharePost": "Share a post"
   },
   "challengesScreen": {
     "title": "Tantangan",

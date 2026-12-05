@@ -4,6 +4,7 @@ import { useAppSelector } from '@/store/hooks';
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { PostMoreButton } from '@/features/safety/components/PostMoreButton';
+import { trackFeedPostOpen } from '../../services/feedEvents';
 import { SpoilerGate } from '../spoiler/SpoilerGate';
 import { PostActions } from './PostActions';
 import { PostAttachments } from './PostAttachments';
@@ -21,9 +22,13 @@ export const PostCard = memo(function PostCard({ postId }: { postId: string }) {
   const router = useRouter();
   if (!post) return null;
   const storyAuthor = post.chapterLink?.storyAuthor ?? post.story?.author ?? null;
+  const open = () => {
+    trackFeedPostOpen(postId);
+    router.push(`/post/${postId}`);
+  };
 
   return (
-    <Pressable onPress={() => router.push(`/post/${postId}`)} style={styles.root}>
+    <Pressable onPress={open} style={styles.root}>
       <PostAvatar user={post.author} eventType={post.eventType} />
       <View style={styles.content}>
         <View style={styles.head}>

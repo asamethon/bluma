@@ -304,7 +304,8 @@
     "authorNoStories": "이 작가는 아직 스토리를 게시하지 않았습니다.",
     "authorNoMessages": "이 작가는 아직 메시지를 공유하지 않았습니다.",
     "unblock": "차단 해제",
-    "block": "차단"
+    "block": "차단",
+    "authorNoPosts": "No posts yet."
   },
   "editProfile": {
     "nameUsernameRequired": "이름과 사용자 이름은 필수 항목입니다.",
@@ -743,7 +744,11 @@
     "boardMessagePlaceholder": "보드에 메시지를 남겨 보세요...",
     "boardMessageShared": "메시지를 보드에 남겼습니다!",
     "deleteBoardPostConfirm": "이 게시물을 보드에서 삭제할까요? 댓글도 함께 삭제됩니다.",
-    "conversationOptionsTitle": "게시물 옵션"
+    "conversationOptionsTitle": "게시물 옵션",
+    "postsTab": "Posts",
+    "postPrompt": "Share something with your readers...",
+    "noPosts": "You haven't posted yet",
+    "sharePost": "Share a post"
   },
   "challengesScreen": {
     "title": "챌린지",

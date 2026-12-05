@@ -3,10 +3,10 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import type { ProfileTab } from '../profileRows';
 
-type Props = { tab: ProfileTab; onCompose: () => void };
+type Props = { tab: ProfileTab; onCompose: () => void; posts?: boolean };
 
 /** Kendi profilimin boş sekmesi: her zaman tek net bir sonraki adım verir. */
-export function OwnProfileEmpty({ tab, onCompose }: Props) {
+export function OwnProfileEmpty({ tab, onCompose, posts }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -24,9 +24,9 @@ export function OwnProfileEmpty({ tab, onCompose }: Props) {
   return (
     <EmptyState
       compact
-      icon="chatbubble-ellipses-outline"
-      title={t('profileScreen.noMessagesShared')}
-      actionLabel={t('profileScreen.shareMessage')}
+      icon={posts ? 'chatbubbles-outline' : 'chatbubble-ellipses-outline'}
+      title={t(posts ? 'profileScreen.noPosts' : 'profileScreen.noMessagesShared')}
+      actionLabel={t(posts ? 'profileScreen.sharePost' : 'profileScreen.shareMessage')}
       onAction={onCompose}
     />
   );

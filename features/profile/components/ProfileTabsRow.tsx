@@ -10,6 +10,8 @@ type Props = {
   conversationsLabel: string;
   value: ProfileTab;
   onChange: (tab: ProfileTab) => void;
+  /** İkinci sekme Akış "Gönderiler"i (feed bayrağı açık). */
+  postsMode?: boolean;
   /** Yapışkan şeridin içindeyken üst boşluk daralır. */
   pinned?: boolean;
 };
@@ -18,11 +20,15 @@ type Props = {
  * Sekme şeridi. Aynı bileşen hem akışta hem yapışkan başlıkta kullanılır;
  * devir teslim göze çarpmasın diye zemini opaktır.
  */
-export function ProfileTabsRow({ storiesLabel, conversationsLabel, value, onChange, pinned }: Props) {
+export function ProfileTabsRow({ storiesLabel, conversationsLabel, value, onChange, postsMode, pinned }: Props) {
   const { colors } = useTheme();
   const options = [
     { value: 'stories', label: storiesLabel, icon: 'library-outline' as const },
-    { value: 'conversations', label: conversationsLabel, icon: 'chatbubble-ellipses-outline' as const },
+    {
+      value: 'conversations',
+      label: conversationsLabel,
+      icon: postsMode ? ('chatbubbles-outline' as const) : ('chatbubble-ellipses-outline' as const),
+    },
   ];
 
   return (

@@ -10,6 +10,7 @@ import { getStoryById } from '@/features/story/services/storyReads';
 import { logger } from '@/utils/logger';
 import type { Page } from '../types';
 import { feedApi } from './feedApi';
+import { listKeys } from '../utils/listKeys';
 
 const TRENDING_TTL_MS = 5 * 60 * 1000;
 type Fetcher = (cursor: string | null) => Promise<Page>;
@@ -41,6 +42,10 @@ const tagFetcher = (tag: string, sort: 'popular' | 'new') => memo(`tag:${tag}:${
   return page;
 });
 
+/** Profil "Gönderiler": kişinin gönderileri + panosuna yazılanlar. */
+const userPostsFetcher = (userId: string) =>
+  memo(listKeys.user(userId), () => cursor => feedApi.userPosts(userId, { cursor }));
+
 const theoriesFetcher = (storyId: string, filter: string, chapterId: string | null) =>
   memo(`theories:${storyId}:${filter}:${chapterId ?? ''}`, () => async cursor => {
     const page = await feedApi.theories(storyId, { filter, chapterId, cursor });
@@ -66,4 +71,4 @@ async function toggleTagMute(tag: string) {
   }
 }
 
-export const discoverActions = { loadTrending, tagFetcher, theoriesFetcher, loadStoryBrief, toggleTagMute };
+export const discoverActions = { loadTrending, tagFetcher, theoriesFetcher, userPostsFetcher, loadStoryBrief, toggleTagMute };

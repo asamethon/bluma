@@ -11,7 +11,9 @@ import { useTranslation } from 'react-i18next';
 import { View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ReportSheet from '@/features/moderation/components/ReportSheet';
+import { FeedRow } from '@/features/feed/components/FeedRow';
 import { useConversationMenu } from '../hooks/useConversationMenu';
+import { useProfilePosts } from '../hooks/useProfilePosts';
 import { useOwnProfileActions } from '../hooks/useOwnProfileActions';
 import { pinnedThreshold } from '../profileLayout';
 import { buildProfileRows, tabLabel, type ProfileRow, type ProfileTab } from '../profileRows';
@@ -59,10 +61,12 @@ export function OwnProfileScreen({ user, stories, conversations, loading }: Prop
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const currentUser = useAppSelector(state => state.auth.user) || user;
   const { hasAuthored } = useHasAuthoredConversation(currentUser?.id);
+  const posts = useProfilePosts(user.id, state.tab === 'conversations');
 
   const openStory = useCallback((id: string) => router.push(`/story/${id}/preview` as never), [router]);
   const openConversation = useCallback((id: string) => router.push(`/conversation/${id}` as never), [router]);
-  const openComposer = useCallback(() => router.push('/conversation/create'), [router]);
+  // Gönderiler sekmesinde Akış gönderisi, eski Konuşmalar'da pano yazısı.
+  const openComposer = useCallback(() => router.push(posts ? '/post/compose' : '/conversation/create'), [posts, router]);
   const setTab = useCallback((tab: ProfileTab) => dispatch({ type: 'tab', value: tab }), []);
   const setImage = useCallback((value: string | null) => dispatch({ type: 'image', value }), []);
   const onHeaderLayout = useCallback(
@@ -83,10 +87,11 @@ export function OwnProfileScreen({ user, stories, conversations, loading }: Prop
       value={state.tab}
       onChange={setTab}
       pinned={pinned}
+      postsMode={!!posts}
       storiesLabel={tabLabel(t('profileScreen.myStories'), stories.length)}
-      conversationsLabel={tabLabel(t('profileScreen.myConversations'), conversations.length)}
+      conversationsLabel={posts ? t('profileScreen.postsTab') : tabLabel(t('profileScreen.myConversations'), conversations.length)}
     />
-  ), [conversations.length, setTab, state.tab, stories.length, t]);
+  ), [conversations.length, posts, setTab, state.tab, stories.length, t]);
 
   const rows = useMemo(
     // `loading` yalnızca hikâye dinleyicisini anlatır; konuşma sekmesini bekletmez.
@@ -94,20 +99,22 @@ export function OwnProfileScreen({ user, stories, conversations, loading }: Prop
       tab: state.tab,
       stories,
       conversations,
-      loading: state.tab === 'stories' && loading,
-      composer: state.tab === 'conversations' ? hasAuthored : true,
+      loading: state.tab === 'stories' ? loading : !!posts?.loading,
+      composer: state.tab === 'conversations' ? hasAuthored || !!posts : true,
+      posts: posts?.keys,
     }),
-    [conversations, hasAuthored, loading, state.tab, stories],
+    [conversations, hasAuthored, loading, posts, state.tab, stories],
   );
 
   const renderItem = useCallback<ListRenderItem<ProfileRow>>(({ item }) => {
     if (item.kind === 'tabs') return tabs();
     if (item.kind === 'composer') {
-      if (state.tab === 'conversations' && !hasAuthored) return null;
-      return <ProfileComposePrompt onPress={openComposer} />;
+      if (state.tab === 'conversations' && !hasAuthored && !posts) return null;
+      return <ProfileComposePrompt onPress={openComposer} label={posts ? t('profileScreen.postPrompt') : undefined} />;
     }
     if (item.kind === 'skeleton') return <View style={styles.tabRow}><SkeletonRow /></View>;
-    if (item.kind === 'empty') return <OwnProfileEmpty tab={state.tab} onCompose={openComposer} />;
+    if (item.kind === 'empty') return <OwnProfileEmpty tab={state.tab} onCompose={openComposer} posts={!!posts} />;
+    if (item.kind === 'post') return <FeedRow itemKey={item.key} />;
     return (
       <OwnProfileListItem
         kind={item.kind}
@@ -120,7 +127,7 @@ export function OwnProfileScreen({ user, stories, conversations, loading }: Prop
       />
     );
   }, [actions.openStoryMenu, hasAuthored, menu.open, openComposer, openConversation, openStory,
-    setImage, state.tab, tabs]);
+    posts, setImage, state.tab, t, tabs]);
 
   return (
     <Screen edges={[]} style={{ flex: 1, backgroundColor: colors.background }} maxContentWidth={ContentMaxWidth.content}>
@@ -130,6 +137,8 @@ export function OwnProfileScreen({ user, stories, conversations, loading }: Prop
         getItemType={row => row.kind}
         renderItem={renderItem}
         onScroll={onScroll}
+        onEndReached={state.tab === 'conversations' ? posts?.loadMore : undefined}
+        onEndReachedThreshold={0.6}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 120 }}

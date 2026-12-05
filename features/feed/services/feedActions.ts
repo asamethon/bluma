@@ -16,6 +16,7 @@ import { createReactionQueue } from '../utils/reactionQueue';
 import { feedApi } from './feedApi';
 import { FeedApiError } from './feedHttp';
 import { threadActions } from './threadActions';
+import { trackFeedPostCreate } from './feedEvents';
 
 const errorCode = (error: unknown) => (error instanceof FeedApiError ? error.code : 'unknown');
 
@@ -103,6 +104,7 @@ export const feedActions = {
   /** Gönderi ya da yanıt. Kendi gönderin Takip ve Senin İçin'in başına eklenir. */
   async createPost(input: NewPostInput): Promise<Post> {
     const { post } = await feedApi.create(input);
+    trackFeedPostCreate(input);
     if (input.replyTo) {
       const posts = store.getState().feed.posts;
       for (const id of new Set([post.parentId, post.rootId])) {
@@ -113,6 +115,10 @@ export const feedActions = {
     } else {
       store.dispatch(postPrepended({ list: listKeys.following, post }));
       store.dispatch(postPrepended({ list: listKeys.forYou, post }));
+      // Profil "Gönderiler" yüklendiyse oraya da; yüklenmediyse ilk açılışta sunucudan gelir.
+      if (store.getState().feed.lists[listKeys.user(post.author.id)]) {
+        store.dispatch(postPrepended({ list: listKeys.user(post.author.id), post }));
+      }
     }
     return post;
   },
