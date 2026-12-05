@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheories } from '../../hooks/useTheories';
+import { InTheoriesContext } from '../cards/InTheoriesContext';
 import { PostListView } from '../PostListView';
 import { EmptyTheories } from './EmptyTheories';
 import { TheoryBanner } from './TheoryBanner';
@@ -53,14 +54,16 @@ export default function TheoriesScreen() {
           {subtitle ? <Text variant="body" tone="textSecondary" numberOfLines={1}>{subtitle}</Text> : null}
         </View>
       </View>
-      <PostListView
-        key={theories.list}
-        list={theories.list}
-        fetchPage={theories.fetchPage}
-        header={header}
-        empty={<EmptyTheories />}
-        bottomInset={bottom + 80}
-      />
+      <InTheoriesContext.Provider value>
+        <PostListView
+          key={theories.list}
+          list={theories.list}
+          fetchPage={theories.fetchPage}
+          header={header}
+          empty={<EmptyTheories />}
+          bottomInset={bottom + 80}
+        />
+      </InTheoriesContext.Provider>
       <View style={[styles.footer, { paddingBottom: bottom + Spacing.sm, backgroundColor: colors.background, borderTopColor: colors.divider, borderTopWidth: borders.hair }]}>
         <Button label={t('feed.theories.share')} icon="bulb-outline" size="lg" fullWidth onPress={share} />
       </View>

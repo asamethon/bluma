@@ -44,16 +44,18 @@ export function SearchListHeader(props: Props) {
         onQueryChange={props.onQueryChange}
         onGenreChange={props.onGenreChange}
         onSubmitQuery={props.onSubmitQuery}
-      />
-      {props.idle && (
-        <RecentSearches
-          items={props.history}
-          onClear={props.onClearHistory}
-          onOpen={props.onOpenHistory}
-          onRemove={props.onRemoveHistory}
-        />
-      )}
-      {props.idle && <TrendingSection />}
+      >
+        {props.idle && (
+          <RecentSearches
+            items={props.history}
+            onClear={props.onClearHistory}
+            onOpen={props.onOpenHistory}
+            onRemove={props.onRemoveHistory}
+          />
+        )}
+        {/* Gündem Türler'in üstünde: Akış'ın canlı tarafı önde. */}
+        {props.idle && <TrendingSection />}
+      </SearchControls>
       {!props.idle && (
         <View style={styles.sectionSpacing}>
           <View style={styles.rowBetween}>

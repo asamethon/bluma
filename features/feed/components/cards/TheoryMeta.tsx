@@ -6,24 +6,28 @@ import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ChapterLink, FeedUser } from '../../types';
 import { avatarTint } from '../../utils/feedFormat';
+import { useInTheories } from './InTheoriesContext';
 
 /**
  * "Teori" işareti + bağlı bölüm künyesi (TheoryTag + ChapterLinkChip).
- * Teoride künyeye dokunmak hikâyenin Teoriler sayfasını açar.
+ * Teoride künyeye dokunmak hikâyenin Teoriler sayfasını açar; Teoriler'in
+ * içinde çip gizli, künye düz metin.
  */
 export function ChapterLinkRow({ link, theory }: { link: ChapterLink; theory: boolean }) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
+  const inTheories = useInTheories();
+  const linkable = theory && !inTheories;
   return (
     <Pressable
       style={styles.row}
-      disabled={!theory}
+      disabled={!linkable}
       onPress={() => router.push(`/story/${link.storyId}/theories`)}
-      accessibilityRole={theory ? 'link' : undefined}
-      accessibilityHint={theory ? t('feed.theories.open') : undefined}
+      accessibilityRole={linkable ? 'link' : undefined}
+      accessibilityHint={linkable ? t('feed.theories.open') : undefined}
     >
-      {theory ? (
+      {linkable ? (
         <View style={[styles.tag, { backgroundColor: alpha(colors.primary, 0.12) }]}>
           <Ionicons name="bulb-outline" size={12} color={colors.primary} />
           <Text variant="labelSm" color={colors.primary}>{t('feed.theory')}</Text>

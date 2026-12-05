@@ -2,6 +2,7 @@ import { CategoryChip, IconButton, SectionHeader, Text, TextField } from '@/comp
 import { useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useSegments } from 'expo-router';
+import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { searchStyles as styles } from '../styles/searchStyles';
@@ -14,6 +15,8 @@ type Props = {
   onQueryChange: (query: string) => void;
   onGenreChange: (genre: string | null) => void;
   onSubmitQuery: (query: string) => void;
+  /** Arama kutusuyla Türler arasına girenler (son aramalar, Gündem). */
+  children?: ReactNode;
 };
 
 export function SearchControls({
@@ -23,6 +26,7 @@ export function SearchControls({
   onQueryChange,
   onGenreChange,
   onSubmitQuery,
+  children,
 }: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -55,6 +59,8 @@ export function SearchControls({
           </Pressable>
         ) : undefined}
       />
+
+      {children}
 
       <View style={styles.sectionSpacing}>
         <SectionHeader title={t('search.genres')} />
