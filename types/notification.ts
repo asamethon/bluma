@@ -19,7 +19,9 @@ type NotificationType =
   | 'conversation_announcement'
   | 'board_post'
   | 'announcement'
-  | 'verify_email';
+  | 'verify_email'
+  // Akış moderasyonu: şikâyet sonucu (feed API, Admin SDK ile yazar).
+  | 'report_resolved';
 
 export interface Notification {
   id: string;

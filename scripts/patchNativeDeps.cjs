@@ -10,9 +10,7 @@
 // durumda olur; prebuild mod'u idempotent olduğu için artık yazma yapmaz.
 const fs = require('node:fs');
 const path = require('node:path');
-const { patchController, patchState } = require('../plugins/withIosDetachedWriteTab');
-
-const SCREENS_VERSION = '4.25.2';
+const { patchController, patchState, SCREENS_VERSION } = require('../plugins/withIosDetachedWriteTab');
 
 function patchReactNativeScreens() {
   let metadataPath;

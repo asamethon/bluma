@@ -1,6 +1,7 @@
-# VPS kurulum kitabı: Node 22, Postgres 16, Akış servisi, R2 yedeği
+# VPS kurulum kitabı: Node 22, Postgres 16/17, Akış servisi, R2 yedeği
 
 4 Aralık 2026. Sunucu: Hostinger KVM2 (`76.13.254.132`), Ubuntu/Debian.
+Kurulum 5 Aralık 2026'da bitti: API `https://blumaapi.d4tecompany.com` (bayrak kapalı).
 Komutların hepsi **root** olarak, sunucuda çalıştırılır (`ssh root@SUNUCU`).
 Akış servisinin ayrıntılı tasarımı: [server/feed/README.md](../server/feed/README.md).
 
@@ -11,12 +12,35 @@ Bir şey tutmazsa o adımdaki **Geri dönüş** satırını uygula.
 |---|---|---|
 | 0 | Ön kontrol ve yedek | yok |
 | 1 | Node 20 → 22 | servis başına ~2-5 sn yeniden başlatma |
-| 2 | Postgres 16 | yok |
+| 2 | Postgres 16 (25.10'da 17) | yok |
 | 3 | Akış kodu ve göçler | yok |
 | 4 | systemd birimleri (`bluma-feed`, `bluma-feed-sync`) | yok |
 | 5 | R2 ve gecelik yedek | yok |
 | 6 | Geri yükleme denemesi | yok |
 | 7 | Cron: sağlık uyarısı, yedek, geri yükleme | yok |
+| 10 | Sonraki güncellemeler (`deploy.sh`) | yeniden başlatma, ~3 sn |
+| 11 | API'ye Firebase kimliği (şikâyet sonucu bildirimi) | yeniden başlatma |
+
+### Gerçek kurulumda farklı gidenler (5 Aralık 2026)
+
+Kitap Ubuntu 22.04/24.04 varsayıyordu; sunucu **Ubuntu 25.10** çıktı. Aşağıdakiler
+kitabın ilgili adımlarına da işlendi:
+
+- **Postgres 17:** 25.10'da 16 paketi yok, 17 kuruldu. Yollar `/etc/postgresql/17/...`,
+  `pg_lsclusters` → `17 main`. Şema ve betikler sürümden bağımsız (§2).
+- **Hikâye dinleyicisi tam doküman:** üretim Firestore'u canlı dinleyicide alan maskesini
+  (`select`) desteklemiyor. Kurulumda `STORIES_FULL_DOCS=1` ile açıldı; kod artık
+  varsayılan olarak tam doküman dinliyor, ortam değişkeni kalktı. Birimde
+  `Environment=STORIES_FULL_DOCS=1` kaldıysa zararı yok, silinebilir.
+- **rclone:** Ubuntu'nun rclone 1.60'ı R2'de `501` veriyordu. rclone.org'dan **1.76**
+  kuruldu; `rclone.conf`'a `no_check_bucket = true`, `acl` boş. Bucket'a kısıtlı
+  token `rclone lsd r2:` ile listeleyemez; kontrol `rclone lsf r2:bluma-backups/feed` (§5b).
+- **Cron:** push-worker rsync edilmedi; sunucudaki `crontab.example`'da üç satır açılıp
+  `install.sh` çalıştırıldı (§7).
+- **`sudo -u X test -r` sessiz kalıyor:** 25.10'daki sudo ile çıktı vermiyor. Okuma
+  kontrolü `sudo -u X head -c 30 <dosya>` (§3).
+- **Kod:** sunucuya `git archive` ile `origin/v4/faz2-4-olusturma`'dan gitti (`test/` ve
+  `scripts/` hariç). Sonraki güncellemeler aynı yolla, betikle (§10).
 
 ---
 
@@ -31,7 +55,7 @@ curl -s 127.0.0.1:8788/health; echo; curl -s 127.0.0.1:8789/health; echo
 ```
 
 **Kontrol:**
-- Ubuntu 22.04 ya da 24.04 (Debian 12 de olur).
+- Ubuntu 22.04, 24.04 ya da 25.10 (Debian 12 de olur). 25.10'da Postgres 17 kurulur (§2).
 - Diskte en az 10 GB boş.
 - `node -v` → `v20.x`, `which node` → `/usr/bin/node`; `apt-cache policy` satırında `deb.nodesource.com` görünmeli (Node NodeSource'tan kurulu).
 - İki servis `active`, iki sağlık ucu `{"ok":true}`.
@@ -114,7 +138,15 @@ cd /opt/bluma-push-worker && npm rebuild && systemctl restart bluma-push-worker
 
 ---
 
-## 2. Postgres 16
+## 2. Postgres 16 (Ubuntu 25.10'da 17)
+
+Ubuntu **25.10**'da 16 paketi yok; dağıtımın 17'si kurulur (canlı sunucu böyle):
+
+```bash
+apt-get install -y postgresql-17 postgresql-client-17
+```
+
+Bu durumda aşağıdaki `16` geçen yolları `17` oku (`/etc/postgresql/17/main/conf.d/`).
 
 Ubuntu **24.04**'te Postgres 16 varsayılan pakettir:
 
@@ -143,7 +175,7 @@ systemctl restart postgresql
 ```
 
 **Kontrol:**
-- `pg_lsclusters` → `16 main ... online`.
+- `pg_lsclusters` → `16 main ... online` (25.10'da `17 main`).
 - `ss -ltnp | grep 5432` → yalnızca `127.0.0.1:5432` (ve `[::1]`), `0.0.0.0` **olmamalı**.
 - `sudo -u postgres psql -tAc "show shared_buffers"` → `512MB`.
 
@@ -151,10 +183,14 @@ systemctl restart postgresql
 
 ## 3. Akış kodu ve göçler
 
-Mac'ten (repo kökünde):
+Mac'ten (repo kökünde). Canlı kurulumda kod `git archive` ile belirli bir commit'ten
+gitti; sonraki güncellemeler için §10'daki betik aynı işi yapar:
 
 ```bash
-rsync -av --exclude node_modules --exclude package-lock.json server/shared server/feed root@76.13.254.132:/opt/bluma-feed/
+rm -rf /tmp/bluma-feed && mkdir /tmp/bluma-feed
+git archive origin/v4/faz2-4-olusturma server/shared server/feed | tar -x -C /tmp/bluma-feed
+rm -rf /tmp/bluma-feed/server/feed/test /tmp/bluma-feed/server/feed/scripts
+rsync -av /tmp/bluma-feed/server/ root@76.13.254.132:/opt/bluma-feed/
 ```
 
 Sunucuda:
@@ -173,7 +209,7 @@ sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node mig
 **Kontrol:**
 - `ls /opt/bluma-feed` → `feed  shared`.
 - Göç çıktısı `uygulandı: 001_mirror.sql`, `--status` satırında `uygulandı  001_mirror.sql`.
-- `sudo -u bluma_feed test -r /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json && echo okunuyor` → `okunuyor`.
+- `sudo -u bluma_feed head -c 30 /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json` → JSON'un başı (`{"type": "service_account"…`). Ubuntu 25.10'da `sudo -u … test -r` hiçbir şey yazmaz, ona güvenme.
 
 ---
 
@@ -214,8 +250,12 @@ Dayanıklılık denemesi (isteğe bağlı): `systemctl stop bluma-feed-sync`; 6 
 
 ### 5b. rclone (sunucuda)
 
+Ubuntu paketi eski (25.10'da 1.60) ve R2'de `501 Not Implemented` veriyor. Resmî
+kurulumla güncelini al (canlıda 1.76):
+
 ```bash
-apt-get install -y rclone && rclone version | head -1
+curl -fsSL https://rclone.org/install.sh | bash
+rclone version | head -1
 rclone config
 ```
 
@@ -232,17 +272,21 @@ rclone config
 | secret_access_key | **Secret Access Key** |
 | region | boş bırak (Enter) |
 | endpoint | `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` |
-| acl | `private` |
-| Edit advanced config | `n` |
+| acl | boş bırak (Enter) |
+| Edit advanced config | `y`; `no_check_bucket` → `true`, diğerleri Enter |
 
 rclone bunları **`/root/.config/rclone/rclone.conf`** dosyasına yazar (yedek betiği root olarak çalıştığı için doğru yer). Dosyayı kilitle:
 
 ```bash
 chmod 600 /root/.config/rclone/rclone.conf
-rclone lsd r2:
+grep -E 'no_check_bucket|acl' /root/.config/rclone/rclone.conf
+rclone lsf r2:bluma-backups/feed
 ```
 
-**Kontrol:** `rclone lsd r2:` listesinde `bluma-backups` var. Hata `AccessDenied` ise token kapsamını kontrol et.
+**Kontrol:** `no_check_bucket = true` satırı var, `acl` yok ya da boş. `rclone lsf` hata
+vermeden döner (ilk yedekten önce boş liste). Token yalnız `bluma-backups`'a kısıtlı
+olduğu için `rclone lsd r2:` (bütün bucket'ları listeleme) `AccessDenied` verir; bu
+beklenen durum, kontrol olarak kullanma. `501` görürsen rclone eski: `rclone version`.
 
 ### 5c. Yedek hedefi ve ilk yedek
 
@@ -285,7 +329,9 @@ echo "kurulum denemesi" | node cron/alert.js "VPS kurulum denemesi"
 
 **Kontrol:** `ADMIN_EMAIL` adresine "Bluma cron hatası: VPS kurulum denemesi" konulu posta gelir.
 
-Mac'te `server/push-worker/cron/crontab.example` içindeki **AKIŞ SERVİSİ** bloğunda üç satırın başındaki `# ` işaretini kaldır:
+Sunucudaki `/opt/bluma-push-worker/cron/crontab.example` içindeki **AKIŞ SERVİSİ** bloğunda
+üç satırın başındaki `# ` işaretini kaldır (canlıda böyle yapıldı; push-worker'ı yeniden
+rsync etmek gerekmez):
 
 ```
 */5 * * * *  /opt/bluma-push-worker/cron/bluma-cron.sh check-feed-health.js
@@ -293,13 +339,8 @@ Mac'te `server/push-worker/cron/crontab.example` içindeki **AKIŞ SERVİSİ** b
 0 5 * * 0    /opt/bluma-feed/feed/cron/restore-test.sh
 ```
 
-Gönder ve kur:
-
 ```bash
-rsync -av --exclude node_modules --exclude package-lock.json server/push-worker/ root@76.13.254.132:/opt/bluma-push-worker/
-```
-
-```bash
+nano /opt/bluma-push-worker/cron/crontab.example
 /opt/bluma-push-worker/cron/install.sh
 crontab -l | grep -E "feed|check-feed-health"
 ```
@@ -344,7 +385,7 @@ journalctl -u bluma-feed-sync -n 30 --no-pager
 - Göç çıktısı `uygulandı: 002_feed.sql`.
 - Sync günlüğünde `[stories] ilk eşitleme: olay kartı üretilmedi` ve `[stories] tam eşitleme: N satır` (N ≈ yayındaki hikâye sayısı, ~135).
 - `curl -s 127.0.0.1:8790/health` → `ok:true`, `sync` içinde `stories` de var.
-- Günlükte `FAILED_PRECONDITION` ya da alan maskesiyle ilgili bir hata görürsen: index hatasıysa bağlantıdan oluştur; maske hatasıysa `bluma-feed-sync.service`'e `Environment=STORIES_FULL_DOCS=1` ekle, `systemctl daemon-reload && systemctl restart bluma-feed-sync`.
+- Günlükte `FAILED_PRECONDITION` görürsen hata mesajındaki bağlantıdan index oluştur. (Alan maskesi hatası artık çıkmaz: hikâyeler tam doküman dinleniyor.)
 
 ### 8b. API'yi dışarı açmak (nginx + certbot)
 
@@ -432,13 +473,83 @@ Firestore okuması). Haftada bir yeterli; daha sık çalıştırma.
 
 ---
 
+## 10. Sonraki güncellemeler: `deploy.sh`
+
+Mac'te, repo içinde. Belirli bir commit'ten temiz kopya alır (commit'lenmemiş değişiklik
+gitmez), sunucudaki kopyayı `/opt/bluma-feed.prev`'e yedekler, rsync eder (commit'te
+olmayan dosyalar sunucudan da silinir; `node_modules` korunur), `npm install`, göç,
+iki servisi yeniden başlatır ve `/health`'i içeriden ve dışarıdan bekler.
+
+```bash
+server/feed/scripts/deploy.sh origin/v4/faz2-6-guvenlik
+```
+
+Önce gidecek commit'i, sunucudakini (`/opt/bluma-feed/REVISION`), değişen dosyaları ve
+yeni göçleri gösterip onay ister (`--yes` sormaz). İlk çalıştırmada `REVISION` yok,
+"bilinmiyor" yazar; sorun değil.
+
+**Kontrol:** son satır `Tamam: <sha>`; üstünde `/health` JSON'u `ok:true`.
+
+**Geri dönüş:** sağlık gelmezse betik günlüğü ve şu komutu yazar (kodu geri alır; göç
+geri alınmaz, göçler yalnız ekleme yaptığı için eski kod yeni şemayla çalışır):
+
+```bash
+ssh root@76.13.254.132 "rsync -a --delete /opt/bluma-feed.prev/ /opt/bluma-feed/ && systemctl restart bluma-feed-sync bluma-feed"
+```
+
+---
+
+## 11. API'ye Firebase kimliği (şikâyet sonucu bildirimi)
+
+Moderasyon kuyruğunda bir şikâyet kapatılınca (`POST /v1/admin/posts/:id/resolve`) API,
+şikâyet edenlere Firestore `notifications` dokümanı yazar (Admin SDK; `firestore.rules`
+değişmez). Bunun için API sürecinin de servis hesabı dosyasını okuması gerekir. Sync
+aynı kullanıcıyla (`bluma_feed`) zaten okuyor; ACL §3'te verildi.
+
+1. Okuma izni hâlâ yerinde mi:
+
+   ```bash
+   getfacl /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json | grep bluma_feed
+   sudo -u bluma_feed head -c 30 /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json; echo
+   ```
+
+   **Kontrol:** `user:bluma_feed:r--` ve JSON'un başı. Yoksa:
+   `setfacl -m u:bluma_feed:r /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json`
+
+2. API birimine ortam değişkeni (drop-in; ana birim dosyası değişmez):
+
+   ```bash
+   mkdir -p /etc/systemd/system/bluma-feed.service.d
+   printf '[Service]\nEnvironment=GOOGLE_APPLICATION_CREDENTIALS=%s\n' \
+     /etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json \
+     > /etc/systemd/system/bluma-feed.service.d/firebase.conf
+   cat /etc/systemd/system/bluma-feed.service.d/firebase.conf
+   systemctl daemon-reload
+   systemctl show bluma-feed -p Environment | tr ' ' '\n' | grep GOOGLE
+   ```
+
+3. Kodu güncelle (§10; bildirim kodu `v4/faz2-6-guvenlik` ve sonrasında). Betik servisi
+   yeniden başlatır. Kodu daha önce güncellediysen yalnız `systemctl restart bluma-feed`.
+
+**Kontrol:** ilk kapatılan şikâyetten sonra `journalctl -u bluma-feed -n 20 --no-pager`'da
+`şikâyet sonucu bildirimi yazılamadı` satırı **olmamalı**. Kimlik eksikse karar yine
+geçerli olur (gönderi kaldırılır/şikâyet kapanır), yalnız bildirim yazılmaz ve bu satır
+düşer.
+
+Eski sürüm (3.0.x) bu bildirimi tanımaz: genel zil ikonu ve dokümandaki Türkçe başlık/metin
+görünür, dokununca bir yere gitmez; push da aynı metinle gider. v4 metni okuyanın dilinde
+üretir.
+
+---
+
 ## Bitiş listesi
 
 - [ ] `node -v` → v22; görsel servisi ve push-worker `active`, sağlık uçları `ok`.
-- [ ] `pg_lsclusters` → 16 online, yalnız localhost.
+- [ ] `pg_lsclusters` → 16 (25.10'da 17) online, yalnız localhost.
 - [ ] `bluma-feed` ve `bluma-feed-sync` `active` ve `enabled`; `/health` 200.
 - [ ] R2'de en az bir `feed-*.dump`; geri yükleme denemesi `tamam`.
 - [ ] Crontab'da üç Akış satırı; deneme uyarı postası geldi.
 - [ ] `/root/yedek-<tarih>` duruyor (bir hafta sonra silinebilir).
 - [ ] (Faz 2) Bölüm kimliği göçü v4 yayınından önce çalıştı (§9); haftalık hatırlatma kuruldu.
 - [ ] (Faz 2) `002_feed.sql` uygulandı, `/health`'te `stories` var, API dışarıdan HTTPS ile açılıyor.
+- [ ] (Faz 2) API biriminde `GOOGLE_APPLICATION_CREDENTIALS` (§11).

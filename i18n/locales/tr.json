@@ -519,7 +519,11 @@
     "verifyEmailTitle": "E-postanı doğrula",
     "verifyEmailMessage": "Hesabını kullanmaya devam etmek için e-posta adresini doğrulaman gerekiyor. Yanlış yazdıysan buradan düzeltebilirsin.",
     "boardPostTitle": "Panona yeni mesaj",
-    "boardPostMessage": "{{name}} panona bir mesaj bıraktı."
+    "boardPostMessage": "{{name}} panona bir mesaj bıraktı.",
+    "reportRemovedTitle": "Şikâyetin sonuçlandı",
+    "reportRemovedMessage": "Bildirdiğin gönderi topluluk kurallarına aykırı bulundu ve kaldırıldı. Teşekkürler.",
+    "reportDismissedTitle": "Şikâyetin incelendi",
+    "reportDismissedMessage": "Bildirdiğin gönderide kural ihlali bulmadık. Görmek istemiyorsan kişiyi sessize alabilir ya da engelleyebilirsin."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",
@@ -1454,6 +1458,109 @@
       "emptyTitle": "Burada henüz teori yok",
       "emptyBody": "Bir bölüme bağlayıp Teori olarak işaretlediğin gönderiler burada toplanır.",
       "open": "Hikâyenin teorilerini açar"
+    }
+  },
+  "safety": {
+    "menu": {
+      "more": "Diğer seçenekler",
+      "muteUser": "{{handle}} kullanıcısını sessize al",
+      "muteUserHint": "Gönderileri Akış’ında görünmez, haberi olmaz",
+      "muteTag": "#{{tag}} etiketini sessize al",
+      "block": "{{handle}} kullanıcısını engelle",
+      "blockHint": "Seni göremez, sana yazamaz",
+      "report": "Gönderiyi şikâyet et",
+      "replyPolicy": "Yanıtları kimler yazabilir",
+      "delete": "Gönderiyi sil",
+      "deleteTitle": "Gönderi silinsin mi?",
+      "deleteBody": "Gönderin ve altındaki yanıtlar Akış’tan kalkar. Bu geri alınamaz.",
+      "copyLink": "Bağlantıyı kopyala"
+    },
+    "replyPolicy": {
+      "title": "Yanıtları kimler yazabilir?",
+      "everyone": "Herkes",
+      "following": "Takip ettiklerin",
+      "mentioned": "Yalnızca andıkların"
+    },
+    "reasons": {
+      "spam": "Spam ya da reklam",
+      "harassment": "Taciz ya da zorbalık",
+      "hate": "Nefret söylemi",
+      "sexual": "Çıplaklık ya da cinsel içerik",
+      "minors": "Reşit olmayanlara yönelik içerik",
+      "violence_self_harm": "Şiddet ya da kendine zarar",
+      "untagged_spoiler": "Etiketsiz spoiler",
+      "other": "Başka bir şey"
+    },
+    "report": {
+      "title": "Neyi bildiriyorsun?",
+      "subtitle": "{{name}} · Seçimin gizli kalır; kimin bildirdiğini görmez.",
+      "next": "Devam",
+      "detailsTitle": "Biraz anlatır mısın?",
+      "change": "Değiştir",
+      "noteLabel": "Eklemek istediğin bir şey var mı?",
+      "optional": "(isteğe bağlı)",
+      "alsoBlock": "{{handle}} kullanıcısını da engelle",
+      "undoable": "İstediğin zaman geri alabilirsin",
+      "send": "Gönder",
+      "doneTitle": "Bildirimin bize ulaştı",
+      "doneBody": "Teşekkürler. 24 saat içinde inceleyip sonucu Bildirimler’de sana yazacağız. Bu arada bu kişiyi görmek istemezsen:",
+      "doneBodyBlocked": "Teşekkürler. 24 saat içinde inceleyip sonucu Bildirimler’de sana yazacağız. {{handle}} engellendi; artık seni göremez.",
+      "muteHint": "Haberi olmaz"
+    },
+    "block": {
+      "title": "{{handle}} engellensin mi?",
+      "point1": "Gönderilerini görmezsin, o da seninkileri göremez.",
+      "point2": "Sana mesaj atamaz, seni etiketleyemez.",
+      "point3": "Takipleşmeniz kalkar. Engellendiğini ona bildirmeyiz.",
+      "undo": "İstediğin zaman geri alabilirsin: Profil › Ayarlar › Sessize alınanlar ve engellenenler.",
+      "confirm": "Engelle"
+    },
+    "toast": {
+      "undo": "Geri al",
+      "failed": "Olmadı, bir daha dener misin?",
+      "mutedUser": "{{handle}} sessize alındı. Gönderileri artık Akış’ında görünmeyecek.",
+      "mutedTag": "#{{tag}} sessize alındı.",
+      "blocked": "{{handle}} engellendi.",
+      "deleted": "Gönderin silindi.",
+      "linkCopied": "Bağlantı kopyalandı."
+    },
+    "muted": {
+      "title": "Sessize alınanlar",
+      "onlyYou": "Yalnızca sen görürsün",
+      "settingsRow": "Sessize alınanlar ve engellenenler",
+      "tabUsers": "Kişiler · {{count}}",
+      "tabTags": "Etiketler · {{count}}",
+      "tabBlocked": "Engellenenler · {{count}}",
+      "intro": {
+        "users": "Sessize aldığın kişilerin gönderileri ve yanıtları Akış’ında görünmez. Onlara haber verilmez; seni takip etmeye ve mesaj atmaya devam edebilirler.",
+        "tags": "Sessize aldığın etiketleri taşıyan gönderiler Akış’ında görünmez.",
+        "blocked": "Engellediğin kişiler seni göremez, sana yazamaz. Engelini kaldırırsan bunu onlara bildirmeyiz."
+      },
+      "unmute": "Sessizden çıkar",
+      "unblock": "Engeli kaldır",
+      "empty": {
+        "users": "Sessize aldığın kimse yok.",
+        "tags": "Sessize aldığın etiket yok.",
+        "blocked": "Engellediğin kimse yok."
+      },
+      "addTag": "Etiket sessize al",
+      "tagPlaceholder": "#etiket",
+      "addTagConfirm": "Sessize al",
+      "unknownUser": "Bilinmeyen kullanıcı"
+    },
+    "queue": {
+      "title": "Moderasyon",
+      "subtitle": "Şikâyet edilen gönderiler",
+      "count_one": "{{count}} şikâyet",
+      "count_other": "{{count}} şikâyet",
+      "noText": "(metin yok)",
+      "postGone": "Gönderi artık yok.",
+      "dismiss": "Geçersiz say",
+      "remove": "Kaldır",
+      "removed": "Gönderi kaldırıldı.",
+      "dismissed": "Şikâyetler kapatıldı.",
+      "empty": "Bekleyen şikâyet yok.",
+      "error": "Kuyruk yüklenemedi."
     }
   }
 }

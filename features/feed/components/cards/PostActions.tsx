@@ -3,13 +3,13 @@ import { Motion, Spacing, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
 import { useAppSelector } from '@/store/hooks';
 import { formatCount } from '@/utils/format';
-import { buildProfileShareUrl, buildStoryShareUrl } from '@/utils/deepLinks';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Share, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { feedActions } from '../../services/feedActions';
+import { sharePost } from '../../services/sharePost';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -58,8 +58,7 @@ export const PostActions = memo(function PostActions({ postId }: { postId: strin
   const share = () => {
     const post = feedActions.peek(postId);
     if (!post) return;
-    const url = post.story ? buildStoryShareUrl(post.story.id) : buildProfileShareUrl(post.author.id);
-    void Share.share({ message: t('feed.share.message', { name: post.author.displayName, url }) });
+    sharePost(post);
   };
 
   return (

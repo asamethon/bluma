@@ -149,6 +149,16 @@ export interface TagHeader {
 export type ReportReason = 'spam' | 'harassment' | 'hate' | 'sexual' | 'minors' | 'violence_self_harm'
   | 'untagged_spoiler' | 'other';
 
+/** Moderasyon kuyruğu öğesi (GET /v1/admin/reports). `reports` Postgres sayısı: metin gelebilir. */
+export interface ReportQueueItem {
+  post: Post | null;
+  reports: number | string;
+  reasons: ReportReason[];
+  firstAt: string;
+  lastAt: string;
+  entries: { reporterId: string; reason: ReportReason; note: string | null; createdAt: string }[];
+}
+
 export interface MuteList {
   users: { user: FeedUser; mutedAt: string }[];
   tags: { tag: string; mutedAt: string }[];

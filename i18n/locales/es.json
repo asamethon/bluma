@@ -497,7 +497,11 @@
     "verifyEmailTitle": "Verifica tu correo",
     "verifyEmailMessage": "Verifica tu correo electrónico para seguir usando tu cuenta. Si lo escribiste mal, puedes corregirlo aquí.",
     "boardPostTitle": "Nuevo mensaje en tu muro",
-    "boardPostMessage": "{{name}} dejó un mensaje en tu muro."
+    "boardPostMessage": "{{name}} dejó un mensaje en tu muro.",
+    "reportRemovedTitle": "Your report was resolved",
+    "reportRemovedMessage": "The post you reported broke our community rules and was removed. Thank you.",
+    "reportDismissedTitle": "Your report was reviewed",
+    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person."
   },
   "comments": {
     "writeOrAttach": "Escribe un comentario o adjunta una imagen.",
@@ -1455,6 +1459,109 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    }
+  },
+  "safety": {
+    "menu": {
+      "more": "More options",
+      "muteUser": "Mute {{handle}}",
+      "muteUserHint": "Their posts disappear from your Feed; they won’t know",
+      "muteTag": "Mute #{{tag}}",
+      "block": "Block {{handle}}",
+      "blockHint": "They can’t see you or message you",
+      "report": "Report post",
+      "replyPolicy": "Who can reply",
+      "delete": "Delete post",
+      "deleteTitle": "Delete this post?",
+      "deleteBody": "Your post and its replies will be removed from the Feed. This can’t be undone.",
+      "copyLink": "Copy link"
+    },
+    "replyPolicy": {
+      "title": "Who can reply?",
+      "everyone": "Everyone",
+      "following": "People you follow",
+      "mentioned": "Only people you mention"
+    },
+    "reasons": {
+      "spam": "Spam or advertising",
+      "harassment": "Harassment or bullying",
+      "hate": "Hate speech",
+      "sexual": "Nudity or sexual content",
+      "minors": "Content involving minors",
+      "violence_self_harm": "Violence or self-harm",
+      "untagged_spoiler": "Untagged spoiler",
+      "other": "Something else"
+    },
+    "report": {
+      "title": "What are you reporting?",
+      "subtitle": "Post by {{name}} · Your choice stays private; they won’t see who reported.",
+      "next": "Continue",
+      "detailsTitle": "Tell us a bit more?",
+      "change": "Change",
+      "noteLabel": "Anything you want to add?",
+      "optional": "(optional)",
+      "alsoBlock": "Also block {{handle}}",
+      "undoable": "You can undo this anytime",
+      "send": "Send",
+      "doneTitle": "We got your report",
+      "doneBody": "Thanks. We’ll review it within 24 hours and let you know the outcome in Notifications. Meanwhile, if you’d rather not see this person:",
+      "doneBodyBlocked": "Thanks. We’ll review it within 24 hours and let you know the outcome in Notifications. {{handle}} is blocked and can no longer see you.",
+      "muteHint": "They won’t know"
+    },
+    "block": {
+      "title": "Block {{handle}}?",
+      "point1": "You won’t see their posts, and they can’t see yours.",
+      "point2": "They can’t message or tag you.",
+      "point3": "You’ll unfollow each other. We won’t tell them.",
+      "undo": "You can undo this anytime: Profile › Settings › Muted and blocked.",
+      "confirm": "Block"
+    },
+    "toast": {
+      "undo": "Undo",
+      "failed": "That didn’t work. Try again?",
+      "mutedUser": "{{handle}} muted. Their posts won’t show in your Feed.",
+      "mutedTag": "#{{tag}} muted.",
+      "blocked": "{{handle}} blocked.",
+      "deleted": "Your post was deleted.",
+      "linkCopied": "Link copied."
+    },
+    "muted": {
+      "title": "Muted",
+      "onlyYou": "Only you can see this",
+      "settingsRow": "Muted and blocked",
+      "tabUsers": "People · {{count}}",
+      "tabTags": "Tags · {{count}}",
+      "tabBlocked": "Blocked · {{count}}",
+      "intro": {
+        "users": "Posts and replies from people you mute won’t show in your Feed. They aren’t notified and can still follow and message you.",
+        "tags": "Posts with tags you mute won’t show in your Feed.",
+        "blocked": "People you block can’t see you or message you. If you unblock someone, we won’t tell them."
+      },
+      "unmute": "Unmute",
+      "unblock": "Unblock",
+      "empty": {
+        "users": "You haven’t muted anyone.",
+        "tags": "You haven’t muted any tags.",
+        "blocked": "You haven’t blocked anyone."
+      },
+      "addTag": "Mute a tag",
+      "tagPlaceholder": "#tag",
+      "addTagConfirm": "Mute",
+      "unknownUser": "Unknown user"
+    },
+    "queue": {
+      "title": "Moderation",
+      "subtitle": "Reported posts",
+      "count_one": "{{count}} report",
+      "count_other": "{{count}} reports",
+      "noText": "(no text)",
+      "postGone": "This post no longer exists.",
+      "dismiss": "Dismiss",
+      "remove": "Remove",
+      "removed": "Post removed.",
+      "dismissed": "Reports closed.",
+      "empty": "No pending reports.",
+      "error": "Couldn’t load the queue."
     }
   }
 }

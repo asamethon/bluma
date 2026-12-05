@@ -26,15 +26,9 @@ const firestore = getFirestore(firebase);
 const pool = createPool();
 pool.on('error', error => console.error('[pg] boşta bağlantı hatası:', error.message));
 
-// Hikâyelerde yalnız kartın ve olayın gereken alanları istenir: `content`
-// (eski hikâyelerde bütün metin) her okunma sayacı değişiminde yeniden
-// indirilmesin. Okuma ücreti doküman başınadır, değişmez; kazanç bant
-// genişliği. Emülatörde denendi; canlıda dinleyici alan maskesini reddederse
-// STORIES_FULL_DOCS=1 ile maskesiz dinlenir.
-const STORY_FIELDS = ['authorId', 'title', 'coverImage', 'category', 'chaptersCount', 'viewsCount', 'readingTime',
-  'isCompleted', 'targetAudience', 'isHidden', 'deletingAt', 'chapterIds', 'chapterTitles', 'createdAt', 'updatedAt'];
-const storiesQuery = firestore.collection('stories').where('isPublished', '==', true);
-const publishedStories = process.env.STORIES_FULL_DOCS === '1' ? storiesQuery : storiesQuery.select(...STORY_FIELDS);
+// Hikâyeler tam doküman olarak dinlenir: üretim Firestore'u canlı dinleyicide
+// alan maskesini (select) desteklemiyor. Mapper yalnız gereken alanları okur.
+const publishedStories = firestore.collection('stories').where('isPublished', '==', true);
 
 const mirrors = [
   mirrorSource(pool, { source: 'users', table: 'users', query: firestore.collection('users'), toRow: userRow }),

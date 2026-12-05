@@ -4,6 +4,8 @@ import '@/features/notifications/services/foregroundNotifications';
 
 import { AuthGateSheet } from '@/features/auth/components/AuthGateSheet';
 import { PushPromptSheet } from '@/features/notifications/components/PushPromptSheet';
+import { SafetySheets } from '@/features/safety/components/SafetySheets';
+import { UndoToast } from '@/features/safety/components/UndoToast';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { BootSplash } from '@/features/bootstrap/components/BootSplash';
 import { configureGoogleSignIn } from '@/config/googleSignIn';
@@ -93,6 +95,8 @@ function RootLayoutInner() {
                 <StatusBar style="auto" />
                 <AuthGateSheet />
                 <PushPromptSheet />
+                <SafetySheets />
+                <UndoToast />
               </GuestProvider>
               <BootSplash visible={!appReady} onIntroFinished={onIntroFinished} />
             </ErrorBoundary>

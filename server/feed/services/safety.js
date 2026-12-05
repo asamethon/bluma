@@ -89,15 +89,19 @@ export async function reportQueue(db, { status = 'open', cursor: raw, limit }) {
   };
 }
 
-/** action: remove (gönderi kaldırılır) | dismiss. Gönderinin bütün açık şikâyetleri kapanır. */
+/**
+ * action: remove (gönderi kaldırılır) | dismiss. Gönderinin bütün açık şikâyetleri kapanır.
+ * Şikâyet edenler ve sonuç döner (bildirim için; yanıtta gösterilmez).
+ */
 export async function resolveReports(pool, admin, postId, action) {
   if (!['remove', 'dismiss'].includes(action)) throw new BadRequest('bad_input');
   return withTransaction(pool, async tx => {
     if (action === 'remove') await retract(tx, postId, 'hidden_at');
-    const { rowCount } = await tx.query(
+    const outcome = action === 'remove' ? 'removed' : 'dismissed';
+    const { rows } = await tx.query(
       `UPDATE reports SET status = $3, resolved_by = $2, resolved_at = now()
-        WHERE post_id = $1 AND status = 'open'`, [postId, admin, action === 'remove' ? 'removed' : 'dismissed']);
-    if (!rowCount && action === 'dismiss') throw new HttpError(404, 'no_open_reports');
-    return { resolved: rowCount };
+        WHERE post_id = $1 AND status = 'open' RETURNING reporter_id`, [postId, admin, outcome]);
+    if (!rows.length && action === 'dismiss') throw new HttpError(404, 'no_open_reports');
+    return { resolved: rows.length, outcome, reporterIds: [...new Set(rows.map(row => row.reporter_id))] };
   });
 }
