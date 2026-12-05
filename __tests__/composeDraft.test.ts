@@ -1,3 +1,4 @@
+import type { FeedStory } from '@/features/feed/types';
 import { bodyLength, canSubmit, emptyDraft, toInput, toolEnabled, type Draft } from '@/features/feed/utils/composeDraft';
 
 const draft = (patch: Partial<Draft>): Draft => ({ ...emptyDraft(), ...patch });
@@ -32,7 +33,7 @@ describe('composeDraft', () => {
     const withImage = draft({ media: { kind: 'image', items: [image()] } });
     expect(toolEnabled(withImage, 'story')).toBe(true);
     expect(toolEnabled(withImage, 'gif')).toBe(false);
-    expect(toolEnabled(draft({ storyId: 's1' }), 'song')).toBe(false);
+    expect(toolEnabled(draft({ story: { id: 's1' } as FeedStory }), 'song')).toBe(false);
   });
 
   it('API gövdesi: boş seçenekler atılır, yanıtta bölüm bağı gönderilmez', () => {
@@ -47,5 +48,22 @@ describe('composeDraft', () => {
       chapterLink: { storyId: 's', chapterId: 'c', spoiler: true, theory: false },
     });
     expect(toInput(d, 'p1').chapterLink).toBeUndefined();
+  });
+
+  it('görsel açıklaması ve hikâye id olarak gider', () => {
+    const d = draft({
+      body: 'yığın',
+      media: { kind: 'image', items: [
+        { localUri: 'a', url: 'https://m/a.jpg', width: 1, height: 1, alt: ' Dört kitap ', status: 'done' },
+        { localUri: 'b', url: 'https://m/b.jpg', width: 1, height: 1, alt: '  ', status: 'done' },
+      ] },
+      story: { id: 's9' } as FeedStory,
+    });
+    const input = toInput(d);
+    expect(input.media?.items).toEqual([
+      { url: 'https://m/a.jpg', width: 1, height: 1, alt: 'Dört kitap' },
+      { url: 'https://m/b.jpg', width: 1, height: 1 },
+    ]);
+    expect(input.storyId).toBe('s9');
   });
 });

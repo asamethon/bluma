@@ -5,7 +5,7 @@
  * - hikâye eki yalnız görselle birleşir (GIF, şarkı, anketle değil);
  * - bölüm bağı her şeyle birleşir; teori yalnız bağlı gönderide.
  */
-import type { FeedSong, NewPostInput, ReplyPolicy } from '../types';
+import type { FeedSong, FeedStory, NewPostInput, ReplyPolicy } from '../types';
 
 export const MAX_BODY = 500;
 export const MAX_IMAGES = 4;
@@ -18,6 +18,8 @@ export type DraftMediaItem = {
   url?: string;
   width: number;
   height: number;
+  /** Ekran okuyucu açıklaması ("+ Açıklama"). */
+  alt?: string;
   status: 'uploading' | 'done' | 'error';
 };
 export type DraftChapterLink = {
@@ -33,14 +35,15 @@ export type Draft = {
   media: { kind: 'image' | 'gif'; items: DraftMediaItem[] } | null;
   poll: { options: string[]; durationHours: PollDuration } | null;
   song: FeedSong | null;
-  storyId: string | null;
+  /** İliştirilen hikâye (kartı çizmek için tamamı; sunucuya yalnız id gider). */
+  story: FeedStory | null;
   chapterLink: DraftChapterLink | null;
   replyPolicy: ReplyPolicy;
 };
 export type Tool = 'image' | 'gif' | 'story' | 'song' | 'poll' | 'chapter';
 
 export const emptyDraft = (): Draft => ({
-  body: '', media: null, poll: null, song: null, storyId: null, chapterLink: null, replyPolicy: 'everyone',
+  body: '', media: null, poll: null, song: null, story: null, chapterLink: null, replyPolicy: 'everyone',
 });
 
 /** Sunucu gibi kod noktası sayar (emoji tek karakter). */
@@ -51,9 +54,9 @@ export function toolEnabled(draft: Draft, tool: Tool): boolean {
   const { media, poll, song } = draft;
   switch (tool) {
     case 'image': return !poll && !song && media?.kind !== 'gif' && (media?.items.length ?? 0) < MAX_IMAGES;
-    case 'gif': return !poll && !song && !media && !draft.storyId;
-    case 'song': return !poll && !media && !draft.storyId;
-    case 'poll': return !media && !song && !draft.storyId && !poll;
+    case 'gif': return !poll && !song && !media && !draft.story;
+    case 'song': return !poll && !media && !draft.story;
+    case 'poll': return !media && !song && !draft.story && !poll;
     case 'story': return !poll && !song && media?.kind !== 'gif';
     case 'chapter': return true;
   }
@@ -65,7 +68,7 @@ const pollReady = (poll: Draft['poll']) =>
 /** Paylaş düğmesi: metin ya da ek var, sınır aşılmamış, yüklemeler bitmiş, anket en az iki seçenekli. */
 export function canSubmit(draft: Draft): boolean {
   const length = bodyLength(draft.body.trim());
-  const hasAttachment = !!(draft.media?.items.length || draft.song || draft.storyId);
+  const hasAttachment = !!(draft.media?.items.length || draft.song || draft.story);
   if (length > MAX_BODY) return false;
   if (draft.poll && !length) return false; // anketin sorusu metindir
   if (!length && !hasAttachment) return false;
@@ -81,7 +84,9 @@ export function toInput(draft: Draft, replyTo?: string): NewPostInput {
   if (draft.media?.items.length) {
     input.media = {
       kind: draft.media.kind,
-      items: draft.media.items.map(item => ({ url: item.url ?? '', width: item.width, height: item.height })),
+      items: draft.media.items.map(item => ({
+        url: item.url ?? '', width: item.width, height: item.height, ...(item.alt?.trim() ? { alt: item.alt.trim() } : {}),
+      })),
     };
   }
   if (draft.poll) {
@@ -91,7 +96,7 @@ export function toInput(draft: Draft, replyTo?: string): NewPostInput {
     const { provider: _provider, ...song } = draft.song;
     input.song = song;
   }
-  if (draft.storyId) input.storyId = draft.storyId;
+  if (draft.story) input.storyId = draft.story.id;
   if (draft.chapterLink && !replyTo) {
     const { storyId, chapterId, spoiler, theory } = draft.chapterLink;
     input.chapterLink = { storyId, chapterId, spoiler, theory };

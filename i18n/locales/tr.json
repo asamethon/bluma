@@ -1331,7 +1331,36 @@
         "poll": "Anket ekle",
         "chapter": "Bölüme bağla"
       },
-      "fab": "Gönderi"
+      "fab": "Gönderi",
+      "poll": {
+        "title": "Anket",
+        "remove": "Kaldır",
+        "option": "{{number}}. seçenek",
+        "durationLabel": "Süre",
+        "duration": {
+          "24": "1 gün",
+          "72": "3 gün",
+          "168": "1 hafta"
+        },
+        "note": "Anketli gönderiye görsel ya da şarkı eklenmez; bölüme bağlayabilirsin."
+      },
+      "removeMedia": "Görseli kaldır",
+      "removeStory": "Hikâyeyi kaldır",
+      "mediaNote_one": "{{count}}/{{max}} görsel · Görseller paylaşmadan önce otomatik incelenir.",
+      "mediaNote_other": "{{count}}/{{max}} görsel · Görseller paylaşmadan önce otomatik incelenir.",
+      "mediaNoteGif": "GIF paylaşmadan önce otomatik incelenir.",
+      "alt": {
+        "add": "+ Açıklama",
+        "edit": "Açıklama ✓",
+        "title": "Görsel açıklaması",
+        "subtitle": "Görseli göremeyenler için ekran okuyucu bunu okur.",
+        "placeholder": "Ör. Üst üste dizilmiş dört kitap"
+      },
+      "storyPicker": {
+        "title": "Hikâye ekle",
+        "subtitle": "Okuduğun ya da yazdığın bir hikâyeyi gönderine iliştir.",
+        "empty": "Okumaya başladığın ya da yayımladığın bir hikâye yok."
+      }
     },
     "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
     "repostedMany_other": "{{name}} ve {{count}} kişi daha yeniden paylaştı"

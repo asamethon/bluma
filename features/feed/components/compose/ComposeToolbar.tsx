@@ -17,7 +17,7 @@ const ICONS: Record<Exclude<Tool, 'gif'>, keyof typeof Ionicons.glyphMap> = {
 function ToolButton({ tool, enabled, onPress }: { tool: Tool; enabled: boolean; onPress: (tool: Tool) => void }) {
   const { colors, borders } = useTheme();
   const { t } = useTranslation();
-  const color = enabled ? colors.primary : colors.textLight;
+  const color = colors.primary;
   return (
     <Pressable
       onPress={() => onPress(tool)}
@@ -26,7 +26,7 @@ function ToolButton({ tool, enabled, onPress }: { tool: Tool; enabled: boolean; 
       accessibilityRole="button"
       accessibilityLabel={t(`feed.compose.tools.${tool}`)}
       accessibilityState={{ disabled: !enabled }}
-      style={({ pressed }) => [styles.tool, { opacity: pressed ? Motion.pressOpacity : 1 }]}
+      style={({ pressed }) => [styles.tool, { opacity: !enabled ? 0.35 : pressed ? Motion.pressOpacity : 1 }]}
     >
       {tool === 'gif' ? (
         <View style={[styles.gif, { borderColor: color, borderWidth: borders.thin * 1.5 }]}>

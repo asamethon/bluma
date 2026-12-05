@@ -1331,7 +1331,36 @@
         "poll": "Add poll",
         "chapter": "Link to chapter"
       },
-      "fab": "Post"
+      "fab": "Post",
+      "poll": {
+        "title": "Poll",
+        "remove": "Remove",
+        "option": "Option {{number}}",
+        "durationLabel": "Length",
+        "duration": {
+          "24": "1 day",
+          "72": "3 days",
+          "168": "1 week"
+        },
+        "note": "Polls can’t include images or songs; you can link a chapter."
+      },
+      "removeMedia": "Remove image",
+      "removeStory": "Remove story",
+      "mediaNote_one": "{{count}}/{{max}} image · Images are reviewed automatically before posting.",
+      "mediaNote_other": "{{count}}/{{max}} images · Images are reviewed automatically before posting.",
+      "mediaNoteGif": "GIFs are reviewed automatically before posting.",
+      "alt": {
+        "add": "+ Description",
+        "edit": "Description ✓",
+        "title": "Image description",
+        "subtitle": "Screen readers read this to people who can’t see the image.",
+        "placeholder": "e.g. Four books stacked on top of each other"
+      },
+      "storyPicker": {
+        "title": "Add a story",
+        "subtitle": "Attach a story you’re reading or wrote.",
+        "empty": "No stories you’re reading or have published yet."
+      }
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted"

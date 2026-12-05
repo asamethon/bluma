@@ -5,7 +5,7 @@ import { uploadFeedImage, uploadStoryGif } from '@/services/media/upload';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { feedActions } from '../services/feedActions';
-import type { FeedSong } from '../types';
+import type { FeedSong, FeedStory } from '../types';
 import {
   canSubmit, emptyDraft, MAX_IMAGES, MAX_POLL_OPTIONS, toInput,
   type Draft, type DraftChapterLink, type DraftMediaItem, type PollDuration,
@@ -113,7 +113,8 @@ export function useComposer(options: { replyTo?: string } = {}) {
     setPollDuration: (durationHours: PollDuration) =>
       setDraft(current => (current.poll ? { ...current, poll: { ...current.poll, durationHours } } : current)),
     setSong: (song: FeedSong | null) => patch({ song }),
-    setStory: (storyId: string | null) => patch({ storyId }),
+    setStory: (story: FeedStory | null) => patch({ story }),
+    setAlt: (localUri: string, alt: string) => updateItem(localUri, { alt }),
     setChapterLink: (chapterLink: DraftChapterLink | null) => patch({ chapterLink }),
     setSpoiler: (spoiler: boolean) =>
       setDraft(current => (current.chapterLink ? { ...current, chapterLink: { ...current.chapterLink, spoiler } } : current)),
