@@ -218,8 +218,8 @@ Ayrı bir test veritabanı gerekir; adında `test` geçmeli, her dosyada şema
 **düşürülüp** yeniden kurulur. Canlı ya da geliştirme veritabanını verme.
 
 ```bash
-createdb -h localhost -p 55432 -U feed bluma_feed_test
-cd server/feed && TEST_DATABASE_URL=postgres://feed@localhost:55432/bluma_feed_test npm test
+cd server/feed && TEST_DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_test npm test
+# test DB'si scripts/dev-db.sh setup ile oluşur (aşağıda).
 ```
 
 Kapsam: doğrulama, etiket/bahsetme, sıralama formülü ve sayfalama, gizli hesap,
@@ -229,11 +229,32 @@ kartı farkı ve tekilliği, şikâyet ve moderasyon kuyruğu.
 
 ## Yerelde deneme
 
+Geliştirme Postgres'i `scripts/dev-db.sh` ile yönetilir. Veri kalıcı klasörde:
+`~/Library/Application Support/bluma-dev/pg` (port 5433, kullanıcı `bluma`,
+parolasız yerel). Geçici klasöre (`/tmp`, scratchpad) koyma: Mac yeniden
+başlayınca silinir, demo verisi kaybolur.
+
 ```bash
-initdb -D /tmp/feedpg -U feed --auth=trust && pg_ctl -D /tmp/feedpg -o "-p 55432" start
-createdb -h localhost -p 55432 -U feed bluma_feed
-export DATABASE_URL=postgres://feed@localhost:55432/bluma_feed
-node migrate.js
-# Firestore emülatörüne karşı sync:
-firebase emulators:exec --only firestore --project demo-bluma "node sync/index.js"
+server/feed/scripts/dev-db.sh setup --viewer <uid>   # ilk kurulum: initdb + dev/test DB + migrate + demo verisi
+server/feed/scripts/dev-db.sh start                  # yeniden başlatmadan sonra
+server/feed/scripts/dev-db.sh stop | status
 ```
+
+`setup` var olan klasörü silmez; demo verisini (Ece'nin teorisine yanıt ağacı
+dahil) yeniden yükler. Yalnız demo verisini tazelemek için:
+
+```bash
+DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev node scripts/seed-demo.js --viewer <uid> --scenario full
+```
+
+API'yi yerelde çalıştırmak ve testler:
+
+```bash
+cd server/feed
+DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev FEATURE_FLAGS='{"feed":true}' HOST=0.0.0.0 PORT=8790 node index.js
+TEST_DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_test npm test
+# Firestore emülatörüne karşı sync:
+firebase emulators:exec --only firestore --project demo-bluma "DATABASE_URL=... node sync/index.js"
+```
+
+Uygulamayı yerel API'ye bağlamak: `EXPO_PUBLIC_FEED_API_URL=http://localhost:8790 npx expo start --dev-client`.

@@ -89,3 +89,18 @@ const FRESH = [
 
 /** Yeni gönderi balonu için: şimdi atılmış gönderiler. */
 export const newPosts = count => FRESH.slice(0, count).map(([author, body]) => ({ author, body, ago: 0, counts: [0, 0, 0] }));
+
+/**
+ * Ece'nin teorisine (key: theory) yanıt ağacı — detay ekranı için.
+ * [yazar, metin, alt yanıtlar[]]; alt yanıtlar 2. seviyede kalır.
+ */
+export const THEORY_REPLIES = [
+  ['demo_mert', 'Bilet detayını fark eden ilk kişi sensin. Başka bir şey söylemiyorum.', [
+    ['demo_ece', 'BİLİYORDUM. Cuma’yı bekleyemeyeceğim.'],
+    ['demo_baran', '@eceokur makinistin defterini de unutma, 4. bölümde sayfası eksikti.'],
+    ['demo_isik', 'Ben de defter diyecektim!'],
+    ['demo_su', 'Cuma çok uzak…'],
+    ['demo_kaan', 'Bu yorumu kaydettim.'],
+  ]],
+  ['demo_defne', 'Makinistin kızı teorisi çok güçlü ama trenin saati tutmuyor bence.', []],
+];

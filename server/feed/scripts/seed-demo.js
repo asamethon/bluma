@@ -3,12 +3,14 @@
 // ve geliştirme için. Üretim veritabanına ASLA yazmaz:
 //   - DATABASE_URL'in sunucusu localhost/127.0.0.1/::1 olmalı,
 //   - veritabanı adında "dev" geçmeli, NODE_ENV production olmamalı.
-// Yalnız `demo_` önekli kullanıcı/hikâyeleri ve onların gönderilerini siler/yazar.
+// Yalnız `demo_` önekli kullanıcı/hikâyeleri, onların gönderilerini ve bu gönderilerin
+// altındaki yanıtları siler/yazar.
 //
 //   DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev \
 //     node scripts/seed-demo.js --viewer <uid> [--scenario full|few|no-follows] [--add-new 3]
 import pg from 'pg';
-import { DEMO_STORIES, DEMO_USERS, demoPosts, newPosts } from './demoContent.js';
+import { createPost } from '../services/createPost.js';
+import { DEMO_STORIES, DEMO_USERS, THEORY_REPLIES, demoPosts, newPosts } from './demoContent.js';
 
 function guard(url) {
   if (process.env.NODE_ENV === 'production') throw new Error('NODE_ENV=production: demo verisi yazılmaz.');
@@ -75,6 +77,8 @@ async function main() {
     // Temizlik: yalnız demo_ kimlikleri.
     await client.query("DELETE FROM reposts WHERE user_id LIKE 'demo\\_%' OR post_id IN (SELECT id FROM posts WHERE author_id LIKE 'demo\\_%')");
     await client.query("UPDATE posts SET quoted_post_id = NULL WHERE author_id LIKE 'demo\\_%'");
+    // Demo gönderilerin altındaki yanıtlar (izleyicinin denemeleri dahil) önce gider; FK zinciri.
+    await client.query("DELETE FROM posts WHERE parent_id IS NOT NULL AND root_id IN (SELECT id FROM posts WHERE author_id LIKE 'demo\\_%' AND parent_id IS NULL)");
     await client.query("DELETE FROM posts WHERE author_id LIKE 'demo\\_%'");
     await client.query("DELETE FROM stories WHERE id LIKE 'demo\\_%'");
     await client.query("DELETE FROM follows WHERE followee_id LIKE 'demo\\_%' OR follower_id LIKE 'demo\\_%'");
@@ -121,7 +125,17 @@ async function main() {
       }
     }
     await client.query('COMMIT');
-    console.log(`seed-demo: ${opts.scenario}: ${DEMO_USERS.length} kişi, ${DEMO_STORIES.length} hikâye, ${posts.length} gönderi.`);
+    // Yanıt ağacı uygulamanın kendi yolundan (sayaçlar, bölüm bağı mirası) yazılır.
+    let replies = 0;
+    if (ids.theory) {
+      const reply = (who, replyTo, body) => createPost(pool, who, { body, replyTo: String(replyTo), replyPolicy: 'everyone' }).then(r => r.id);
+      for (const [who, body, children] of THEORY_REPLIES) {
+        const parent = await reply(who, ids.theory, body);
+        for (const [childWho, childBody] of children) await reply(childWho, parent, childBody);
+        replies += 1 + children.length;
+      }
+    }
+    console.log(`seed-demo: ${opts.scenario}: ${DEMO_USERS.length} kişi, ${DEMO_STORIES.length} hikâye, ${posts.length} gönderi, ${replies} yanıt.`);
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     throw error;
