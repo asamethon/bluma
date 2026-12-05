@@ -1372,6 +1372,18 @@
         "error": "Search isn't available right now, try again in a bit.",
         "note": "Readers listen their own way: open it in Apple Music, YouTube or Spotify.",
         "attribution": "Search results provided courtesy of iTunes."
+      },
+      "chapterPicker": {
+        "title": "Link to a chapter",
+        "progress": "You've read {{read}}/{{total}} chapters",
+        "own_one": "{{count}} chapter · your story",
+        "own_other": "{{count}} chapters · your story",
+        "change": "Change",
+        "question": "Which chapter are you talking about?",
+        "locked": "Not read yet",
+        "spoilerNote": "On by default when linking",
+        "link": "Link to chapter {{number}}",
+        "empty": "No chapters to link. Stories you start reading will show up here."
       }
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",

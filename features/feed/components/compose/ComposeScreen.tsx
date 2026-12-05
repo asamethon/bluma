@@ -6,6 +6,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 're
 import { useComposer } from '../../hooks/useComposer';
 import { bodyLength, toolEnabled, type Tool } from '../../utils/composeDraft';
 import { ChapterLinkFields } from './ChapterLinkFields';
+import { ChapterLinkSheet } from './ChapterLinkSheet';
 import { ComposeBody } from './ComposeBody';
 import { ComposeHeader } from './ComposeHeader';
 import { SongCard } from '../cards/SongCard';
@@ -97,6 +98,12 @@ export default function ComposeScreen() {
           length={bodyLength(draft.body)}
         />
       </KeyboardAvoidingView>
+      <ChapterLinkSheet
+        visible={sheet === 'chapter'}
+        preferredStoryId={draft.chapterLink?.storyId ?? draft.story?.id ?? null}
+        onLink={composer.setChapterLink}
+        onClose={closeSheet}
+      />
       <SongSheet visible={sheet === 'song'} selectedId={draft.song?.trackId ?? null} onPick={composer.setSong} onClose={closeSheet} />
       <StoryPickerSheet visible={sheet === 'story'} onPick={story => composer.setStory(toFeedStory(story))} onClose={closeSheet} />
     </Screen>

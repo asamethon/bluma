@@ -1371,6 +1371,18 @@
         "error": "Arama şu an yapılamadı, biraz sonra tekrar dene.",
         "note": "Okurlar şarkıyı kendi seçtikleri yoldan dinler: Apple Music, YouTube ya da Spotify’da aç.",
         "attribution": "Arama sonuçları iTunes’un katkısıyla (provided courtesy of iTunes)."
+      },
+      "chapterPicker": {
+        "title": "Bölüme bağla",
+        "progress": "{{read}}/{{total}} bölüm okudun",
+        "own_one": "{{count}} bölüm · senin hikâyen",
+        "own_other": "{{count}} bölüm · senin hikâyen",
+        "change": "Değiştir",
+        "question": "Hangi bölümden sonrasını konuşuyorsun?",
+        "locked": "Henüz okumadın",
+        "spoilerNote": "Bağlayınca varsayılan olarak açık",
+        "link": "{{number}}. bölüme bağla",
+        "empty": "Bağlanacak bölüm yok. Bir hikâye okumaya başladığında burada görünür."
       }
     },
     "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",

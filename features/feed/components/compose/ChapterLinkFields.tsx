@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { DraftChapterLink } from '../../utils/composeDraft';
 
-function Toggle({ icon, title, note, value, onChange }: {
+/** Simge + başlık/not + anahtar satırı (bölüm bağlama ayarları). */
+export function LinkToggle({ icon, title, note, value, onChange }: {
   icon: keyof typeof Ionicons.glyphMap; title: string; note: string; value: boolean; onChange: (next: boolean) => void;
 }) {
   const { colors, borders } = useTheme();
@@ -38,14 +39,14 @@ export function ChapterLinkFields({ link, onRemove, onSpoiler, onTheory }: {
           <Ionicons name="close" size={18} color={colors.textSecondary} />
         </Pressable>
       </View>
-      <Toggle
+      <LinkToggle
         icon="eye-off-outline"
         title={t('feed.compose.spoiler')}
         note={t('feed.compose.spoilerNote', { number: link.chapterNumber })}
         value={link.spoiler}
         onChange={onSpoiler}
       />
-      <Toggle
+      <LinkToggle
         icon="bulb-outline"
         title={t('feed.compose.theory')}
         note={t('feed.compose.theoryNote', { story: link.storyTitle })}
