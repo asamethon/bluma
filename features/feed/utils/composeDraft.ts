@@ -103,3 +103,28 @@ export function toInput(draft: Draft, replyTo?: string): NewPostInput {
   }
   return input;
 }
+
+/** Oluşturma ekranının rota parametreleri (hepsi metin). */
+export type ComposeParams = {
+  replyTo?: string;
+  /** "Bu etiketle yaz": gövde "#etiket " ile başlar. */
+  tag?: string;
+  /** "Teorini paylaş": bölüm bağı + Teori + spoiler hazır gelir. */
+  theoryStory?: string;
+  storyTitle?: string;
+  chapterId?: string;
+  chapterNumber?: string;
+};
+
+export function initialDraft(params: ComposeParams): Partial<Draft> {
+  const draft: Partial<Draft> = {};
+  if (params.tag) draft.body = `#${params.tag} `;
+  const number = Number(params.chapterNumber);
+  if (params.theoryStory && params.chapterId && number > 0) {
+    draft.chapterLink = {
+      storyId: params.theoryStory, storyTitle: params.storyTitle ?? '', chapterId: params.chapterId,
+      chapterNumber: number, spoiler: true, theory: true,
+    };
+  }
+  return draft;
+}

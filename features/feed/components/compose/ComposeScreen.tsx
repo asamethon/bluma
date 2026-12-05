@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useComposer } from '../../hooks/useComposer';
-import { bodyLength, toolEnabled, type Tool } from '../../utils/composeDraft';
+import { bodyLength, initialDraft, toolEnabled, type ComposeParams, type Tool } from '../../utils/composeDraft';
 import { ChapterLinkFields } from './ChapterLinkFields';
 import { ChapterLinkSheet } from './ChapterLinkSheet';
 import { ComposeBody } from './ComposeBody';
@@ -22,12 +22,13 @@ const POST_TOOLS: Tool[] = ['image', 'gif', 'story', 'song', 'poll', 'chapter'];
 const REPLY_TOOLS: Tool[] = ['image', 'gif'];
 type SheetName = 'story' | 'song' | 'chapter';
 
-/** Yeni gönderi / yanıt: başlık, metin + ekler, klavyenin üstünde araç şeridi. */
+/** Yeni gönderi / yanıt (?replyTo=), etiketle (?tag=) ya da teori olarak (?theoryStory=&chapterId=…): başlık, metin + ekler, klavyenin üstünde araç şeridi. */
 export default function ComposeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { replyTo } = useLocalSearchParams<{ replyTo?: string }>();
-  const composer = useComposer({ replyTo });
+  const params = useLocalSearchParams<ComposeParams>();
+  const { replyTo } = params;
+  const composer = useComposer({ replyTo, initial: initialDraft(params) });
   const { draft } = composer;
   const [sheet, setSheet] = useState<SheetName | null>(null);
   const closeSheet = () => setSheet(null);

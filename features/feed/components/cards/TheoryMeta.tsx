@@ -2,16 +2,27 @@ import { Avatar, Text } from '@/components/ui';
 import { alpha, Radius, Spacing, useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
 import type { ChapterLink, FeedUser } from '../../types';
 import { avatarTint } from '../../utils/feedFormat';
 
-/** "Teori" işareti + bağlı bölüm künyesi (TheoryTag + ChapterLinkChip). */
+/**
+ * "Teori" işareti + bağlı bölüm künyesi (TheoryTag + ChapterLinkChip).
+ * Teoride künyeye dokunmak hikâyenin Teoriler sayfasını açar.
+ */
 export function ChapterLinkRow({ link, theory }: { link: ChapterLink; theory: boolean }) {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const router = useRouter();
   return (
-    <View style={styles.row}>
+    <Pressable
+      style={styles.row}
+      disabled={!theory}
+      onPress={() => router.push(`/story/${link.storyId}/theories`)}
+      accessibilityRole={theory ? 'link' : undefined}
+      accessibilityHint={theory ? t('feed.theories.open') : undefined}
+    >
       {theory ? (
         <View style={[styles.tag, { backgroundColor: alpha(colors.primary, 0.12) }]}>
           <Ionicons name="bulb-outline" size={12} color={colors.primary} />
@@ -26,7 +37,7 @@ export function ChapterLinkRow({ link, theory }: { link: ChapterLink; theory: bo
             : link.storyTitle ?? ''}
         </Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 

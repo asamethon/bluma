@@ -1,6 +1,7 @@
 import { Badge, Text } from '@/components/ui';
 import { CategoryMeta, useTheme } from '@/constants/theme';
 import type { User } from '@/types';
+import { TrendingSection } from '@/features/feed/components/trending/TrendingSection';
 import { ActivityIndicator, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { SearchHistoryItem } from '../types';
@@ -52,6 +53,7 @@ export function SearchListHeader(props: Props) {
           onRemove={props.onRemoveHistory}
         />
       )}
+      {props.idle && <TrendingSection />}
       {!props.idle && (
         <View style={styles.sectionSpacing}>
           <View style={styles.rowBetween}>

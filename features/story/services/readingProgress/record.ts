@@ -8,6 +8,7 @@ import {
 } from '@react-native-firebase/firestore';
 import { store } from '@/store';
 import { logger } from '@/utils/logger';
+import { noteReading } from '@/features/feed/services/spoilerProgress';
 import { markContinueReadingStale } from './shelf';
 import { decideSync, type LastSync } from './syncPolicy';
 import { localKey, type ReadingProgress } from './types';
@@ -65,6 +66,7 @@ export async function saveReadingProgress(storyId: string, chapterIndex: number,
   if (!user?.id) return;
 
   const payload: ReadingProgress = { storyId, chapterIndex, chapterId, scrollRatio, updatedAt: Date.now() };
+  noteReading(storyId, chapterIndex);
   await AsyncStorage.setItem(localKey(user.id, storyId), JSON.stringify(payload)).catch(() => {});
   scheduleSync(user.id, storyId, chapterIndex, scrollRatio, chapterId);
 }
