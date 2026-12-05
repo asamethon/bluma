@@ -31,9 +31,9 @@ const fakeVerify = async req => {
 };
 
 /** Uygulamayı rastgele portta açar; `call(method, path, { as, body })`. */
-export async function startApp(pool) {
+export async function startApp(pool, { notifier } = {}) {
   const app = createApp({ pool, verifyClaims: fakeVerify, mediaOrigin: MEDIA, flags: { feed: true },
-    limitScale: 1000 });
+    limitScale: 1000, notifier });
   const server = await new Promise(resolve => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
   const base = `http://127.0.0.1:${server.address().port}`;
   const call = async (method, path, { as, body } = {}) => {

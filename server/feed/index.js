@@ -3,6 +3,7 @@
 import { createApp } from './app.js';
 import { verifyFirebaseClaims } from './auth.js';
 import { createPool } from './db.js';
+import { firestoreNotifier } from './lib/firestoreNotifier.js';
 
 const PORT = Number(process.env.PORT || 8790);
 // Yalnızca loopback: dış dünyaya Caddy/nginx konuşur (görsel servisiyle aynı).
@@ -28,6 +29,7 @@ const app = createApp({
   verifyClaims: verifyFirebaseClaims,
   flags,
   mediaOrigin: process.env.MEDIA_ORIGIN || undefined,
+  notifier: firestoreNotifier,
 });
 
 const server = app.listen(PORT, HOST, () => console.log(`Bluma Akış servisi ${HOST}:${PORT}`));

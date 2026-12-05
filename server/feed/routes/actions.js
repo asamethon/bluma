@@ -9,7 +9,7 @@ import { handle } from './handle.js';
 
 const REPLY_POLICIES = ['everyone', 'following', 'mentioned'];
 
-export function actionRoutes(pool, { requireUser, requireAdmin }, limits, { mediaOrigin }) {
+export function actionRoutes(pool, { requireUser, requireAdmin }, limits, { mediaOrigin, notifier }) {
   const router = Router();
   const user = [requireUser];
 
@@ -58,8 +58,14 @@ export function actionRoutes(pool, { requireUser, requireAdmin }, limits, { medi
     status: ['open', 'removed', 'dismissed'].includes(req.query.status) ? req.query.status : 'open',
     cursor: req.query.cursor, limit: pageSize(req.query.limit),
   })));
-  router.post('/admin/posts/:id/resolve', requireAdmin,
-    handle(req => resolveReports(pool, req.uid, postIdParam(req.params.id), req.body?.action)));
+  router.post('/admin/posts/:id/resolve', requireAdmin, handle(async req => {
+    const postId = postIdParam(req.params.id);
+    const { resolved, outcome, reporterIds } = await resolveReports(pool, req.uid, postId, req.body?.action);
+    // Bildirim yanıtı bekletmez; yazılamazsa karar geçerli kalır, günlüğe düşer.
+    notifier.reportResolved(reporterIds, outcome, String(postId))
+      .catch(error => console.error('[moderation] şikâyet sonucu bildirimi yazılamadı:', error.message));
+    return { resolved };
+  }));
 
   return router;
 }

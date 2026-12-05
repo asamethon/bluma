@@ -1,14 +1,17 @@
 // Şikâyet ve moderasyon kuyruğu.
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
+import { reportNotice } from '../services/reportNotices.js';
 import { post, seed, setupDb, startApp } from './helpers.js';
 
 let pool;
 let api;
+const notices = [];
+const notifier = { reportResolved: async (...args) => { notices.push(args); } };
 
 before(async () => {
   pool = await setupDb();
-  api = await startApp(pool);
+  api = await startApp(pool, { notifier });
   for (const id of ['ali', 'ece', 'su', 'mod']) await seed.user(pool, id);
 });
 after(async () => { await api.close(); await pool.end(); });
@@ -43,14 +46,28 @@ describe('moderasyon kuyruğu', () => {
 
     const res = await api.call('POST', `/v1/admin/posts/${reply.id}/resolve`, { as: 'admin:mod', body: { action: 'remove' } });
     assert.deepEqual(res.body, { resolved: 2 });
+    assert.deepEqual(notices.at(-1), [['ali', 'su'], 'removed', reply.id]);
     assert.equal((await api.call('GET', `/v1/posts/${reply.id}`)).status, 404);
     assert.equal((await api.call('GET', `/v1/posts/${parent.id}`)).body.post.counts.replies, 0);
 
     await api.call('POST', `/v1/admin/posts/${target.id}/resolve`, { as: 'admin:mod', body: { action: 'dismiss' } });
+    assert.deepEqual(notices.at(-1), [['ali'], 'dismissed', target.id]);
     assert.equal((await api.call('GET', `/v1/posts/${target.id}`)).status, 200);
     const open = (await api.call('GET', '/v1/admin/reports', { as: 'admin:mod' })).body.items.map(item => item.post.id);
     assert.ok(!open.includes(reply.id) && !open.includes(target.id));
     const removed = (await api.call('GET', '/v1/admin/reports?status=removed', { as: 'admin:mod' })).body;
     assert.equal(removed.items[0].post.id, reply.id);
+  });
+});
+
+describe('şikâyet sonucu bildirimi', () => {
+  it('gönderen alıcının kendisi (moderatör görünmez); eski istemci için yazılı metin, v4 için tarif', () => {
+    const notice = reportNotice('ali', 'removed', '42');
+    assert.equal(notice.userId, 'ali');
+    assert.equal(notice.senderId, 'ali');
+    assert.equal(notice.type, 'report_resolved');
+    assert.ok(notice.title && notice.message);
+    assert.equal(notice.data.i18n.titleKey, 'notifications.reportRemovedTitle');
+    assert.throws(() => reportNotice('ali', 'bilinmeyen', '42'));
   });
 });

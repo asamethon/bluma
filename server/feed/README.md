@@ -110,6 +110,8 @@ User=bluma_feed
 WorkingDirectory=/opt/bluma-feed/feed
 ExecStart=/usr/bin/node index.js
 Environment=NODE_ENV=production PORT=8790 PGHOST=/var/run/postgresql PGDATABASE=bluma_feed
+# Şikâyet sonucu bildirimi Firestore'a yazılır (Admin SDK):
+Environment=GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-2801848a7f.json
 Restart=always
 RestartSec=5
 NoNewPrivileges=true
@@ -181,11 +183,12 @@ duruyor; Akış kurulduktan sonra yorumu kaldır ve `cron/install.sh` çalışt�
 
 ## 7. Güncelleme
 
+Mac'te, repo içinde: belirli bir commit'ten `git archive` ile temiz kopya, rsync, `npm
+install`, göç, yeniden başlatma, sağlık kontrolü. Ayrıntı ve geri dönüş:
+[docs/VPS-KURULUM-FEED.md §10](../../docs/VPS-KURULUM-FEED.md).
+
 ```bash
-rsync -av --exclude node_modules --exclude package-lock.json server/shared server/feed root@SUNUCU:/opt/bluma-feed/
-ssh root@SUNUCU "cd /opt/bluma-feed/feed && npm install --omit=dev && chown -R bluma_feed:bluma_feed /opt/bluma-feed \
-  && sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node migrate.js \
-  && systemctl restart bluma-feed-sync bluma-feed"
+server/feed/scripts/deploy.sh origin/v4/faz2-6-guvenlik
 ```
 
 Görsel servisi de `server/shared/firebaseToken.js`'i kullanır: görsel
@@ -210,7 +213,6 @@ npx knip --directory server/feed
 | `MEDIA_ORIGIN` | `https://blumaimg.d4tecompany.com/` | Gönderi görseli yalnız bu önekle kabul edilir |
 | `FOR_YOU_WINDOW_HOURS` | `72` | Senin İçin'in ilk (taze) bölümü |
 | `FOR_YOU_FALLBACK_DAYS` | `30` | Taze bölüm bitince akış bu güne kadar eskilerle sürer |
-| `STORIES_FULL_DOCS` (sync) | yok | `1`: hikâye dinleyicisi alan maskesiz çalışır (canlıda maske reddedilirse) |
 
 ## Testler
 
