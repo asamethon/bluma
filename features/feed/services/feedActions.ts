@@ -15,6 +15,7 @@ import { listKeys, tabList } from '../utils/listKeys';
 import { createReactionQueue } from '../utils/reactionQueue';
 import { feedApi } from './feedApi';
 import { FeedApiError } from './feedHttp';
+import { threadActions } from './threadActions';
 
 const errorCode = (error: unknown) => (error instanceof FeedApiError ? error.code : 'unknown');
 
@@ -108,6 +109,7 @@ export const feedActions = {
         const ancestor = id ? posts[id] : undefined;
         if (ancestor) store.dispatch(postUpserted({ ...ancestor, counts: { ...ancestor.counts, replies: ancestor.counts.replies + 1 } }));
       }
+      threadActions.replyCreated(post);
     } else {
       store.dispatch(postPrepended({ list: listKeys.following, post }));
       store.dispatch(postPrepended({ list: listKeys.forYou, post }));

@@ -1387,6 +1387,25 @@
       }
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
-    "repostedMany_other": "{{name}} and {{count}} others reposted"
+    "repostedMany_other": "{{name}} and {{count}} others reposted",
+    "detail": {
+      "title": "Post",
+      "stats": {
+        "likes_one": "like",
+        "likes_other": "likes",
+        "reposts_one": "repost",
+        "reposts_other": "reposts",
+        "quotes_one": "quote",
+        "quotes_other": "quotes"
+      },
+      "authorBadge": "Author",
+      "moreReplies_one": "{{count}} more reply",
+      "moreReplies_other": "{{count}} more replies",
+      "replyLinked": "Your reply will also be linked to {{link}}",
+      "repliesClosed": "Replies are turned off for this post",
+      "missing": "This post is no longer available",
+      "error": "Couldn't load the post",
+      "send": "Send reply"
+    }
   }
 }

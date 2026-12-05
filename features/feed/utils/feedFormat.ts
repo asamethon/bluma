@@ -71,3 +71,11 @@ export function avatarTint(userId: string): string {
   for (let index = 0; index < userId.length; index += 1) hash = (hash * 31 + userId.charCodeAt(index)) >>> 0;
   return AVATAR_TINTS[hash % AVATAR_TINTS.length];
 }
+
+/** Detay künyesi: "21:14 · 2 Ara 2026" (dile göre). */
+export function fullTimestamp(iso: string, language: string): string {
+  const date = new Date(iso);
+  const time = date.toLocaleTimeString(language, { hour: '2-digit', minute: '2-digit' });
+  const day = date.toLocaleDateString(language, { day: 'numeric', month: 'short', year: 'numeric' });
+  return `${time} · ${day}`;
+}

@@ -5,6 +5,7 @@ import { useAppSelector } from '@/store/hooks';
 import { formatCount } from '@/utils/format';
 import { buildProfileShareUrl, buildStoryShareUrl } from '@/utils/deepLinks';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Share, StyleSheet, View } from 'react-native';
@@ -41,7 +42,14 @@ export const PostActions = memo(function PostActions({ postId }: { postId: strin
   const counts = useAppSelector(s => s.feed.posts[postId]?.counts);
   const liked = useAppSelector(s => !!s.feed.posts[postId]?.viewer.liked);
   const reposted = useAppSelector(s => !!s.feed.posts[postId]?.viewer.reposted);
+  const canReply = useAppSelector(s => !!s.feed.posts[postId]?.canReply);
+  const router = useRouter();
   if (!counts) return null;
+
+  const reply = () => {
+    if (isGuest) requireAuth('feed');
+    else router.push(`/post/compose?replyTo=${postId}`);
+  };
 
   const react = (kind: 'like' | 'repost') => {
     if (isGuest) requireAuth('feed');
@@ -56,8 +64,14 @@ export const PostActions = memo(function PostActions({ postId }: { postId: strin
 
   return (
     <View style={actionStyles.row}>
-      {/* Yanıt ve detay ekranı PR 4'te bağlanır. */}
-      <Action icon="chatbubble-outline" count={counts.replies} color={colors.textSecondary} label={t('feed.actions.reply')} />
+      <Action
+        icon="chatbubble-outline"
+        count={counts.replies}
+        color={colors.textSecondary}
+        label={t('feed.actions.reply')}
+        onPress={reply}
+        disabled={!isGuest && !canReply}
+      />
       <Action
         icon="repeat"
         count={counts.reposts + counts.quotes}

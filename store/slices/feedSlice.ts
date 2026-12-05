@@ -102,6 +102,9 @@ const feedSlice = createSlice({
     postUpserted(state, action: PayloadAction<Post>) {
       state.posts[action.payload.id] = action.payload;
     },
+    postsUpserted(state, action: PayloadAction<Post[]>) {
+      for (const post of action.payload) state.posts[post.id] = post;
+    },
     /** Yeni gönderiyi listenin başına koyar (kendi gönderin anında görünür). */
     postPrepended(state, action: PayloadAction<{ list: string; post: Post }>) {
       const { post } = action.payload;
@@ -179,7 +182,7 @@ export function pollWithVote(poll: FeedPoll, option: number): FeedPoll {
 }
 
 export const {
-  listRequested, listReceived, listFailed, postUpserted, postPrepended, postsRemoved, listKeysRestored,
+  listRequested, listReceived, listFailed, postUpserted, postsUpserted, postPrepended, postsRemoved, listKeysRestored,
   reactionApplied, reactionSettled, pollSet, newCountReceived, newCountCleared, scrollChanged, feedReset,
 } = feedSlice.actions;
 export default feedSlice.reducer;

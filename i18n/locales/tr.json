@@ -1314,7 +1314,7 @@
       "replyTitle": "Yanıt",
       "share": "Paylaş",
       "placeholder": "Ne okuyorsun, ne düşünüyorsun?",
-      "replyPlaceholder": "Yanıtını yaz",
+      "replyPlaceholder": "Yanıtını yaz…",
       "visibilityEveryone": "Herkes görebilir",
       "visibilityFollowers": "Yalnız takipçilerin görebilir",
       "removeChapter": "Bölüm bağını kaldır",
@@ -1386,6 +1386,25 @@
       }
     },
     "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
-    "repostedMany_other": "{{name}} ve {{count}} kişi daha yeniden paylaştı"
+    "repostedMany_other": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
+    "detail": {
+      "title": "Gönderi",
+      "stats": {
+        "likes_one": "beğeni",
+        "likes_other": "beğeni",
+        "reposts_one": "yeniden paylaşım",
+        "reposts_other": "yeniden paylaşım",
+        "quotes_one": "alıntı",
+        "quotes_other": "alıntı"
+      },
+      "authorBadge": "Yazar",
+      "moreReplies_one": "{{count}} yanıt daha",
+      "moreReplies_other": "{{count}} yanıt daha",
+      "replyLinked": "Yanıtın da {{link}}e bağlı olur",
+      "repliesClosed": "Bu gönderiye yanıt verilemiyor",
+      "missing": "Bu gönderi artık yok",
+      "error": "Gönderi yüklenemedi",
+      "send": "Yanıtı gönder"
+    }
   }
 }
