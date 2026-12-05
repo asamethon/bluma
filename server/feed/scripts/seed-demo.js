@@ -45,7 +45,7 @@ async function insertPost(client, post) {
       post.body ?? '', post.media ? post.media.kind : null, post.media ? JSON.stringify(post.media.items) : null,
       post.story ?? null, post.chapter ?? null, post.quote ?? null, post.song ? JSON.stringify(post.song) : null,
       post.pollEndsInHours ? new Date(Date.now() + post.pollEndsInHours * 3_600_000) : null,
-      post.link?.story ?? null, post.link?.chapter ?? null, false, !!post.theory, post.quoted ?? null,
+      post.link?.story ?? null, post.link?.chapter ?? null, !!post.link && post.spoiler !== false, !!post.theory, post.quoted ?? null,
       post.tags ?? [], post.counts?.[0] ?? 0, post.counts?.[1] ?? 0, post.counts?.[2] ?? 0, ago(post.ago)],
   );
   for (const [idx, [label, votes]] of (post.poll ?? []).entries()) {

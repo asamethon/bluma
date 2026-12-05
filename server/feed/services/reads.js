@@ -69,13 +69,18 @@ export async function getTheories(db, viewer, storyId, { filter = 'all', chapter
         AND ${visible('p', 'u', '$1')} AND ${notMuted('p', '$1')} ${extra} ${after}
       ORDER BY ${discussed ? 'p.replies_count DESC, p.id DESC' : 'p.id DESC'} LIMIT ${limit}`,
     [viewer, storyId, chapterId ?? null, ...params]);
-  const { rows: [{ total }] } = await db.query(
-    `SELECT count(*) AS total FROM posts p LEFT JOIN users u ON u.id = p.author_id
-      WHERE p.is_theory AND p.depth = 0 AND p.link_story_id = $2 AND ${visible('p', 'u', '$1')}`,
+  // Bölüm başına sayı: istemci "N. bölümdesin, sonrasına ait K teori örtülü" der (okuma ilerlemesi sunucuya gelmez).
+  const { rows: byChapter } = await db.query(
+    `SELECT array_position(s.chapter_ids, p.link_chapter_id) AS number, count(*) AS count
+       FROM posts p LEFT JOIN users u ON u.id = p.author_id LEFT JOIN stories s ON s.id = p.link_story_id
+      WHERE p.is_theory AND p.depth = 0 AND p.link_story_id = $2 AND ${visible('p', 'u', '$1')}
+      GROUP BY 1 ORDER BY 1`,
     [viewer, storyId]);
+  const total = byChapter.reduce((sum, row) => sum + row.count, 0);
   const last = rows.at(-1);
   return {
     total,
+    chapters: byChapter.filter(row => row.number != null).map(row => ({ number: row.number, count: row.count })),
     items: await postItems(db, rows.map(row => row.id), viewer),
     nextCursor: rows.length === limit
       ? encodeCursor(discussed ? { r: last.replies_count, id: last.id } : { id: last.id }) : null,
