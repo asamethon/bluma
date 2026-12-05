@@ -8,10 +8,12 @@ import { bodyLength, toolEnabled, type Tool } from '../../utils/composeDraft';
 import { ChapterLinkFields } from './ChapterLinkFields';
 import { ComposeBody } from './ComposeBody';
 import { ComposeHeader } from './ComposeHeader';
+import { SongCard } from '../cards/SongCard';
 import { StoryAttachment } from '../cards/StoryAttachment';
 import { ComposeToolbar } from './ComposeToolbar';
 import { MediaStrip } from './MediaStrip';
 import { PollEditor } from './PollEditor';
+import { SongSheet } from './SongSheet';
 import { StoryPickerSheet } from './StoryPickerSheet';
 import { toFeedStory } from '../../utils/toFeedStory';
 
@@ -66,6 +68,9 @@ export default function ComposeScreen() {
                 footer={storyCard}
               />
             ) : storyCard ? <View style={styles.story}>{storyCard}</View> : null}
+            {draft.song ? (
+              <View style={styles.story}><SongCard song={draft.song} onRemove={() => composer.setSong(null)} /></View>
+            ) : null}
             {draft.poll ? (
               <PollEditor
                 options={draft.poll.options}
@@ -92,6 +97,7 @@ export default function ComposeScreen() {
           length={bodyLength(draft.body)}
         />
       </KeyboardAvoidingView>
+      <SongSheet visible={sheet === 'song'} selectedId={draft.song?.trackId ?? null} onPick={composer.setSong} onClose={closeSheet} />
       <StoryPickerSheet visible={sheet === 'story'} onPick={story => composer.setStory(toFeedStory(story))} onClose={closeSheet} />
     </Screen>
   );

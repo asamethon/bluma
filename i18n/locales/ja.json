@@ -1360,6 +1360,17 @@
         "title": "Add a story",
         "subtitle": "Attach a story you’re reading or wrote.",
         "empty": "No stories you’re reading or have published yet."
+      },
+      "removeSong": "Remove song",
+      "song": {
+        "title": "Add a song",
+        "placeholder": "Search songs or artists",
+        "add": "Add",
+        "selected": "Selected",
+        "empty": "No results",
+        "error": "Search isn't available right now, try again in a bit.",
+        "note": "Readers listen their own way: open it in Apple Music, YouTube or Spotify.",
+        "attribution": "Search results provided courtesy of iTunes."
       }
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",

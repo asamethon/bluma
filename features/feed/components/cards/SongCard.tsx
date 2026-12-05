@@ -10,7 +10,11 @@ import type { FeedSong } from '../../types';
  * Gönderiye iliştirilmiş şarkı (05): kapak, başlık/sanatçı, varsa bölüm bağlamı
  * ve sağda dinle düğmesi. Dokununca Apple Music'te açılır.
  */
-export function SongCard({ song, context }: { song: FeedSong; context?: string | null }) {
+export function SongCard({ song, context, onRemove }: {
+  song: FeedSong; context?: string | null;
+  /** Oluşturma ekranında: dinle yerine × ile kaldırılır. */
+  onRemove?: () => void;
+}) {
   const { colors, borders } = useTheme();
   const { t } = useTranslation();
   const url = song.appleMusicUrl;
@@ -37,9 +41,15 @@ export function SongCard({ song, context }: { song: FeedSong; context?: string |
         <Text variant="caption" tone="textSecondary" numberOfLines={1}>{song.artist}</Text>
         {context ? <Text variant="caption" tone="textSecondary" numberOfLines={1} style={styles.context}>{context}</Text> : null}
       </View>
-      <View style={[styles.play, { backgroundColor: colors.primarySoft }]}>
-        <Ionicons name="play" size={18} color={colors.primaryDark} />
-      </View>
+      {onRemove ? (
+        <Pressable onPress={onRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('feed.compose.removeSong')} style={styles.play}>
+          <Ionicons name="close" size={20} color={colors.textSecondary} />
+        </Pressable>
+      ) : (
+        <View style={[styles.play, { backgroundColor: colors.primarySoft }]}>
+          <Ionicons name="play" size={18} color={colors.primaryDark} />
+        </View>
+      )}
     </Pressable>
   );
 }

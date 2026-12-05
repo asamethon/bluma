@@ -1360,6 +1360,17 @@
         "title": "Hikâye ekle",
         "subtitle": "Okuduğun ya da yazdığın bir hikâyeyi gönderine iliştir.",
         "empty": "Okumaya başladığın ya da yayımladığın bir hikâye yok."
+      },
+      "removeSong": "Şarkıyı kaldır",
+      "song": {
+        "title": "Şarkı ekle",
+        "placeholder": "Şarkı ya da sanatçı ara",
+        "add": "Ekle",
+        "selected": "Seçildi",
+        "empty": "Sonuç bulunamadı",
+        "error": "Arama şu an yapılamadı, biraz sonra tekrar dene.",
+        "note": "Okurlar şarkıyı kendi seçtikleri yoldan dinler: Apple Music, YouTube ya da Spotify’da aç.",
+        "attribution": "Arama sonuçları iTunes’un katkısıyla (provided courtesy of iTunes)."
       }
     },
     "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
