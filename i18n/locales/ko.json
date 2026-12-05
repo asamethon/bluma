@@ -1392,7 +1392,9 @@
         "spoilerNote": "On by default when linking",
         "link": "Link to chapter {{number}}",
         "empty": "No chapters to link. Stories you start reading will show up here."
-      }
+      },
+      "tagPosts_one": "{{count}} post",
+      "tagPosts_other": "{{count}} posts"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

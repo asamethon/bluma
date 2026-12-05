@@ -1392,7 +1392,9 @@
         "spoilerNote": "Bağlayınca varsayılan olarak açık",
         "link": "{{number}}. bölüme bağla",
         "empty": "Bağlanacak bölüm yok. Bir hikâye okumaya başladığında burada görünür."
-      }
+      },
+      "tagPosts_one": "{{count}} gönderi",
+      "tagPosts_other": "{{count}} gönderi"
     },
     "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
     "repostedMany_other": "{{name}} ve {{count}} kişi daha yeniden paylaştı",

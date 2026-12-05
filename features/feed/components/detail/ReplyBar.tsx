@@ -6,6 +6,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useInlineReply } from '../../hooks/useInlineReply';
+import { useTextSuggestions } from '../../hooks/useTextSuggestions';
+import { SuggestionList } from '../compose/SuggestionList';
 import { MAX_BODY } from '../../utils/composeDraft';
 import { avatarTint } from '../../utils/feedFormat';
 
@@ -21,6 +23,7 @@ export function ReplyBar({ postId }: { postId: string }) {
   const canReply = useAppSelector(s => !!s.feed.posts[postId]?.canReply);
   const link = useAppSelector(s => s.feed.posts[postId]?.chapterLink);
   const reply = useInlineReply(postId);
+  const suggest = useTextSuggestions(reply.text, reply.setText);
   if (!isGuest && !canReply) {
     return (
       <View style={[styles.root, { borderTopColor: colors.border, borderTopWidth: borders.hair }]}>
@@ -32,6 +35,9 @@ export function ReplyBar({ postId }: { postId: string }) {
 
   return (
     <View style={[styles.root, { borderTopColor: colors.border, borderTopWidth: borders.hair }]}>
+      {suggest.suggestions.length ? (
+        <View style={styles.suggestions}><SuggestionList items={suggest.suggestions} onPick={suggest.pick} /></View>
+      ) : null}
       {link?.chapterNumber ? (
         <View style={styles.note}>
           <Ionicons name="book-outline" size={14} color={colors.textSecondary} />
@@ -50,6 +56,8 @@ export function ReplyBar({ postId }: { postId: string }) {
           <TextInput
             value={reply.text}
             onChangeText={reply.setText}
+            onSelectionChange={suggest.onSelectionChange}
+            selection={suggest.selection}
             placeholder={t('feed.compose.replyPlaceholder')}
             placeholderTextColor={colors.textLight}
             maxLength={MAX_BODY + 50}
@@ -82,4 +90,6 @@ const styles = StyleSheet.create({
   input: { maxHeight: 120, paddingTop: 11, paddingBottom: 11, fontFamily: Typography.body.fontFamily, fontSize: 15, lineHeight: 21 },
   send: { width: 44, height: 44, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
   closed: { textAlign: 'center', paddingBottom: Spacing.sm },
+  // Liste kendi yatay boşluğunu taşır; çubuğun iç boşluğunu taşmasın diye geri alınır.
+  suggestions: { marginHorizontal: -Spacing.screenX, marginTop: -Spacing.md, marginBottom: Spacing.sm },
 });

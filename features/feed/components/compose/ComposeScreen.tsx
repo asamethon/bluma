@@ -17,6 +17,8 @@ import { PollEditor } from './PollEditor';
 import { SongSheet } from './SongSheet';
 import { StoryPickerSheet } from './StoryPickerSheet';
 import { toFeedStory } from '../../utils/toFeedStory';
+import { useTextSuggestions } from '../../hooks/useTextSuggestions';
+import { SuggestionList } from './SuggestionList';
 
 const POST_TOOLS: Tool[] = ['image', 'gif', 'story', 'song', 'poll', 'chapter'];
 const REPLY_TOOLS: Tool[] = ['image', 'gif'];
@@ -30,6 +32,7 @@ export default function ComposeScreen() {
   const { replyTo } = params;
   const composer = useComposer({ replyTo, initial: initialDraft(params) });
   const { draft } = composer;
+  const suggest = useTextSuggestions(draft.body, composer.setBody);
   const [sheet, setSheet] = useState<SheetName | null>(null);
   const closeSheet = () => setSheet(null);
 
@@ -60,6 +63,8 @@ export default function ComposeScreen() {
           <ComposeBody
             body={draft.body}
             onChange={composer.setBody}
+            onSelectionChange={suggest.onSelectionChange}
+            selection={suggest.selection}
             placeholder={t(replyTo ? 'feed.compose.replyPlaceholder' : 'feed.compose.placeholder')}
           >
             {draft.media ? (
@@ -92,6 +97,7 @@ export default function ComposeScreen() {
             ) : null}
           </ComposeBody>
         </ScrollView>
+        <SuggestionList items={suggest.suggestions} onPick={suggest.pick} />
         <ComposeToolbar
           tools={replyTo ? REPLY_TOOLS : POST_TOOLS}
           isEnabled={tool => toolEnabled(draft, tool)}
