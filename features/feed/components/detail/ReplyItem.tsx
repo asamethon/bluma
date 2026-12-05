@@ -12,6 +12,7 @@ import { avatarTint } from '../../utils/feedFormat';
 import { Action } from '../cards/PostActions';
 import { PostAttachments } from '../cards/PostAttachments';
 import { PostBody } from '../cards/PostBody';
+import { SpoilerGate } from '../spoiler/SpoilerGate';
 
 /** Tek yanıt: avatar, "Ad [Yazar] · 1 sa", metin, beğeni + Yanıtla. */
 export const ReplyItem = memo(function ReplyItem({ postId, storyAuthorId, nested }: {
@@ -42,8 +43,10 @@ export const ReplyItem = memo(function ReplyItem({ postId, storyAuthorId, nested
           ) : null}
           <Text variant="caption" tone="textSecondary">{`· ${shortTimeAgo(post.createdAt)}`}</Text>
         </View>
-        {post.body ? <PostBody body={post.body} /> : null}
-        {post.media ? <PostAttachments post={post} /> : null}
+        <SpoilerGate postId={post.id}>
+          {post.body ? <PostBody body={post.body} /> : null}
+          {post.media ? <PostAttachments post={post} /> : null}
+        </SpoilerGate>
         <View style={styles.actions}>
           <Action
             icon={post.viewer.liked ? 'heart' : 'heart-outline'}

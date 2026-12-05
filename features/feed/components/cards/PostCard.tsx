@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useAppSelector } from '@/store/hooks';
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { SpoilerGate } from '../spoiler/SpoilerGate';
 import { PostActions } from './PostActions';
 import { PostAttachments } from './PostAttachments';
 import { PostBody } from './PostBody';
@@ -26,9 +27,11 @@ export const PostCard = memo(function PostCard({ postId }: { postId: string }) {
       <View style={styles.content}>
         <PostHeader user={post.author} eventType={post.eventType} createdAt={post.createdAt} />
         {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
-        {post.body ? <PostBody body={post.body} /> : null}
-        <PostAttachments post={post} />
-        {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
+        <SpoilerGate postId={post.id}>
+          {post.body ? <PostBody body={post.body} /> : null}
+          <PostAttachments post={post} />
+          {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
+        </SpoilerGate>
         <PostActions postId={post.id} />
       </View>
     </Pressable>

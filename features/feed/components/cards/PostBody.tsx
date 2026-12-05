@@ -1,5 +1,6 @@
 import { Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -18,6 +19,7 @@ const MEASURE_FROM = 160;
 export function PostBody({ body, full }: { body: string; /** Detayda: kısaltma yok, büyük punto. */ full?: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const router = useRouter();
   const [expanded, setExpanded] = useState(false);
   const [truncated, setTruncated] = useState(false);
   const measure = (event: NativeSyntheticEvent<TextLayoutEventData>) =>
@@ -34,7 +36,16 @@ export function PostBody({ body, full }: { body: string; /** Detayda: kısaltma 
       <Text variant="body" numberOfLines={open ? undefined : MAX_LINES} style={full ? styles.full : undefined}>
         {splitBody(body, { mentions: false }).map((part, index) =>
           part.kind === 'tag' ? (
-            <Text key={index} variant="bodyStrong" color={colors.primaryDark} style={full ? styles.full : undefined}>{part.text}</Text>
+            <Text
+              key={index}
+              variant="bodyStrong"
+              color={colors.primaryDark}
+              style={full ? styles.full : undefined}
+              onPress={() => router.push(`/tag/${encodeURIComponent(part.text.slice(1))}`)}
+              accessibilityRole="link"
+            >
+              {part.text}
+            </Text>
           ) : (
             part.text
           ),

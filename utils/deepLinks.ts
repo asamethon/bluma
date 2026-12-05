@@ -7,3 +7,8 @@ export function buildProfileShareUrl(userId: string): string {
 export function buildStoryShareUrl(storyId: string): string {
   return `${WEB_BASE}/story/${storyId}`;
 }
+
+/** Uygulamanın web karşılığı yok (ör. etiket sayfası): kök bağlantı. */
+export function buildAppShareUrl(): string {
+  return WEB_BASE;
+}

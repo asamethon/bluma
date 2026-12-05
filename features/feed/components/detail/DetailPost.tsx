@@ -10,6 +10,7 @@ import { PostActions } from '../cards/PostActions';
 import { PostAttachments } from '../cards/PostAttachments';
 import { PostBody } from '../cards/PostBody';
 import { AuthorLikedMark, ChapterLinkRow } from '../cards/TheoryMeta';
+import { SpoilerGate } from '../spoiler/SpoilerGate';
 import { DetailStats } from './DetailStats';
 
 /** Detayın başı: büyük künye + Takip et, tam metin, ekler, tarih, sayılar, aksiyonlar. */
@@ -34,9 +35,11 @@ export function DetailPost({ postId }: { postId: string }) {
         <FollowButton userId={author.id} source="post_detail" />
       </View>
       {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
-      {post.body ? <PostBody body={post.body} full /> : null}
-      <PostAttachments post={post} />
-      {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
+      <SpoilerGate postId={post.id}>
+        {post.body ? <PostBody body={post.body} full /> : null}
+        <PostAttachments post={post} />
+        {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
+      </SpoilerGate>
       <Text variant="caption" tone="textSecondary" style={styles.time}>{fullTimestamp(post.createdAt, i18n.language)}</Text>
       <Divider style={styles.divider} />
       <DetailStats counts={post.counts} />

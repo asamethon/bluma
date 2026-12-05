@@ -45,7 +45,7 @@ export const feedApi = {
   tag: (tag: string, query: PageQuery & { sort: 'popular' | 'new' }) =>
     request<Page & { tag?: TagHeader }>('GET', `/v1/tags/${enc(tag)}`, { query }),
   theories: (storyId: string, query: PageQuery & { filter?: string; chapterId?: string | null }) =>
-    request<Page & { total: number }>('GET', `/v1/stories/${enc(storyId)}/theories`, { query }),
+    request<Page & { total: number; chapters?: { number: number; count: number }[] }>('GET', `/v1/stories/${enc(storyId)}/theories`, { query }),
   userPosts: (userId: string, query: PageQuery) =>
     request<Page<FeedItem>>('GET', `/v1/users/${enc(userId)}/posts`, { query }),
 

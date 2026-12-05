@@ -18,8 +18,8 @@ const alertError = (error: unknown, fallbackKey: string) =>
  * Gönderi oluşturma ekranının taslağı. Görseller seçilir seçilmez yüklenir
  * (moderasyon sunucuda); Paylaş yüklemeler bitince açılır.
  */
-export function useComposer(options: { replyTo?: string } = {}) {
-  const [draft, setDraft] = useState<Draft>(emptyDraft);
+export function useComposer(options: { replyTo?: string; initial?: Partial<Draft> } = {}) {
+  const [draft, setDraft] = useState<Draft>(() => ({ ...emptyDraft(), ...options.initial }));
   const [sending, setSending] = useState(false);
   const patch = (next: Partial<Draft>) => setDraft(current => ({ ...current, ...next }));
 

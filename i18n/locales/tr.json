@@ -1405,6 +1405,55 @@
       "missing": "Bu gönderi artık yok",
       "error": "Gönderi yüklenemedi",
       "send": "Yanıtı gönder"
+    },
+    "spoiler": {
+      "after": "{{story}} · {{number}}. bölüm sonrası",
+      "theoryNote": "Bu teori {{number}}. bölümden sonrasını konuşuyor.",
+      "postNote": "Bu gönderi {{number}}. bölümden sonrasını konuşuyor.",
+      "youAre": "Sen {{number}}. bölümdesin.",
+      "notStarted": "Henüz okumaya başlamadın.",
+      "read": "Bölümü oku",
+      "reveal": "Yine de göster",
+      "shown": "Spoiler gösteriliyor",
+      "hide": "Gizle"
+    },
+    "tag": {
+      "counts_one": "{{count}} gönderi · son 24 saatte {{recent}}",
+      "counts_other": "{{count}} gönderi · son 24 saatte {{recent}}",
+      "write": "Bu etiketle yaz",
+      "mute": "Etiketi sessize al",
+      "unmute": "Sesi aç",
+      "mutedNote": "Bu etiketi sessize aldın; akışında görünmez.",
+      "muteError": "Etiket şu an sessize alınamadı. Biraz sonra yeniden dene.",
+      "popular": "Popüler",
+      "new": "Yeni",
+      "shareMessage": "#{{tag}} Bluma'da konuşuluyor: {{url}}",
+      "emptyTitle": "#{{tag}} için henüz gönderi yok",
+      "emptyBody": "İlk yazan sen ol."
+    },
+    "trending": {
+      "title": "Gündem",
+      "window": "Son 24 saat",
+      "posts_one": "{{count}} gönderi",
+      "posts_other": "{{count}} gönderi"
+    },
+    "theories": {
+      "title": "Teoriler",
+      "count_one": "{{count}} teori",
+      "count_other": "{{count}} teori",
+      "all": "Tümü",
+      "discussed": "En çok konuşulan",
+      "chapter": "{{number}}. bölüm",
+      "veiled_one": "{{number}}. bölümdesin. Sonrasına ait {{count}} teori örtülü.",
+      "veiled_other": "{{number}}. bölümdesin. Sonrasına ait {{count}} teori örtülü.",
+      "veiledNew_one": "Henüz okumadın. {{count}} teori örtülü.",
+      "veiledNew_other": "Henüz okumadın. {{count}} teori örtülü.",
+      "backToReading": "Okumaya dön",
+      "startReading": "Okumaya başla",
+      "share": "Teorini paylaş",
+      "emptyTitle": "Burada henüz teori yok",
+      "emptyBody": "Bir bölüme bağlayıp Teori olarak işaretlediğin gönderiler burada toplanır.",
+      "open": "Hikâyenin teorilerini açar"
     }
   }
 }

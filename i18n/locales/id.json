@@ -1405,6 +1405,55 @@
       "missing": "This post is no longer available",
       "error": "Couldn't load the post",
       "send": "Send reply"
+    },
+    "spoiler": {
+      "after": "{{story}} · after chapter {{number}}",
+      "theoryNote": "This theory discusses events after chapter {{number}}.",
+      "postNote": "This post discusses events after chapter {{number}}.",
+      "youAre": "You're on chapter {{number}}.",
+      "notStarted": "You haven't started reading yet.",
+      "read": "Read chapter",
+      "reveal": "Show anyway",
+      "shown": "Spoiler shown",
+      "hide": "Hide"
+    },
+    "tag": {
+      "counts_one": "{{count}} post · {{recent}} in the last 24 hours",
+      "counts_other": "{{count}} posts · {{recent}} in the last 24 hours",
+      "write": "Write with this tag",
+      "mute": "Mute tag",
+      "unmute": "Unmute",
+      "mutedNote": "You muted this tag; it won't appear in your feed.",
+      "muteError": "Couldn't mute this tag right now. Try again in a moment.",
+      "popular": "Popular",
+      "new": "New",
+      "shareMessage": "People are talking about #{{tag}} on Bluma: {{url}}",
+      "emptyTitle": "No posts for #{{tag}} yet",
+      "emptyBody": "Be the first to write one."
+    },
+    "trending": {
+      "title": "Trending",
+      "window": "Last 24 hours",
+      "posts_one": "{{count}} post",
+      "posts_other": "{{count}} posts"
+    },
+    "theories": {
+      "title": "Theories",
+      "count_one": "{{count}} theory",
+      "count_other": "{{count}} theories",
+      "all": "All",
+      "discussed": "Most discussed",
+      "chapter": "Chapter {{number}}",
+      "veiled_one": "You're on chapter {{number}}. {{count}} theory about later chapters is hidden.",
+      "veiled_other": "You're on chapter {{number}}. {{count}} theories about later chapters are hidden.",
+      "veiledNew_one": "You haven't started yet. {{count}} theory is hidden.",
+      "veiledNew_other": "You haven't started yet. {{count}} theories are hidden.",
+      "backToReading": "Back to reading",
+      "startReading": "Start reading",
+      "share": "Share your theory",
+      "emptyTitle": "No theories here yet",
+      "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
+      "open": "Opens this story's theories"
     }
   }
 }

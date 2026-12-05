@@ -5,6 +5,8 @@ import chatReducer from './slices/chatSlice';
 import conversationReducer from './slices/conversationSlice';
 import feedReducer from './slices/feedSlice';
 import feedThreadsReducer from './slices/feedThreadSlice';
+import spoilerReducer from './slices/spoilerSlice';
+import discoverReducer from './slices/discoverSlice';
 import flagsReducer from './slices/flagsSlice';
 import messagingReducer from './slices/messagingSlice';
 import milestoneReducer from './slices/milestoneSlice';
@@ -34,6 +36,8 @@ export const store = configureStore({
     flags: flagsReducer,
     feed: feedReducer,
     feedThreads: feedThreadsReducer,
+    spoiler: spoilerReducer,
+    discover: discoverReducer,
   },
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({

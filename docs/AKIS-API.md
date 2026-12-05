@@ -154,7 +154,7 @@ Kurallar:
 |---|---|---|
 | `GET /v1/tags/trending` | misafir | `{ "items": [{ "tag": "sontren", "posts24h": 38, "totalPosts": 214, "category": "mystery" }] }` — son 24 saat, en fazla 10 |
 | `GET /v1/tags/:tag?sort=popular\|new&cursor=` | misafir | İlk sayfada `"tag": { "name": "sontren", "totalPosts": 214, "posts24h": 38, "muted": false }` + `items`, `nextCursor` |
-| `GET /v1/stories/:storyId/theories?filter=all\|author_liked\|most_discussed&chapterId=&cursor=` | misafir | `{ "total": 24, "items": […], "nextCursor" }` |
+| `GET /v1/stories/:storyId/theories?filter=all\|author_liked\|most_discussed&chapterId=&cursor=` | misafir | `{ "total": 24, "chapters": [{ "number": 9, "count": 3 }], "items": […], "nextCursor" }` — `chapters`: süzgeçsiz, bölüm sırasına göre teori sayısı (istemci "sonrasına ait K teori örtülü" der) |
 | `GET /v1/users/:id/posts?cursor=` | misafir | Profil "Gönderiler": kişinin gönderileri + panosuna yazılanlar. Gizli profil ve takipçi değilsen `403 profile_private` |
 
 ### Güvenlik

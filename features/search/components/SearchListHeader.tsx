@@ -1,6 +1,7 @@
 import { Badge, Text } from '@/components/ui';
 import { CategoryMeta, useTheme } from '@/constants/theme';
 import type { User } from '@/types';
+import { TrendingSection } from '@/features/feed/components/trending/TrendingSection';
 import { ActivityIndicator, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { SearchHistoryItem } from '../types';
@@ -43,15 +44,18 @@ export function SearchListHeader(props: Props) {
         onQueryChange={props.onQueryChange}
         onGenreChange={props.onGenreChange}
         onSubmitQuery={props.onSubmitQuery}
-      />
-      {props.idle && (
-        <RecentSearches
-          items={props.history}
-          onClear={props.onClearHistory}
-          onOpen={props.onOpenHistory}
-          onRemove={props.onRemoveHistory}
-        />
-      )}
+      >
+        {props.idle && (
+          <RecentSearches
+            items={props.history}
+            onClear={props.onClearHistory}
+            onOpen={props.onOpenHistory}
+            onRemove={props.onRemoveHistory}
+          />
+        )}
+        {/* Gündem Türler'in üstünde: Akış'ın canlı tarafı önde. */}
+        {props.idle && <TrendingSection />}
+      </SearchControls>
       {!props.idle && (
         <View style={styles.sectionSpacing}>
           <View style={styles.rowBetween}>

@@ -156,13 +156,14 @@ describe('etiketler, Teoriler, olay kartları', () => {
     assert.deepEqual([page.tag.name, page.tag.totalPosts, page.items.length], ['sontren', 3, 3]);
   });
 
-  it('Teoriler: yazar beğendi süzgeci', async () => {
+  it('Teoriler: yazar beğendi süzgeci, bölüm başına sayı', async () => {
     const liked = await post(api.call, 'ali', { body: 'kız makinistin', chapterLink: { storyId: 's1', chapterId: 'c2', spoiler: true, theory: true } });
     await post(api.call, 'su', { body: 'bilet görevlisi', chapterLink: { storyId: 's1', chapterId: 'c3', spoiler: true, theory: true } });
     await api.call('POST', `/v1/posts/${liked.id}/like`, { as: 'mert' });
     const all = (await api.call('GET', '/v1/stories/s1/theories')).body;
     const byAuthor = (await api.call('GET', '/v1/stories/s1/theories?filter=author_liked')).body;
     assert.equal(all.total, 2);
+    assert.deepEqual(all.chapters, [{ number: 2, count: 1 }, { number: 3, count: 1 }]);
     assert.deepEqual(ids(byAuthor), [liked.id]);
     assert.equal(byAuthor.items[0].post.authorLiked, true);
   });
