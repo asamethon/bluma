@@ -497,7 +497,11 @@
     "verifyEmailTitle": "이메일을 인증하세요",
     "verifyEmailMessage": "계정을 계속 사용하려면 이메일 주소를 인증해야 합니다. 잘못 입력했다면 여기서 수정할 수 있습니다.",
     "boardPostTitle": "보드에 새 메시지",
-    "boardPostMessage": "{{name}} 님이 보드에 메시지를 남겼습니다."
+    "boardPostMessage": "{{name}} 님이 보드에 메시지를 남겼습니다.",
+    "reportRemovedTitle": "Your report was resolved",
+    "reportRemovedMessage": "The post you reported broke our community rules and was removed. Thank you.",
+    "reportDismissedTitle": "Your report was reviewed",
+    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person."
   },
   "comments": {
     "writeOrAttach": "댓글을 작성하거나 이미지를 첨부해주세요.",
@@ -1459,7 +1463,6 @@
   "safety": {
     "menu": {
       "more": "More options",
-      "share": "Share link",
       "muteUser": "Mute {{handle}}",
       "muteUserHint": "Their posts disappear from your Feed; they won’t know",
       "muteTag": "Mute #{{tag}}",
@@ -1469,7 +1472,8 @@
       "replyPolicy": "Who can reply",
       "delete": "Delete post",
       "deleteTitle": "Delete this post?",
-      "deleteBody": "Your post and its replies will be removed from the Feed. This can’t be undone."
+      "deleteBody": "Your post and its replies will be removed from the Feed. This can’t be undone.",
+      "copyLink": "Copy link"
     },
     "replyPolicy": {
       "title": "Who can reply?",
@@ -1499,8 +1503,8 @@
       "undoable": "You can undo this anytime",
       "send": "Send",
       "doneTitle": "We got your report",
-      "doneBody": "Thanks. We’ll review it within 24 hours. Meanwhile, if you’d rather not see this person:",
-      "doneBodyBlocked": "Thanks. We’ll review it within 24 hours. {{handle}} is blocked and can no longer see you.",
+      "doneBody": "Thanks. We’ll review it within 24 hours and let you know the outcome in Notifications. Meanwhile, if you’d rather not see this person:",
+      "doneBodyBlocked": "Thanks. We’ll review it within 24 hours and let you know the outcome in Notifications. {{handle}} is blocked and can no longer see you.",
       "muteHint": "They won’t know"
     },
     "block": {
@@ -1517,7 +1521,8 @@
       "mutedUser": "{{handle}} muted. Their posts won’t show in your Feed.",
       "mutedTag": "#{{tag}} muted.",
       "blocked": "{{handle}} blocked.",
-      "deleted": "Your post was deleted."
+      "deleted": "Your post was deleted.",
+      "linkCopied": "Link copied."
     },
     "muted": {
       "title": "Muted",

@@ -519,7 +519,11 @@
     "verifyEmailTitle": "E-postanı doğrula",
     "verifyEmailMessage": "Hesabını kullanmaya devam etmek için e-posta adresini doğrulaman gerekiyor. Yanlış yazdıysan buradan düzeltebilirsin.",
     "boardPostTitle": "Panona yeni mesaj",
-    "boardPostMessage": "{{name}} panona bir mesaj bıraktı."
+    "boardPostMessage": "{{name}} panona bir mesaj bıraktı.",
+    "reportRemovedTitle": "Şikâyetin sonuçlandı",
+    "reportRemovedMessage": "Bildirdiğin gönderi topluluk kurallarına aykırı bulundu ve kaldırıldı. Teşekkürler.",
+    "reportDismissedTitle": "Şikâyetin incelendi",
+    "reportDismissedMessage": "Bildirdiğin gönderide kural ihlali bulmadık. Görmek istemiyorsan kişiyi sessize alabilir ya da engelleyebilirsin."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",
@@ -1459,7 +1463,6 @@
   "safety": {
     "menu": {
       "more": "Diğer seçenekler",
-      "share": "Bağlantıyı paylaş",
       "muteUser": "{{handle}} kullanıcısını sessize al",
       "muteUserHint": "Gönderileri Akış’ında görünmez, haberi olmaz",
       "muteTag": "#{{tag}} etiketini sessize al",
@@ -1469,7 +1472,8 @@
       "replyPolicy": "Yanıtları kimler yazabilir",
       "delete": "Gönderiyi sil",
       "deleteTitle": "Gönderi silinsin mi?",
-      "deleteBody": "Gönderin ve altındaki yanıtlar Akış’tan kalkar. Bu geri alınamaz."
+      "deleteBody": "Gönderin ve altındaki yanıtlar Akış’tan kalkar. Bu geri alınamaz.",
+      "copyLink": "Bağlantıyı kopyala"
     },
     "replyPolicy": {
       "title": "Yanıtları kimler yazabilir?",
@@ -1499,8 +1503,8 @@
       "undoable": "İstediğin zaman geri alabilirsin",
       "send": "Gönder",
       "doneTitle": "Bildirimin bize ulaştı",
-      "doneBody": "Teşekkürler. 24 saat içinde inceleyeceğiz. Bu arada bu kişiyi görmek istemezsen:",
-      "doneBodyBlocked": "Teşekkürler. 24 saat içinde inceleyeceğiz. {{handle}} engellendi; artık seni göremez.",
+      "doneBody": "Teşekkürler. 24 saat içinde inceleyip sonucu Bildirimler’de sana yazacağız. Bu arada bu kişiyi görmek istemezsen:",
+      "doneBodyBlocked": "Teşekkürler. 24 saat içinde inceleyip sonucu Bildirimler’de sana yazacağız. {{handle}} engellendi; artık seni göremez.",
       "muteHint": "Haberi olmaz"
     },
     "block": {
@@ -1517,7 +1521,8 @@
       "mutedUser": "{{handle}} sessize alındı. Gönderileri artık Akış’ında görünmeyecek.",
       "mutedTag": "#{{tag}} sessize alındı.",
       "blocked": "{{handle}} engellendi.",
-      "deleted": "Gönderin silindi."
+      "deleted": "Gönderin silindi.",
+      "linkCopied": "Bağlantı kopyalandı."
     },
     "muted": {
       "title": "Sessize alınanlar",

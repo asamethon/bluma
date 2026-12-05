@@ -19,6 +19,7 @@ const META: Partial<Record<Notification['type'], Meta>> = {
   board_post: { icon: 'create', color: '#2196F3' },
   announcement: { icon: 'megaphone', color: '#7057D9' },
   verify_email: { icon: 'mail', color: '#E6B95C' },
+  report_resolved: { icon: 'shield-checkmark', color: '#7057D9' },
 };
 
 export const notificationMeta = (type: Notification['type']) => META[type] || DEFAULT_META;

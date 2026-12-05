@@ -1,4 +1,3 @@
-import { sharePost } from '@/features/feed/services/sharePost';
 import { useAppSelector } from '@/store/hooks';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
@@ -6,8 +5,8 @@ import { safetyActions } from '../services/safetyActions';
 import { SafetyRow, SafetyRule } from './SafetyRow';
 
 /**
- * ⋯ menüsü. Başkasının gönderisi: paylaş, sessize al (kişi/etiket), engelle, şikâyet.
- * Kendi gönderin: paylaş, yanıt izni, sil. Aksiyonlar sayfayı kapatıp çalışır.
+ * ⋯ menüsü. Başkasının gönderisi: bağlantıyı kopyala, sessize al (kişi/etiket), engelle, şikâyet.
+ * Kendi gönderin: bağlantıyı kopyala, yanıt izni, sil. Aksiyonlar sayfayı kapatıp çalışır.
  */
 export function PostMenu({ postId }: { postId: string }) {
   const { t } = useTranslation();
@@ -19,7 +18,7 @@ export function PostMenu({ postId }: { postId: string }) {
   const tag = post.tags[0];
   const then = (action: () => void) => () => safetyActions.closeThen(action);
 
-  const share = <SafetyRow icon="share-outline" title={t('safety.menu.share')} onPress={then(() => sharePost(post))} />;
+  const share = <SafetyRow icon="link-outline" title={t('safety.menu.copyLink')} onPress={then(() => void safetyActions.copyLink(post))} />;
 
   if (mine) {
     const confirmDelete = () => Alert.alert(t('safety.menu.deleteTitle'), t('safety.menu.deleteBody'), [

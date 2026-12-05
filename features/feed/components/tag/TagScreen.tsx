@@ -10,7 +10,6 @@ import { discoverActions } from '../../services/discoverActions';
 import { listKeys } from '../../utils/listKeys';
 import { EmptyTag } from './EmptyTag';
 import { PostListView } from '../PostListView';
-import { UndoToast } from '@/features/safety/components/UndoToast';
 import { TagHeaderBlock, type TagSort } from './TagHeaderBlock';
 
 /** Etiket sayfası (/tag/[tag]): başlık, Popüler / Yeni, gönderiler. */
@@ -38,7 +37,6 @@ export default function TagScreen() {
         empty={<EmptyTag tag={tag} />}
         bottomInset={bottom}
       />
-      <UndoToast clearance={16} />
     </Screen>
   );
 }

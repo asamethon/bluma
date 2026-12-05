@@ -9,7 +9,6 @@ import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, StyleSheet
 import { usePostThread } from '../../hooks/usePostThread';
 import { DetailPost } from './DetailPost';
 import { ReplyBar } from './ReplyBar';
-import { UndoToast } from '@/features/safety/components/UndoToast';
 import { ReplyBranch } from './ReplyBranch';
 
 /** Gönderi detayı: gönderi, yanıt ağacı, altta yanıt çubuğu. */
@@ -66,7 +65,6 @@ export default function PostDetailScreen() {
     <Screen edges={['top', 'bottom']} style={styles.root}>
       <PageHeader title={t('feed.detail.title')} onBack={router.back} />
       {body}
-      <UndoToast clearance={72} />
     </Screen>
   );
 }

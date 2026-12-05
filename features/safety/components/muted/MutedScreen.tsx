@@ -8,7 +8,6 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { type MutedTab, useMutedLists } from '../../hooks/useMutedLists';
 import { safetyActions } from '../../services/safetyActions';
 import { AddTagMute } from './AddTagMute';
-import { UndoToast } from '../UndoToast';
 import { MutedRow } from './MutedRow';
 
 type Row = { key: string; user?: FeedUser; tag?: string; at?: string };
@@ -74,7 +73,6 @@ export default function MutedScreen() {
         ListFooterComponent={lists.tab === 'tags' ? <AddTagMute /> : null}
         keyboardShouldPersistTaps="handled"
       />
-      <UndoToast clearance={16} />
     </Screen>
   );
 }

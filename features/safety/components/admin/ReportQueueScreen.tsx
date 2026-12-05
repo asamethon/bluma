@@ -6,7 +6,6 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { moderationQueue } from '../../services/moderationQueue';
-import { UndoToast } from '../UndoToast';
 import { QueueItem } from './QueueItem';
 
 /** Moderasyon kuyruğu (/admin/reports). Sunucu admin claim'i olmayana 403 döner; ekran boş kalır. */
@@ -42,7 +41,6 @@ export default function ReportQueueScreen() {
           />
         )}
       />
-      <UndoToast clearance={16} />
     </Screen>
   );
 }

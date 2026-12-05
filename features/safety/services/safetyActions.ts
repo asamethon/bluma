@@ -4,10 +4,12 @@
  * istek arka planda gider, hata olursa geri alınır ve toast'ta söylenir.
  */
 import i18n from '@/i18n';
+import * as Clipboard from 'expo-clipboard';
 import { getUserById } from '@/features/auth/services/userCache';
 import { feedActions } from '@/features/feed/services/feedActions';
 import { feedApi } from '@/features/feed/services/feedApi';
-import type { FeedUser, ReplyPolicy, ReportReason } from '@/features/feed/types';
+import { postShareUrl } from '@/features/feed/services/sharePost';
+import type { FeedUser, Post, ReplyPolicy, ReportReason } from '@/features/feed/types';
 import { store } from '@/store';
 import { moderationActions } from '@/store/moderationStore';
 import { postUpserted, postsRemoved } from '@/store/slices/feedSlice';
@@ -140,6 +142,15 @@ async function loadBlocked() {
   }
 }
 
+async function copyLink(post: Post) {
+  try {
+    await Clipboard.setStringAsync(postShareUrl(post));
+    toast(t('safety.toast.linkCopied'));
+  } catch (error) {
+    failed(error);
+  }
+}
+
 /** Sayfa tamamen kapanınca çalışacak aksiyon (paylaşım sayfası gibi sistem ekranları kapanan modalın üstünde açılamaz). */
 let afterClose: (() => void) | null = null;
 
@@ -156,5 +167,5 @@ export const safetyActions = {
     afterClose = null;
     action?.();
   },
-  muteUser, muteTag, unmute, block, unblock, report, setReplyPolicy, deletePost, loadMutes, loadBlocked,
+  copyLink, muteUser, muteTag, unmute, block, unblock, report, setReplyPolicy, deletePost, loadMutes, loadBlocked,
 };
