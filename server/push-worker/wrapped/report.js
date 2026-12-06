@@ -55,7 +55,7 @@ export function buildReport({ docs, community, undated, joinedFromAuth, oldest, 
   metric('beğeni + yorum', (d) => d.likesGiven + d.commentsWritten);
   metric('en sevilen tür payı %', (d) => (d.topGenre && d.topGenre !== 'other' && d.visitedStories ? Math.round((d.visitedByGenre[d.topGenre] / d.visitedStories) * 100) : null));
   out();
-  readerTypeSets(all.filter((d) => d.visitedStories > 1), out);
+  readerTypeSets(all.filter((d) => d.visitedStories > 1), out, community);
 
   const plans = all.map((d) => planCards(d, community));
   const days = (d) => (d.joinedAt ? (now - Date.parse(d.joinedAt)) / DAY : Infinity);
@@ -75,17 +75,25 @@ export function buildReport({ docs, community, undated, joinedFromAuth, oldest, 
 }
 
 /** Her aday eşik seti için okur tipi dağılımı (adet, yüzde) ve hedefe uyuyor mu. */
-function readerTypeSets(typed, out) {
-  out(`Okur tipi (${typed.length} kişi, 2+ hikâye; etkin set ${ACTIVE_READER_SET}). Sıra: ${READER_ORDER.join(' > ')}`);
+function readerTypeSets(typed, out, community) {
+  out(`Okur tipi (${typed.length} kişi, 2+ hikâye; etkin set ${ACTIVE_READER_SET}). Varsayılan sıra: ${READER_ORDER.join(' > ')}`);
+  // Tür kartı eşiği plan.js'teki kuralın kendisi (≥3 ziyaret): tekrar oranı için.
+  const genreCard = new Set(typed.filter((d) => planCards(d, community).includes('genre')));
   for (const [name, set] of Object.entries(READER_SETS)) {
     const counts = new Map(READER_ORDER.map((k) => [k, 0]));
+    let devoteeWithGenre = 0;
     for (const d of typed) {
       const key = readerTypeOf(d, set).key;
       counts.set(key, counts.get(key) + 1);
+      if (key === 'devotee' && genreCard.has(d)) devoteeWithGenre += 1;
     }
     const pct = (n) => (typed.length ? n / typed.length : 0);
-    out(`  ${name}${name === ACTIVE_READER_SET ? ' (etkin)' : ''}: ${Object.entries(set).map(([k, v]) => `${k}=${v}`).join(' ')}`);
+    const { order, ...limits } = set;
+    out(`  ${name}${name === ACTIVE_READER_SET ? ' (etkin)' : ''}: ${Object.entries(limits).map(([k, v]) => `${k}=${v}`).join(' ')}`);
+    if (order) out(`     sıra: ${order.join(' > ')}`);
     out(`     ${READER_ORDER.map((k) => `${k} ${counts.get(k)} (%${Math.round(pct(counts.get(k)) * 100)})`).join(', ')}`);
+    const devotees = counts.get('devotee');
+    out(`     devotee + tür kartı (≥3 ziyaret): ${devoteeWithGenre}/${devotees}${devotees ? ` (%${Math.round((devoteeWithGenre / devotees) * 100)})` : ''}`);
     const over = READER_ORDER.filter((k) => pct(counts.get(k)) > TYPE_MAX);
     const thin = READER_ORDER.filter((k) => pct(counts.get(k)) < TYPE_MIN);
     out(`     hedefe uyuyor mu: ${over.length ? `HAYIR (%40'ı geçen: ${over.join(', ')})` : 'EVET (hunter dahil hiçbir tip %40 üstünde değil)'}`

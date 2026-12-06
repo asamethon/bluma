@@ -4,30 +4,14 @@ import { cardModel } from '@/features/wrapped/utils/cardModel';
 import { selectCards } from '@/features/wrapped/utils/selectCards';
 import { resolveCopy } from '@/features/wrapped/utils/resolveCopy';
 import tr from '@/i18n/locales/tr.json';
-import { ACTIVE_READER_SET, addMoment, READER_ORDER, READER_SETS, readerTypeOf } from '@/server/push-worker/wrapped/readerType.js';
-import { buildReport } from '@/server/push-worker/wrapped/report.js';
-import { base, community, NOW, STATES } from './support/wrappedFixtures';
+import { addMoment, READER_ORDER } from '@/server/push-worker/wrapped/readerType.js';
+import { CASES, reader, rhythm, writer } from './support/readerCases';
+import { base, community, NOW } from './support/wrappedFixtures';
 
 const t = (key: string, params?: Record<string, unknown>) => {
   const text = key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown>)?.[part], tr);
   if (typeof text !== 'string') throw new Error(`eksik anahtar: ${key}`);
   return text.replace(/{{(\w+)}}/g, (_, name: string) => String(params?.[name]));
-};
-
-const reader = { id: 'isik', displayName: 'Işık', username: 'isikyazar', profileImage: null, visits: 3 };
-const rhythm = (moments: number, night: number, weekend: number) => ({ moments, night, weekend });
-const writer = { publishedStories: 2, publishedChapters: 5, readers: 0, newFollowers: 0, firstStory: null };
-
-/** Her tip için en dar örnek (etkin set A): yalnız o tipin kuralı tutar. */
-const CASES = {
-  night_owl: base({ visitedStories: 6, rhythm: rhythm(10, 4, 0) }),
-  weekend: base({ visitedStories: 6, rhythm: rhythm(10, 1, 5) }),
-  loyal: base({ visitedStories: 6, topAuthor: { ...reader, stories: 3 } }),
-  explorer: base({ visitedStories: 6, visitedByGenre: { romance: 1, fantasy: 1, mystery: 1, drama: 1, horror: 2 } }),
-  pen: base({ visitedStories: 3, writer }),
-  heart: base({ visitedStories: 4, likesGiven: 7, commentsWritten: 3 }),
-  devotee: base({ visitedStories: 4, visitedByGenre: { romance: 3, mystery: 1 }, topGenre: 'romance' }),
-  hunter: base({ visitedStories: 4, visitedByGenre: { romance: 2, other: 2 }, topGenre: 'romance' }),
 };
 
 describe('Okur tipi (kural tabanlı)', () => {
@@ -86,39 +70,6 @@ describe('Okur tipi (kural tabanlı)', () => {
       doc = { ...doc, ...change };
       expect(readerType(doc).key).toBe(key);
     }
-  });
-});
-
-describe('Okur tipi eşik setleri', () => {
-  it('istemci etkin seti sunucuyla aynı kaynaktan okur; varsayılan A', () => {
-    expect(ACTIVE_READER_SET).toBe('A');
-    expect(READER_THRESHOLDS).toBe(READER_SETS.A);
-    for (const doc of [...Object.values(CASES), ...Object.values(STATES)]) expect(readerTypeOf(doc)).toEqual(readerType(doc));
-  });
-
-  it('her set aynı alanları taşır', () => {
-    const fields = Object.keys(READER_SETS.A).sort();
-    for (const set of Object.values(READER_SETS)) expect(Object.keys(set).sort()).toEqual(fields);
-  });
-
-  it('B ve C az veriyle de tip verir; D 2 hikâyede tutkun saymaz', () => {
-    const fewMoments = base({ visitedStories: 3, rhythm: rhythm(4, 2, 0) });
-    expect(readerTypeOf(fewMoments, READER_SETS.A).key).toBe('hunter');
-    expect(readerTypeOf(fewMoments, READER_SETS.B).key).toBe('night_owl');
-    const hearts = base({ visitedStories: 3, likesGiven: 2, commentsWritten: 1 });
-    expect(readerTypeOf(hearts, READER_SETS.B).key).toBe('hunter');
-    expect(readerTypeOf(hearts, READER_SETS.C).key).toBe('heart');
-    const twoRomance = base({ visitedStories: 2, visitedByGenre: { romance: 2 }, topGenre: 'romance' });
-    expect(readerTypeOf(twoRomance, READER_SETS.B).key).toBe('devotee');
-    expect(readerTypeOf(twoRomance, READER_SETS.D).key).toBe('hunter');
-  });
-
-  it('rapor her set için dağılım ve "hedefe uyuyor mu" satırı yazar', () => {
-    const docs = new Map(Object.entries({ ...STATES, ...CASES }));
-    const report = buildReport({ docs, community, undated: {}, joinedFromAuth: 0, oldest: { at: null }, dateFilter: false, reads: 0 }, { now: NOW.getTime() });
-    for (const name of Object.keys(READER_SETS)) expect(report).toMatch(new RegExp(`^  ${name}( \\(etkin\\))?: minMoments=`, 'm'));
-    expect(report.match(/hedefe uyuyor mu: (EVET|HAYIR)/g)).toHaveLength(Object.keys(READER_SETS).length);
-    expect(report).toMatch(/hunter \d+ \(%\d+\)/);
   });
 });
 
