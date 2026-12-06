@@ -1423,7 +1423,7 @@
       "title": "Bu senin 2026'ndı.",
       "sub": "{{count}} kart, bir yıl. İstersen baştan izle, istersen hepsini tek seferde kaydet.",
       "shareAll": "Tümünü paylaş",
-      "shareAllHint": "{{count}} görseli Fotoğraflar'a kaydeder",
+      "shareAllHint": "{{count}} görsel tek seferde. Paylaş ya da Fotoğraflar'a kaydet.",
       "saving": "Kaydediliyor ({{done}}/{{total}})",
       "replay": "Tekrar izle",
       "close": "Kapat"
