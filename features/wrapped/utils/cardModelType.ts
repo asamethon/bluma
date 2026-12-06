@@ -17,10 +17,18 @@ const genreName = (genre: string) => (NOUN_FORM.has(genre) ? `$t(wrapped.devotee
 /** Bu kadar saatli anın altında yüzde abartılı durur ("%67" yerine "3 anının 2'si"). */
 const PERCENT_MIN_MOMENTS = 8;
 
+/** Sadık Okur'da hepsi aynı yazardansa "2'si" yerine "ikisi de", 3+ için "hepsi". */
+const loyalSuffix = (type: ReaderType) => {
+  if (type.value !== type.total) return '';
+  return type.value === 2 ? 'Both' : 'All';
+};
+
 /** Gece / hafta sonu az anda sayıyla anlatılır: ayrı metin anahtarı. */
-const statKey = (type: ReaderType) =>
-  (type.key === 'night_owl' || type.key === 'weekend') && (type.total ?? 0) < PERCENT_MIN_MOMENTS
+function statKey(type: ReaderType) {
+  if (type.key === 'loyal') return `readerType.loyalStat${loyalSuffix(type)}`;
+  return (type.key === 'night_owl' || type.key === 'weekend') && (type.total ?? 0) < PERCENT_MIN_MOMENTS
     ? `readerType.${type.key}StatCount` : `readerType.${type.key}Stat`;
+}
 
 function statParams(type: ReaderType): CopyLine['params'] {
   switch (type.key) {
