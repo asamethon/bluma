@@ -1297,7 +1297,11 @@
         "pen": "Hikâyelere uğramakla kalmadın, kendi hikâyeni de anlattın.",
         "penStat": "Bluma'da {{count}} hikâyen yayında.",
         "hunter": "Yeni bir hikâye gördün mü, kapağını aralamadan geçemiyorsun.",
-        "hunterStat": "Bu yıl {{count}} hikâyenin kapağını araladın."
+        "hunterStat": "Bu yıl {{count}} hikâyenin kapağını araladın.",
+        "heart": "Beğendiğin hikâyeyi yazarına söylemekten hiç çekinmedin.",
+        "heartStat": "Yazarlara {{count}} kez kalp ve yorum bıraktın.",
+        "devotee": "Bir türe gönlünü verdin; rafın onun renginde.",
+        "devoteeStat": "Uğradığın {{total}} hikâyenin {{part}} {{genre}} türünden."
       }
     },
     "me": {
@@ -1392,7 +1396,11 @@
         "pen": "Hikâyelere uğramakla kalmadım, kendi hikâyemi de anlattım.",
         "penStat": "Bluma'da {{count}} hikâyem yayında.",
         "hunter": "Yeni bir hikâye gördüm mü, kapağını aralamadan geçemiyorum.",
-        "hunterStat": "Bu yıl {{count}} hikâyenin kapağını araladım."
+        "hunterStat": "Bu yıl {{count}} hikâyenin kapağını araladım.",
+        "heart": "Beğendiğim hikâyeyi yazarına söylemekten hiç çekinmedim.",
+        "heartStat": "Yazarlara {{count}} kez kalp ve yorum bıraktım.",
+        "devotee": "Bir türe gönlümü verdim; rafım onun renginde.",
+        "devoteeStat": "Uğradığım {{total}} hikâyenin {{part}} {{genre}} türünden."
       }
     },
     "label": {
@@ -1499,7 +1507,13 @@
       "loyal": "Sadık Okur",
       "weekend": "Hafta Sonu Okuru",
       "pen": "Kalem Ruhlu",
-      "hunter": "Hikâye Avcısı"
+      "hunter": "Hikâye Avcısı",
+      "heart": "Kalp Dağıtan",
+      "devotee": "{{genre}} Tutkunu"
+    },
+    "devoteeGenre": {
+      "romance": "Romantizm",
+      "fantasy": "Fantastik Kurgu"
     }
   }
 }
