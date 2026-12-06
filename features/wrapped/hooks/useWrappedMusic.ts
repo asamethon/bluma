@@ -61,7 +61,10 @@ export function useWrappedMusic(paused: boolean) {
       player.current = null;
       stopFade.current?.();
       fadeVolume(instance, 0, FADE_OUT_MS, () => {
-        instance.remove();
+        // remove() iOS'ta yalnız kayıttan siler, çalmayı durdurmaz: sessizce
+        // sürer, ses oturumu açık kalırdı. Önce durdur, sonra yerel nesneyi bırak.
+        instance.pause();
+        instance.release();
         void setAppAudioMode(previous).catch(() => {});
       });
     };

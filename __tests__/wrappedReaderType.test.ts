@@ -117,6 +117,15 @@ describe('Okur tipi kartı metni', () => {
       "Hikâye açtığın, beğeni ve yorum bıraktığın anların %50'si gece yarısıyla sabah beş arasındaydı.");
   });
 
+  it('Sadık Okur: hepsi aynı yazardansa "ikisi de" (2) ya da "hepsi" (3+), iki seste', () => {
+    const loyal = (stories: number, visited = stories) => base({ visitedStories: visited, topAuthor: { ...reader, stories } });
+    expect(texts(loyal(2)).at(-1)).toBe('Uğradığın 2 hikâyenin ikisi de aynı yazardan.');
+    expect(texts(loyal(2), 'me').at(-1)).toBe('Uğradığım 2 hikâyenin ikisi de aynı yazardan.');
+    expect(texts(loyal(5)).at(-1)).toBe('Uğradığın 5 hikâyenin hepsi aynı yazardan.');
+    expect(texts(loyal(3), 'me').at(-1)).toBe('Uğradığım 3 hikâyenin hepsi aynı yazardan.');
+    expect(texts(loyal(4, 5)).at(-1)).toBe("Uğradığın 5 hikâyenin 4'ü aynı yazardan.");
+  });
+
   it('Kalp Dağıtan ve Tür Tutkunu (tür adı başlıkta, ad hâliyle)', () => {
     expect(texts(CASES.heart)).toEqual([
       'Kalp Dağıtan',
