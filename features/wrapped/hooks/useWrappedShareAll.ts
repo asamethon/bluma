@@ -3,6 +3,7 @@ import { logger } from '@/utils/logger';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { shareWrappedImages } from '../services/shareWrapped';
+import { trackWrappedShare } from '../services/wrappedEvents';
 import type { DeckCard } from './useWrappedDeck';
 import { nextFrames, useWrappedCapture } from './useWrappedCapture';
 
@@ -24,7 +25,7 @@ export function useWrappedShareAll(deck: DeckCard[]) {
         uris.push(await capture());
       }
       setTarget(null);
-      await shareWrappedImages(uris);
+      if (await shareWrappedImages(uris)) trackWrappedShare('all', 'all');
     } catch (error) {
       logger.error('Wrapped kartları toplu paylaşılamadı', error);
       Alert.alert(i18n.t('wrapped.share.failedTitle'), i18n.t('wrapped.share.failedMessage'));

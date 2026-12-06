@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
 import { useWrappedDeck } from '../../hooks/useWrappedDeck';
 import { useWrappedDemo } from '../../hooks/useWrappedDemo';
+import { useWrappedStartReading } from '../../hooks/useWrappedStartReading';
 import { cardTheme } from '../../theme';
 import { WrappedChrome } from './WrappedChrome';
 import { WrappedLoading } from './WrappedLoading';
@@ -24,6 +25,7 @@ export function WrappedScreen() {
   const demoKey = useWrappedDemo(demo, wrapped.uid);
   // Demo + `at=N`: N. karttan, kendiliğinden ilerlemeden aç (tasarım karşılaştırması).
   const still = demoKey && at !== undefined ? Number(at) || 0 : undefined;
+  const startReading = useWrappedStartReading(wrapped.deck.length, wrapped.plan?.newcomer ?? false, !demoKey, close);
 
   if (wrapped.visible && wrapped.plan && wrapped.deck.length > 0) {
     return (
@@ -33,6 +35,10 @@ export function WrappedScreen() {
         autoAdvance={still === undefined && wrapped.plan.autoAdvance}
         start={still}
         username={wrapped.username}
+        newcomer={wrapped.plan.newcomer}
+        visited={wrapped.doc?.visitedStories ?? 0}
+        measure={!demoKey}
+        onStartReading={startReading}
         onClose={close}
       />
     );

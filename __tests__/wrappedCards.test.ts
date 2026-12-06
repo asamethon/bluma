@@ -37,6 +37,14 @@ describe('Wrapped kart sırası: tasarımdaki 6 durum', () => {
 });
 
 describe('Wrapped kart kuralları', () => {
+  it('0 ya da 1 hikâyeye uğrayan yeni gelen sayılır (kapanış okumaya çağırır)', () => {
+    const joinedOnly = base({ visitedStories: 0, topGenre: null, topGenreStory: null, topAuthor: null, likesGiven: 0, commentsWritten: 0, writer: null });
+    expect(selectCards(joinedOnly, community).newcomer).toBe(true);
+    expect(selectCards(base({ visitedStories: 1 }), community).newcomer).toBe(true);
+    expect(selectCards(base({ visitedStories: 2 }), community).newcomer).toBe(false);
+    expect(selectCards(STATES.defne, community).newcomer).toBe(false);
+  });
+
   it('yazar kartı yoksa takip sayısı Beğeni·Yorum kartına taşınır', () => {
     const doc = base({ visitedStories: 2, topAuthor: null, followedAuthors: 3, likesGiven: 4 });
     expect(selectCards(doc, community).followsOnTraces).toBe(true);

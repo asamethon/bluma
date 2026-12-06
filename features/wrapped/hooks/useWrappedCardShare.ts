@@ -5,6 +5,8 @@ import { logger } from '@/utils/logger';
 import { useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { shareWrappedImage, type WrappedShareTarget } from '../services/shareWrapped';
+import { trackWrappedShare } from '../services/wrappedEvents';
+import type { WrappedCardId } from '../types';
 import { useWrappedCapture } from './useWrappedCapture';
 
 const TOAST_MS = 2500;
@@ -17,7 +19,7 @@ export function useWrappedCardShare() {
   const [toast, setToast] = useState(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const share = async (target: WrappedShareTarget) => {
+  const share = async (target: WrappedShareTarget, card: WrappedCardId) => {
     if (busy || !userId) return;
     setBusy(target);
     if (target === 'instagram') {
@@ -28,7 +30,7 @@ export function useWrappedCardShare() {
     }
     try {
       const uri = await capture();
-      await shareWrappedImage(target, uri, buildProfileShareUrl(userId));
+      if (await shareWrappedImage(target, uri, buildProfileShareUrl(userId))) trackWrappedShare(card, target);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       if (!/cancel|dismiss/i.test(message)) {

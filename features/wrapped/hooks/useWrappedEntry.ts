@@ -46,6 +46,8 @@ export function useWrappedEntry() {
     visible,
     guest: isGuest,
     count: wrapped.plan?.cards.length ?? 0,
+    /** 0-1 hikâye: "uğradığın her hikâye" demek dürüst olmaz. */
+    newcomer: wrapped.plan?.newcomer ?? false,
     gate,
     open: () => (isGuest ? setGate(true) : router.push('/wrapped')),
     closeGate: () => setGate(false),

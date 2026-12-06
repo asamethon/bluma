@@ -1405,6 +1405,7 @@
       "eyebrow": "Bluma 2026",
       "title": "Senin 2026'n hazır",
       "sub": "{{count}} kart, bir dakika. Uğradığın her hikâye.",
+      "subNew": "{{count}} kart, bir dakika. Bluma'daki ilk adımların.",
       "guestTitle": "2026'nı görmek için giriş yap",
       "guestSub": "Bluma'daki yılın seni bekliyor",
       "hide": "Bu yıl gösterme"
@@ -1421,10 +1422,14 @@
     "closing": {
       "title": "Bu senin 2026'ndı.",
       "sub": "{{count}} kart, bir yıl. İstersen baştan izle, istersen hepsini tek seferde kaydet.",
+      "newTitle": "Bu senin başlangıcındı.",
+      "newSubNone": "2027'nin rafı senin elinde. İlk hikâyeni seç.",
+      "newSubOne": "İlk hikâyeni açtın. 2027'nin rafı senin elinde, sıradakini seç.",
       "shareAll": "Tümünü paylaş",
       "shareAllHint": "{{count}} görsel tek seferde. Paylaş ya da Fotoğraflar'a kaydet.",
       "saving": "Kaydediliyor ({{done}}/{{total}})",
       "replay": "Tekrar izle",
+      "startReading": "Okumaya başla",
       "close": "Kapat"
     },
     "guest": {

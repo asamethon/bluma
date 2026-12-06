@@ -36,7 +36,7 @@ export function WrappedShareSheet({ deck, index, username, showAuthor, onShowAut
   const [bodyTop, setBodyTop] = useState(0);
   const shareToInstagram = () => {
     bodyRef.current?.measureInWindow((_x, y) => setBodyTop(y));
-    share.share('instagram');
+    if (card) share.share('instagram', card.id);
   };
   const card = index === null ? null : deck[index];
   const hideAuthor = !showAuthor && card?.id === 'author';
@@ -92,7 +92,7 @@ export function WrappedShareSheet({ deck, index, username, showAuthor, onShowAut
             {(['save', 'more'] as const).map(target => (
               <Pressable
                 key={target}
-                onPress={() => share.share(target)}
+                onPress={() => card && share.share(target, card.id)}
                 disabled={!!share.busy}
                 style={({ pressed }) => [styles.secondary, { opacity: pressed || share.busy === target ? 0.6 : 1 }]}
               >

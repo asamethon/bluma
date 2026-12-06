@@ -25,6 +25,9 @@ export function WrappedEntryCard() {
   if (!entry.visible) return null;
 
   const title = t(entry.guest ? 'wrapped.entry.guestTitle' : 'wrapped.entry.title');
+  const sub = entry.guest
+    ? t('wrapped.entry.guestSub')
+    : t(entry.newcomer ? 'wrapped.entry.subNew' : 'wrapped.entry.sub', { count: entry.count });
   return (
     <>
       {/* "×" açma düğmesinin İÇİNDE olursa VoiceOver onu ayrı göremez: kardeşler. */}
@@ -41,7 +44,7 @@ export function WrappedEntryCard() {
               <Text style={styles.eyebrow}>{upperTr(t('wrapped.entry.eyebrow'))}</Text>
             </View>
             <Text style={styles.title}>{title}</Text>
-            <Text style={styles.sub}>{entry.guest ? t('wrapped.entry.guestSub') : t('wrapped.entry.sub', { count: entry.count })}</Text>
+            <Text style={styles.sub}>{sub}</Text>
           </View>
           <View style={styles.stack} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             {MINI.map(c => (

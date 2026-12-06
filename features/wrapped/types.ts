@@ -107,4 +107,6 @@ export interface WrappedPlan {
   autoAdvance: boolean;
   /** Yazar kartı yoksa takip sayısı Beğeni·Yorum kartına taşınır. */
   followsOnTraces: boolean;
+  /** 0 ya da 1 hikâyeye uğradı: yıl bir "hoş geldin"; kapanış okumaya çağırır. */
+  newcomer: boolean;
 }

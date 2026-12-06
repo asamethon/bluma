@@ -7,6 +7,8 @@ export const MIN_AUTHOR_STORIES = 2;
 export const MIN_GENRE_VISITS = 3;
 /** Bu sayıda ya da daha az kartta otomatik ilerleme kapalı. */
 export const MANUAL_MAX_CARDS = 3;
+/** Bu sayıda ya da daha az hikâyeye uğrayan "yeni gelen" sayılır. */
+export const NEWCOMER_MAX_STORIES = 1;
 
 const positive = (value: number | null | undefined): value is number => typeof value === 'number' && value > 0;
 
@@ -35,5 +37,6 @@ export function selectCards(doc: WrappedUserDoc, community: WrappedCommunityDoc 
     cards,
     autoAdvance: cards.length > MANUAL_MAX_CARDS,
     followsOnTraces: !ids.includes('author') && ids.includes('traces') && positive(doc.followedAuthors),
+    newcomer: doc.visitedStories <= NEWCOMER_MAX_STORIES,
   };
 }
