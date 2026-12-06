@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.d4tecompany.bluma",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_SHA256_FINGERPRINT"]
+      "sha256_cert_fingerprints": ["A4:60:C5:54:10:A4:9D:65:A9:F3:E6:42:47:A2:63:43:A2:3B:A6:AB:6C:0D:06:AF:24:63:C8:5C:68:F1:F8:7B"]
     }
   }
 ]

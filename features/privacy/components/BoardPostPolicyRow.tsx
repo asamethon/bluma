@@ -30,6 +30,7 @@ export function BoardPostPolicyRow({ value, disabled, onChange }: Props) {
       <ListRow
         icon="create-outline"
         title={t('privacy.boardPosts')}
+        titleLines={2}
         subtitle={t('privacy.boardPostsSub')}
         value={t(current.label)}
         showChevron

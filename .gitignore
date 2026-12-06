@@ -91,3 +91,5 @@ goldie/build/
 design-refs/
 chapter-ids-report.json
 chapter-ids-plan.json
+
+.firebase/

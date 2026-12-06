@@ -18,6 +18,7 @@ import privacyReducer from './slices/privacySlice';
 import readingListReducer from './slices/readingListSlice';
 import storyReducer from './slices/storySlice';
 import storyDraftReducer from './slices/storyDraftSlice';
+import wrappedReducer from './slices/wrappedSlice';
 
 export const store = configureStore({
   reducer: {
@@ -40,6 +41,7 @@ export const store = configureStore({
     spoiler: spoilerReducer,
     discover: discoverReducer,
     safety: safetyReducer,
+    wrapped: wrappedReducer,
   },
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({

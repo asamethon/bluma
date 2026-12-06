@@ -5,6 +5,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { logger } from '@/utils/logger';
 import { isLocalFirebase } from '@/constants/firebaseEnvironment';
+import i18n from '@/i18n';
 
 class PushNotificationService {
   private registrationVersion = 0;
@@ -60,6 +61,8 @@ class PushNotificationService {
         userId,
         expoPushToken: token,
         platform: Platform.OS,
+        // Toplu duyurularda dil filtresi için (announce.js --locale): güncel arayüz dili.
+        language: i18n.language,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
