@@ -6,12 +6,12 @@ const ids = (doc: Parameters<typeof selectCards>[0]) => selectCards(doc, communi
 
 describe('Wrapped kart sırası: tasarımdaki 6 durum', () => {
   it('Dolu (Defne): bütün kartlar, otomatik ilerleme açık', () => {
-    expect(ids(STATES.defne)).toEqual(['joined', 'founder', 'stories', 'genre', 'author', 'traces', 'writer', 'community']);
+    expect(ids(STATES.defne)).toEqual(['joined', 'founder', 'stories', 'genre', 'reader', 'author', 'traces', 'writer', 'community']);
     expect(selectCards(STATES.defne, community).autoAdvance).toBe(true);
   });
 
   it('Yazar olmayan (Elif): Kurucu ve yazar kartı atlanır, sıra korunur', () => {
-    expect(ids(STATES.elif)).toEqual(['joined', 'stories', 'genre', 'author', 'traces', 'community']);
+    expect(ids(STATES.elif)).toEqual(['joined', 'stories', 'genre', 'reader', 'author', 'traces', 'community']);
   });
 
   it('Az etkileşimli (Mert): yazar kartı 2 farklı hikâye ister, beğeni+yorum 0 → atlanır', () => {
@@ -19,14 +19,20 @@ describe('Wrapped kart sırası: tasarımdaki 6 durum', () => {
     expect(ids(STATES.mert)).toEqual(['joined', 'founder', 'stories', 'community']);
   });
 
-  it('Bu ay katılan (Can): 3 kart, otomatik ilerleme kapalı', () => {
+  it('Bu ay katılan (Can): 4 hikâye → okur tipi kartı da var, 4 kartta otomatik ilerleme açık', () => {
     const plan = selectCards(STATES.can, community);
+    expect(plan.cards.map(card => card.id)).toEqual(['joined', 'stories', 'reader', 'community']);
+    expect(plan.autoAdvance).toBe(true);
+  });
+
+  it('Bu ay katılan, tek hikâye: 3 kart, okur tipi yok, otomatik ilerleme kapalı', () => {
+    const plan = selectCards({ ...STATES.can, visitedStories: 1, visitedByGenre: { horror: 1 } }, community);
     expect(plan.cards.map(card => card.id)).toEqual(['joined', 'stories', 'community']);
     expect(plan.autoAdvance).toBe(false);
   });
 
   it('Okuru olmayan yazar (Arda): yazar kartı yine çizilir', () => {
-    expect(ids(STATES.arda)).toEqual(['joined', 'founder', 'stories', 'genre', 'author', 'traces', 'writer', 'community']);
+    expect(ids(STATES.arda)).toEqual(['joined', 'founder', 'stories', 'genre', 'reader', 'author', 'traces', 'writer', 'community']);
   });
 
   it('Katılım tarihi yok: Kart 1 üretilmez, Kurucu açılış olur', () => {
@@ -58,6 +64,13 @@ describe('Wrapped kart kuralları', () => {
   it('topluluk belgesi yoksa son kart da yok; bozuk tarih Kart 1 üretmez', () => {
     expect(selectCards(STATES.defne, null).cards.map(card => card.id)).not.toContain('community');
     expect(ids(base({ joinedAt: 'dün' }))).not.toContain('joined');
+  });
+
+  it('okur tipi kartı yeni gelene (0-1 hikâye) gösterilmez', () => {
+    expect(ids(base({ visitedStories: 0 }))).not.toContain('reader');
+    expect(ids(base({ visitedStories: 1 }))).not.toContain('reader');
+    expect(ids(STATES.mert)).not.toContain('reader');
+    expect(ids(base({ visitedStories: 2 }))).toContain('reader');
   });
 
   it('Kurucu kartı yalnız 1-1000 numarada', () => {

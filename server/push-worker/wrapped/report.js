@@ -1,5 +1,6 @@
 // Kuru çalıştırma raporu: dağılımlar (sıfırlar dahil), kenar durumlar, kart sayıları.
 import { planCards } from './plan.js';
+import { readerTypeKey } from './readerType.js';
 
 const DAY = 86_400_000;
 const BUCKETS = [[0, 0], [1, 1], [2, 5], [6, 15], [16, 30], [31, 200], [201, Infinity]];
@@ -43,6 +44,14 @@ export function buildReport({ docs, community, undated, joinedFromAuth, oldest, 
   metric('  yayındaki hikâye', (d) => d.writer?.publishedStories ?? 0);
   out(`  (yazarlar arasında) okur: ${distribution(writers.map((d) => d.writer.readers))}`);
   out(`  (yazarlar arasında) yeni takipçi: ${distribution(writers.map((d) => d.writer.newFollowers))}`);
+  metric('saatli an', (d) => d.rhythm?.moments ?? 0);
+  const share = (pick) => (d) => (d.rhythm?.moments >= 8 ? Math.round((pick(d.rhythm) / d.rhythm.moments) * 100) : null);
+  metric('  gece payı %', share((r) => r.night));
+  metric('  hafta sonu payı %', share((r) => r.weekend));
+  const typed = all.filter((d) => d.visitedStories > 1);
+  const types = new Map();
+  for (const d of typed) types.set(readerTypeKey(d), (types.get(readerTypeKey(d)) ?? 0) + 1);
+  out(`  okur tipi (${typed.length} kişi, 2+ hikâye): ${[...types].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}`);
 
   const plans = all.map((d) => planCards(d, community));
   const days = (d) => (d.joinedAt ? (now - Date.parse(d.joinedAt)) / DAY : Infinity);

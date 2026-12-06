@@ -5,9 +5,11 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { DeckCard } from '../../hooks/useWrappedDeck';
 import { useWrappedEvents } from '../../hooks/useWrappedEvents';
+import { useWrappedMusic } from '../../hooks/useWrappedMusic';
 import { useWrappedPlayback } from '../../hooks/useWrappedPlayback';
 import { useWrappedShareAll } from '../../hooks/useWrappedShareAll';
 import { cardTheme, WrappedColors } from '../../theme';
+import { cardEnter, cardExit } from '../content/motion';
 import { ShareCaptureHost } from '../share/ShareCaptureHost';
 import { WrappedShareSheet } from '../share/WrappedShareSheet';
 import { WrappedCardPage } from './WrappedCardPage';
@@ -44,6 +46,7 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
 }) {
   const playback = useWrappedPlayback(deck.length, autoAdvance, start);
   useWrappedEvents(playback.index, deck.length, newcomer, measure);
+  const music = useWrappedMusic(playback.paused);
   const shareAll = useWrappedShareAll(deck);
   const [sharing, setSharing] = useState<number | null>(null);
   // Yazar adı anahtarı oturum boyu hatırlanır; "Tümünü paylaş" da bunu kullanır.
@@ -79,34 +82,40 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
     <GestureDetector gesture={pan}>
       <Animated.View style={[styles.root, { backgroundColor: theme.bg }, dragStyle]}>
         <StatusBar style={theme.light ? 'dark' : 'light'} />
-        {card ? (
-          <WrappedCardPage
-            key={playback.index}
-            model={card.model}
-            theme={card.theme}
-            reduceMotion={playback.reduceMotion}
-            countUp={playback.autoAdvance}
-            paused={playback.paused}
-            onBack={playback.prev}
-            onNext={playback.next}
-            onHold={playback.hold}
-            onShare={openShare}
-          />
-        ) : (
-          <View style={styles.root}>
-            <WrappedClosing
-              count={deck.length}
-              newcomer={newcomer}
-              visited={visited}
-              colors={stackColors(deck)}
-              saving={shareAll.progress}
-              onShareAll={shareAll.run}
-              onReplay={playback.replay}
-              onStartReading={onStartReading}
-              onClose={onClose}
+        {/* Kartlar arası çapraz geçiş; hareketi azalt açıksa doğrudan değişir. */}
+        <Animated.View
+          key={playback.index}
+          style={StyleSheet.absoluteFill}
+          entering={playback.reduceMotion ? undefined : cardEnter}
+          exiting={playback.reduceMotion ? undefined : cardExit}
+        >
+          {card ? (
+            <WrappedCardPage
+              model={card.model}
+              theme={card.theme}
+              reduceMotion={playback.reduceMotion}
+              paused={playback.paused}
+              onBack={playback.prev}
+              onNext={playback.next}
+              onHold={playback.hold}
+              onShare={openShare}
             />
-          </View>
-        )}
+          ) : (
+            <View style={styles.root}>
+              <WrappedClosing
+                count={deck.length}
+                newcomer={newcomer}
+                visited={visited}
+                colors={stackColors(deck)}
+                saving={shareAll.progress}
+                onShareAll={shareAll.run}
+                onReplay={playback.replay}
+                onStartReading={onStartReading}
+                onClose={onClose}
+              />
+            </View>
+          )}
+        </Animated.View>
         <WrappedChrome
           count={deck.length}
           index={playback.index}
@@ -114,6 +123,8 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
           autoAdvance={playback.autoAdvance}
           theme={theme}
           onClose={onClose}
+          muted={music.muted}
+          onToggleMuted={music.toggleMuted}
         />
         <WrappedShareSheet
           deck={deck}

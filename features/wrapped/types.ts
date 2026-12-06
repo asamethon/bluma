@@ -73,7 +73,21 @@ export interface WrappedUserDoc {
   commentsWritten: number | null;
   /** Yazar değilse null. */
   writer: WrappedWriterStats | null;
+  /** Saatli anlar (okur tipi kartı); bu alan eklenmeden yazılmış dokümanlarda yok. */
+  rhythm?: WrappedRhythm | null;
   computedAt: string;
+}
+
+/**
+ * 2026'daki tarihli anlar, İstanbul saatiyle: hikâye açılışı (hikâye başına
+ * son açılış), beğeni ve yorum. Okuma süresi DEĞİL; yalnız ne zaman uğradığı.
+ */
+export interface WrappedRhythm {
+  moments: number;
+  /** 00:00-04:59 arası. */
+  night: number;
+  /** Cumartesi ya da pazar. */
+  weekend: number;
 }
 
 export interface WrappedCommunityDoc {
@@ -93,7 +107,7 @@ export interface WrappedConfigDoc {
 }
 
 export type WrappedCardId =
-  | 'joined' | 'founder' | 'stories' | 'genre' | 'author' | 'traces' | 'writer' | 'community';
+  | 'joined' | 'founder' | 'stories' | 'genre' | 'reader' | 'author' | 'traces' | 'writer' | 'community';
 
 export interface WrappedCard {
   id: WrappedCardId;

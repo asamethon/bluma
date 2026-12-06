@@ -1,10 +1,10 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { cancelAnimation, Easing, runOnJS, useAnimatedReaction, useSharedValue, withTiming } from 'react-native-reanimated';
 
 /** Kart sayfası açıkken sayılar 0→n sayar; paylaşım görselinde ve "Hareketi azalt"ta sabit. */
 export const CountUpContext = createContext(false);
 
-const DURATION = 600;
-const easeOut = (x: number) => 1 - (1 - x) ** 3;
+const DURATION = 900;
 
 /** "1.204" ya da "347" gibi biçimli sayıyı çözer; sayı değilse null. */
 function parse(value: string): number | null {
@@ -12,25 +12,32 @@ function parse(value: string): number | null {
 }
 
 /**
- * Biçimli sayıyı 600 ms'de 0'dan yükselterek döndürür. Binlik ayracı orijinal
- * metinde varsa korunur (Kurucu "#1000" ayraçsız kalır).
+ * Biçimli sayıyı 900 ms'de 0'dan ease-out ile yükseltir. Zamanlama UI
+ * thread'de (Reanimated); metin yalnız gösterilen tam sayı değiştiğinde
+ * yeniden çizilir (RN Text içeriği UI thread'den değiştirilemiyor).
+ * Binlik ayracı orijinal metinde varsa korunur (Kurucu "#1000" ayraçsız kalır).
  */
 export function useCountUp(value: string): string {
   const enabled = useContext(CountUpContext);
   const target = enabled ? parse(value) : null;
   const [shown, setShown] = useState<number | null>(target === null ? null : 0);
+  const progress = useSharedValue(0);
 
-  // Zamanlayıcı dış sistemdir: kare başına ilerletilir, sayfa kapanınca durur.
+  useAnimatedReaction(
+    () => (target === null ? -1 : Math.round(progress.value * target)),
+    (current, previous) => {
+      if (current >= 0 && current !== previous) runOnJS(setShown)(current);
+    },
+    [target],
+  );
+
+  // Reanimated saati dış kaynaktır: sayfa kapanınca durur.
   useEffect(() => {
     if (target === null) return;
-    const start = Date.now();
-    let frame = requestAnimationFrame(function tick() {
-      const progress = Math.min(1, (Date.now() - start) / DURATION);
-      setShown(Math.round(easeOut(progress) * target));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [target]);
+    progress.value = 0;
+    progress.value = withTiming(1, { duration: DURATION, easing: Easing.out(Easing.cubic) });
+    return () => cancelAnimation(progress);
+  }, [progress, target]);
 
   if (target === null || shown === null) return value;
   return value.includes('.') ? shown.toLocaleString('tr-TR') : String(shown);

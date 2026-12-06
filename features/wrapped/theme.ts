@@ -74,6 +74,11 @@ const PAPER = ink(WrappedColors.paper, {
 /** Komedi zemini (#D99427) beyaz yazıya 3:1 vermiyor: metin mürekkep. */
 const INK_GENRES = new Set(['comedy']);
 
+/** Gül zemininde mürekkep: beyaz yazı gülde 4,5:1 vermiyor; ikincil metin 0,86 opaklıkla ≈4,6:1. */
+const ROSE = ink(WrappedColors.rose, { sub: 'rgba(18,17,22,0.86)', divider: 'rgba(18,17,22,0.2)' });
+/** Tür kartı pembe tonluysa (romantik, şiir) okur tipi kartı bal zeminde: iki kart birbirine karışmasın. */
+const PINK_GENRES = new Set(['romance', 'poetry']);
+
 export function cardTheme(id: WrappedCardId | 'closing', options: { genre?: string | null; opener?: boolean } = {}): WrappedTheme {
   switch (id) {
     case 'joined': return onColor(WrappedColors.purple);
@@ -84,6 +89,7 @@ export function cardTheme(id: WrappedCardId | 'closing', options: { genre?: stri
       const bg = categoryColor(options.genre ?? 'other');
       return INK_GENRES.has(options.genre ?? '') ? ink(bg) : onColor(bg, { accent: '#FFFFFF' });
     }
+    case 'reader': return PINK_GENRES.has(options.genre ?? '') ? ink(WrappedColors.honey) : ROSE;
     case 'author': return night(WrappedColors.nightRaised);
     case 'traces': return night(WrappedColors.nightPurple);
     case 'writer': return onColor(WrappedColors.purpleDark);

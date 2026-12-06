@@ -2,6 +2,7 @@
 // Sözleşme: features/wrapped/types.ts (WrappedUserDoc, WrappedCommunityDoc).
 import { ms } from './collect.js';
 import { buildIndex, storyRef } from './index.js';
+import { addMoment } from './readerType.js';
 
 const YEAR = 2026;
 const YEAR_START = Date.UTC(2025, 11, 31, 21); // 1 Ocak 2026 00:00 İstanbul
@@ -42,12 +43,14 @@ export function computeWrapped(raw, { now }) {
   };
 
   // Ziyaret: hikâye sayfası açılışı (okuma değil). Kendi hikâyesi sayılmaz.
+  const rhythm = new Map(); // uid → { moments, night, weekend }: okur tipi kartı
   const visitsByUser = new Map(); // uid → Map(storyId → açılış sayısı, en fazla 3)
   const readersByStory = new Map(); // storyId → Set(uid)
   for (const v of raw.views) {
     const story = ix.stories.get(v.storyId);
     if (!story || !ix.eligible.has(v.uid) || !stamp('views', v.at)) continue;
     if (story.authorId === v.uid) continue;
+    addMoment(rhythm, v.uid, v.at);
     if (!visitsByUser.has(v.uid)) visitsByUser.set(v.uid, new Map());
     visitsByUser.get(v.uid).set(v.storyId, v.count);
     if (!readersByStory.has(v.storyId)) readersByStory.set(v.storyId, new Set());
@@ -55,9 +58,17 @@ export function computeWrapped(raw, { now }) {
   }
 
   const likes = new Map();
-  for (const l of raw.likes) if (stamp('likes', l.at)) bump(likes, l.uid);
+  for (const l of raw.likes) {
+    if (!stamp('likes', l.at)) continue;
+    bump(likes, l.uid);
+    addMoment(rhythm, l.uid, l.at);
+  }
   const comments = new Map();
-  for (const c of raw.comments) if (stamp('comments', c.at)) bump(comments, c.uid);
+  for (const c of raw.comments) {
+    if (!stamp('comments', c.at)) continue;
+    bump(comments, c.uid);
+    addMoment(rhythm, c.uid, c.at);
+  }
 
   const followedAuthors = new Map();
   const newFollowers = new Map();
@@ -114,6 +125,7 @@ export function computeWrapped(raw, { now }) {
       likesGiven: likes.get(uid) ?? 0,
       commentsWritten: comments.get(uid) ?? 0,
       writer: writerStats(ix, uid, readersByStory, newFollowers.get(uid) ?? 0),
+      rhythm: rhythm.get(uid) ?? { moments: 0, night: 0, weekend: 0 },
       computedAt: new Date(now).toISOString(),
     });
   }

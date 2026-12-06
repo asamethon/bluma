@@ -1,6 +1,7 @@
 import type { WrappedCardId, WrappedUserDoc } from '../types';
 import { type Block, type CardModel, type ModelInput, daysSince, eyebrow, label, MONTHS, say, trNumber } from './cardModelBase';
 import { authorModel, genreModel, tracesModel } from './cardModelReader';
+import { readerTypeModel } from './cardModelType';
 import { writerModel } from './cardModelWriter';
 import { properLocative, properPast } from './turkish';
 
@@ -93,6 +94,7 @@ export function cardModel(id: WrappedCardId, input: ModelInput, colorOf: (genre:
     founder: () => founder(input),
     stories: () => stories(input, colorOf),
     genre: () => genreModel(input),
+    reader: () => readerTypeModel(input),
     author: () => authorModel(input),
     traces: () => tracesModel(input),
     writer: () => writerModel(input),

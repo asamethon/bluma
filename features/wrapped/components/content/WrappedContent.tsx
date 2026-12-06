@@ -1,11 +1,13 @@
 import { BloomMark } from '@/components/ui';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import type { WrappedTheme } from '../../theme';
 import { WrappedColors } from '../../theme';
 import type { Block, CardModel } from '../../utils/cardModel';
 import { CountUpContext } from '../../hooks/useCountUp';
 import { resolveCopy } from '../../utils/resolveCopy';
+import { blockEnter } from './motion';
 import { BigNumber, Body, Eyebrow, Rule, Stats, Title } from './parts';
 import { AuthorBlock, ShelfStrip, StoryTile } from './tiles';
 
@@ -35,13 +37,18 @@ function gap(prev: Block | undefined, block: Block): number {
  * Kart modelini çizer. Ekranda s=1; paylaşım görselinde büyütülür.
  * `hideAuthor`: paylaşım görselinde yazar adı anahtarı kapalı.
  */
-export function WrappedContent({ model, theme, s = 1, hideAuthor = false, countUp = false }: {
+export function WrappedContent({ model, theme, s = 1, hideAuthor = false, countUp = false, enter = false }: {
   model: CardModel;
   theme: WrappedTheme;
   s?: number;
   hideAuthor?: boolean;
-  /** Sayılar 0→n sayar (yalnız ekranda, otomatik ilerlemedeyken). */
+  /** Sayılar 0→n sayar (yalnız ekranda; hareketi azalt kapalıyken). */
   countUp?: boolean;
+  /**
+   * Öğeler sırayla belirir (yalnız ekranda). Paylaşım görseli bunu vermez:
+   * yakalanan kare her zaman bitmiş hâldir, yarım sayı ya da saydam öğe yok.
+   */
+  enter?: boolean;
 }) {
   const { t } = useTranslation();
   const text = (line: Parameters<typeof resolveCopy>[1]) => resolveCopy(t, line);
@@ -69,9 +76,13 @@ export function WrappedContent({ model, theme, s = 1, hideAuthor = false, countU
   return (
     <CountUpContext.Provider value={countUp}>
       {model.blocks.map((block, index) => (
-        <View key={`${block.kind}-${index}`} style={{ marginTop: gap(model.blocks[index - 1], block) * s }}>
+        <Animated.View
+          key={`${block.kind}-${index}`}
+          entering={enter ? blockEnter(index, model.blocks.length) : undefined}
+          style={{ marginTop: gap(model.blocks[index - 1], block) * s }}
+        >
           {draw(block)}
-        </View>
+        </Animated.View>
       ))}
     </CountUpContext.Provider>
   );

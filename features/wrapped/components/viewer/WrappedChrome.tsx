@@ -20,8 +20,8 @@ function Segment({ state, progress, theme }: { state: SegmentState; progress: Sh
   );
 }
 
-/** Üst şerit: kart sayısı kadar parça + "Bluma 2026" + kapat. */
-export function WrappedChrome({ count, index, progress, autoAdvance, theme, onClose, showProgress = true }: {
+/** Üst şerit: kart sayısı kadar parça + "Bluma 2026" + müzik + kapat. */
+export function WrappedChrome({ count, index, progress, autoAdvance, theme, onClose, showProgress = true, muted, onToggleMuted }: {
   count: number;
   index: number;
   progress?: SharedValue<number>;
@@ -29,6 +29,9 @@ export function WrappedChrome({ count, index, progress, autoAdvance, theme, onCl
   theme: WrappedTheme;
   onClose: () => void;
   showProgress?: boolean;
+  /** Müzik düğmesi yalnız görüntüleyicide (yükleniyor ekranında müzik yok). */
+  muted?: boolean;
+  onToggleMuted?: () => void;
 }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -53,15 +56,27 @@ export function WrappedChrome({ count, index, progress, autoAdvance, theme, onCl
           <BloomMark size={22} color={theme.petal} coreColor={theme.core} />
           <Text style={[styles.brandText, { color: theme.ink }]}>{t('wrapped.viewer.brand')}</Text>
         </View>
-        <Pressable
-          onPress={onClose}
-          accessibilityRole="button"
-          accessibilityLabel={t('wrapped.viewer.close')}
-          hitSlop={8}
-          style={({ pressed }) => [styles.close, { opacity: pressed ? 0.6 : 1 }]}
-        >
-          <Ionicons name="close" size={22} color={theme.ink} />
-        </Pressable>
+        <View style={styles.actions}>
+          {onToggleMuted ? (
+            <Pressable
+              onPress={onToggleMuted}
+              accessibilityRole="button"
+              accessibilityLabel={t(muted ? 'wrapped.viewer.musicOn' : 'wrapped.viewer.musicOff')}
+              style={({ pressed }) => [styles.close, { opacity: pressed ? 0.6 : 1 }]}
+            >
+              <Ionicons name={muted ? 'volume-mute-outline' : 'volume-high-outline'} size={20} color={theme.ink} />
+            </Pressable>
+          ) : null}
+          <Pressable
+            onPress={onClose}
+            accessibilityRole="button"
+            accessibilityLabel={t('wrapped.viewer.close')}
+            hitSlop={8}
+            style={({ pressed }) => [styles.close, { opacity: pressed ? 0.6 : 1 }]}
+          >
+            <Ionicons name="close" size={22} color={theme.ink} />
+          </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -74,6 +89,7 @@ const styles = StyleSheet.create({
   fill: { position: 'absolute', left: 0, top: 0, bottom: 0 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 20, paddingRight: 10, height: 44, marginTop: 13 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   brandText: { fontFamily: Fonts.sansSemiBold, fontSize: 14, lineHeight: 20 },
   close: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(127,127,127,0.18)', alignItems: 'center', justifyContent: 'center' },
 });

@@ -33,6 +33,8 @@ export function demoWrapped(key: DemoKey, now: number): { doc: WrappedUserDoc; c
     elif: {
       visitedStories: 9, visitedByGenre: { romance: 6, fantasy: 3 }, topGenre: 'romance', topGenreStory: story('Kırık Camlar', 'romance', 12, 'Elif'),
       topAuthor: { ...isik, visits: 5, stories: 3 }, followedAuthors: 3, likesGiven: 128, commentsWritten: 9,
+      // Okur tipi: Gece Kuşu (%62). Defne 6 türle Tür Kâşifi, Can Hikâye Avcısı.
+      rhythm: { moments: 42, night: 26, weekend: 11 },
     },
     mert: {
       founderNumber: 812, visitedStories: 1, visitedByGenre: { romance: 1 }, topGenre: 'romance',
