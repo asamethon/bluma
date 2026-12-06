@@ -11,6 +11,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { patchController, patchState, SCREENS_VERSION } = require('../plugins/withIosDetachedWriteTab');
+const { patchExpoNotifications } = require('./nativePatches/expoNotifications.cjs');
 
 function patchReactNativeScreens() {
   let metadataPath;
@@ -44,3 +45,4 @@ function patchReactNativeScreens() {
 }
 
 patchReactNativeScreens();
+patchExpoNotifications(path.join(__dirname, '..'));
