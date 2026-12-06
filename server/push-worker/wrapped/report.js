@@ -1,0 +1,58 @@
+// Kuru çalıştırma raporu: dağılımlar (sıfırlar dahil), kenar durumlar, kart sayıları.
+import { planCards } from './plan.js';
+
+const DAY = 86_400_000;
+const BUCKETS = [[0, 0], [1, 1], [2, 5], [6, 15], [16, 30], [31, 200], [201, Infinity]];
+
+function distribution(values) {
+  const nulls = values.filter((v) => v === null || v === undefined).length;
+  const nums = values.filter((v) => typeof v === 'number').sort((a, b) => a - b);
+  const pct = (p) => (nums.length ? nums[Math.min(nums.length - 1, Math.floor(p * nums.length))] : '-');
+  const buckets = BUCKETS.map(([lo, hi]) => {
+    const n = nums.filter((v) => v >= lo && v <= hi).length;
+    return `${lo === hi ? lo : `${lo}-${hi === Infinity ? '' : hi}`}:${n}`;
+  });
+  return `${buckets.join('  ')}${nulls ? `  null:${nulls}` : ''}  | medyan ${pct(0.5)}, p90 ${pct(0.9)}, en çok ${nums.at(-1) ?? '-'}`;
+}
+
+export function buildReport({ docs, community, undated, joinedFromAuth, reads }, { now }) {
+  const all = [...docs.values()];
+  const lines = [];
+  const out = (s = '') => lines.push(s);
+
+  out(`Kullanıcı (üye sayılan): ${all.length}`);
+  out(`Topluluk: ${community.members} üye, ${community.publishedStories} yayındaki hikâye`);
+  out(`Kurucu 1000 (memberNumber 1-1000): ${all.filter((d) => d.founderNumber !== null).length}`);
+  out(`Katılım tarihi: users.createdAt ${all.filter((d) => d.joinedAt).length - joinedFromAuth}, Auth'tan ${joinedFromAuth}, yok ${all.filter((d) => !d.joinedAt).length}`);
+  out(`Tarihsiz kayıt (hesaba katılmadı): ${Object.entries(undated).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  out();
+  out('Dağılımlar:');
+  const metric = (name, pick) => out(`  ${name.padEnd(20)} ${distribution(all.map(pick))}`);
+  metric('uğranan hikâye', (d) => d.visitedStories);
+  metric('en sevilen türde', (d) => (d.topGenre ? d.visitedByGenre[d.topGenre] : 0));
+  metric('yazar ziyareti', (d) => d.topAuthor?.visits ?? 0);
+  metric('takip edilen yazar', (d) => d.followedAuthors);
+  metric('beğeni', (d) => d.likesGiven);
+  metric('yorum', (d) => d.commentsWritten);
+  const writers = all.filter((d) => d.writer);
+  out(`  yazar sayısı: ${writers.length}`);
+  metric('  yayındaki hikâye', (d) => d.writer?.publishedStories ?? 0);
+  out(`  (yazarlar arasında) okur: ${distribution(writers.map((d) => d.writer.readers))}`);
+  out(`  (yazarlar arasında) yeni takipçi: ${distribution(writers.map((d) => d.writer.newFollowers))}`);
+
+  const plans = all.map((d) => planCards(d, community));
+  const days = (d) => (d.joinedAt ? (now - Date.parse(d.joinedAt)) / DAY : Infinity);
+  out();
+  out('Kenar durumlar:');
+  out(`  az etkileşimli (tek hikâye, beğeni+yorum 0): ${all.filter((d) => d.visitedStories <= 1 && !d.likesGiven && !d.commentsWritten).length}`);
+  out(`  yazar olmayan: ${all.length - writers.length}`);
+  out(`  bu ay katılan (≤30 gün): ${all.filter((d) => days(d) <= 30).length}`);
+  out(`  okuru olmayan yazar: ${writers.filter((d) => d.writer.readers === 0).length}`);
+  out();
+  const counts = new Map();
+  for (const p of plans) counts.set(p.length, (counts.get(p.length) ?? 0) + 1);
+  out(`Kart sayısı: ${[...counts].sort((a, b) => a[0] - b[0]).map(([n, c]) => `${n} kart: ${c}`).join(', ')}`);
+  out(`3 ya da daha az kart: ${plans.filter((p) => p.length <= 3).length}  (yalnız topluluk kartı: ${plans.filter((p) => p.length === 1).length})`);
+  out(`Firestore okuma (tarama): ${reads}  · yazma (--apply): ${all.length + 1} (+ config ilk kez 1)`);
+  return lines.join('\n');
+}

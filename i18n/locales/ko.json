@@ -1200,5 +1200,71 @@
   },
   "celebration": {
     "openPoster": "포스터 보기"
+  },
+  "wrapped": {
+    "copy": {
+      "joined": {
+        "welcome": "Hoş geldin, {{name}}. {{days}} gündür buradasın. 2026 kısa sürdü, 2027 senin yılın olabilir.",
+        "welcomeStories": "Şimdilik {{count}} kapağı araladın. Rafın önünde durmak da bir başlangıç.",
+        "cameOn": "{{cameOn}} geldin.",
+        "warm": "Topluluğun en sıcak yüzlerinden birisin.",
+        "early": "Neredeyse en başından beri buradasın."
+      },
+      "founder": {
+        "first100": "Bluma'nın ilk 100 kişisinden birisin. Işıklar yanmadan içerideydin.",
+        "first1000": "Bluma'nın ilk 1.000 kişisinden birisin. Bin kişi olmadan önce buradaydın."
+      },
+      "stories": {
+        "one": "Bir kapağı araladın.",
+        "oneStory": "Her raf tek bir kitapla başlar. Seninki {{storyWas}}.",
+        "oneOutro": "2027'de raf büyür. Biz buradayız.",
+        "few": "{{count}} kapağı araladın. Her birine bir bakış, bazısına bir gece.",
+        "shelf": "{{count}} hikâyeye uğradın. Bir kitaplık rafı dolusu merak.",
+        "many": "{{count}} kapağı araladın. Kimine bir bakış attın, kimini bırakamadın; ikisi de sayılır."
+      },
+      "genre": {
+        "romance": "Kalbin hâlâ ilk sayfada çarpıyor.",
+        "fantasy": "Bu dünya sana yetmedi, haklısın.",
+        "mystery": "Her kapının ardına bakmadan duramıyorsun.",
+        "drama": "Ağlamak da hikâyenin bir parçası.",
+        "adventure": "Yerinde duramayanlardansın. Sayfalar da öyle.",
+        "horror": "Işığı açık bırakıp uğradın, değil mi?",
+        "comedy": "Gece yarısı sessizce gülenlerden.",
+        "poetry": "Az kelimeyle çok şey. Senin tarzın.",
+        "sci_fi": "Gelecek sana borçlu.",
+        "other": "Raflara sığmayanlardan. Biz de öyle.",
+        "share": "{{total}} hikâyenin {{part}} {{genreWas}}."
+      },
+      "author": {
+        "title": "Kapısını en çok çaldığın yazar."
+      },
+      "follows": {
+        "few": "{{count}} yazarı takip ettin. Küçük ama seçici bir liste.",
+        "many": "{{count}} yazarı takip ettin. Hepsi yeni bölümü sana haber veriyor."
+      },
+      "likes": {
+        "few": "{{count}} beğeni. Az ama yerinde.",
+        "generous": "{{count}} beğeni. Cömertsin.",
+        "lots": "{{count}} beğeni. Yazarların en sevdiği okur sensin, resmen."
+      },
+      "comments": {
+        "few": "{{count}} yorum. Yazarlar bunları gerçekten okuyor.",
+        "many": "{{count}} yorum. Yorumların kendi başına bir bölüm eder."
+      },
+      "writer": {
+        "first": "İlk hikâyeni yayınladın.",
+        "one": "Bir hikâye yayınladın.",
+        "published": "{{count}} hikâye yayınladın.",
+        "rare": "Çoğu insan bunu hiç yapmaz.",
+        "youDid": "Sen yaptın: {{title}}, {{chapters}} bölüm.",
+        "lateReaders": "Okurlar bazen geç gelir. 2027'de bu kartı yeniden açacağız.",
+        "readers": "{{readers}} farklı kişi kapını çaldı.",
+        "followers": "{{followers}} kişi bu yıl seni takibe aldı."
+      },
+      "community": {
+        "line": "Sen de bu hikâyenin bir satırısın, {{name}}.",
+        "about": "Ücretsiz, reklamsız, jetonsuz bir Türkçe hikâye topluluğu. İlk yılımızda {{members}} kişi olduk. 2027'de görüşürüz."
+      }
+    }
   }
 }

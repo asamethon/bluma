@@ -297,6 +297,13 @@ service cloud.firestore {
       match /readingProgress/{storyId} {
         allow read, write: if isOwner(userId);
       }
+
+      // Wrapped yıl özeti (users/{uid}/wrapped/2026). Yalnız sahibi okur;
+      // yalnız Admin SDK yazar (server/push-worker/wrapped-2026.js).
+      match /wrapped/{year} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
     }
 
     // Books catalog — public read; only the author writes.
@@ -304,6 +311,20 @@ service cloud.firestore {
     // yazar (scripts/milestone-1k.cjs). Kural yazma yolunu tümden kapatır.
     match /milestones/{milestoneId} {
       allow read: if true;
+      allow write: if false;
+    }
+
+    // Topluluk sayıları (stats/community-2026). Giriş yapmış herkes okur;
+    // yalnız Admin SDK yazar (server/push-worker/wrapped-2026.js).
+    match /stats/{statId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Uzaktan aç/kapa anahtarları (config/wrapped). Sürüm gerektirmeden
+    // özellik kapatmak için; istemci yazamaz, yalnız konsol / Admin SDK.
+    match /config/{configId} {
+      allow read: if isSignedIn();
       allow write: if false;
     }
 
