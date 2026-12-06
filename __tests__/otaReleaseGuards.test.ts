@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-const { assertGroup, assertBuild, assertChannel, assertStoreRuntime } = require('../scripts/ota/guards.cjs');
+const { assertGroup, assertBuild, assertChannel, assertStoreRuntime, nativeInputChanges } = require('../scripts/ota/guards.cjs');
+const { readdirSync, readFileSync, statSync } = require('node:fs');
+const { join } = require('node:path');
 
 const update = { group: 'group', branch: 'production-candidate',
   platform: 'ios', runtimeVersion: 'native-hash', isRollBackToEmbedded: false };
@@ -41,3 +43,38 @@ describe('OTA yayın korumaları', () => {
     expect(() => assertStoreRuntime('ios', 'store-hash', store)).not.toThrow();
   });
 });
+
+/** Depodaki ham native yapılandırma: app.json, app.config.js ve plugins/ (çözülmüş yapılandırma betikte). */
+function repoNativeConfig() {
+  const root = process.cwd();
+  const walk = (dir: string): string[] => readdirSync(dir).flatMap((name: string) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+  return [join(root, 'app.json'), join(root, 'app.config.js'), ...walk(join(root, 'plugins'))]
+    .map(file => readFileSync(file, 'utf8')).join('\n');
+}
+
+describe('Pin kaçış kapağı: native girdi değişiklikleri', () => {
+  const music = 'assets/sounds/wrapped-2026-bg.m4a';
+
+  it('yapılandırmada adı geçmeyen JS sesi (Wrapped müziği) pin\'i bozmaz', () => {
+    expect(repoNativeConfig()).not.toContain('wrapped-2026-bg');
+    expect(nativeInputChanges([music], repoNativeConfig())).toEqual([]);
+  });
+
+  it('yapılandırmada adı geçen ses native kalır (ör. expo-notifications "sounds")', () => {
+    const config = JSON.stringify({ plugins: [['expo-notifications', { sounds: ['./assets/sounds/ding.wav'] }]] });
+    expect(nativeInputChanges(['assets/sounds/ding.wav', music], config)).toEqual(['assets/sounds/ding.wav']);
+  });
+
+  it('görseller ve diğer native girdiler her zaman native kalır', () => {
+    const changed = ['assets/images/icon.png', 'assets/images/unused.png', 'package.json', 'plugins/withWriteTabIcon.js'];
+    expect(nativeInputChanges(changed, '')).toEqual(changed);
+  });
+
+  it('assets dışındaki ses dosyası istisnaya girmez', () => {
+    expect(nativeInputChanges(['modules/x/sound.m4a'], '')).toEqual(['modules/x/sound.m4a']);
+  });
+});
+

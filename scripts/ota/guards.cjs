@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { basename } = require('node:path');
 
 function assertGroup(updates, { group, branch, platform = 'all' }) {
   assert.ok(Array.isArray(updates) && updates.length > 0, 'Güncelleme grubu bulunamadı.');
@@ -47,4 +48,19 @@ function assertChannel(channel, name) {
   `${name} kanalı aynı adlı dala bağlı olmalı.`);
 }
 
-module.exports = { assertGroup, assertBuild, assertChannel, assertStoreRuntime };
+const AUDIO = /\.(wav|mp3|m4a|aac|caf|aiff?|ogg|flac)$/i;
+
+/**
+ * Pin kaçış kapağı için native girdi değişiklikleri. `assets/` altındaki SES
+ * dosyası native yapılandırmada (app.json, app.config, plugin ayarları,
+ * çözülmüş Expo yapılandırması) adıyla hiç geçmiyorsa yalnız JS'ten
+ * `require` edilir ve OTA paketine girer: binary'yi etkilemez, listeden düşer.
+ * Adı geçen ses (ör. expo-notifications "sounds") ve her görsel native kalır.
+ * Ad eşleşmesi kasten geniş: yol hangi biçimde yazılırsa yazılsın yakalanır.
+ */
+function nativeInputChanges(changed, nativeConfigText) {
+  return changed.filter(file =>
+    !(file.startsWith('assets/') && AUDIO.test(file) && !nativeConfigText.includes(basename(file))));
+}
+
+module.exports = { assertGroup, assertBuild, assertChannel, assertStoreRuntime, nativeInputChanges };
