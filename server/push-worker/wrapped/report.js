@@ -1,9 +1,12 @@
 // Kuru çalıştırma raporu: dağılımlar (sıfırlar dahil), kenar durumlar, kart sayıları.
 import { planCards } from './plan.js';
-import { readerTypeKey } from './readerType.js';
+import { ACTIVE_READER_SET, READER_ORDER, READER_SETS, readerTypeOf } from './readerType.js';
 
 const DAY = 86_400_000;
 const BUCKETS = [[0, 0], [1, 1], [2, 5], [6, 15], [16, 30], [31, 200], [201, Infinity]];
+/** Okur tipi hedefi: hiçbir tip (Hikâye Avcısı dahil) bu payı geçmesin; her tip mümkünse en az %3. */
+const TYPE_MAX = 0.4;
+const TYPE_MIN = 0.03;
 
 function distribution(values) {
   const nulls = values.filter((v) => v === null || v === undefined).length;
@@ -45,13 +48,14 @@ export function buildReport({ docs, community, undated, joinedFromAuth, oldest, 
   out(`  (yazarlar arasında) okur: ${distribution(writers.map((d) => d.writer.readers))}`);
   out(`  (yazarlar arasında) yeni takipçi: ${distribution(writers.map((d) => d.writer.newFollowers))}`);
   metric('saatli an', (d) => d.rhythm?.moments ?? 0);
-  const share = (pick) => (d) => (d.rhythm?.moments >= 8 ? Math.round((pick(d.rhythm) / d.rhythm.moments) * 100) : null);
-  metric('  gece payı %', share((r) => r.night));
-  metric('  hafta sonu payı %', share((r) => r.weekend));
-  const typed = all.filter((d) => d.visitedStories > 1);
-  const types = new Map();
-  for (const d of typed) types.set(readerTypeKey(d), (types.get(readerTypeKey(d)) ?? 0) + 1);
-  out(`  okur tipi (${typed.length} kişi, 2+ hikâye): ${[...types].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+  const minMoments = READER_SETS[ACTIVE_READER_SET].minMoments;
+  const share = (pick) => (d) => (d.rhythm?.moments >= minMoments ? Math.round((pick(d.rhythm) / d.rhythm.moments) * 100) : null);
+  metric(`  gece payı % (≥${minMoments} an)`, share((r) => r.night));
+  metric(`  hafta sonu payı %`, share((r) => r.weekend));
+  metric('beğeni + yorum', (d) => d.likesGiven + d.commentsWritten);
+  metric('en sevilen tür payı %', (d) => (d.topGenre && d.topGenre !== 'other' && d.visitedStories ? Math.round((d.visitedByGenre[d.topGenre] / d.visitedStories) * 100) : null));
+  out();
+  readerTypeSets(all.filter((d) => d.visitedStories > 1), out);
 
   const plans = all.map((d) => planCards(d, community));
   const days = (d) => (d.joinedAt ? (now - Date.parse(d.joinedAt)) / DAY : Infinity);
@@ -68,4 +72,23 @@ export function buildReport({ docs, community, undated, joinedFromAuth, oldest, 
   out(`3 ya da daha az kart: ${plans.filter((p) => p.length <= 3).length}  (yalnız topluluk kartı: ${plans.filter((p) => p.length === 1).length})`);
   out(`Firestore okuma (tarama): ${reads}  · yazma (--apply): ${all.length + 1} (+ config ilk kez 1)`);
   return lines.join('\n');
+}
+
+/** Her aday eşik seti için okur tipi dağılımı (adet, yüzde) ve hedefe uyuyor mu. */
+function readerTypeSets(typed, out) {
+  out(`Okur tipi (${typed.length} kişi, 2+ hikâye; etkin set ${ACTIVE_READER_SET}). Sıra: ${READER_ORDER.join(' > ')}`);
+  for (const [name, set] of Object.entries(READER_SETS)) {
+    const counts = new Map(READER_ORDER.map((k) => [k, 0]));
+    for (const d of typed) {
+      const key = readerTypeOf(d, set).key;
+      counts.set(key, counts.get(key) + 1);
+    }
+    const pct = (n) => (typed.length ? n / typed.length : 0);
+    out(`  ${name}${name === ACTIVE_READER_SET ? ' (etkin)' : ''}: ${Object.entries(set).map(([k, v]) => `${k}=${v}`).join(' ')}`);
+    out(`     ${READER_ORDER.map((k) => `${k} ${counts.get(k)} (%${Math.round(pct(counts.get(k)) * 100)})`).join(', ')}`);
+    const over = READER_ORDER.filter((k) => pct(counts.get(k)) > TYPE_MAX);
+    const thin = READER_ORDER.filter((k) => pct(counts.get(k)) < TYPE_MIN);
+    out(`     hedefe uyuyor mu: ${over.length ? `HAYIR (%40'ı geçen: ${over.join(', ')})` : 'EVET (hunter dahil hiçbir tip %40 üstünde değil)'}`
+      + `${thin.length ? `; %3'ün altında: ${thin.join(', ')}` : '; her tip ≥%3'}`);
+  }
 }
