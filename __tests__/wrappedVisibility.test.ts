@@ -31,6 +31,37 @@ describe('Wrapped görünürlüğü', () => {
     expect(isWrappedVisible(early, at('2026-12-18T12:00:00Z'), 'tr')).toBe(true);
     expect(early.endsAt).toBe(defaults.endsAt);
   });
+
+  describe('testers', () => {
+    const before = at('2026-12-06T12:00:00Z');
+    const config = parseWrappedConfig({ enabled: true, testers: ['uid-samet', '', 42, null] });
+
+    it('listedeki hesap pencere açılmadan görür', () => {
+      expect(isWrappedVisible(config, before, 'tr', 'uid-samet')).toBe(true);
+      expect(isWrappedVisible(config, at('2027-02-01T12:00:00Z'), 'tr', 'uid-samet')).toBe(true);
+    });
+
+    it('listede olmayan hesap ve misafir (uid yok) pencereye bağlı kalır', () => {
+      expect(isWrappedVisible(config, before, 'tr', 'uid-baska')).toBe(false);
+      expect(isWrappedVisible(config, before, 'tr', null)).toBe(false);
+      expect(isWrappedVisible(config, before, 'tr')).toBe(false);
+    });
+
+    it('enabled=false test hesabını da kapatır', () => {
+      const off = parseWrappedConfig({ enabled: false, testers: ['uid-samet'] });
+      expect(isWrappedVisible(off, before, 'tr', 'uid-samet')).toBe(false);
+    });
+
+    it('dil koşulu test hesabında da geçerli', () => {
+      expect(isWrappedVisible(config, before, 'en', 'uid-samet')).toBe(false);
+    });
+
+    it('geçersiz girdiler atılır; alan yoksa boş liste', () => {
+      expect(config.testers).toEqual(['uid-samet']);
+      expect(parseWrappedConfig({ enabled: true, testers: 'uid-samet' }).testers).toEqual([]);
+      expect(defaults.testers).toEqual([]);
+    });
+  });
 });
 
 describe('Wrapped belgelerini ayrıştırma', () => {

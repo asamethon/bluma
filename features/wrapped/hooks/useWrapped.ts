@@ -23,6 +23,6 @@ export function useWrapped(now: number = Date.now()) {
   }, [uid]);
 
   const plan = useMemo(() => (doc ? selectCards(doc, community) : null), [doc, community]);
-  const visible = !!plan && plan.cards.length > 0 && !!timeWindow && isWrappedVisible(timeWindow, now, i18n.language);
+  const visible = !!plan && plan.cards.length > 0 && !!timeWindow && isWrappedVisible(timeWindow, now, i18n.language, uid);
   return { uid, status, doc, community, plan, visible, retry: () => uid && void loadWrapped(uid) };
 }

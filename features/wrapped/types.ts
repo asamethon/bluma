@@ -88,6 +88,8 @@ export interface WrappedConfigDoc {
   enabled: boolean;
   startsAt?: string;
   endsAt?: string;
+  /** Yayından önce deneyecek hesaplar (uid): tarih penceresinden bağımsız görür. */
+  testers?: string[];
 }
 
 export type WrappedCardId =

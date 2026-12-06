@@ -73,5 +73,5 @@ export function loadWrappedDemo(uid: string, key: DemoKey | DemoState) {
     return;
   }
   const { doc, community } = demoWrapped(key, Date.now());
-  store.dispatch(wrappedLoaded({ uid, doc, community, window: { enabled: true, startsAt: 0, endsAt: Number.MAX_SAFE_INTEGER } }));
+  store.dispatch(wrappedLoaded({ uid, doc, community, window: { enabled: true, startsAt: 0, endsAt: Number.MAX_SAFE_INTEGER, testers: [] } }));
 }

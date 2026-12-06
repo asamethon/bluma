@@ -9,6 +9,7 @@
 //   users/{uid}/wrapped/2026   kullanıcının kendi özeti (yalnız o okur)
 //   stats/community-2026       topluluk sayıları (giriş yapmış herkes okur)
 //   config/wrapped             görünürlük anahtarı; YOKSA varsayılanla oluşturulur, varsa dokunulmaz
+//                              (testers: [uid] elle eklenir; o hesaplar pencereden bağımsız görür)
 // Sözleşme: features/wrapped/types.ts. Kart/metin seçimi istemcide.
 import { initializeApp, applicationDefault } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';

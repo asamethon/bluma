@@ -9,6 +9,8 @@ export interface WrappedWindow {
   enabled: boolean;
   startsAt: number;
   endsAt: number;
+  /** Pencereden bağımsız gören hesaplar; enabled=false onları da kapatır. */
+  testers: string[];
 }
 
 /**
@@ -16,18 +18,26 @@ export interface WrappedWindow {
  * girilmiş Timestamp olabilir; okunamayan tarih varsayılana düşer.
  */
 export function parseWrappedConfig(data?: Record<string, unknown> | null): WrappedWindow {
-  if (!data) return { enabled: true, startsAt: DEFAULT_STARTS_AT, endsAt: DEFAULT_ENDS_AT };
+  if (!data) return { enabled: true, startsAt: DEFAULT_STARTS_AT, endsAt: DEFAULT_ENDS_AT, testers: [] };
+  const testers = Array.isArray(data.testers) ? data.testers.filter((id): id is string => typeof id === 'string' && id.length > 0) : [];
   return {
     enabled: data.enabled === true,
     startsAt: toMillis(data.startsAt as WrappedConfigDoc['startsAt']) || DEFAULT_STARTS_AT,
     endsAt: toMillis(data.endsAt as WrappedConfigDoc['endsAt']) || DEFAULT_ENDS_AT,
+    testers,
   };
 }
 
 /** Wrapped 2026 metinleri Türkçe dilbilgisine bağlı: bu yıl yalnız Türkçe arayüzde. */
 export const WRAPPED_LANGUAGE = 'tr';
 
-/** Bayrak açık, [startsAt, endsAt) içinde ve uygulama dili Türkçeyse görünür. */
-export function isWrappedVisible(window: WrappedWindow, now: number, language: string): boolean {
-  return language === WRAPPED_LANGUAGE && window.enabled && now >= window.startsAt && now < window.endsAt;
+/**
+ * Bayrak açık, [startsAt, endsAt) içinde ve uygulama dili Türkçeyse görünür.
+ * `uid` testers listesindeyse tarih penceresi aranmaz (bayrak ve dil yine aranır);
+ * misafirde uid yok, liste etkisiz.
+ */
+export function isWrappedVisible(window: WrappedWindow, now: number, language: string, uid?: string | null): boolean {
+  if (language !== WRAPPED_LANGUAGE || !window.enabled) return false;
+  if (uid && window.testers.includes(uid)) return true;
+  return now >= window.startsAt && now < window.endsAt;
 }
