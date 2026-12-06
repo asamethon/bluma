@@ -1,5 +1,5 @@
 import { store } from '@/store';
-import { wrappedFailed, wrappedLoaded, wrappedLoading } from '@/store/slices/wrappedSlice';
+import { wrappedConfigLoaded, wrappedFailed, wrappedLoaded, wrappedLoading } from '@/store/slices/wrappedSlice';
 import { logger } from '@/utils/logger';
 import { doc, getDoc, getFirestore } from '@react-native-firebase/firestore';
 import { parseWrappedCommunity, parseWrappedUser } from '../utils/parseWrapped';
@@ -37,6 +37,22 @@ export async function loadWrapped(uid: string): Promise<void> {
     logger.debug('Wrapped okunamadı', error);
     if (__DEV__ && demoActive) return;
     store.dispatch(wrappedFailed(uid));
+  }
+}
+
+/**
+ * Misafir için yalnız config/wrapped (uzaktan aç/kapa). Okunmuşsa no-op;
+ * hata olursa varsayılan pencere geçerli kalır.
+ */
+export async function loadWrappedConfig(): Promise<void> {
+  const state = store.getState().wrapped;
+  if ((__DEV__ && demoActive) || state.window || state.uid) return;
+  try {
+    const config = await getDoc(doc(getFirestore(), 'config', 'wrapped'));
+    if (__DEV__ && demoActive) return;
+    store.dispatch(wrappedConfigLoaded(parseWrappedConfig(config.exists() ? config.data() : null)));
+  } catch (error) {
+    logger.debug('Wrapped ayarı okunamadı', error);
   }
 }
 

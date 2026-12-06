@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { WRAPPED_YEAR } from '../services/wrappedService';
+import { loadWrappedConfig, WRAPPED_YEAR } from '../services/wrappedService';
 import { isWrappedVisible, parseWrappedConfig } from '../utils/visibility';
 import { useWrapped } from './useWrapped';
 
@@ -12,8 +12,8 @@ const HIDDEN_KEY = `wrapped-entry-hidden-${WRAPPED_YEAR}`;
 
 /**
  * Ana sayfa giriş kartının durumu. Üye: özeti hazırsa görünür, dokununca
- * görüntüleyiciye gider. Misafir: varsayılan pencere içinde görünür (config'i
- * okuyamaz; geliştirme demosu pencereyi store'a koyar), dokununca giriş kapısı açılır.
+ * görüntüleyiciye gider. Misafir: config/wrapped penceresi içinde görünür
+ * (okunamazsa varsayılan pencere), dokununca giriş kapısı açılır.
  */
 export function useWrappedEntry() {
   const router = useRouter();
@@ -34,6 +34,10 @@ export function useWrappedEntry() {
       });
     return () => { lifecycle.cancelled = true; };
   }, []);
+
+  useEffect(() => {
+    if (isGuest) void loadWrappedConfig();
+  }, [isGuest]);
 
   const guestWindow = isGuest && isWrappedVisible(storedWindow ?? parseWrappedConfig(null), Date.now(), i18n.language);
   const visible = hidden === false && (isGuest ? guestWindow : wrapped.visible);

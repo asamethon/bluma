@@ -42,7 +42,7 @@ export function WrappedGuestGate({ visible, onClose }: { visible: boolean; onClo
 const styles = StyleSheet.create({
   body: { paddingHorizontal: 20, paddingTop: 20, gap: 12 },
   bloom: { alignItems: 'center', marginTop: 8, marginBottom: 4 },
-  title: { fontFamily: Fonts.serif, fontSize: 26, lineHeight: 34, color: WrappedColors.ink, textAlign: 'center' },
+  title: { fontFamily: Fonts.serifSemiBold, fontSize: 26, lineHeight: 34, color: WrappedColors.ink, textAlign: 'center' },
   sub: { fontFamily: Fonts.sans, fontSize: 15, lineHeight: 22, color: WrappedColors.inkMuted, textAlign: 'center', marginHorizontal: 12, marginBottom: 10 },
   button: { height: 52, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   primary: { backgroundColor: WrappedColors.purple },

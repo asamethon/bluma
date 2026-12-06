@@ -20,10 +20,12 @@ const slideIn = () => {
 /** Tasarım çerçevesi 440pt; daha dar ekranlarda içerik orantılı küçülür. */
 export const contentScale = (width: number) => Math.min(1, width / 440);
 
-export function WrappedCardPage({ model, theme, reduceMotion, paused, onBack, onNext, onHold, onShare }: {
+export function WrappedCardPage({ model, theme, reduceMotion, countUp, paused, onBack, onNext, onHold, onShare }: {
   model: CardModel;
   theme: WrappedTheme;
   reduceMotion: boolean;
+  /** Tasarım: hareketi azalt açıksa ya da ≤3 kartta sayı sayma yok (= otomatik ilerleme). */
+  countUp: boolean;
   paused: boolean;
   onBack: () => void;
   onNext: () => void;
@@ -41,7 +43,7 @@ export function WrappedCardPage({ model, theme, reduceMotion, paused, onBack, on
         entering={reduceMotion ? FadeIn.duration(150) : slideIn}
         style={[styles.content, { top: insets.top + 88, bottom: insets.bottom + 90, paddingHorizontal: 28 * s }]}
       >
-        <WrappedContent model={model} theme={theme} s={s} />
+        <WrappedContent model={model} theme={theme} s={s} countUp={countUp} />
       </Animated.View>
 
       {/* Sol %30 geri, sağ %70 ileri; basılı tutunca duraklar. */}

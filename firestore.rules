@@ -323,8 +323,9 @@ service cloud.firestore {
 
     // Uzaktan aç/kapa anahtarları (config/wrapped). Sürüm gerektirmeden
     // özellik kapatmak için; istemci yazamaz, yalnız konsol / Admin SDK.
+    // Gizli bir şey tutmaz: misafir de okur (giriş kartının penceresi).
     match /config/{configId} {
-      allow read: if isSignedIn();
+      allow read: if true;
       allow write: if false;
     }
 

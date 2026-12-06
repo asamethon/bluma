@@ -24,11 +24,15 @@ const wrappedSlice = createSlice({
       if (state.uid !== action.payload.uid) return state;
       return { ...action.payload, status: 'ready' };
     },
+    /** Misafir yalnız pencereyi okur (özet yok); kullanıcı verisine dokunmaz. */
+    wrappedConfigLoaded(state, action: PayloadAction<WrappedWindow>) {
+      if (state.uid === null) state.window = action.payload;
+    },
     wrappedFailed(state, action: PayloadAction<string>) {
       if (state.uid === action.payload) state.status = 'error';
     },
   },
 });
 
-export const { wrappedLoading, wrappedLoaded, wrappedFailed } = wrappedSlice.actions;
+export const { wrappedLoading, wrappedLoaded, wrappedConfigLoaded, wrappedFailed } = wrappedSlice.actions;
 export default wrappedSlice.reducer;

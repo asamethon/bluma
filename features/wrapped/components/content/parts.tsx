@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 import type { WrappedTheme } from '../../theme';
 import { WrappedColors } from '../../theme';
+import { useCountUp } from '../../hooks/useCountUp';
 import { upperTr } from '../../utils/resolveCopy';
 
 /**
@@ -53,25 +54,26 @@ export function BigNumber({ value, prefix, size, accent, unit, unitIcon, theme, 
   value: string; prefix?: string; size: number; accent?: boolean; unit?: string; unitIcon?: 'heart' | 'chat';
 }) {
   const fontSize = size * s;
+  const shown = useCountUp(value);
   return (
     <View>
       <Text
         numberOfLines={1}
         adjustsFontSizeToFit
         style={{
-          ...cssLine(fontSize), fontFamily: Fonts.serif, fontSize, letterSpacing: -2 * s,
+          ...cssLine(fontSize), fontFamily: Fonts.serifSemiBold, fontSize, letterSpacing: -2 * s,
           color: accent ? theme.accent : theme.ink, marginLeft: -0.03 * fontSize, fontVariant: ['tabular-nums'],
         }}
       >
         {prefix ? <Text style={{ color: theme.mark }}>{prefix}</Text> : null}
-        {value}
+        {shown}
       </Text>
       {unit ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * s, marginTop: unitIcon ? -6 * s : 0 }}>
           {unitIcon ? (
             <Ionicons name={unitIcon === 'heart' ? 'heart-outline' : 'chatbox-outline'} size={24 * s} color={WrappedColors.rose} />
           ) : null}
-          <Text style={{ fontFamily: Fonts.serif, fontSize: (unitIcon ? 28 : 30) * s, lineHeight: (unitIcon ? 28 : 30) * s * 1.3, color: theme.ink }}>
+          <Text style={{ fontFamily: Fonts.serifSemiBold, fontSize: (unitIcon ? 28 : 30) * s, lineHeight: (unitIcon ? 28 : 30) * s * 1.3, color: theme.ink }}>
             {unit}
           </Text>
         </View>
@@ -87,7 +89,7 @@ export function Title({ text, size, theme, s, center }: PartProps & { text: stri
       <Text
         numberOfLines={1}
         adjustsFontSizeToFit
-        style={{ ...cssLine(size * s), fontFamily: Fonts.serif, fontSize: size * s, letterSpacing: -2 * s, color: theme.ink, textAlign: center ? 'center' : 'left' }}
+        style={{ ...cssLine(size * s), fontFamily: Fonts.serifSemiBold, fontSize: size * s, letterSpacing: -2 * s, color: theme.ink, textAlign: center ? 'center' : 'left' }}
       >
         {text}
       </Text>
@@ -95,8 +97,8 @@ export function Title({ text, size, theme, s, center }: PartProps & { text: stri
   }
   return (
     <Text style={{
-      fontFamily: Fonts.serif, fontSize: size * s, lineHeight: size * s * 1.3,
-      letterSpacing: -0.3 * s, color: theme.ink, textAlign: center ? 'center' : 'left',
+      fontFamily: Fonts.serifSemiBold, fontSize: size * s, lineHeight: size * s * 1.3,
+      color: theme.ink, textAlign: center ? 'center' : 'left',
     }}>
       {text}
     </Text>
@@ -114,6 +116,22 @@ export function Body({ text, size, theme, s, center }: PartProps & { text: strin
   );
 }
 
+function StatValue({ value, size, accent, theme, s }: PartProps & { value: string; size: number; accent?: boolean }) {
+  const shown = useCountUp(value);
+  return (
+    <Text
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      style={{
+        ...cssLine(size * s), fontFamily: Fonts.serifSemiBold, fontSize: size * s, letterSpacing: -1 * s,
+        color: accent ? theme.accent : theme.ink, fontVariant: ['tabular-nums'],
+      }}
+    >
+      {shown}
+    </Text>
+  );
+}
+
 export function Stats({ items, size, theme, s, center }: PartProps & {
   size: number; items: { value: string; label: string; accent?: boolean }[];
 }) {
@@ -121,16 +139,7 @@ export function Stats({ items, size, theme, s, center }: PartProps & {
     <View style={{ flexDirection: 'row', gap: (center ? 36 : 28) * s, justifyContent: center ? 'center' : 'flex-start' }}>
       {items.map(item => (
         <View key={item.label} style={{ alignItems: center ? 'center' : 'flex-start', flexShrink: 1 }}>
-            <Text
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              style={{
-                ...cssLine(size * s), fontFamily: Fonts.serif, fontSize: size * s, letterSpacing: -1 * s,
-                color: item.accent ? theme.accent : theme.ink, fontVariant: ['tabular-nums'],
-              }}
-            >
-              {item.value}
-            </Text>
+          <StatValue value={item.value} size={size} accent={item.accent} theme={theme} s={s} />
           <Text style={{
             fontFamily: Fonts.sansSemiBold, fontSize: 13 * s, lineHeight: 18 * s, letterSpacing: 1.2 * s,
             color: theme.sub, marginTop: 4 * s,

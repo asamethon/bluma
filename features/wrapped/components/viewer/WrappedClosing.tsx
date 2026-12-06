@@ -54,7 +54,7 @@ export function WrappedClosing({ count, colors, saving, onShareAll, onReplay, on
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: WrappedColors.night },
   center: { position: 'absolute', left: 28, right: 28, alignItems: 'center', justifyContent: 'center' },
-  title: { fontFamily: Fonts.serif, fontSize: 34, lineHeight: 44, color: '#FFFFFF', textAlign: 'center', marginTop: 28 },
+  title: { fontFamily: Fonts.serifSemiBold, fontSize: 34, lineHeight: 44, color: '#FFFFFF', textAlign: 'center', marginTop: 28 },
   sub: { fontFamily: Fonts.sans, fontSize: 16, lineHeight: 23, color: 'rgba(255,255,255,0.72)', textAlign: 'center', marginTop: 12, maxWidth: 320 },
   actions: { position: 'absolute', left: 20, right: 20 },
   ccw: { transform: [{ scaleX: -1 }] },

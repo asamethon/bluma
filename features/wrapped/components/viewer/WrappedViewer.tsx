@@ -76,6 +76,7 @@ export function WrappedViewer({ deck, autoAdvance, start, username, onClose }: {
             model={card.model}
             theme={card.theme}
             reduceMotion={playback.reduceMotion}
+            countUp={playback.autoAdvance}
             paused={playback.paused}
             onBack={playback.prev}
             onNext={playback.next}

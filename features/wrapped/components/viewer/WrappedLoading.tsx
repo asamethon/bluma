@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   // Tasarımda orta blok üstten 150, alttan 124 pt: merkez 13 pt aşağıda.
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 26 },
   block: { alignItems: 'center' },
-  title: { fontFamily: Fonts.serif, fontSize: 28, lineHeight: 37, color: '#FFFFFF', textAlign: 'center', marginTop: 32 },
+  title: { fontFamily: Fonts.serifSemiBold, fontSize: 28, lineHeight: 37, color: '#FFFFFF', textAlign: 'center', marginTop: 32 },
   sub: { fontFamily: Fonts.sans, fontSize: 16, lineHeight: 23, color: 'rgba(255,255,255,0.72)', textAlign: 'center', marginTop: 10, maxWidth: 300 },
   retry: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', gap: 12, marginTop: 28 },
   slow: { fontFamily: Fonts.sans, fontSize: 14, lineHeight: 20, color: 'rgba(255,255,255,0.6)' },

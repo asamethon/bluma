@@ -22,14 +22,14 @@ export function StoryTile({ story, eyebrow, meta, theme, s }: PartProps & { stor
         {story.coverImage ? (
           <Image source={{ uri: story.coverImage }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" />
         ) : (
-          <Text numberOfLines={3} style={{ fontFamily: Fonts.serif, fontSize: 9 * s, lineHeight: 12 * s, color: '#FFFFFF' }}>{story.title}</Text>
+          <Text numberOfLines={3} style={{ fontFamily: Fonts.serifSemiBold, fontSize: 9 * s, lineHeight: 12 * s, color: '#FFFFFF' }}>{story.title}</Text>
         )}
       </View>
       <View style={{ flex: 1, minWidth: 0, gap: 2 * s }}>
         <Text style={{ fontFamily: Fonts.sansSemiBold, fontSize: 11 * s, lineHeight: 16 * s, letterSpacing: 1.6 * s, color: theme.sub }}>
           {upperTr(eyebrow)}
         </Text>
-        <Text numberOfLines={1} style={{ fontFamily: Fonts.serif, fontSize: 20 * s, lineHeight: 26 * s, color: theme.ink }}>{story.title}</Text>
+        <Text numberOfLines={1} style={{ fontFamily: Fonts.serifSemiBold, fontSize: 20 * s, lineHeight: 26 * s, color: theme.ink }}>{story.title}</Text>
         <Text numberOfLines={1} style={{ fontFamily: Fonts.sans, fontSize: 14 * s, lineHeight: 20 * s, color: theme.sub }}>{meta}</Text>
       </View>
     </View>
@@ -77,13 +77,13 @@ export function AuthorBlock({ author, hidden, hiddenName, hiddenSub, theme, s }:
         ) : author.profileImage ? (
           <Image source={{ uri: author.profileImage }} style={{ width: size, height: size }} contentFit="cover" />
         ) : (
-          <Text style={{ fontFamily: Fonts.serif, fontSize: 44 * s, lineHeight: 57 * s, color: WrappedColors.rose }}>
+          <Text style={{ fontFamily: Fonts.serifSemiBold, fontSize: 44 * s, lineHeight: 57 * s, color: WrappedColors.rose }}>
             {upperTr(name.trim().charAt(0) || 'B')}
           </Text>
         )}
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: Fonts.serif, fontSize: 40 * s, lineHeight: 52 * s, color: theme.ink }}>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: Fonts.serifSemiBold, fontSize: 40 * s, lineHeight: 52 * s, color: theme.ink }}>
           {name}
         </Text>
         {sub ? <Text numberOfLines={1} style={{ fontFamily: Fonts.sans, fontSize: 15 * s, lineHeight: 20 * s, color: theme.sub }}>{sub}</Text> : null}

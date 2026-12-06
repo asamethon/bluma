@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import type { WrappedTheme } from '../../theme';
 import { WrappedColors } from '../../theme';
 import type { Block, CardModel } from '../../utils/cardModel';
+import { CountUpContext } from '../../hooks/useCountUp';
 import { resolveCopy } from '../../utils/resolveCopy';
 import { BigNumber, Body, Eyebrow, Rule, Stats, Title } from './parts';
 import { AuthorBlock, ShelfStrip, StoryTile } from './tiles';
@@ -34,11 +35,13 @@ function gap(prev: Block | undefined, block: Block): number {
  * Kart modelini çizer. Ekranda s=1; paylaşım görselinde büyütülür.
  * `hideAuthor`: paylaşım görselinde yazar adı anahtarı kapalı.
  */
-export function WrappedContent({ model, theme, s = 1, hideAuthor = false }: {
+export function WrappedContent({ model, theme, s = 1, hideAuthor = false, countUp = false }: {
   model: CardModel;
   theme: WrappedTheme;
   s?: number;
   hideAuthor?: boolean;
+  /** Sayılar 0→n sayar (yalnız ekranda, otomatik ilerlemedeyken). */
+  countUp?: boolean;
 }) {
   const { t } = useTranslation();
   const text = (line: Parameters<typeof resolveCopy>[1]) => resolveCopy(t, line);
@@ -64,12 +67,12 @@ export function WrappedContent({ model, theme, s = 1, hideAuthor = false }: {
   };
 
   return (
-    <View>
+    <CountUpContext.Provider value={countUp}>
       {model.blocks.map((block, index) => (
         <View key={`${block.kind}-${index}`} style={{ marginTop: gap(model.blocks[index - 1], block) * s }}>
           {draw(block)}
         </View>
       ))}
-    </View>
+    </CountUpContext.Provider>
   );
 }

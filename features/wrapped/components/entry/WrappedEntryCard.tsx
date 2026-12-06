@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   text: { flex: 1, minWidth: 0, gap: 4 },
   eyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   eyebrow: { fontFamily: Fonts.sansSemiBold, fontSize: 11, lineHeight: 16, letterSpacing: 1.6, color: 'rgba(255,255,255,0.72)' },
-  title: { fontFamily: Fonts.serif, fontSize: 22, lineHeight: 29, color: '#FFFFFF' },
+  title: { fontFamily: Fonts.serifSemiBold, fontSize: 22, lineHeight: 29, color: '#FFFFFF' },
   sub: { fontFamily: Fonts.sans, fontSize: 13, lineHeight: 18, color: 'rgba(255,255,255,0.72)' },
   stack: { width: 78, height: 88 },
   mini: { position: 'absolute', width: 40, height: 64, borderRadius: 6 },

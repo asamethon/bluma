@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
   previewText: { flex: 1, gap: 6 },
   position: { fontFamily: Fonts.sansSemiBold, fontSize: 12, lineHeight: 16, letterSpacing: 1.6, color: WrappedColors.inkFaint },
-  title: { fontFamily: Fonts.serif, fontSize: 22, lineHeight: 29, color: WrappedColors.ink },
+  title: { fontFamily: Fonts.serifSemiBold, fontSize: 22, lineHeight: 29, color: WrappedColors.ink },
   sub: { fontFamily: Fonts.sans, fontSize: 14, lineHeight: 20, color: WrappedColors.inkMuted },
   toggle: {
     flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12,
