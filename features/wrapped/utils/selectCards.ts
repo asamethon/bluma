@@ -3,7 +3,7 @@ import type { WrappedCard, WrappedCardId, WrappedCommunityDoc, WrappedPlan, Wrap
 /** Tasarım "Kart sırası ve durumlar": sıra sabit, kaynağı boş kart atlanır. */
 const ORDER: WrappedCardId[] = ['joined', 'founder', 'stories', 'genre', 'author', 'traces', 'writer', 'community'];
 
-export const MIN_AUTHOR_VISITS = 2;
+export const MIN_AUTHOR_STORIES = 2;
 export const MIN_GENRE_VISITS = 3;
 /** Bu sayıda ya da daha az kartta otomatik ilerleme kapalı. */
 export const MANUAL_MAX_CARDS = 3;
@@ -21,7 +21,7 @@ function has(id: WrappedCardId, doc: WrappedUserDoc, community: WrappedCommunity
     case 'founder': return isFounder(doc.founderNumber);
     case 'stories': return doc.visitedStories >= 1;
     case 'genre': return genreVisits(doc) >= MIN_GENRE_VISITS;
-    case 'author': return !!doc.topAuthor && doc.topAuthor.visits >= MIN_AUTHOR_VISITS;
+    case 'author': return !!doc.topAuthor && doc.topAuthor.stories >= MIN_AUTHOR_STORIES;
     case 'traces': return positive(doc.likesGiven) || positive(doc.commentsWritten);
     case 'writer': return !!doc.writer && doc.writer.publishedStories >= 1;
     case 'community': return !!community && community.members > 0;

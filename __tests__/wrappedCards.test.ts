@@ -14,7 +14,7 @@ describe('Wrapped kart sırası: tasarımdaki 6 durum', () => {
     expect(ids(STATES.elif)).toEqual(['joined', 'stories', 'genre', 'author', 'traces', 'community']);
   });
 
-  it('Az etkileşimli (Mert): yazar <2 ziyaret ve beğeni+yorum 0 → atlanır', () => {
+  it('Az etkileşimli (Mert): yazar kartı 2 farklı hikâye ister, beğeni+yorum 0 → atlanır', () => {
     // Tasarım Mert'te Tür kartını da gösteriyor; kural "en az 3 ziyaret" (Can) olduğu için çizilmez.
     expect(ids(STATES.mert)).toEqual(['joined', 'founder', 'stories', 'community']);
   });

@@ -28,7 +28,7 @@ export interface WrappedAuthorRef {
   profileImage: string | null;
   /** Bu yazarın hikâyelerinin açılış sayısı (hikâye başına en fazla 3; views.count). */
   visits: number;
-  /** Bu yazarın uğranan farklı hikâye sayısı. */
+  /** Bu yazarın uğranan farklı hikâye sayısı: favori bununla seçilir, kart için ≥ 2. */
   stories: number;
 }
 

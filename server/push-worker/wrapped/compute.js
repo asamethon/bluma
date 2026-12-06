@@ -1,5 +1,6 @@
 // Wrapped 2026: taranan kayıtlardan kullanıcı başına ham sayılar (saf, Firestore'suz).
 // Sözleşme: features/wrapped/types.ts (WrappedUserDoc, WrappedCommunityDoc).
+import { ms } from './collect.js';
 import { buildIndex, storyRef } from './index.js';
 
 const YEAR = 2026;
@@ -10,9 +11,30 @@ const GENRES = ['romance', 'fantasy', 'mystery', 'drama', 'adventure', 'horror',
 const bump = (map, key, by = 1) => map.set(key, (map.get(key) ?? 0) + by);
 const pickMax = (entries, better) => entries.reduce((best, item) => (best === null || better(item, best) ? item : best), null);
 
+/**
+ * En eski tarihli kayıt (etkinlik + hesap + hikâye). Bluma 2026'da yayına çıktı:
+ * bundan eski kayıt yoksa tarih süzmesi gereksiz, tarihsiz kayıtlar da sayılır.
+ */
+function oldestRecord(raw) {
+  const sources = {
+    views: raw.views.map((v) => v.at), likes: raw.likes.map((l) => l.at),
+    comments: raw.comments.map((c) => c.at), follows: raw.follows.map((f) => f.at),
+    users: raw.users.map((u) => ms(u.data.createdAt)), stories: raw.stories.map((s) => ms(s.data.createdAt)),
+    auth: [...raw.auth.values()].map((a) => a.createdAt ?? null),
+  };
+  let oldest = null;
+  let source = null;
+  for (const [name, list] of Object.entries(sources)) {
+    for (const at of list) if (at !== null && (oldest === null || at < oldest)) [oldest, source] = [at, name];
+  }
+  return { at: oldest, source };
+}
+
 export function computeWrapped(raw, { now }) {
   const ix = buildIndex(raw);
-  const inYear = (at) => at !== null && at >= YEAR_START && at <= now;
+  const oldest = oldestRecord(raw);
+  const dateFilter = oldest.at !== null && oldest.at < YEAR_START;
+  const inYear = (at) => (dateFilter ? at !== null && at >= YEAR_START && at <= now : true);
   const undated = { views: 0, likes: 0, comments: 0, follows: 0 };
   const stamp = (kind, at) => {
     if (at === null) undated[kind] += 1;
@@ -66,7 +88,8 @@ export function computeWrapped(raw, { now }) {
     const onlyId = visits.size === 1 ? [...visits.keys()][0] : null;
     const author = pickMax(
       [...byAuthor].filter(([id]) => ix.canFeature(id, uid)),
-      ([, a], [, b]) => a.weight > b.weight || (a.weight === b.weight && a.stories > b.stories),
+      // Favori yazar: en çok FARKLI hikâyesine uğranan; eşitlikte toplam açılış.
+      ([, a], [, b]) => a.stories > b.stories || (a.stories === b.stories && a.weight > b.weight),
     );
 
     docs.set(uid, {
@@ -94,7 +117,7 @@ export function computeWrapped(raw, { now }) {
     publishedStories: [...ix.stories.values()].filter((s) => s.published).length,
     computedAt: new Date(now).toISOString(),
   };
-  return { docs, community, undated, joinedFromAuth: ix.joinedFromAuth };
+  return { docs, community, undated, joinedFromAuth: ix.joinedFromAuth, oldest, dateFilter };
 }
 
 function writerStats(ix, uid, readersByStory, followers) {

@@ -15,7 +15,7 @@ function distribution(values) {
   return `${buckets.join('  ')}${nulls ? `  null:${nulls}` : ''}  | medyan ${pct(0.5)}, p90 ${pct(0.9)}, en çok ${nums.at(-1) ?? '-'}`;
 }
 
-export function buildReport({ docs, community, undated, joinedFromAuth, reads }, { now }) {
+export function buildReport({ docs, community, undated, joinedFromAuth, oldest, dateFilter, reads }, { now }) {
   const all = [...docs.values()];
   const lines = [];
   const out = (s = '') => lines.push(s);
@@ -24,13 +24,17 @@ export function buildReport({ docs, community, undated, joinedFromAuth, reads },
   out(`Topluluk: ${community.members} üye, ${community.publishedStories} yayındaki hikâye`);
   out(`Kurucu 1000 (memberNumber 1-1000): ${all.filter((d) => d.founderNumber !== null).length}`);
   out(`Katılım tarihi: users.createdAt ${all.filter((d) => d.joinedAt).length - joinedFromAuth}, Auth'tan ${joinedFromAuth}, yok ${all.filter((d) => !d.joinedAt).length}`);
-  out(`Tarihsiz kayıt (hesaba katılmadı): ${Object.entries(undated).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  out(`En eski kayıt: ${oldest.at === null ? 'yok' : `${new Date(oldest.at).toISOString()} (${oldest.source})`}`);
+  out(dateFilter
+    ? '  2026 öncesi kayıt VAR: tarih süzmesi AÇIK, tarihsiz kayıtlar sayılmadı.'
+    : '  2026 öncesi kayıt yok: tarih süzmesi KAPALI, tarihsiz kayıtlar da sayıldı.');
+  out(`Tarihsiz kayıt: ${Object.entries(undated).map(([k, v]) => `${k} ${v}`).join(', ')}`);
   out();
   out('Dağılımlar:');
   const metric = (name, pick) => out(`  ${name.padEnd(20)} ${distribution(all.map(pick))}`);
   metric('uğranan hikâye', (d) => d.visitedStories);
   metric('en sevilen türde', (d) => (d.topGenre ? d.visitedByGenre[d.topGenre] : 0));
-  metric('yazar ziyareti', (d) => d.topAuthor?.visits ?? 0);
+  metric('yazarın hikâyesi', (d) => d.topAuthor?.stories ?? 0);
   metric('takip edilen yazar', (d) => d.followedAuthors);
   metric('beğeni', (d) => d.likesGiven);
   metric('yorum', (d) => d.commentsWritten);

@@ -90,6 +90,47 @@ describe('computeWrapped', () => {
   });
 });
 
+describe('tarih süzmesi', () => {
+  it('2026 öncesi kayıt varsa açık: en eski kayıt raporlanır', () => {
+    const result = computeWrapped(raw(), { now: NOW });
+    expect(result.dateFilter).toBe(true);
+    expect(result.oldest.at).toBe(LAST_YEAR);
+  });
+
+  it('2026 öncesi kayıt yoksa kapalı: tarihsiz kayıtlar da sayılır', () => {
+    const auth = new Map([['okur', { disabled: false, createdAt: IN }], ['isik', { disabled: false, createdAt: IN }]]);
+    const result = computeWrapped(raw({
+      auth,
+      users: [user('okur', { createdAt: IN }), user('isik', { createdAt: IN })],
+      views: [view('okur', 'son-tren', 1, null), view('okur', 'kayip-kuyu', 1)],
+      likes: [{ uid: 'okur', at: null }, { uid: 'okur', at: IN }],
+      comments: [], follows: [{ from: 'okur', to: 'isik', at: null }], blocks: [],
+    }), { now: NOW });
+    expect(result.dateFilter).toBe(false);
+    expect(result.oldest).toEqual({ at: IN, source: 'views' });
+    expect(result.docs.get('okur')).toMatchObject({ visitedStories: 2, likesGiven: 2, followedAuthors: 1 });
+    expect(result.undated).toMatchObject({ views: 1, likes: 1, follows: 1 });
+  });
+});
+
+describe('favori yazar', () => {
+  it('en çok farklı hikâyesine uğranan yazar; çok açılan tek hikâye onu geçemez', () => {
+    const result = computeWrapped(raw({
+      stories: [story('a1', 'isik'), story('a2', 'isik'), story('b1', 'engelli')], blocks: [],
+      views: [view('okur', 'a1', 1), view('okur', 'a2', 1), view('okur', 'b1', 3)],
+    }), { now: NOW });
+    expect(result.docs.get('okur').topAuthor).toMatchObject({ id: 'isik', stories: 2, visits: 2 });
+  });
+
+  it('hikâye sayısı eşitse toplam açılış', () => {
+    const result = computeWrapped(raw({
+      stories: [story('a1', 'isik'), story('b1', 'engelli')], blocks: [],
+      views: [view('okur', 'a1', 1), view('okur', 'b1', 3)],
+    }), { now: NOW });
+    expect(result.docs.get('okur').topAuthor).toMatchObject({ id: 'engelli', visits: 3 });
+  });
+});
+
 describe('likeKind', () => {
   it('hikâye, bölüm ve yorum beğenileri sayılır; sohbet beğenileri sayılmaz', () => {
     expect(likeKind('stories/s/likes/u'.split('/'))).toBe('story');

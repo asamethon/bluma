@@ -7,23 +7,28 @@ describe('Wrapped görünürlüğü', () => {
   const defaults = parseWrappedConfig(null);
 
   it('20 Aralık 00:00 (İstanbul) öncesi görünmez, sonrası görünür', () => {
-    expect(isWrappedVisible(defaults, at('2026-12-19T20:59:59Z'))).toBe(false);
-    expect(isWrappedVisible(defaults, at('2026-12-19T21:00:00Z'))).toBe(true);
+    expect(isWrappedVisible(defaults, at('2026-12-19T20:59:59Z'), 'tr')).toBe(false);
+    expect(isWrappedVisible(defaults, at('2026-12-19T21:00:00Z'), 'tr')).toBe(true);
   });
 
   it('15 Ocak bitince kapanır', () => {
-    expect(isWrappedVisible(defaults, at('2027-01-15T20:59:59Z'))).toBe(true);
-    expect(isWrappedVisible(defaults, at('2027-01-15T21:00:00Z'))).toBe(false);
+    expect(isWrappedVisible(defaults, at('2027-01-15T20:59:59Z'), 'tr')).toBe(true);
+    expect(isWrappedVisible(defaults, at('2027-01-15T21:00:00Z'), 'tr')).toBe(false);
+  });
+
+  it('bu yıl yalnız Türkçe arayüzde görünür', () => {
+    expect(isWrappedVisible(defaults, at('2026-12-25T12:00:00Z'), 'en')).toBe(false);
+    expect(isWrappedVisible(defaults, at('2026-12-25T12:00:00Z'), 'pt-BR')).toBe(false);
   });
 
   it('config/wrapped.enabled false iken pencere içinde de kapalı (OTA gerekmez)', () => {
-    expect(isWrappedVisible(parseWrappedConfig({ enabled: false }), at('2026-12-25T12:00:00Z'))).toBe(false);
+    expect(isWrappedVisible(parseWrappedConfig({ enabled: false }), at('2026-12-25T12:00:00Z'), 'tr')).toBe(false);
   });
 
   it('tarihler ISO ya da Timestamp olabilir; okunamayan tarih varsayılana düşer', () => {
     const stamp = { toMillis: () => at('2026-12-18T00:00:00Z') };
     const early = parseWrappedConfig({ enabled: true, startsAt: stamp, endsAt: 'bozuk' });
-    expect(isWrappedVisible(early, at('2026-12-18T12:00:00Z'))).toBe(true);
+    expect(isWrappedVisible(early, at('2026-12-18T12:00:00Z'), 'tr')).toBe(true);
     expect(early.endsAt).toBe(defaults.endsAt);
   });
 });

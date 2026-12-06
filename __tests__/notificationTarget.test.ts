@@ -12,6 +12,8 @@ describe('notificationTarget', () => {
     [{ type: 'mention', data: { conversationId: 'c1', commentText: '@ayse' } }, '/conversation/c1'],
     [{ type: 'verify_email' }, '/profile/verify-email'],
     [{ type: 'announcement', data: { tag: 'v3' } }, '/notifications'],
+    // Wrapped push'u: eski paket ana sayfayı, yeni paket Wrapped'i açar.
+    [{ type: 'announcement', data: { tag: 'wrapped-2026', route: '/(tabs)?wrapped=2026' } }, '/wrapped'],
     [{ type: 'writer_nudge', data: { route: '/story/compose/s1?ch=0' } }, '/story/compose/s1?ch=0'],
     [{ data: { storyId: 's1', commentText: 'Yanıt' } }, '/story/s1/comments'],
     [{ data: { storyId: 's1', chapterNumber: '4' } }, '/story/s1?chapter=3'],

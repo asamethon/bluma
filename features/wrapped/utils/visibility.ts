@@ -24,7 +24,10 @@ export function parseWrappedConfig(data?: Record<string, unknown> | null): Wrapp
   };
 }
 
-/** Bayrak açık ve [startsAt, endsAt) içindeyse görünür. */
-export function isWrappedVisible(window: WrappedWindow, now: number): boolean {
-  return window.enabled && now >= window.startsAt && now < window.endsAt;
+/** Wrapped 2026 metinleri Türkçe dilbilgisine bağlı: bu yıl yalnız Türkçe arayüzde. */
+export const WRAPPED_LANGUAGE = 'tr';
+
+/** Bayrak açık, [startsAt, endsAt) içinde ve uygulama dili Türkçeyse görünür. */
+export function isWrappedVisible(window: WrappedWindow, now: number, language: string): boolean {
+  return language === WRAPPED_LANGUAGE && window.enabled && now >= window.startsAt && now < window.endsAt;
 }

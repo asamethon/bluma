@@ -8,7 +8,7 @@ const has = {
   founder: (d) => Number.isInteger(d.founderNumber) && d.founderNumber >= 1 && d.founderNumber <= 1000,
   stories: (d) => d.visitedStories >= 1,
   genre: (d) => (d.topGenre ? d.visitedByGenre[d.topGenre] ?? 0 : 0) >= 3,
-  author: (d) => !!d.topAuthor && d.topAuthor.visits >= 2,
+  author: (d) => !!d.topAuthor && d.topAuthor.stories >= 2,
   traces: (d) => (d.likesGiven ?? 0) > 0 || (d.commentsWritten ?? 0) > 0,
   writer: (d) => !!d.writer && d.writer.publishedStories >= 1,
   community: (_, c) => !!c && c.members > 0,
