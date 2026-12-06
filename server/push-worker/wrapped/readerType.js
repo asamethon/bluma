@@ -3,8 +3,14 @@
 // eşik ve kural başka yerde tekrar edilmez. İstemci de paketlediği için burada
 // Node/Firestore importu YOK, yalnız saf JS.
 
-/** Öncelik: ilk uyan kazanır. Nadir tipler önde, yaygın olanlar onları yutmasın. */
+/** Varsayılan öncelik: ilk uyan kazanır. Nadir tipler önde, yaygın olanlar onları yutmasın. */
 export const READER_ORDER = /** @type {const} */ (['night_owl', 'weekend', 'loyal', 'explorer', 'pen', 'heart', 'devotee', 'hunter']);
+
+/**
+ * E/F sırası: yazar önce (kendi hikâyesini yayınlamak en ayırt edici iz), kalp
+ * sadık okur ve kâşiften önce; Tür Tutkunu yaygın olduğu için sondan bir önce.
+ */
+const PEN_FIRST = /** @type {const} */ (['pen', 'night_owl', 'weekend', 'heart', 'loyal', 'explorer', 'devotee', 'hunter']);
 
 /**
  * Aday eşik setleri. Alanlar:
@@ -14,6 +20,7 @@ export const READER_ORDER = /** @type {const} */ (['night_owl', 'weekend', 'loya
  * - loyalStories + loyalShare: tek yazardan en az bu kadar hikâye VE uğranılanların bu payı
  * - heart: beğeni + yorum toplamı
  * - devoteeStories + devoteeShare: en az bu kadar hikâye VE tek türün ("diğer" değil) payı
+ * - order (isteğe bağlı): bu setin öncelik sırası; yoksa READER_ORDER
  */
 export const READER_SETS = {
   A: { minMoments: 8, night: 0.4, weekend: 0.5, genres: 5, loyalStories: 3, loyalShare: 0.5, heart: 10, devoteeStories: 2, devoteeShare: 0.75 },
@@ -22,6 +29,10 @@ export const READER_SETS = {
   // D: B, ama Tür Tutkunu en az 3 hikâye ister. 2 hikâyede tek tür sık ve
   // "tutku" demek için az; tutkunun yaygın tipe dönüşmesini önler.
   D: { minMoments: 4, night: 0.4, weekend: 0.6, genres: 4, loyalStories: 2, loyalShare: 0.6, heart: 5, devoteeStories: 3, devoteeShare: 0.6 },
+  // E: B'nin eşikleri, kalem önde sıra, kalp 3.
+  E: { minMoments: 4, night: 0.4, weekend: 0.6, genres: 4, loyalStories: 2, loyalShare: 0.6, heart: 3, devoteeStories: 2, devoteeShare: 0.6, order: PEN_FIRST },
+  // F: E, ama gece/hafta sonu için 3 an ve kâşif için 3 tür yeter.
+  F: { minMoments: 3, night: 0.4, weekend: 0.6, genres: 3, loyalStories: 2, loyalShare: 0.6, heart: 3, devoteeStories: 2, devoteeShare: 0.6, order: PEN_FIRST },
 };
 
 /** Kartın ve uygulamanın kullandığı set. Seçim kuru çalıştırma raporuna göre. */
@@ -40,32 +51,49 @@ function topRealGenre(d) {
   return best;
 }
 
+/** Her tipin kuralı: uyarsa sonucu, uymazsa null döner. */
+const RULES = {
+  night_owl: (d, t, r) => (r && r.night / r.moments >= t.night ? { value: percent(r.night, r.moments) } : null),
+  weekend: (d, t, r) => (r && r.weekend / r.moments >= t.weekend ? { value: percent(r.weekend, r.moments) } : null),
+  loyal: (d, t) => {
+    const a = d.topAuthor;
+    const visited = d.visitedStories ?? 0;
+    return a && a.stories >= t.loyalStories && visited > 0 && a.stories / visited >= t.loyalShare
+      ? { value: a.stories, total: visited } : null;
+  },
+  explorer: (d, t) => {
+    const genres = Object.entries(d.visitedByGenre ?? {}).filter(([g, n]) => g !== 'other' && n > 0).length;
+    return genres >= t.genres ? { value: genres } : null;
+  },
+  pen: (d) => (d.writer && d.writer.publishedStories >= 1 ? { value: d.writer.publishedStories } : null),
+  heart: (d, t) => {
+    const hearts = (d.likesGiven ?? 0) + (d.commentsWritten ?? 0);
+    return hearts >= t.heart ? { value: hearts } : null;
+  },
+  devotee: (d, t) => {
+    const top = topRealGenre(d);
+    const visited = d.visitedStories ?? 0;
+    return top && visited >= t.devoteeStories && top[1] / visited >= t.devoteeShare
+      ? { value: top[1], total: visited, genre: top[0] } : null;
+  },
+  hunter: (d) => ({ value: d.visitedStories ?? 0 }),
+};
+
 /**
- * Dokümana göre okur tipi. value: tipi hak ettiren sayı (yüzde ya da adet);
- * total: Sadık Okur ve Tür Tutkunu'nda uğranan hikâye; genre: Tür Tutkunu'nun türü.
+ * Dokümana göre okur tipi: setin sırasında ilk uyan kural. value: tipi hak
+ * ettiren sayı (yüzde ya da adet); total: Sadık Okur ve Tür Tutkunu'nda uğranan
+ * hikâye; genre: Tür Tutkunu'nun türü.
  * @param {any} d WrappedUserDoc
- * @param {typeof READER_SETS.A} [t]
+ * @param {{ order?: readonly (typeof READER_ORDER)[number][] } & typeof READER_SETS.A} [t]
  * @returns {{ key: (typeof READER_ORDER)[number], value: number, total?: number, genre?: string }}
  */
 export function readerTypeOf(d, t = READER_SETS[ACTIVE_READER_SET]) {
   const r = d.rhythm && d.rhythm.moments >= t.minMoments ? d.rhythm : null;
-  const visited = d.visitedStories ?? 0;
-  if (r && r.night / r.moments >= t.night) return { key: 'night_owl', value: percent(r.night, r.moments) };
-  if (r && r.weekend / r.moments >= t.weekend) return { key: 'weekend', value: percent(r.weekend, r.moments) };
-  const a = d.topAuthor;
-  if (a && a.stories >= t.loyalStories && visited > 0 && a.stories / visited >= t.loyalShare) {
-    return { key: 'loyal', value: a.stories, total: visited };
+  for (const key of t.order ?? READER_ORDER) {
+    const hit = RULES[key](d, t, r);
+    if (hit) return { key, ...hit };
   }
-  const genres = Object.entries(d.visitedByGenre ?? {}).filter(([g, n]) => g !== 'other' && n > 0).length;
-  if (genres >= t.genres) return { key: 'explorer', value: genres };
-  if (d.writer && d.writer.publishedStories >= 1) return { key: 'pen', value: d.writer.publishedStories };
-  const hearts = (d.likesGiven ?? 0) + (d.commentsWritten ?? 0);
-  if (hearts >= t.heart) return { key: 'heart', value: hearts };
-  const top = topRealGenre(d);
-  if (top && visited >= t.devoteeStories && top[1] / visited >= t.devoteeShare) {
-    return { key: 'devotee', value: top[1], total: visited, genre: top[0] };
-  }
-  return { key: 'hunter', value: visited };
+  return { key: 'hunter', value: d.visitedStories ?? 0 };
 }
 
 /** Saatli anın İstanbul (UTC+3, yaz saati yok) saati ve günü. */
