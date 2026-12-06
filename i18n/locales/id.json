@@ -1301,7 +1301,9 @@
         "heart": "Beğendiğin hikâyeyi yazarına söylemekten hiç çekinmedin.",
         "heartStat": "Yazarlara {{count}} kez kalp ve yorum bıraktın.",
         "devotee": "Bir türe gönlünü verdin; rafın onun renginde.",
-        "devoteeStat": "Uğradığın {{total}} hikâyenin {{part}} {{genre}} türünden."
+        "devoteeStat": "Uğradığın {{total}} hikâyenin {{part}} {{genre}} türünden.",
+        "night_owlStatCount": "{{total}} anının {{part}} gece yarısıyla sabah beş arasındaydı.",
+        "weekendStatCount": "{{total}} anının {{part}} cumartesi ya da pazardı."
       }
     },
     "me": {
@@ -1400,7 +1402,9 @@
         "heart": "Beğendiğim hikâyeyi yazarına söylemekten hiç çekinmedim.",
         "heartStat": "Yazarlara {{count}} kez kalp ve yorum bıraktım.",
         "devotee": "Bir türe gönlümü verdim; rafım onun renginde.",
-        "devoteeStat": "Uğradığım {{total}} hikâyenin {{part}} {{genre}} türünden."
+        "devoteeStat": "Uğradığım {{total}} hikâyenin {{part}} {{genre}} türünden.",
+        "night_owlStatCount": "{{total}} anımın {{part}} gece yarısıyla sabah beş arasındaydı.",
+        "weekendStatCount": "{{total}} anımın {{part}} cumartesi ya da pazardı."
       }
     },
     "label": {

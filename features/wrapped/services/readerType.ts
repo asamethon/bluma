@@ -15,8 +15,10 @@ export interface ReaderType {
   key: ReaderTypeKey;
   /** Tipi hak ettiren sayı: yüzde (gece, hafta sonu) ya da adet. */
   value: number;
-  /** Sadık Okur ve Tür Tutkunu'nda uğranan toplam hikâye ("9 hikâyenin 6'sı"). */
+  /** Sadık Okur ve Tür Tutkunu'nda uğranan toplam hikâye ("9 hikâyenin 6'sı"); Gece Kuşu ve Hafta Sonu'nda saatli an. */
   total?: number;
+  /** Gece Kuşu ve Hafta Sonu'nda gece / hafta sonu düşen an ("5 anının 3'ü"). */
+  part?: number;
   /** Tür Tutkunu'nun türü ("diğer" asla). */
   genre?: string;
 }
