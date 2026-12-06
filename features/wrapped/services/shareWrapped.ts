@@ -15,7 +15,8 @@ const STORY_COLORS = { topColor: '#121116', bottomColor: '#7057D9' } as const;
  * bağlantı panoya bırakılır (Instagram bağlantı etiketine izin vermiyor);
  * açılamazsa sistem paylaşım sayfasına düşülür. "Kaydet" yeni native modül
  * gerektirmesin diye sistem sayfası üzerinden ("Görüntüyü Kaydet") gider.
- * Dönüş: Instagram doğrudan açıldıysa true.
+ * Dönüş: paylaşım tamamlandıysa (Instagram açıldı ya da sistem sayfasında
+ * bir eylem seçildi) true; sayfa vazgeçilerek kapandıysa false.
  */
 export async function shareWrappedImage(target: WrappedShareTarget, imageUri: string, link: string): Promise<boolean> {
   const image = fileUrl(imageUri);
@@ -27,19 +28,21 @@ export async function shareWrappedImage(target: WrappedShareTarget, imageUri: st
     }
     if (await openInstagramStory(image, link)) return true;
   }
-  await Share.open({
+  const result = await Share.open({
     url: image,
     type: 'image/png',
     ...(target === 'save' ? {} : { message: i18n.t('wrapped.share.message', { url: link }) }),
     failOnCancel: false,
     useInternalStorage: true,
   });
-  return false;
+  return result.success !== false;
 }
 
 /** Tümünü paylaş: bütün kartlar tek sistem sayfasında ("N Görüntüyü Kaydet"). */
-export async function shareWrappedImages(imageUris: string[]) {
-  await Share.open({ urls: imageUris.map(fileUrl), type: 'image/png', failOnCancel: false, useInternalStorage: true });
+/** Dönüş: sistem sayfasında bir eylem seçildiyse true. */
+export async function shareWrappedImages(imageUris: string[]): Promise<boolean> {
+  const result = await Share.open({ urls: imageUris.map(fileUrl), type: 'image/png', failOnCancel: false, useInternalStorage: true });
+  return result.success !== false;
 }
 
 async function openInstagramStory(image: string, link: string): Promise<boolean> {

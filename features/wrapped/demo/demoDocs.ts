@@ -5,7 +5,7 @@ import type { WrappedCommunityDoc, WrappedStoryRef, WrappedUserDoc } from '../ty
  * (`bluma:///wrapped?demo=defne`). Üretim Firestore'una hiçbir şey yazılmaz;
  * veri doğrudan store'a konur. Örnek adlar tasarım brief'inden.
  */
-export const DEMO_KEYS = ['defne', 'elif', 'mert', 'can', 'arda', 'eski'] as const;
+export const DEMO_KEYS = ['defne', 'elif', 'mert', 'can', 'arda', 'eski', 'yeni'] as const;
 export type DemoKey = (typeof DEMO_KEYS)[number];
 /** Veri yerine ekran durumu gösteren demolar. */
 export const DEMO_STATES = ['yukleniyor', 'hata'] as const;
@@ -38,6 +38,8 @@ export function demoWrapped(key: DemoKey, now: number): { doc: WrappedUserDoc; c
       founderNumber: 812, visitedStories: 1, visitedByGenre: { romance: 1 }, topGenre: 'romance',
       onlyStory: story('Kırık Camlar', 'romance', 12, 'Elif'), topAuthor: { ...isik, visits: 1, stories: 1 },
     },
+    // Gerçek verideki çoğunluk: bu ay katıldı, hiç hikâye açmadı → Katılım + Topluluk (2 kart).
+    yeni: { joinedAt: daysAgo(9) },
     can: { joinedAt: daysAgo(18), visitedStories: 4, visitedByGenre: { horror: 2, comedy: 2 }, topGenre: 'horror' },
     arda: {
       founderNumber: 640, visitedStories: 5, visitedByGenre: { drama: 3, mystery: 2 }, topGenre: 'drama', topGenreStory: story('Son Tren', 'mystery', 31),

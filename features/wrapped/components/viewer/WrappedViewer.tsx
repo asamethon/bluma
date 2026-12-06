@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { DeckCard } from '../../hooks/useWrappedDeck';
+import { useWrappedEvents } from '../../hooks/useWrappedEvents';
 import { useWrappedPlayback } from '../../hooks/useWrappedPlayback';
 import { useWrappedShareAll } from '../../hooks/useWrappedShareAll';
 import { cardTheme, WrappedColors } from '../../theme';
@@ -26,15 +27,23 @@ function stackColors(deck: DeckCard[]): [string, string, string] {
 }
 
 /** Tam ekran, Instagram hikâyesi gibi: ilerleme, dokunarak gezinme, basılı tut, aşağı kaydır. */
-export function WrappedViewer({ deck, autoAdvance, start, username, onClose }: {
+export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, visited, measure, onStartReading, onClose }: {
   deck: DeckCard[];
   autoAdvance: boolean;
   /** Açılış kartı (geliştirme demosu için). */
   start?: number;
   username: string;
+  /** 0-1 hikâye: kapanış okumaya çağırır, "Tümünü paylaş" yok. */
+  newcomer: boolean;
+  /** Uğranan hikâye sayısı (yeni gelen kapanış cümlesi için). */
+  visited: number;
+  /** Ölçüm olayları atılsın mı (demoda hayır). */
+  measure: boolean;
+  onStartReading: () => void;
   onClose: () => void;
 }) {
   const playback = useWrappedPlayback(deck.length, autoAdvance, start);
+  useWrappedEvents(playback.index, deck.length, newcomer, measure);
   const shareAll = useWrappedShareAll(deck);
   const [sharing, setSharing] = useState<number | null>(null);
   // Yazar adı anahtarı oturum boyu hatırlanır; "Tümünü paylaş" da bunu kullanır.
@@ -87,10 +96,13 @@ export function WrappedViewer({ deck, autoAdvance, start, username, onClose }: {
           <View style={styles.root}>
             <WrappedClosing
               count={deck.length}
+              newcomer={newcomer}
+              visited={visited}
               colors={stackColors(deck)}
               saving={shareAll.progress}
               onShareAll={shareAll.run}
               onReplay={playback.replay}
+              onStartReading={onStartReading}
               onClose={onClose}
             />
           </View>
