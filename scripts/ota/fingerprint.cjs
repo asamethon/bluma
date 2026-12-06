@@ -1,9 +1,9 @@
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
+const { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { root, run } = require('./eas.cjs');
-const { assertStoreRuntime } = require('./guards.cjs');
+const { assertStoreRuntime, nativeInputChanges } = require('./guards.cjs');
 
 /**
  * Mağazadaki binary'lerin runtime'ı. Build'ler yerelde (`eas build --local`)
@@ -34,6 +34,18 @@ function configHash() {
   return createHash('sha256').update(JSON.stringify(sortKeys(config))).digest('hex');
 }
 
+/** Native yapılandırmanın metni: ham app.json/app.config, plugins/ ve çözülmüş yapılandırma. */
+function nativeConfigText() {
+  const files = ['app.json', 'app.config.js', 'app.config.ts'].map(name => join(root, name)).filter(existsSync);
+  const walk = dir => readdirSync(dir).flatMap(name => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+  files.push(...walk(join(root, 'plugins')));
+  const resolved = run('npx', ['expo', 'config', '--json'], true);
+  return [...files.map(file => readFileSync(file, 'utf8')), resolved].join('\n');
+}
+
 function readStore() {
   return JSON.parse(readFileSync(STORE, 'utf8'));
 }
@@ -61,16 +73,20 @@ function assertMatchesStore(platform) {
  * Neden var: 11 Kasım 2026'da node_modules yeniden kurulunca fingerprint
  * değişti; paket sürümleri, yarn.lock, yamalar ve yapılandırma birebir aynı
  * olduğu halde. Sapmanın kaynağı bulunamadı. Kontrol burada kesin: native
- * girdilerde tek satır değişmişse kapak açılmaz, yeni build gerekir.
+ * girdilerde tek satır değişmişse kapak açılmaz, yeni build gerekir. Tek
+ * istisna: native yapılandırmada adı geçmeyen ses dosyası (bkz. nativeInputChanges).
  */
 function pinStoreRuntime(platform) {
   const store = readStore();
   const config = configHash();
+  let configText = null;
   for (const target of platformsOf(platform)) {
     const entry = store[target];
     assert.ok(entry?.runtime && entry.nativeCommit && entry.configHash,
       `${target} için sabitleme kaydı eksik (runtime, nativeCommit, configHash).`);
-    const changed = run('git', ['diff', '--name-only', entry.nativeCommit, 'HEAD', '--', ...NATIVE_INPUTS], true).trim();
+    const diff = run('git', ['diff', '--name-only', entry.nativeCommit, 'HEAD', '--', ...NATIVE_INPUTS], true).trim();
+    configText ??= nativeConfigText();
+    const changed = nativeInputChanges(diff ? diff.split('\n') : [], configText).join('\n');
     assert.equal(changed, '', `${target}: ${entry.build} build'inden beri native girdiler değişmiş, yeni build gerekir:\n${changed}`);
     assert.equal(config, entry.configHash, `${target}: Expo yapılandırması ${entry.build} build'indekinden farklı, yeni build gerekir.`);
     process.env[`BLUMA_PIN_RUNTIME_${target.toUpperCase()}`] = entry.runtime;
