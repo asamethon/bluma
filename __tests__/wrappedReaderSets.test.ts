@@ -6,9 +6,9 @@ import { CASES, reader, rhythm, writer } from './support/readerCases';
 import { base, community, NOW, STATES } from './support/wrappedFixtures';
 
 describe('Okur tipi eşik setleri', () => {
-  it('istemci etkin seti sunucuyla aynı kaynaktan okur; varsayılan A', () => {
-    expect(ACTIVE_READER_SET).toBe('A');
-    expect(READER_THRESHOLDS).toBe(READER_SETS.A);
+  it('istemci etkin seti sunucuyla aynı kaynaktan okur; etkin set F', () => {
+    expect(ACTIVE_READER_SET).toBe('F');
+    expect(READER_THRESHOLDS).toBe(READER_SETS.F);
     for (const doc of [...Object.values(CASES), ...Object.values(STATES)]) expect(readerTypeOf(doc)).toEqual(readerType(doc));
   });
 
@@ -61,7 +61,8 @@ describe('Okur tipi eşik setleri', () => {
     expect(report.match(/hedefe uyuyor mu: (EVET|HAYIR)/g)).toHaveLength(Object.keys(READER_SETS).length);
     expect(report).toMatch(/hunter \d+ \(%\d+\)/);
     expect(report.match(/devotee \+ tür kartı \(≥3 ziyaret\): \d+\/\d+/g)).toHaveLength(Object.keys(READER_SETS).length);
+    expect(report).toMatch(/^  F \(etkin\): minMoments=3 /m);
     // A'da tek tutkun CASES.devotee (romantikte 3 ziyaret): tür kartını da görür.
-    expect(report).toMatch(/^  A \(etkin\):[^]*?devotee \+ tür kartı \(≥3 ziyaret\): 1\/1 \(%100\)/m);
+    expect(report).toMatch(/^  A:[^]*?devotee \+ tür kartı \(≥3 ziyaret\): 1\/1 \(%100\)/m);
   });
 });

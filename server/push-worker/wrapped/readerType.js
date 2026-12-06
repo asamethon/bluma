@@ -36,7 +36,7 @@ export const READER_SETS = {
 };
 
 /** Kartın ve uygulamanın kullandığı set. Seçim kuru çalıştırma raporuna göre. */
-export const ACTIVE_READER_SET = 'A';
+export const ACTIVE_READER_SET = 'F';
 
 const percent = (part, whole) => Math.round((part / whole) * 100);
 
@@ -53,8 +53,8 @@ function topRealGenre(d) {
 
 /** Her tipin kuralı: uyarsa sonucu, uymazsa null döner. */
 const RULES = {
-  night_owl: (d, t, r) => (r && r.night / r.moments >= t.night ? { value: percent(r.night, r.moments) } : null),
-  weekend: (d, t, r) => (r && r.weekend / r.moments >= t.weekend ? { value: percent(r.weekend, r.moments) } : null),
+  night_owl: (d, t, r) => (r && r.night / r.moments >= t.night ? { value: percent(r.night, r.moments), part: r.night, total: r.moments } : null),
+  weekend: (d, t, r) => (r && r.weekend / r.moments >= t.weekend ? { value: percent(r.weekend, r.moments), part: r.weekend, total: r.moments } : null),
   loyal: (d, t) => {
     const a = d.topAuthor;
     const visited = d.visitedStories ?? 0;
@@ -82,10 +82,11 @@ const RULES = {
 /**
  * Dokümana göre okur tipi: setin sırasında ilk uyan kural. value: tipi hak
  * ettiren sayı (yüzde ya da adet); total: Sadık Okur ve Tür Tutkunu'nda uğranan
- * hikâye; genre: Tür Tutkunu'nun türü.
+ * hikâye, Gece Kuşu ve Hafta Sonu'nda saatli an (part: o anların gece/hafta
+ * sonu olanı); genre: Tür Tutkunu'nun türü.
  * @param {any} d WrappedUserDoc
  * @param {{ order?: readonly (typeof READER_ORDER)[number][] } & typeof READER_SETS.A} [t]
- * @returns {{ key: (typeof READER_ORDER)[number], value: number, total?: number, genre?: string }}
+ * @returns {{ key: (typeof READER_ORDER)[number], value: number, part?: number, total?: number, genre?: string }}
  */
 export function readerTypeOf(d, t = READER_SETS[ACTIVE_READER_SET]) {
   const r = d.rhythm && d.rhythm.moments >= t.minMoments ? d.rhythm : null;

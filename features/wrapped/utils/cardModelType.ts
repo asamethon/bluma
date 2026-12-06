@@ -14,11 +14,21 @@ const percentOf = (value: number) => `%${properPossessive(String(value))}`;
 const NOUN_FORM = new Set(['romance', 'fantasy']);
 const genreName = (genre: string) => (NOUN_FORM.has(genre) ? `$t(wrapped.devoteeGenre.${genre})` : `$t(genres.${genre})`);
 
+/** Bu kadar saatli anın altında yüzde abartılı durur ("%67" yerine "3 anının 2'si"). */
+const PERCENT_MIN_MOMENTS = 8;
+
+/** Gece / hafta sonu az anda sayıyla anlatılır: ayrı metin anahtarı. */
+const statKey = (type: ReaderType) =>
+  (type.key === 'night_owl' || type.key === 'weekend') && (type.total ?? 0) < PERCENT_MIN_MOMENTS
+    ? `readerType.${type.key}StatCount` : `readerType.${type.key}Stat`;
+
 function statParams(type: ReaderType): CopyLine['params'] {
   switch (type.key) {
     case 'night_owl':
     case 'weekend':
-      return { pct: percentOf(type.value) };
+      return (type.total ?? 0) < PERCENT_MIN_MOMENTS
+        ? { total: trNumber(type.total ?? 0), part: properPossessive(trNumber(type.part ?? 0)) }
+        : { pct: percentOf(type.value) };
     case 'loyal':
       return { total: trNumber(type.total ?? 0), part: properPossessive(trNumber(type.value)) };
     case 'devotee':
@@ -39,6 +49,6 @@ export function readerTypeModel({ doc, voice }: ModelInput): Block[] {
     { kind: 'title', text: title, size: 56 },
     { kind: 'body', lines: [say(voice, `readerType.${type.key}`)], size: 17 },
     { kind: 'divider' },
-    { kind: 'body', lines: [say(voice, `readerType.${type.key}Stat`, statParams(type))], size: 15 },
+    { kind: 'body', lines: [say(voice, statKey(type), statParams(type))], size: 15 },
   ];
 }
