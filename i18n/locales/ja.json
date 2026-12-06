@@ -1213,7 +1213,8 @@
         "author": "En çok uğradığın yazar",
         "traces": "Bıraktığın iz",
         "writer": "Yazar olarak sen",
-        "community": "Bluma'nın 2026'sı"
+        "community": "Bluma'nın 2026'sı",
+        "readerType": "Okur tipin"
       },
       "joined": {
         "cameOn": "{{cameOn}} geldin.",
@@ -1283,6 +1284,20 @@
       "community": {
         "line": "Sen de bu hikâyenin\nbir satırısın, {{name}}.",
         "about": "Ücretsiz, reklamsız, jetonsuz bir Türkçe hikâye topluluğu. İlk yılımızda {{members}} kişi olduk. 2027'de görüşürüz."
+      },
+      "readerType": {
+        "night_owl": "Herkes uyurken sayfalar seninle uyanıktı.",
+        "night_owlStat": "Hikâye açtığın, beğeni ve yorum bıraktığın anların {{pct}} gece yarısıyla sabah beş arasındaydı.",
+        "explorer": "Tek bir rafa sığmadın; her türe bir kapı araladın.",
+        "explorerStat": "{{count}} farklı türde hikâyeye uğradın.",
+        "loyal": "Sevdiğin bir kalem buldun ve peşini bırakmadın.",
+        "loyalStat": "Uğradığın {{total}} hikâyenin {{part}} aynı yazardan.",
+        "weekend": "Hafta sonları senin için hikâye vakti.",
+        "weekendStat": "Hikâye açtığın, beğeni ve yorum bıraktığın anların {{pct}} cumartesi ya da pazardı.",
+        "pen": "Hikâyelere uğramakla kalmadın, kendi hikâyeni de anlattın.",
+        "penStat": "Bluma'da {{count}} hikâyen yayında.",
+        "hunter": "Yeni bir hikâye gördün mü, kapağını aralamadan geçemiyorsun.",
+        "hunterStat": "Bu yıl {{count}} hikâyenin kapağını araladın."
       }
     },
     "me": {
@@ -1296,7 +1311,8 @@
         "author": "En çok uğradığım yazar",
         "traces": "Bıraktığım iz",
         "writer": "Yazar olarak ben",
-        "community": "Bluma'nın 2026'sı"
+        "community": "Bluma'nın 2026'sı",
+        "readerType": "Okur tipim"
       },
       "joined": {
         "cameOn": "{{cameOn}} geldim.",
@@ -1363,6 +1379,20 @@
       "community": {
         "line": "Ben de bu hikâyenin\nbir satırıyım.",
         "about": "Ücretsiz, reklamsız, jetonsuz bir Türkçe hikâye topluluğu."
+      },
+      "readerType": {
+        "night_owl": "Herkes uyurken sayfalar benimle uyanıktı.",
+        "night_owlStat": "Hikâye açtığım, beğeni ve yorum bıraktığım anların {{pct}} gece yarısıyla sabah beş arasındaydı.",
+        "explorer": "Tek bir rafa sığmadım; her türe bir kapı araladım.",
+        "explorerStat": "{{count}} farklı türde hikâyeye uğradım.",
+        "loyal": "Sevdiğim bir kalem buldum ve peşini bırakmadım.",
+        "loyalStat": "Uğradığım {{total}} hikâyenin {{part}} aynı yazardan.",
+        "weekend": "Hafta sonları benim için hikâye vakti.",
+        "weekendStat": "Hikâye açtığım, beğeni ve yorum bıraktığım anların {{pct}} cumartesi ya da pazardı.",
+        "pen": "Hikâyelere uğramakla kalmadım, kendi hikâyemi de anlattım.",
+        "penStat": "Bluma'da {{count}} hikâyem yayında.",
+        "hunter": "Yeni bir hikâye gördüm mü, kapağını aralamadan geçemiyorum.",
+        "hunterStat": "Bu yıl {{count}} hikâyenin kapağını araladım."
       }
     },
     "label": {
@@ -1390,7 +1420,8 @@
       "author": "En çok uğradığın yazar",
       "traces": "Bıraktığın iz",
       "writer": "Yazar olarak sen",
-      "community": "Bluma'nın 2026'sı"
+      "community": "Bluma'nın 2026'sı",
+      "reader": "Okur tipin"
     },
     "viewer": {
       "brand": "Bluma 2026",
@@ -1399,7 +1430,9 @@
       "paused": "Duraklatıldı",
       "progress": "Kart {{current}} / {{total}}",
       "back": "Önceki kart",
-      "next": "Sonraki kart"
+      "next": "Sonraki kart",
+      "musicOff": "Müziği kapat",
+      "musicOn": "Müziği aç"
     },
     "entry": {
       "eyebrow": "Bluma 2026",
@@ -1459,6 +1492,14 @@
     "image": {
       "edition": "Bluma 2026",
       "cta": "Bluma'da oku"
+    },
+    "readerTypeName": {
+      "night_owl": "Gece Kuşu",
+      "explorer": "Tür Kâşifi",
+      "loyal": "Sadık Okur",
+      "weekend": "Hafta Sonu Okuru",
+      "pen": "Kalem Ruhlu",
+      "hunter": "Hikâye Avcısı"
     }
   }
 }
