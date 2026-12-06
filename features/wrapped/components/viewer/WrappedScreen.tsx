@@ -25,7 +25,7 @@ export function WrappedScreen() {
   const demoKey = useWrappedDemo(demo, wrapped.uid);
   // Demo + `at=N`: N. karttan, kendiliğinden ilerlemeden aç (tasarım karşılaştırması).
   const still = demoKey && at !== undefined ? Number(at) || 0 : undefined;
-  const startReading = useWrappedStartReading(wrapped.deck.length, wrapped.plan?.newcomer ?? false, !demoKey, close);
+  const startReading = useWrappedStartReading(wrapped.deck.length, wrapped.plan?.newcomer ?? false, !demoKey);
 
   if (wrapped.visible && wrapped.plan && wrapped.deck.length > 0) {
     return (
