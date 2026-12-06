@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { Post, UnavailablePost } from '../../types';
 import { avatarTint } from '../../utils/feedFormat';
+import { BodyText } from './BodyText';
 import { ChapterLinkRow } from './TheoryMeta';
 
 /** Alıntılayarak paylaşımda iç kart. Bağlı bölümü ve teori işaretini taşır. */
@@ -28,7 +29,7 @@ export function QuotedPost({ post }: { post: Post | UnavailablePost }) {
           {[post.author.username ? `@${post.author.username}` : null, shortTimeAgo(post.createdAt)].filter(Boolean).join(' · ')}
         </Text>
       </View>
-      {post.body ? <Text variant="body" numberOfLines={2} style={styles.body}>{post.body}</Text> : null}
+      {post.body ? <BodyText body={post.body} mentions={post.mentions} numberOfLines={2} style={styles.body} /> : null}
       {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
     </View>
   );

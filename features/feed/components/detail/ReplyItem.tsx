@@ -44,7 +44,7 @@ export const ReplyItem = memo(function ReplyItem({ postId, storyAuthorId, nested
           <Text variant="caption" tone="textSecondary">{`· ${shortTimeAgo(post.createdAt)}`}</Text>
         </View>
         <SpoilerGate postId={post.id}>
-          {post.body ? <PostBody body={post.body} /> : null}
+          {post.body ? <PostBody body={post.body} mentions={post.mentions} /> : null}
           {post.media ? <PostAttachments post={post} /> : null}
         </SpoilerGate>
         <View style={styles.actions}>

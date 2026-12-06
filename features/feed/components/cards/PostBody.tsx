@@ -1,25 +1,31 @@
 import { Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import type { NativeSyntheticEvent, TextLayoutEventData } from 'react-native';
-import { splitBody } from '../../utils/bodyTokens';
+import type { Post } from '../../types';
+import { BodyText } from './BodyText';
 
 const MAX_LINES = 5;
 /** Bu uzunluğun altındaki metin beş satırı geçemez; ölçüm katmanı hiç kurulmaz. */
 const MEASURE_FROM = 160;
+
+type Props = {
+  body: string;
+  mentions: Post['mentions'];
+  /** Detayda: kısaltma yok, büyük punto. */
+  full?: boolean;
+};
 
 /**
  * Gövde metni: beş satırdan uzunsa kısalır, "Devamını oku" ile açılır.
  * iOS, numberOfLines varken onTextLayout'a yalnız görünen satırları verir;
  * bu yüzden gerçek satır sayısı görünmez, kısıtsız bir kopyada ölçülür.
  */
-export function PostBody({ body, full }: { body: string; /** Detayda: kısaltma yok, büyük punto. */ full?: boolean }) {
+export function PostBody({ body, mentions, full }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const router = useRouter();
   const [expanded, setExpanded] = useState(false);
   const [truncated, setTruncated] = useState(false);
   const measure = (event: NativeSyntheticEvent<TextLayoutEventData>) =>
@@ -33,24 +39,7 @@ export function PostBody({ body, full }: { body: string; /** Detayda: kısaltma 
           {body}
         </Text>
       ) : null}
-      <Text variant="body" numberOfLines={open ? undefined : MAX_LINES} style={full ? styles.full : undefined}>
-        {splitBody(body, { mentions: false }).map((part, index) =>
-          part.kind === 'tag' ? (
-            <Text
-              key={index}
-              variant="bodyStrong"
-              color={colors.primaryDark}
-              style={full ? styles.full : undefined}
-              onPress={() => router.push(`/tag/${encodeURIComponent(part.text.slice(1))}`)}
-              accessibilityRole="link"
-            >
-              {part.text}
-            </Text>
-          ) : (
-            part.text
-          ),
-        )}
-      </Text>
+      <BodyText body={body} mentions={mentions} numberOfLines={open ? undefined : MAX_LINES} style={full ? styles.full : undefined} />
       {truncated && !open ? (
         <Text variant="bodyStrong" color={colors.primaryDark} onPress={() => setExpanded(true)} accessibilityRole="button">
           {t('feed.readMore')}

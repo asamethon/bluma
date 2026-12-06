@@ -1,18 +1,21 @@
 import { Text } from '@/components/ui';
 import { Motion, Spacing, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
+import { useTabBarTop } from '@/features/navigation/hooks/useTabBarTop';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+/** Tasarımdaki gibi sekme çubuğunun 16 üstü (Tur 1 · Main: çubuk üstü 86, düğme altı 102). */
+const ABOVE_TAB_BAR = 16;
 
 /** Sekme çubuğunun üstünde yüzen "+ Gönderi"; misafire üyelik kapısını açar. */
 export function ComposeFab() {
   const { colors, shadows } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
-  const { bottom } = useSafeAreaInsets();
+  const tabBarTop = useTabBarTop();
   const { requireAuth } = useGuestGate();
   const open = () => {
     if (requireAuth('feed')) router.push('/post/compose');
@@ -25,7 +28,7 @@ export function ComposeFab() {
       style={({ pressed }) => [
         styles.root,
         shadows.md,
-        { bottom: bottom + 68, backgroundColor: colors.primary, opacity: pressed ? Motion.pressOpacity : 1 },
+        { bottom: tabBarTop + ABOVE_TAB_BAR, backgroundColor: colors.primary, opacity: pressed ? Motion.pressOpacity : 1 },
       ]}
     >
       <Ionicons name="add" size={22} color={colors.onPrimary} />

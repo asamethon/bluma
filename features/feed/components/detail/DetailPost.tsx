@@ -38,7 +38,7 @@ export function DetailPost({ postId }: { postId: string }) {
       </View>
       {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
       <SpoilerGate postId={post.id}>
-        {post.body ? <PostBody body={post.body} full /> : null}
+        {post.body ? <PostBody body={post.body} mentions={post.mentions} full /> : null}
         <PostAttachments post={post} />
         {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
       </SpoilerGate>

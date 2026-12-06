@@ -1,5 +1,5 @@
 import { Radius, Spacing, useTheme } from "@/constants/theme";
-import { CLASSIC_TAB_BAR_MAX_WIDTH } from "@/features/navigation/classicTabs";
+import { CLASSIC_TAB_BAR_HEIGHT, CLASSIC_TAB_BAR_MAX_WIDTH, classicTabBarGap } from "@/features/navigation/classicTabs";
 import { useClassicTabSlots } from "@/features/navigation/hooks/useClassicTabSlots";
 import type { BottomTabBarProps } from "expo-router/build/react-navigation/bottom-tabs";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
@@ -17,7 +17,7 @@ export function BlumaClassicTabBar(props: BottomTabBarProps) {
 
   return (
     <View
-      style={[styles.host, { paddingBottom: Math.max(bottom, 10) }]}
+      style={[styles.host, { paddingBottom: classicTabBarGap(bottom) }]}
       pointerEvents="box-none"
     >
       <View
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-around",
-    height: 64,
+    height: CLASSIC_TAB_BAR_HEIGHT,
     borderRadius: Radius.xxl,
     borderWidth: StyleSheet.hairlineWidth,
     overflow: "visible",

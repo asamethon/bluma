@@ -39,7 +39,7 @@ export const PostCard = memo(function PostCard({ postId }: { postId: string }) {
         </View>
         {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
         <SpoilerGate postId={post.id}>
-          {post.body ? <PostBody body={post.body} /> : null}
+          {post.body ? <PostBody body={post.body} mentions={post.mentions} /> : null}
           <PostAttachments post={post} />
           {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
         </SpoilerGate>

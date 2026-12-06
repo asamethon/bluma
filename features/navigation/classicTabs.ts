@@ -52,3 +52,7 @@ export const CLASSIC_FEED_TAB: ClassicTabDefinition = {
 };
 
 export const CLASSIC_TAB_BAR_MAX_WIDTH = 480;
+export const CLASSIC_TAB_BAR_HEIGHT = 64;
+
+/** Klasik çubuğun alt boşluğu: güvenli alan, home indicator'sız cihazda en az 10. */
+export const classicTabBarGap = (safeBottom: number) => Math.max(safeBottom, 10);
