@@ -3,6 +3,7 @@ import { wrappedFailed, wrappedLoaded, wrappedLoading } from '@/store/slices/wra
 import { logger } from '@/utils/logger';
 import { doc, getDoc, getFirestore } from '@react-native-firebase/firestore';
 import { parseWrappedCommunity, parseWrappedUser } from '../utils/parseWrapped';
+import { demoWrapped, type DemoKey, type DemoState } from '../demo/demoDocs';
 import { parseWrappedConfig } from '../utils/visibility';
 
 export const WRAPPED_YEAR = '2026';
@@ -13,6 +14,8 @@ export const WRAPPED_YEAR = '2026';
  * yeniden denenir, kullanıcıya hata metni gösterilmez.
  */
 export async function loadWrapped(uid: string): Promise<void> {
+  // Geliştirme demosu açıkken gerçek okuma demonun üstüne yazmasın.
+  if (__DEV__ && demoActive) return;
   const state = store.getState().wrapped;
   if (state.uid === uid && (state.status === 'loading' || state.status === 'ready')) return;
   store.dispatch(wrappedLoading(uid));
@@ -23,6 +26,7 @@ export async function loadWrapped(uid: string): Promise<void> {
       getDoc(doc(db, 'stats', `community-${WRAPPED_YEAR}`)),
       getDoc(doc(db, 'config', 'wrapped')),
     ]);
+    if (__DEV__ && demoActive) return;
     store.dispatch(wrappedLoaded({
       uid,
       doc: own.exists() ? parseWrappedUser(own.data()) : null,
@@ -31,6 +35,27 @@ export async function loadWrapped(uid: string): Promise<void> {
     }));
   } catch (error) {
     logger.debug('Wrapped okunamadı', error);
+    if (__DEV__ && demoActive) return;
     store.dispatch(wrappedFailed(uid));
   }
+}
+
+/**
+ * YALNIZ GELİŞTİRME: tasarım durumunu Firestore'a dokunmadan store'a koyar;
+ * pencere her zaman açık. Üretim paketinde `__DEV__` false olduğundan no-op.
+ */
+let demoActive = false;
+
+export function loadWrappedDemo(uid: string, key: DemoKey | DemoState) {
+  if (!__DEV__) return;
+  demoActive = true;
+  store.dispatch(wrappedLoading(uid));
+  // Durum demoları: yükleniyor ekranında kalır ya da hata ekranına düşer.
+  if (key === 'yukleniyor') return;
+  if (key === 'hata') {
+    store.dispatch(wrappedFailed(uid));
+    return;
+  }
+  const { doc, community } = demoWrapped(key, Date.now());
+  store.dispatch(wrappedLoaded({ uid, doc, community, window: { enabled: true, startsAt: 0, endsAt: Number.MAX_SAFE_INTEGER } }));
 }

@@ -80,5 +80,6 @@ export function storyRef(ix, storyId) {
     authorName: author.displayName || null,
     authorUsername: author.username,
     chapterCount: s.chapters,
+    createdAt: s.createdAt === null ? null : new Date(s.createdAt).toISOString(),
   };
 }

@@ -71,12 +71,14 @@ export function computeWrapped(raw, { now }) {
   for (const uid of ix.eligible) {
     const visits = visitsByUser.get(uid) ?? new Map();
     const byGenre = new Map();
-    const byAuthor = new Map(); // authorId → { weight, stories }
+    const byAuthor = new Map(); // authorId → { weight, stories, top: [storyId, açılış] }
     for (const [storyId, count] of visits) {
       const story = ix.stories.get(storyId);
       bump(byGenre, story.genre);
-      const a = byAuthor.get(story.authorId) ?? { weight: 0, stories: 0 };
-      byAuthor.set(story.authorId, { weight: a.weight + count, stories: a.stories + 1 });
+      const a = byAuthor.get(story.authorId) ?? { weight: 0, stories: 0, top: null };
+      // Kartın künyesi ("@yazar · Son Tren"): yazarın en çok açılan, gösterilebilir hikâyesi.
+      const top = ix.showable(storyId, uid) && (!a.top || count > a.top[1]) ? [storyId, count] : a.top;
+      byAuthor.set(story.authorId, { weight: a.weight + count, stories: a.stories + 1, top });
     }
 
     const topGenre = pickMax([...byGenre], ([g, n], [bg, bn]) => n > bn || (n === bn && GENRES.indexOf(g) < GENRES.indexOf(bg)))?.[0] ?? null;
@@ -102,7 +104,12 @@ export function computeWrapped(raw, { now }) {
       topGenre,
       topGenreStory: genreStory ? storyRef(ix, genreStory[0]) : null,
       onlyStory: onlyId && shown(onlyId) ? storyRef(ix, onlyId) : null,
-      topAuthor: author ? { ...ix.person(author[0]), visits: author[1].weight, stories: author[1].stories } : null,
+      topAuthor: author ? {
+        ...ix.person(author[0]),
+        visits: author[1].weight,
+        stories: author[1].stories,
+        topStoryTitle: author[1].top ? ix.stories.get(author[1].top[0]).title : null,
+      } : null,
       followedAuthors: followedAuthors.get(uid) ?? 0,
       likesGiven: likes.get(uid) ?? 0,
       commentsWritten: comments.get(uid) ?? 0,

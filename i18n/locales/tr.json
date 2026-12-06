@@ -1202,17 +1202,33 @@
     "openPoster": "Afişini gör"
   },
   "wrapped": {
-    "copy": {
+    "you": {
+      "eyebrow": {
+        "joined": "İlk gününden beri",
+        "welcome": "Bluma'ya katıldın",
+        "founder": "Kurucu 1000",
+        "stories": "Bu yıl uğradığın",
+        "firstYear": "Bluma'daki ilk yılın",
+        "genre": "En sevdiğin tür",
+        "author": "En çok uğradığın yazar",
+        "traces": "Bıraktığın iz",
+        "writer": "Yazar olarak sen",
+        "community": "Bluma'nın 2026'sı"
+      },
       "joined": {
-        "welcome": "Hoş geldin, {{name}}. {{days}} gündür buradasın. 2026 kısa sürdü, 2027 senin yılın olabilir.",
-        "welcomeStories": "Şimdilik {{count}} kapağı araladın. Rafın önünde durmak da bir başlangıç.",
         "cameOn": "{{cameOn}} geldin.",
         "warm": "Topluluğun en sıcak yüzlerinden birisin.",
-        "early": "Neredeyse en başından beri buradasın."
+        "early": "Neredeyse en başından beri buradasın.",
+        "welcomeTitle": "Hoş geldin,\n{{name}}.",
+        "welcome": "{{days}} gündür buradasın. 2026 kısa sürdü, 2027 senin yılın olabilir.",
+        "welcomeStories": "Şimdilik {{count}} kapağı araladın. Rafın önünde durmak da bir başlangıç."
       },
       "founder": {
-        "first100": "Bluma'nın ilk 100 kişisinden birisin. Işıklar yanmadan içerideydin.",
-        "first1000": "Bluma'nın ilk 1.000 kişisinden birisin. Bin kişi olmadan önce buradaydın."
+        "title100": "Bluma'nın ilk 100 kişisinden birisin.",
+        "title1000": "Bluma'nın ilk 1.000 kişisinden birisin.",
+        "early100": "Işıklar yanmadan içerideydin.",
+        "early1000": "Bin kişi olmadan önce buradaydın.",
+        "badge": "Bu rozet profilinde kalıcı; bu kart da senin."
       },
       "stories": {
         "one": "Bir kapağı araladın.",
@@ -1220,7 +1236,8 @@
         "oneOutro": "2027'de raf büyür. Biz buradayız.",
         "few": "{{count}} kapağı araladın. Her birine bir bakış, bazısına bir gece.",
         "shelf": "{{count}} hikâyeye uğradın. Bir kitaplık rafı dolusu merak.",
-        "many": "{{count}} kapağı araladın. Kimine bir bakış attın, kimini bırakamadın; ikisi de sayılır."
+        "many": "{{count}} kapağı araladın. Kimine bir bakış attın, kimini bırakamadın; ikisi de sayılır.",
+        "shelfCaption": "Rafındaki renkler, uğradığın türler."
       },
       "genre": {
         "romance": "Kalbin hâlâ ilk sayfada çarpıyor.",
@@ -1233,23 +1250,25 @@
         "poetry": "Az kelimeyle çok şey. Senin tarzın.",
         "sci_fi": "Gelecek sana borçlu.",
         "other": "Raflara sığmayanlardan. Biz de öyle.",
-        "share": "{{total}} hikâyenin {{part}} {{genreWas}}."
+        "share": "{{total}} hikâyenin {{part}} {{genreWas}}.",
+        "shelf": "{{genre}} rafından"
       },
       "author": {
         "title": "Kapısını en çok çaldığın yazar."
       },
       "follows": {
-        "few": "{{count}} yazarı takip ettin. Küçük ama seçici bir liste.",
-        "many": "{{count}} yazarı takip ettin. Hepsi yeni bölümü sana haber veriyor."
+        "label": "yazarı takip ettin",
+        "few": "Küçük ama seçici bir liste.",
+        "many": "Hepsi yeni bölümü sana haber veriyor."
       },
       "likes": {
-        "few": "{{count}} beğeni. Az ama yerinde.",
-        "generous": "{{count}} beğeni. Cömertsin.",
-        "lots": "{{count}} beğeni. Yazarların en sevdiği okur sensin, resmen."
+        "few": "Az ama yerinde.",
+        "generous": "Cömertsin.",
+        "lots": "Yazarların en sevdiği okur sensin, resmen."
       },
       "comments": {
-        "few": "{{count}} yorum. Yazarlar bunları gerçekten okuyor.",
-        "many": "{{count}} yorum. Yorumların kendi başına bir bölüm eder."
+        "few": "Yazarlar bunları gerçekten okuyor.",
+        "many": "Yorumların kendi başına bir bölüm eder."
       },
       "writer": {
         "first": "İlk hikâyeni yayınladın.",
@@ -1262,9 +1281,179 @@
         "followers": "{{followers}} kişi bu yıl seni takibe aldı."
       },
       "community": {
-        "line": "Sen de bu hikâyenin bir satırısın, {{name}}.",
+        "line": "Sen de bu hikâyenin\nbir satırısın, {{name}}.",
         "about": "Ücretsiz, reklamsız, jetonsuz bir Türkçe hikâye topluluğu. İlk yılımızda {{members}} kişi olduk. 2027'de görüşürüz."
       }
+    },
+    "me": {
+      "eyebrow": {
+        "joined": "İlk günümden beri",
+        "welcome": "Bluma'ya katıldım",
+        "founder": "Kurucu 1000",
+        "stories": "Bu yıl uğradığım",
+        "firstYear": "Bluma'daki ilk yılım",
+        "genre": "En sevdiğim tür",
+        "author": "En çok uğradığım yazar",
+        "traces": "Bıraktığım iz",
+        "writer": "Yazar olarak ben",
+        "community": "Bluma'nın 2026'sı"
+      },
+      "joined": {
+        "cameOn": "{{cameOn}} geldim.",
+        "warm": "Topluluğun en sıcak yüzlerinden biriyim.",
+        "early": "Neredeyse en başından beri buradayım.",
+        "welcomeTitle": "Yeni geldim.",
+        "welcome": "{{days}} gündür buradayım. 2026 kısa sürdü, 2027 benim yılım olabilir.",
+        "welcomeStories": "Şimdilik {{count}} kapağı araladım."
+      },
+      "founder": {
+        "title100": "Bluma'nın ilk 100 kişisinden biriyim.",
+        "title1000": "Bluma'nın ilk 1.000 kişisinden biriyim.",
+        "early100": "Işıklar yanmadan içerideydim.",
+        "early1000": "Bin kişi olmadan önce oradaydım."
+      },
+      "stories": {
+        "one": "Bir kapağı araladım.",
+        "oneStory": "Her raf tek bir kitapla başlar. Benimki {{storyWas}}.",
+        "few": "{{count}} kapağı araladım. Her birine bir bakış, bazısına bir gece.",
+        "shelf": "{{count}} hikâyeye uğradım. Bir kitaplık rafı dolusu merak.",
+        "many": "{{count}} kapağı araladım. Kimine bir bakış attım, kimini bırakamadım; ikisi de sayılır.",
+        "shelfCaption": "Rafımdaki renkler, uğradığım türler."
+      },
+      "genre": {
+        "romance": "Kalbim hâlâ ilk sayfada çarpıyor.",
+        "fantasy": "Bu dünya bana yetmedi.",
+        "mystery": "Her kapının ardına bakmadan duramıyorum.",
+        "drama": "Ağlamak da hikâyenin bir parçası.",
+        "adventure": "Yerinde duramayanlardanım. Sayfalar da öyle.",
+        "horror": "Işığı açık bırakıp uğradım.",
+        "comedy": "Gece yarısı sessizce gülenlerdenim.",
+        "poetry": "Az kelimeyle çok şey. Benim tarzım.",
+        "sci_fi": "Gelecek bana borçlu.",
+        "other": "Raflara sığmayanlardanım.",
+        "share": "Uğradığım {{total}} hikâyenin {{part}} {{genreWas}}.",
+        "shelf": "{{genre}} rafımdan"
+      },
+      "author": {
+        "title": "Kapısını en çok çaldığım yazar.",
+        "hiddenName": "bir yazar",
+        "hiddenSub": "adını saklı tutuyorum"
+      },
+      "follows": {
+        "label": "yazarı takip ettim"
+      },
+      "likes": {
+        "few": "Az ama yerinde.",
+        "generous": "Cömert bir okurum.",
+        "lots": "Yazarların en sevdiği okur benim, resmen."
+      },
+      "comments": {
+        "few": "Yazarlar bunları gerçekten okuyor.",
+        "many": "Yorumlarım kendi başına bir bölüm eder."
+      },
+      "writer": {
+        "first": "İlk hikâyemi yayınladım.",
+        "one": "Bir hikâye yayınladım.",
+        "published": "{{count}} hikâye yayınladım.",
+        "rare": "Çoğu insan bunu hiç yapmaz.",
+        "youDid": "Ben yaptım: {{title}}, {{chapters}} bölüm.",
+        "readers": "{{readers}} farklı kişi kapımı çaldı.",
+        "followers": "{{followers}} kişi bu yıl beni takibe aldı."
+      },
+      "community": {
+        "line": "Ben de bu hikâyenin\nbir satırıyım.",
+        "about": "Ücretsiz, reklamsız, jetonsuz bir Türkçe hikâye topluluğu."
+      }
+    },
+    "label": {
+      "days": "gün",
+      "stories": "hikâye",
+      "chapters": "bölüm",
+      "likes": "beğeni",
+      "comments": "yorum",
+      "readers": "okur",
+      "followers": "yeni takipçi",
+      "members": "üye"
+    },
+    "tile": {
+      "byChapters": "{{author}} · {{chapters}} bölüm",
+      "byChaptersLive": "{{author}} · {{chapters}} bölüm · yayında",
+      "chapters": "{{chapters}} bölüm",
+      "chaptersDated": "{{chapters}} bölüm · {{date}}",
+      "genreLive": "{{genre}} · yayında"
+    },
+    "cardName": {
+      "joined": "İlk gününden beri",
+      "founder": "Kurucu 1000",
+      "stories": "Uğradığın hikâyeler",
+      "genre": "En sevdiğin tür",
+      "author": "En çok uğradığın yazar",
+      "traces": "Bıraktığın iz",
+      "writer": "Yazar olarak sen",
+      "community": "Bluma'nın 2026'sı"
+    },
+    "viewer": {
+      "brand": "Bluma 2026",
+      "share": "Paylaş",
+      "close": "Kapat",
+      "paused": "Duraklatıldı",
+      "progress": "Kart {{current}} / {{total}}",
+      "back": "Önceki kart",
+      "next": "Sonraki kart"
+    },
+    "entry": {
+      "eyebrow": "Bluma 2026",
+      "title": "Senin 2026'n hazır",
+      "sub": "{{count}} kart, bir dakika. Uğradığın her hikâye.",
+      "guestTitle": "2026'nı görmek için giriş yap",
+      "guestSub": "Bluma'daki yılın seni bekliyor",
+      "hide": "Bu yıl gösterme"
+    },
+    "loading": {
+      "title": "2026'n hazırlanıyor",
+      "sub": "Bir saniye. Kapaklar araya diziliyor.",
+      "slow": "Bağlantı yavaş.",
+      "retry": "Tekrar dene",
+      "emptyTitle": "2026'n bu yıl hazır değil",
+      "emptySub": "Özetin henüz oluşmamış. Ana sayfaya dönüp okumaya devam edebilirsin.",
+      "home": "Ana sayfaya dön"
+    },
+    "closing": {
+      "title": "Bu senin 2026'ndı.",
+      "sub": "{{count}} kart, bir yıl. İstersen baştan izle, istersen hepsini tek seferde kaydet.",
+      "shareAll": "Tümünü paylaş",
+      "shareAllHint": "{{count}} görseli Fotoğraflar'a kaydeder",
+      "saving": "Kaydediliyor ({{done}}/{{total}})",
+      "replay": "Tekrar izle",
+      "close": "Kapat"
+    },
+    "guest": {
+      "title": "Kendi yılını görmek için giriş yap",
+      "sub": "Bluma 2026, uğradığın hikâyelerden ve bıraktığın izlerden oluşuyor. Bunun için seni tanımamız gerek.",
+      "signIn": "Giriş yap",
+      "signUp": "Hesap oluştur",
+      "later": "Şimdi değil"
+    },
+    "share": {
+      "position": "Kart {{current}} / {{total}}",
+      "sub": "Instagram hikâyesi boyutunda (9:16), logolu ve kullanıcı adınla.",
+      "showAuthor": "Yazarın adını göster",
+      "showAuthorOn": "Kapalıysa görselde “bir yazar” yazar, avatar gizlenir.",
+      "showAuthorOff": "Görselde “bir yazar” yazacak, avatar gizli.",
+      "instagram": "Instagram Story'de paylaş",
+      "opening": "Instagram açılıyor…",
+      "save": "Kaydet",
+      "more": "Diğer",
+      "linkHint": "Bağlantın panoya kopyalanır. Instagram'da “Bağlantı” etiketine yapıştırman yeterli; Instagram uygulamaların bunu kendiliğinden eklemesine izin vermiyor.",
+      "copiedTitle": "Bağlantı panoya kopyalandı",
+      "copiedSub": "Instagram açılıyor, “Bağlantı” etiketine yapıştır.",
+      "message": "Benim 2026'm Bluma'da: {{url}}",
+      "failedTitle": "Paylaşılamadı",
+      "failedMessage": "Görsel hazırlanamadı. Biraz sonra yeniden dene."
+    },
+    "image": {
+      "edition": "Bluma 2026",
+      "cta": "Bluma'da oku"
     }
   }
 }

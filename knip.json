@@ -4,8 +4,7 @@
     "app/**/*.{ts,tsx}",
     "plugins/**/*.js",
     "goldie/*.config.ts",
-    "scripts/**/*.{js,cjs}",
-    "features/wrapped/hooks/useWrapped.ts"
+    "scripts/**/*.{js,cjs}"
   ],
   "project": [
     "**/*.{ts,tsx,js,cjs}",

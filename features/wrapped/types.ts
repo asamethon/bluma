@@ -19,6 +19,8 @@ export interface WrappedStoryRef {
   authorName: string | null;
   authorUsername: string | null;
   chapterCount: number;
+  /** Hikâyenin oluşturulma tarihi (ISO); yayın tarihi alanı yok. */
+  createdAt?: string | null;
 }
 
 export interface WrappedAuthorRef {
@@ -30,6 +32,8 @@ export interface WrappedAuthorRef {
   visits: number;
   /** Bu yazarın uğranan farklı hikâye sayısı: favori bununla seçilir, kart için ≥ 2. */
   stories: number;
+  /** Yazarın en çok açılan hikâyesinin adı (künye satırı). */
+  topStoryTitle?: string | null;
 }
 
 export interface WrappedWriterStats {
