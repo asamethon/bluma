@@ -49,7 +49,7 @@ Deneme başarısız olursa yedek tasarım (C) devreye girer: paragrafa uzun bas�
 
 Native kısım v4 binary'sine girmeli (Faz 1 native iskeleti).
 
-### Faz 3 PR 3.1 uygulaması (7 Ara 2026, cihaz denemesi bekliyor)
+### Faz 3 PR 3.1 uygulaması (7 Ara 2026; iOS cihazda geçti, Android doğrulanmadı)
 
 Yedek artık C değil **A1** (Samet'in kararı, `V4-FAZ3-PLANI.md` §10-1): tasarımdaki katman olmazsa sistem menüsüne maddeler.
 
@@ -65,6 +65,19 @@ Yedek artık C değil **A1** (Samet'in kararı, `V4-FAZ3-PLANI.md` §10-1): tasa
 - **Ortak JS:** `SelectableText` (`spans`, `menuActions`, `hideSystemMenu`, `onMenuAction`, `onSelectionChange`,
   `onLastLine`). Native parça yoksa düz RN Text'e düşer.
 - **Deneme yeri:** Native testler › Seçim menüsü (iki kip, ters renkli katman, olay günlüğü, paragraf sonu işareti).
+
+**Cihaz sonucu (iOS preview build `eca27669`, runtime `705b15b`, iPhone 11):**
+- **Seçim menüsü tasarım kipi çalışıyor → A1'e düşülmedi.** Sistem menüsü gizli, tutamaçlar çalışıyor, ters
+  renkli katman seçimi takip ediyor, aksiyonlar olay günlüğüne düşüyor. A1 kipi (sistem menüsüne maddeler) de
+  çalışıyor. Seçim varken kaydırmada sorun yok. Paragraf sonu işareti son satırın sonunda; Türkçe harf kırpılması yok.
+- **Apple Music:** yeni izin metni, bölge kontrolü (`canPlay`), konum/süre (`progress`) çalışıyor.
+- **Ses karışımı:** Apple Music + ambiyans + YouTube WebView birlikte çalıyor. Arka planda Apple Music ve
+  ambiyans sürüyor, YouTube duruyor; kilit ekranında oynatıcı yok; dönüşte "Devam et" var. YouTube'da 152/153 hatası yok.
+- İlk iOS build (`a5d83316`) yamalı `RNUITextView.mm`'de derlenmedi: `__block` değişkenler C++ lambda'sına
+  yakalanamaz. `onTextLayout` olayı lambda'sız kurulacak şekilde düzeltildi (`ce368f1`).
+- **Android: cihazda DOĞRULANMADI.** Android preview build (`14892dd6`) derlendi ama Android cihaz yoktu.
+  Seçim menüsü (iki kip, gizli kipte tutamaç sürüklerken seçim güncellemesi), paragraf sonu işareti ve
+  ambiyans + YouTube karışımı Android'de denenmedi. Faz 6 uçtan uca test listesinde.
 
 ## 2. Paragraf kimliği
 
