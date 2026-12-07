@@ -38,13 +38,14 @@ async function deleteReferences(references: DocumentReference[]) {
 
 async function subcollectionReferences(storyId: string) {
   const db = getFirestore();
-  const [likes, views, chapters, chapterStats, comments, drafts] = await Promise.all([
+  const [likes, views, chapters, chapterStats, comments, drafts, extras] = await Promise.all([
     getDocs(collection(db, 'stories', storyId, 'likes')),
     getDocs(collection(db, 'stories', storyId, 'views')),
     nestedReferences(storyId, 'chapters'),
     nestedReferences(storyId, 'chapterStats'),
     nestedReferences(storyId, 'comments'),
     getDocs(collection(db, 'stories', storyId, 'draftChapters')),
+    getDocs(collection(db, 'stories', storyId, 'chapterExtras')),
   ]);
   return [
     ...likes.docs.map(item => item.ref),
@@ -53,6 +54,7 @@ async function subcollectionReferences(storyId: string) {
     ...chapterStats.flat(),
     ...comments.flat(),
     ...drafts.docs.map(item => item.ref),
+    ...extras.docs.map(item => item.ref),
   ];
 }
 

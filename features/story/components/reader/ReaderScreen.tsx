@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Animated, StatusBar, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReaderChapters } from '../../hooks/useReaderChapters';
+import { useReaderExtras } from '../../hooks/useReaderExtras';
 import { useReaderStory } from '../../hooks/useReaderStory';
 import { useReaderUi } from '../../hooks/useReaderUi';
 import { readerStyles as styles } from '../../styles/readerStyles';
@@ -37,6 +38,14 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
     onNavigated: ui.scrollToTop,
   });
 
+  const extras = useReaderExtras({
+    story: reader.story,
+    chapterId: reader.chapterId,
+    chapterIndex: reader.chapterIndex,
+    stats: reader.chapterStats,
+    paragraphs: reader.readerContent.paragraphs,
+  });
+
   const guard = useReaderGuard(reader.story, reader.isLoading, insets.top);
   if (guard.blocked) return guard.blocked;
   const story = guard.story;
@@ -64,6 +73,7 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         reader={reader}
         chapters={chapters}
         ui={ui}
+        extras={extras}
       />
       <ReaderTopBar
         story={story}

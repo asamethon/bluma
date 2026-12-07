@@ -6,6 +6,7 @@ import { useAmbienceTest } from '../hooks/useAmbienceTest';
 import { useMusicTest } from '../hooks/useMusicTest';
 import { useSelectionTest } from '../hooks/useSelectionTest';
 import { useTestAudioSession } from '../hooks/useTestAudioSession';
+import { ReaderDemoPanel } from './ReaderDemoPanel';
 import { SelectionOverlay } from './SelectionOverlay';
 import { SelectionPanel } from './SelectionPanel';
 import { AmbiencePanel, MusicPanel, WidgetPanel } from './TestPanels';
@@ -37,6 +38,7 @@ export function NativeTestsScreen() {
         <Text variant="caption" tone="textSecondary">
           Ses oturumu: okuyucunun oturumu (playback, mixWithOthers, arka planda çalar, kilit ekranı oynatıcısı yok).
         </Text>
+        <ReaderDemoPanel />
         <SelectionPanel selection={selection} />
         <TestSection title="Birlikte">
           <Button label="İkisini birlikte başlat" icon="play" onPress={playBoth} />

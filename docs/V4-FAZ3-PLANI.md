@@ -98,6 +98,7 @@ Eski sürümler alanı bilmez, yok sayar. Hikâye listelerinde taşınan ek boyu
 
 ```ts
 paragraphCounts?: Record<string, number>;   // çapa anahtarı → yorum sayısı (okur ±1)
+lastParagraphKey?: string;                  // okurun bu yazımda oynattığı çapa (kural için, aşağıda)
 paragraphAnchors?: Record<string, string>;  // çapa → paragrafın son bilinen anahtarı (yalnız yazar)
 commentsCount?: number;                     // bölüm yorum sayısı (okur ±1)
 ```
@@ -149,6 +150,10 @@ function bumpsOneParagraph() {
 // (mevcut hikâye commentsCount yolu kadar gevşek; ispat yok — aşağıda not)
 // Yazar: yalnız paragraphAnchors'ı değiştirebilir
 ```
+
+**Uygulamada (PR 3.2):** Kurallarda Set'i listeye çevirecek fonksiyon yok (`toList()` yok), yani değişen tek
+anahtar kuraldan okunamıyor. Okur, oynattığı çapayı aynı yazımda `lastParagraphKey` alanıyla bildirir; kural,
+`paragraphCounts` farkının yalnız o anahtarda ve ±1 olduğunu doğrular. Test: `scripts/tests/readerData.rules.test.cjs`.
 
 Not: Sayaç ispatı (yorum dokümanı aynı yazımda oluşuyor mu) kurala bağlanmadı, çünkü yorum kimliği kuralda
 bilinmiyor; bugünkü `stories.commentsCount` yoluyla aynı güven düzeyi. Şişirmeye karşı **`reconcile-counters.js`

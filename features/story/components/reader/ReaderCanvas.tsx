@@ -5,9 +5,11 @@ import { READING_LINE_HEIGHT_MULTIPLIER } from '@/store/preferencesStore';
 import type { Story } from '@/types';
 import { Pressable, ScrollView, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
+import type { ReaderExtras } from '../../hooks/useReaderExtras';
 import { ReaderBody } from './ReaderBody';
 import { ReaderChapterHeader } from './ReaderChapterHeader';
 import { ReaderChapterTail } from './ReaderChapterTail';
+import { ReaderExtrasPreview } from './ReaderExtrasPreview';
 import { ReaderStoryHeader } from './ReaderStoryHeader';
 import type { ReaderChaptersState, ReaderColors, ReaderStoryState, ReaderUiState } from './types';
 
@@ -18,13 +20,14 @@ type Props = {
   reader: ReaderStoryState;
   chapters: ReaderChaptersState;
   ui: ReaderUiState;
+  extras: ReaderExtras;
 };
 
 /**
  * Kitabın sayfası. Metin akışı çubuklardan bağımsızdır: üst boşluk sabittir,
  * çubuklar gizlenince satırlar YERİNDEN OYNAMAZ — okuma yeri kaybolmaz.
  */
-export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters, ui }: Props) {
+export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters, ui, extras }: Props) {
   const { colors, fonts } = useTheme();
   const { width } = useResponsive();
   const readingFont = useAppSelector(state => state.preferences.readingFont);
@@ -64,6 +67,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           minutes={reader.readerContent.readingMinutes}
           onOpenChapters={() => ui.openOverlay('chapters')}
         />
+        <ReaderExtrasPreview data={extras} colors={reading} />
         <ReaderBody
           paragraphs={reader.readerContent.paragraphs}
           firstTextIndex={reader.readerContent.firstTextIndex}

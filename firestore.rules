@@ -342,19 +342,55 @@ service cloud.firestore {
           && request.resource.data.get('isEditorsPick', false) is bool;
       }
 
+      // v4 Faz 3: planlı sonraki bölüm (Faz 4 editörü yazar, yayında push-worker null yapar).
+      function validNextChapter(value) {
+        return value == null || (value is map
+          && value.keys().hasOnly(['chapterId', 'number', 'title', 'publishAt', 'premiere'])
+          && value.chapterId is string && value.chapterId.size() <= 128
+          && value.number is int && value.number >= 1
+          && value.title is string && value.title.size() <= 200
+          && value.publishAt is timestamp && value.premiere is bool);
+      }
+      // Bölüm şarkısı (iTunes üstverisi). Akış gönderisindeki şarkıyla aynı şekil + storefront.
+      function validChapterSong(song) {
+        return song is map
+          && song.keys().hasOnly(['provider', 'trackId', 'title', 'artist', 'artworkUrl', 'durationMs',
+            'appleMusicUrl', 'storefront'])
+          && song.keys().hasAll(['provider', 'trackId', 'title', 'artist', 'artworkUrl', 'storefront'])
+          && song.provider == 'itunes' && song.trackId is int && song.trackId > 0
+          && song.title is string && song.title.size() <= 300
+          && song.artist is string && song.artist.size() <= 300
+          && song.artworkUrl is string && song.artworkUrl.size() <= 1000
+          && (song.get('durationMs', null) == null || song.durationMs is int)
+          && (song.get('appleMusicUrl', null) == null
+              || (song.appleMusicUrl is string && song.appleMusicUrl.size() <= 1000))
+          && song.storefront is string && song.storefront.size() <= 8;
+      }
+      function validChapterExtras(data) {
+        return data.keys().hasOnly(['song', 'mood', 'hasPoll', 'premiere', 'updatedAt'])
+          && (!('song' in data) || validChapterSong(data.song))
+          && (!('mood' in data) || data.mood in ['rain', 'fireplace', 'cafe', 'night', 'sea'])
+          && (!('hasPoll' in data) || data.hasPoll is bool)
+          && (!('premiere' in data) || (data.premiere is map
+              && data.premiere.keys().hasOnly(['startsAt']) && data.premiere.startsAt is timestamp))
+          && (!('updatedAt' in data) || data.updatedAt is timestamp);
+      }
+
       // Public stories are readable by anyone; drafts only by their author.
       allow read: if resource.data.isPublished == true
         || (isSignedIn() && resource.data.authorId == request.auth.uid);
       allow create: if canPublish() && request.resource.data.authorId == request.auth.uid
         && request.resource.data.get('isHidden', false) == false
-        && request.resource.data.get('isEditorsPick', false) == false;
+        && request.resource.data.get('isEditorsPick', false) == false
+        && validNextChapter(request.resource.data.get('nextChapter', null));
       allow delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
       allow update: if isSignedIn() && (
         // Yazar sayaçları elle yazamaz: aksi hâlde kendi hikâyesinin
         // beğeni/görüntülenme sayısını şişirip ana sayfada öne çıkabilirdi.
         // Yorum silerken gereken -1 aşağıdaki bump yolundan geçer.
         (resource.data.authorId == request.auth.uid && !onBannedDevice() && preservesManagementFields()
-          && preserves(['likesCount', 'commentsCount', 'viewsCount']))
+          && preserves(['likesCount', 'commentsCount', 'viewsCount'])
+          && validNextChapter(request.resource.data.get('nextChapter', null)))
         || (isCounterBump('likesCount')
             && (counterProof(/databases/$(database)/documents/stories/$(storyId)/likes/$(request.auth.uid))
                 || request.resource.data.likesCount < resource.data.get('likesCount', 0)))
@@ -404,6 +440,17 @@ service cloud.firestore {
       // silinince kayıyordu (features/story/utils/chapterIdentity.ts).
       // Doküman ilk beğeniyle oluşur; okur yalnızca kendi beğeni kaydıyla
       // birlikte ±1 yazabilir. Yazar hikâyeyi silerken temizler.
+      // v4 Faz 3: bölümün durağan ekleri (şarkı, ruh hali, anket var mı, prömiyer).
+      // Kalıcı bölüm kimliğiyle anahtarlı: sıra numaralı bölüm dokümanı kayınca yanlış
+      // bölüme yapışmaz. Okuma bölümle aynı (yayında herkes, taslakta yazar).
+      match /chapterExtras/{chapterId} {
+        allow read: if get(/databases/$(database)/documents/stories/$(storyId)).data.isPublished == true
+          || isStoryAuthor();
+        allow create, update: if isStoryAuthor() && !onBannedDevice()
+          && validChapterExtras(request.resource.data);
+        allow delete: if isStoryAuthor();
+      }
+
       match /chapterStats/{chapterId} {
         function likePath() {
           return /databases/$(database)/documents/stories/$(storyId)/chapterStats/$(chapterId)/likes/$(request.auth.uid);
@@ -414,14 +461,52 @@ service cloud.firestore {
         // geçiş gevşekliği (counterProof) burada yok.
         function likeCreatedNow() { return !exists(likePath()) && existsAfter(likePath()); }
         function likeRemovedNow() { return exists(likePath()) && !existsAfter(likePath()); }
+        // v4 Faz 3: paragraf yorum sayaçları (çapa → sayı) ve bölüm yorum sayısı. Okur bir
+        // yazımda yalnız TEK paragraf anahtarını ve/veya commentsCount'u ±1 oynatabilir.
+        // Yorum dokümanının aynı yazımda oluştuğu kuralda ispatlanamıyor (kimliği bilinmiyor;
+        // stories.commentsCount ile aynı güven düzeyi): reconcile-counters.js her gece ikisini
+        // gerçek yorumlardan yeniden hesaplar.
+        function commentStepOk() {
+          let after = request.resource.data.get('commentsCount', 0);
+          let delta = after - priorValue('commentsCount');
+          return after is int && after >= 0 && delta >= -1 && delta <= 1;
+        }
+        function paragraphStepOk() {
+          let before = resource == null ? {} : resource.data.get('paragraphCounts', {});
+          let after = request.resource.data.get('paragraphCounts', {});
+          let changed = after.diff(before).affectedKeys();
+          // Kurallarda Set → liste dönüşümü yok: okur değiştirdiği anahtarı aynı yazımda
+          // `lastParagraphKey` ile bildirir, değişiklik yalnız o anahtarda olmalı.
+          let key = request.resource.data.get('lastParagraphKey', '');
+          return after is map && after.size() <= 2000
+            && (changed.size() == 0
+                || (key is string && changed.hasOnly([key]) && singleParagraphStep(before, after, key)));
+        }
+        function singleParagraphStep(before, after, key) {
+          let next = after.get(key, 0);
+          let delta = next - before.get(key, 0);
+          return key.size() <= 24 && next is int && next >= 0 && (delta == 1 || delta == -1);
+        }
+        // Yazar yalnız çapaların son bilinen anahtarını taşır (yayında yeniden çapalama).
+        function validAnchors() {
+          return request.resource.data.paragraphAnchors is map
+            && request.resource.data.paragraphAnchors.size() <= 2000;
+        }
         allow read: if true;
-        allow create: if isSignedIn()
+        allow create: if (isSignedIn()
           && request.resource.data.keys().hasOnly(['likesCount'])
           && request.resource.data.likesCount == 1
-          && likeCreatedNow();
-        allow update: if isSignedIn() && isCounterBump('likesCount')
+          && likeCreatedNow())
+          || (isSignedIn()
+              && request.resource.data.keys().hasOnly(['paragraphCounts', 'lastParagraphKey', 'commentsCount'])
+              && paragraphStepOk() && commentStepOk())
+          || (isStoryAuthor() && request.resource.data.keys().hasOnly(['paragraphAnchors']) && validAnchors());
+        allow update: if (isSignedIn() && isCounterBump('likesCount')
           && ((bumpBy('likesCount', 1) && likeCreatedNow())
-              || (bumpBy('likesCount', -1) && likeRemovedNow()));
+              || (bumpBy('likesCount', -1) && likeRemovedNow())))
+          || (isSignedIn() && onlyChanges(['paragraphCounts', 'lastParagraphKey', 'commentsCount'])
+              && paragraphStepOk() && commentStepOk())
+          || (isStoryAuthor() && onlyChanges(['paragraphAnchors']) && validAnchors());
         allow delete: if isStoryAuthor();
 
         match /likes/{likeId} {
@@ -444,7 +529,15 @@ service cloud.firestore {
       // also delete (moderation/cleanup); others may only bump the like counter.
       match /comments/{commentId} {
         allow read: if true;
-        allow create: if canPublish() && request.resource.data.userId == request.auth.uid;
+        // v4 Faz 3: paragraf yorumu çapası, sıra yedeği ve paragraf alıntısı (§4).
+        function validParagraphFields(data) {
+          return !('paragraphKey' in data) || (data.paragraphKey is string && data.paragraphKey.size() <= 24
+            && data.chapterId is string
+            && data.get('paragraphOrder', 0) is int
+            && data.get('paragraphExcerpt', '') is string && data.get('paragraphExcerpt', '').size() <= 160);
+        }
+        allow create: if canPublish() && request.resource.data.userId == request.auth.uid
+          && validParagraphFields(request.resource.data);
         allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isStoryAuthor();
         allow update: if isSignedIn() && (
           // Sahibi yalnızca kendi metnini düzenleyebilir; `userId` değişimi
