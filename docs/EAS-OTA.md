@@ -166,6 +166,12 @@ yarn ota:rollout --group PRODUCTION_GROUP_UUID --percentage 100
 ```
 
 Publish tip/lint/deadcode/test kapısını ve EAS ortam doğrulamasını çalıştırır.
+Preview yayını, hesaplanan runtime'ı `preview` profilindeki son bitmiş build'in
+runtime'ıyla karşılaştırır (simülatör build'leri sayılmaz); tutmazsa hiçbir şey
+yüklenmez ve iki değer yazılır. Bilerek yeni runtime'a yayın için
+`--new-runtime` verin; paket yalnız o runtime'ı taşıyan build'lere iner.
+`package.json` betikleri de fingerprint'e girer: betik eklemek/değiştirmek yeni
+build gerektirir.
 Promote kaynak dalını, grup ID'sini, platformları ve her runtime için bitmiş
 production build varlığını kontrol eder. Grup UUID kullanın; platform update
 UUID'si kabul edilmez. Tek platform için `--platform ios` veya `android` verin.

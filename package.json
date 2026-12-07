@@ -15,7 +15,7 @@
     "local:start": "EXPO_PUBLIC_USE_FIREBASE_EMULATORS=1 expo start --dev-client --port 8082",
     "local:ios": "node scripts/emulators/native.cjs ios",
     "local:android": "node scripts/emulators/native.cjs android",
-    "typecheck": "node scripts/ensureExpoEnv.cjs && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint app components features modules __tests__ hooks services store constants contexts utils types config scripts plugins --ext .ts,.tsx,.js,.cjs --max-warnings=0",
     "deadcode": "knip && knip --directory server && knip --directory server/push-worker",
     "check": "yarn typecheck && yarn lint && yarn deadcode",

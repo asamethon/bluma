@@ -3,7 +3,7 @@ const { createHash } = require('node:crypto');
 const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { root, run } = require('./eas.cjs');
-const { assertStoreRuntime } = require('./guards.cjs');
+const { assertPreviewRuntime, assertStoreRuntime } = require('./guards.cjs');
 
 /**
  * Mağazadaki binary'lerin runtime'ı. Build'ler yerelde (`eas build --local`)
@@ -55,6 +55,20 @@ function assertMatchesStore(platform) {
 }
 
 /**
+ * Preview karşılığı: paket, preview profilindeki son build'in runtime'ını
+ * tutmuyorsa yüklenmez. `latestBuilds(platform)` EAS build listesini döndürür.
+ */
+function assertMatchesPreview(platform, latestBuilds) {
+  mkdirSync(join(root, '.ota'), { recursive: true });
+  for (const target of platformsOf(platform)) {
+    const result = fingerprint(target);
+    writeFileSync(join(root, '.ota', `fingerprint-${target}.json`), JSON.stringify(result, null, 2));
+    const build = assertPreviewRuntime(target, result.hash, latestBuilds(target));
+    console.log(`${target} runtime son preview build'i ${build.id.slice(0, 8)} ile aynı (${result.hash.slice(0, 8)}).`);
+  }
+}
+
+/**
  * Kaçış kapağı: fingerprint sapmış ama binary'ye giren hiçbir şey mağaza
  * build'inden beri değişmemişse paket o build'in runtime'ına bağlanır.
  *
@@ -96,4 +110,4 @@ function recordBuild(platform, build) {
   writeFileSync(STORE, `${JSON.stringify(store, null, 2)}\n`);
 }
 
-module.exports = { assertMatchesStore, configHash, pinStoreRuntime, readStore, recordBuild };
+module.exports = { assertMatchesPreview, assertMatchesStore, configHash, pinStoreRuntime, readStore, recordBuild };

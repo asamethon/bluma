@@ -3,7 +3,7 @@ const { writeFileSync, mkdirSync } = require('node:fs');
 const { parseArgs } = require('node:util');
 const { run, eas, easJson } = require('./eas.cjs');
 const { assertGroup, assertBuild, assertChannel } = require('./guards.cjs');
-const { assertMatchesStore, pinStoreRuntime, readStore, recordBuild } = require('./fingerprint.cjs');
+const { assertMatchesPreview, assertMatchesStore, pinStoreRuntime, readStore, recordBuild } = require('./fingerprint.cjs');
 
 const action = process.argv[2];
 const { values: options } = parseArgs({
@@ -12,6 +12,7 @@ const { values: options } = parseArgs({
     ...Object.fromEntries(['channel', 'message', 'group', 'percentage', 'runtime', 'platform', 'build']
       .map(name => [name, { type: 'string' }])),
     'pin-store-runtime': { type: 'boolean' },
+    'new-runtime': { type: 'boolean' },
   },
 });
 const platform = options.platform ?? 'all';
@@ -58,6 +59,7 @@ function publish() {
   assert.ok(['preview', 'production-candidate'].includes(channel),
     'Doğrudan production yayını kapalı; test edilmiş grubu promote edin.');
   assert.ok(options.message?.trim(), '--message gerekli.');
+  assert.ok(!options['new-runtime'] || channel === 'preview', '--new-runtime yalnız preview içindir.');
   assert.equal(run('git', ['status', '--porcelain'], true).trim(), '',
     'Yayın için çalışma ağacı temiz olmalı; değişiklikleri commit edin.');
   run('node', ['scripts/ota/check-config.cjs']);
@@ -68,6 +70,12 @@ function publish() {
   if (channel === 'production-candidate') {
     if (options['pin-store-runtime']) pinStoreRuntime(platform);
     else assertMatchesStore(platform);
+  } else if (options['new-runtime']) {
+    console.warn('--new-runtime: preview runtime koruması atlandı; paket yalnız bu runtime\'ı taşıyan build\'lere iner.');
+  } else {
+    assertMatchesPreview(platform, target => easJson(['build:list', '--channel', 'preview',
+      '--build-profile', 'preview', '--status', 'finished', '--platform', target,
+      '--limit', '1', '--non-interactive']));
   }
   const environment = channel === 'preview' ? 'preview' : 'production';
   eas(['env:exec', environment, 'node scripts/ota/check-env.cjs', '--non-interactive']);
