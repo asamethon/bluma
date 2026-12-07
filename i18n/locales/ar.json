@@ -302,11 +302,6 @@
     },
     "chapterSong": "أغنية الفصل",
     "playSong": "تشغيل {{title}}",
-    "songPathNote": {
-      "appleMusic": "تعمل داخل Bluma",
-      "youtube": "تعمل فوق القارئ",
-      "spotify": "تُفتح في التطبيق"
-    },
     "songPlayerSoon": "المشغّل قادم في التحديث التالي",
     "songPathChange": "تغيير",
     "songPathTitle": "كيف تريد الاستماع؟",
@@ -323,7 +318,37 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "إيقاف مؤقت",
+    "songPlay": "تشغيل",
+    "musicNotice": {
+      "no_subscription": "لم يُعثر على اشتراك في Apple Music",
+      "denied": "لم يُسمح بالوصول إلى Apple Music",
+      "not_in_region": "هذه الأغنية غير متوفرة على Apple Music في منطقتك",
+      "error": "تعذّر التشغيل على Apple Music الآن"
+    },
+    "musicNoticeBody": "يمكنك الاستماع إلى هذه الأغنية على YouTube. يمكنك تغيير اختيارك من إعدادات القراءة.",
+    "musicNoticePlayYouTube": "تشغيل على YouTube",
+    "appleConnectTitle": "ربط Apple Music",
+    "appleConnectBody": "لسماع الأغنية كاملة في Bluma نحتاج إلى الوصول إلى حسابك في Apple Music. للتشغيل فقط؛ لن نضيف شيئًا إلى مكتبتك.",
+    "appleConnectNote": "في الخطوة التالية ستظهر نافذة الإذن الخاصة بجهاز iPhone.",
+    "appleConnectButton": "ربط",
+    "appleConnectYouTube": "المتابعة مع YouTube",
+    "songPathAction": {
+      "appleMusic": "تعمل في Apple Music",
+      "youtube": "تعمل على YouTube فوق القارئ",
+      "spotify": "تُفتح في Spotify، لا في Bluma"
+    },
+    "songPlayingOn": {
+      "appleMusic": "قيد التشغيل في Apple Music",
+      "youtube": "قيد التشغيل على YouTube"
+    },
+    "songPausedOn": {
+      "appleMusic": "متوقفة مؤقتًا في Apple Music",
+      "youtube": "متوقفة مؤقتًا على YouTube"
+    },
+    "songPathNone": "ستختار طريقة الاستماع عند أول تشغيل",
+    "songPathPick": "اختر"
   },
   "commentsScreen": {
     "title": "التعليقات ({{count}})",

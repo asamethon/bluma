@@ -23,7 +23,7 @@ export const AmbienceRow = memo(function AmbienceRow({ sound, colors, suggested,
 
   const toggle = (value: boolean) => {
     if (!value) return stopAmbience(sound);
-    trackAmbiencePlay(sound, 'panel', false);
+    trackAmbiencePlay(sound, 'panel');
     void startAmbience(sound);
   };
 

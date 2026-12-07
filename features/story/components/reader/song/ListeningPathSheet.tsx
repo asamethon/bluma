@@ -1,14 +1,14 @@
 import { Sheet, Text } from '@/components/ui';
 import { Motion, Radius, Spacing } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
-import { readerPreferenceActions } from '@/store/readerPreferences';
 import type { SongPath } from '@/store/slices/preferencesSlice';
 import type { ChapterSong } from '@/types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import type { ReaderOverlay } from '../../../hooks/useReaderUi';
 import { useReaderFeatures } from '../../../hooks/useReaderFeatures';
-import { trackSongPathSelect } from '../../../services/readerEvents';
+import { changeSongPath } from '../../../services/song/songPath';
 import { playChapterSong } from '../../../services/song/songPlayback';
 import type { ReaderColors } from '../types';
 import { ListeningPathOption } from './ListeningPathOption';
@@ -22,28 +22,38 @@ type Props = {
   storyId: string;
   chapterKey: string | null;
   onClose: () => void;
+  /** Apple Music izni yoksa sayfa kapanınca bağlama açıklaması açılır. */
+  onOpen: (overlay: Exclude<ReaderOverlay, null>) => void;
 };
 
 /**
  * "Şarkıları nasıl dinlersin?": ilk ▶'de bir kez, sonra kartın "Değiştir"i ve
  * Okuma Ayarları › Şarkı çalma yolu. Apple Music yalnız iOS'ta ve açıkken.
  */
-export function ListeningPathSheet({ visible, play, colors, song, storyId, chapterKey, onClose }: Props) {
+export function ListeningPathSheet({ visible, play, colors, song, storyId, chapterKey, onClose, onOpen }: Props) {
   const { t } = useTranslation();
   const { appleMusic } = useReaderFeatures();
   const saved = useAppSelector(state => state.preferences.songPath);
   const paths: SongPath[] = appleMusic ? ['appleMusic', 'youtube', 'spotify'] : ['youtube', 'spotify'];
   const initial = saved && paths.includes(saved) ? saved : paths[0];
   const [choice, setChoice] = useState<SongPath | null>(null);
+  // Onaylanıp sayfa kapanınca çalınacak yol (izin penceresi modalın üstünde açılamaz).
+  const [queued, setQueued] = useState<SongPath | null>(null);
   const selected = choice ?? initial;
   const palette = { surface: colors.surface, text: colors.text, textSecondary: colors.textSecondary, border: colors.border };
 
   const confirm = () => {
-    trackSongPathSelect(selected, play ? 'first_play' : 'settings');
-    void readerPreferenceActions.setSongPath(selected);
-    if (play && song && chapterKey) void playChapterSong({ song, path: selected, storyId, chapterId: chapterKey, source: 'card' });
+    void changeSongPath(selected, play ? 'first_play' : 'settings');
+    setQueued(play ? selected : null);
     setChoice(null);
     onClose();
+  };
+  const afterClose = () => {
+    setQueued(null);
+    if (!queued || !song || !chapterKey) return;
+    void playChapterSong({ song, path: queued, storyId, chapterId: chapterKey, source: 'card' }).then(result => {
+      if (result === 'connect') onOpen('appleConnect');
+    });
   };
   const close = () => {
     setChoice(null);
@@ -51,7 +61,7 @@ export function ListeningPathSheet({ visible, play, colors, song, storyId, chapt
   };
 
   return (
-    <Sheet visible={visible} onClose={close} title={t('reader.songPathTitle')} palette={palette}>
+    <Sheet visible={visible} onClose={close} onClosed={afterClose} title={t('reader.songPathTitle')} palette={palette}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text variant="body" color={colors.textSecondary}>{t('reader.songPathIntro')}</Text>
         {paths.map(path => (

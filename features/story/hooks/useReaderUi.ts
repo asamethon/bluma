@@ -1,7 +1,7 @@
 import { useCallback, useReducer, useRef } from 'react';
 import { Animated, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView } from 'react-native';
 
-export type ReaderOverlay = 'settings' | 'sound' | 'songPath' | 'songPathPlay' | 'chapters' | 'report' | 'list' | 'share' | null;
+export type ReaderOverlay = 'settings' | 'sound' | 'songPath' | 'songPathPlay' | 'appleConnect' | 'chapters' | 'report' | 'list' | 'share' | null;
 
 type State = { chromeVisible: boolean; overlay: ReaderOverlay };
 type Action = { type: 'chrome'; value: boolean } | { type: 'overlay'; value: ReaderOverlay };

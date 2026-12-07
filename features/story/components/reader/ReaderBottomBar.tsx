@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import type { Animated as AnimatedType } from 'react-native';
 import { Animated, Pressable, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
+import { MusicBar } from './song/MusicBar';
 import type { ReaderColors } from './types';
 
 type Props = {
@@ -26,9 +27,14 @@ type Props = {
   hasNext: boolean;
   onNext: () => void;
   onShare: () => void;
+  /** MusicBar'daki ambiyans sayacı Ses panelini açar. */
+  onOpenSound: () => void;
 };
 
-/** Alt çubuk: hikâye aksiyonları solda, okumayı sürdüren birincil aksiyon sağda. */
+/**
+ * Alt çubuk: hikâye aksiyonları solda, okumayı sürdüren birincil aksiyon sağda.
+ * Apple Music çalarken MusicBar hemen üstünde, çubukla birlikte gizlenir.
+ */
 export function ReaderBottomBar(props: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -75,11 +81,8 @@ export function ReaderBottomBar(props: Props) {
   return (
     <Animated.View
       style={[
-        styles.bottomChrome,
+        styles.bottomDock,
         {
-          paddingBottom: props.safeBottom + 12,
-          backgroundColor: props.colors.background,
-          borderTopColor: props.colors.border,
           opacity: props.animation,
           transform: [{
             translateY: props.animation.interpolate({
@@ -88,8 +91,15 @@ export function ReaderBottomBar(props: Props) {
           }],
         },
       ]}
-      pointerEvents={props.visible ? 'auto' : 'none'}
+      pointerEvents={props.visible ? 'box-none' : 'none'}
     >
+      <MusicBar colors={props.colors} onOpenSound={props.onOpenSound} />
+      <View
+        style={[
+          styles.bottomChrome,
+          { paddingBottom: props.safeBottom + 12, backgroundColor: props.colors.background, borderTopColor: props.colors.border },
+        ]}
+      >
       {stat(liked ? 'heart' : 'heart-outline', formatCompactCount(props.story.likesCount), liked, colors.bloom, like, t('reader.likeStory'))}
       {stat('chatbubble-outline', formatCompactCount(props.story.commentsCount), false, colors.bloom, openComments, t('notifSettings.comments'))}
       {stat(
@@ -103,6 +113,7 @@ export function ReaderBottomBar(props: Props) {
       ) : props.hasNext ? (
         <Button label={t('reader.nextChapter')} variant="primary" size="sm" iconRight="arrow-forward" onPress={props.onNext} />
       ) : null}
+      </View>
     </Animated.View>
   );
 }

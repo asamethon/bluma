@@ -302,11 +302,6 @@
     },
     "chapterSong": "Kapitelsong",
     "playSong": "{{title}} abspielen",
-    "songPathNote": {
-      "appleMusic": "spielt in Bluma",
-      "youtube": "spielt über dem Text",
-      "spotify": "öffnet sich in der App"
-    },
     "songPlayerSoon": "Der Player kommt mit dem nächsten Update",
     "songPathChange": "Ändern",
     "songPathTitle": "Wie möchtest du hören?",
@@ -323,7 +318,37 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "Pause",
+    "songPlay": "Abspielen",
+    "musicNotice": {
+      "no_subscription": "Kein Apple Music-Abo gefunden",
+      "denied": "Zugriff auf Apple Music nicht erlaubt",
+      "not_in_region": "Dieser Song ist in deiner Region nicht auf Apple Music",
+      "error": "Apple Music kann gerade nicht abspielen"
+    },
+    "musicNoticeBody": "Du kannst diesen Song auf YouTube hören. Deine Wahl änderst du in den Leseeinstellungen.",
+    "musicNoticePlayYouTube": "Auf YouTube abspielen",
+    "appleConnectTitle": "Apple Music verbinden",
+    "appleConnectBody": "Um den ganzen Song in Bluma zu hören, brauchen wir Zugriff auf dein Apple Music-Konto. Nur zum Abspielen; wir fügen deiner Mediathek nichts hinzu.",
+    "appleConnectNote": "Als Nächstes erscheint die Berechtigungsabfrage deines iPhones.",
+    "appleConnectButton": "Verbinden",
+    "appleConnectYouTube": "Mit YouTube fortfahren",
+    "songPathAction": {
+      "appleMusic": "Spielt in Apple Music",
+      "youtube": "Spielt auf YouTube, über dem Text",
+      "spotify": "Öffnet in Spotify, nicht in Bluma"
+    },
+    "songPlayingOn": {
+      "appleMusic": "Läuft in Apple Music",
+      "youtube": "Läuft auf YouTube"
+    },
+    "songPausedOn": {
+      "appleMusic": "In Apple Music pausiert",
+      "youtube": "Auf YouTube pausiert"
+    },
+    "songPathNone": "Beim ersten Abspielen wählst du, wie du hörst",
+    "songPathPick": "Wählen"
   },
   "commentsScreen": {
     "title": "Kommentare ({{count}})",

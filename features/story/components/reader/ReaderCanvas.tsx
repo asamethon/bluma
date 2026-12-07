@@ -74,7 +74,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           song={extras.extras?.song ?? null}
           storyId={story.id}
           chapterKey={extras.chapterKey}
-          onChoosePath={play => ui.openOverlay(play ? 'songPathPlay' : 'songPath')}
+          onOpen={ui.openOverlay}
         />
         <MoodSuggestion colors={reading} chapterKey={extras.chapterKey} mood={extras.extras?.mood ?? null} />
         <ReaderExtrasPreview data={extras} colors={reading} />

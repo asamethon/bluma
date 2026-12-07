@@ -8,6 +8,7 @@ import { Share } from 'react-native';
 import type { ReaderOverlay } from '../../hooks/useReaderUi';
 import { ReaderChaptersSheet } from './ReaderChaptersSheet';
 import { ReaderSettingsSheet } from './ReaderSettingsSheet';
+import { AppleMusicConnectSheet } from './song/AppleMusicConnectSheet';
 import { ListeningPathSheet } from './song/ListeningPathSheet';
 import { SoundPanel } from './sound/SoundPanel';
 import type { ReaderColors } from './types';
@@ -23,6 +24,7 @@ type Props = {
   chapterKey: string | null;
   overlay: ReaderOverlay;
   onClose: () => void;
+  onOpen: (overlay: Exclude<ReaderOverlay, null>) => void;
   onSelectChapter: (index: number) => void;
 };
 
@@ -44,6 +46,15 @@ export function ReaderSheets(props: Props) {
       <ListeningPathSheet
         visible={overlay === 'songPath' || overlay === 'songPathPlay'}
         play={overlay === 'songPathPlay'}
+        colors={props.colors}
+        song={props.song}
+        storyId={story.id}
+        chapterKey={props.chapterKey}
+        onClose={onClose}
+        onOpen={props.onOpen}
+      />
+      <AppleMusicConnectSheet
+        visible={overlay === 'appleConnect'}
         colors={props.colors}
         song={props.song}
         storyId={story.id}

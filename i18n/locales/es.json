@@ -302,11 +302,6 @@
     },
     "chapterSong": "Canción del capítulo",
     "playSong": "Reproducir {{title}}",
-    "songPathNote": {
-      "appleMusic": "suena en Bluma",
-      "youtube": "suena sobre el lector",
-      "spotify": "se abre en la app"
-    },
     "songPlayerSoon": "El reproductor llega en la próxima actualización",
     "songPathChange": "Cambiar",
     "songPathTitle": "¿Cómo quieres escuchar?",
@@ -323,7 +318,37 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "Pausar",
+    "songPlay": "Reproducir",
+    "musicNotice": {
+      "no_subscription": "No se encontró una suscripción a Apple Music",
+      "denied": "No se permitió el acceso a Apple Music",
+      "not_in_region": "Esta canción no está en Apple Music en tu región",
+      "error": "Apple Music no puede reproducir ahora"
+    },
+    "musicNoticeBody": "Puedes escuchar esta canción en YouTube. Cambia tu elección en Ajustes de lectura.",
+    "musicNoticePlayYouTube": "Reproducir en YouTube",
+    "appleConnectTitle": "Conecta Apple Music",
+    "appleConnectBody": "Para escuchar la canción completa en Bluma necesitamos acceso a tu cuenta de Apple Music. Solo para reproducir; no añadimos nada a tu biblioteca.",
+    "appleConnectNote": "A continuación aparecerá el aviso de permiso de tu iPhone.",
+    "appleConnectButton": "Conectar",
+    "appleConnectYouTube": "Seguir con YouTube",
+    "songPathAction": {
+      "appleMusic": "Suena en Apple Music",
+      "youtube": "Suena en YouTube, sobre el lector",
+      "spotify": "Se abre en Spotify, no en Bluma"
+    },
+    "songPlayingOn": {
+      "appleMusic": "Sonando en Apple Music",
+      "youtube": "Sonando en YouTube"
+    },
+    "songPausedOn": {
+      "appleMusic": "En pausa en Apple Music",
+      "youtube": "En pausa en YouTube"
+    },
+    "songPathNone": "Elegirás cómo escuchar la primera vez",
+    "songPathPick": "Elegir"
   },
   "commentsScreen": {
     "title": "Comentarios ({{count}})",

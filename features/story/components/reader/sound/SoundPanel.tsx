@@ -8,13 +8,14 @@ import { AMBIENCE_SOUNDS } from '../../../services/ambience/ambienceCatalog';
 import { stopAllAmbience } from '../../../services/ambience/ambienceEngine';
 import type { ReaderColors } from '../types';
 import { AmbienceRow } from './AmbienceRow';
+import { SoundPanelSong } from './SoundPanelSong';
 
 type Props = { visible: boolean; colors: ReaderColors; mood: ReaderMood | null; onClose: () => void };
 
 /**
  * Ses paneli (üst çubuktaki Ses düğmesi): beş ambiyans, her birinin anahtarı
  * ve kendi seviyesi; birden fazlası karışır. "Bölüme uygun" yazarın seçtiği
- * ruh hali. Bölüm şarkısı satırı şarkı kartıyla (PR 3.6) gelir.
+ * ruh hali. Apple Music çalarken en üstte bölüm şarkısı satırı.
  */
 export function SoundPanel({ visible, colors, mood, onClose }: Props) {
   const { t } = useTranslation();
@@ -24,6 +25,7 @@ export function SoundPanel({ visible, colors, mood, onClose }: Props) {
   return (
     <Sheet visible={visible} onClose={onClose} title={t('reader.sound')} palette={palette}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <SoundPanelSong colors={colors} />
         <View style={styles.header}>
           <Text variant="overline" color={colors.textSecondary}>
             {mixing > 1 ? t('reader.ambienceMixing', { n: mixing }) : t('reader.ambience')}

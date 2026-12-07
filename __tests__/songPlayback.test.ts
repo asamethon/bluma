@@ -7,9 +7,12 @@ import { Linking } from 'react-native';
 jest.mock('react-native', () => ({ Linking: { openURL: jest.fn() } }));
 jest.mock('@/store', () => {
   const { configureStore } = jest.requireActual('@reduxjs/toolkit');
-  const readerAudio = jest.requireActual('@/store/slices/readerAudioSlice').default;
-  return { store: configureStore({ reducer: { readerAudio } }) };
+  const readerSong = jest.requireActual('@/store/slices/readerSongSlice').default;
+  return { store: configureStore({ reducer: { readerSong } }) };
 });
+jest.mock('@/utils/logger', () => ({ logger: { debug: jest.fn() } }));
+jest.mock('@/features/devtools/utils/internalBuild', () => ({ isInternalBuild: false }));
+jest.mock('@/modules/bluma-music-kit', () => ({ isMusicKitAvailable: false, musicKit: {} }));
 jest.mock('@react-native-firebase/analytics', () => ({ getAnalytics: jest.fn(), logEvent: jest.fn(async () => {}) }));
 
 const SONG: ChapterSong = {
@@ -39,12 +42,12 @@ describe('bölüm şarkısını çalma', () => {
     jest.mocked(Linking.openURL).mockResolvedValue(true);
     await playChapterSong({ song: SONG, path: 'spotify', storyId: 's1', chapterId: 'c1', source: 'card' });
     expect(Linking.openURL).toHaveBeenCalledTimes(1);
-    expect(store.getState().readerAudio.songRequest).toBeNull();
+    expect(store.getState().readerSong.nowPlaying).toBeNull();
   });
 
-  it('YouTube / Apple Music isteği oynatıcılar için store\'a yazılır', async () => {
+  it('YouTube isteği oynatıcı gelene kadar (PR 3.8) bekleyen olarak store\'a yazılır', async () => {
     await playChapterSong({ song: SONG, path: 'youtube', storyId: 's1', chapterId: 'c1', source: 'card' });
-    expect(store.getState().readerAudio.songRequest).toEqual({ trackId: 847718927, path: 'youtube' });
+    expect(store.getState().readerSong.nowPlaying).toMatchObject({ trackId: 847718927, path: 'youtube', status: 'pending' });
     expect(Linking.openURL).not.toHaveBeenCalled();
   });
 });

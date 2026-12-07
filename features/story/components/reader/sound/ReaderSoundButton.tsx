@@ -14,7 +14,9 @@ type Props = { colors: ReaderColors; glassScheme: 'light' | 'dark'; onPress: () 
 export function ReaderSoundButton({ colors, glassScheme, onPress }: Props) {
   const { t } = useTranslation();
   const { ambience, song } = useReaderFeatures();
-  const playing = useAppSelector(state => Object.keys(state.readerAudio.ambience).length > 0);
+  const playing = useAppSelector(state => (
+    Object.keys(state.readerAudio.ambience).length > 0 || state.readerSong.nowPlaying?.status === 'playing'
+  ));
   if (!ambience && !song) return null;
 
   return (

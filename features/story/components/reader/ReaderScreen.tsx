@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Animated, StatusBar, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReaderChapters } from '../../hooks/useReaderChapters';
+import { useAppleMusicSession } from '../../hooks/useAppleMusicSession';
 import { useReaderAudioLifecycle } from '../../hooks/useReaderAudioLifecycle';
 import { useReaderExtras } from '../../hooks/useReaderExtras';
 import { useReaderStory } from '../../hooks/useReaderStory';
@@ -49,6 +50,7 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
   });
 
   useReaderAudioLifecycle(storyId);
+  useAppleMusicSession();
 
   const guard = useReaderGuard(reader.story, reader.isLoading, insets.top);
   if (guard.blocked) return guard.blocked;
@@ -111,6 +113,7 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         hasNext={chapters.hasNext}
         onNext={() => chapters.goTo(reader.chapterIndex + 1)}
         onShare={() => ui.openOverlay('share')}
+        onOpenSound={() => ui.openOverlay('sound')}
       />
       {/* Okuma rayı çubuklardan bağımsız: metne dalmışken de ilerleme görünür. */}
       <ProgressBar
@@ -132,6 +135,7 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         chapterKey={extras.chapterKey}
         overlay={ui.overlay}
         onClose={ui.closeOverlay}
+        onOpen={ui.openOverlay}
         onSelectChapter={chapters.goTo}
       />
     </View>

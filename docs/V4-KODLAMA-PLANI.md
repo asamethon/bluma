@@ -69,6 +69,17 @@ v4 binary'sine girmesi gereken native parçalar:
 
 Saf JavaScript olanlar (OTA ile gelebilir): Akış istemcisi, Gündem ve etiket, YouTube alanı (`react-native-webview` kurulu), paragraf yorumları, bölüm sonu, yazar tarafı, alıntı kartı (`react-native-view-shot` ve `react-native-share` kurulu), seri, etkinlik, onboarding adımı, davet, bildirim türleri, ayarlar.
 
+### 5. Final native build öncesi bekleyen native değişiklikler
+
+Native gerektiren ama ertelenen her iş buraya yazılır (karar 7 Ara 2026, Samet). Hepsi tek seferde, v4 mağaza
+binary'sinden önceki son native build'e girer; o build'den önce liste boşaltılır. Ertelenen iş o zamana kadar OTA ile
+gelen bir yedekle çalışır; yedek her maddede yazılı.
+
+| # | Değişiklik | Neden | Şimdilik (yedek) | Kaynak |
+|---|---|---|---|---|
+| 1 | `modules/bluma-music-kit`: `resume()` (`ApplicationMusicPlayer.shared.play()`, kuyruğu değiştirmeden) | Duraklatılan Apple Music şarkısını kaldığı yerden sürdürmek | MusicBar'da ▶, `play(id)` ile şarkıyı **baştan** başlatır | Faz 3 PR 3.7 |
+| 2 | **SDK 57 / RN 0.86.2+ (Hermes V1 bellek gerilemesi)** kararı | expo-doctor uyarısı: SDK 56'daki Hermes sürümünde bilinen bellek sorunu; çözüm sürüm yükseltmesi | SDK 56 ile sürüyor; cihaz testlerinde bellek sorunu görülmedi | Faz 3 PR 3.2 raporu |
+
 ## Teknik riskler (önce spike)
 
 İlk hafta her biri en fazla yarım gün, sonucu `docs/V4-SPIKE-NOTLARI.md`'ye:
