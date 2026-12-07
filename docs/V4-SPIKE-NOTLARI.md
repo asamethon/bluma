@@ -49,6 +49,23 @@ Deneme başarısız olursa yedek tasarım (C) devreye girer: paragrafa uzun bas�
 
 Native kısım v4 binary'sine girmeli (Faz 1 native iskeleti).
 
+### Faz 3 PR 3.1 uygulaması (7 Ara 2026, cihaz denemesi bekliyor)
+
+Yedek artık C değil **A1** (Samet'in kararı, `V4-FAZ3-PLANI.md` §10-1): tasarımdaki katman olmazsa sistem menüsüne maddeler.
+
+- **iOS:** `react-native-uitextview` 2.7.1, `scripts/nativePatches/uitextview.cjs` ile kurulumda yamalanır
+  (yamalı dosyalar `scripts/nativePatches/uitextview/`). Eklenenler: `menuActionKeys/Titles` → sistem menüsünün
+  başına `UIAction` (`editMenuForTextInRange`), `hideSystemMenu` → boş menü (tasarım kipi), seçimin pencere
+  dikdörtgeni `onSelectionChange`'te, son satırın sağ kenarı/üstü/yüksekliği `onTextLayout`'ta, `clearSelectionToken`.
+  Paketin kendi taşıdığı bayat codegen çıktısı (`ios/generated`) silinir; uygulama codegen'i yamalı spesifikasyondan üretir.
+- **Android:** `modules/bluma-selection-menu`: `<Text selectable>`'ı saran Expo görünümü, içteki TextView'a
+  `customSelectionActionModeCallback`. Sistem kipinde maddeler menünün başına, gizli kipte menü boşaltılır ve seçim
+  sınırı JS'e gider. Gizli kipte seçim değişimi yalnız aksiyon kipinin geri çağrılarından gelir (tutamaç sürüklerken
+  gecikebilir): cihazda bakılacak.
+- **Ortak JS:** `SelectableText` (`spans`, `menuActions`, `hideSystemMenu`, `onMenuAction`, `onSelectionChange`,
+  `onLastLine`). Native parça yoksa düz RN Text'e düşer.
+- **Deneme yeri:** Native testler › Seçim menüsü (iki kip, ters renkli katman, olay günlüğü, paragraf sonu işareti).
+
 ## 2. Paragraf kimliği
 
 **Prototip:** scratchpad'de saf TS olarak yazıldı. Faz 3'te `features/story/utils/paragraphKey.ts` olarak testleriyle eklenecek.

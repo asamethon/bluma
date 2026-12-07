@@ -53,7 +53,7 @@
           "ko",
           "zh-Hant"
         ],
-        "NSAppleMusicUsageDescription": "Bölümün şarkısını Apple Music ile çalabilmek için müzik kitaplığına erişim gerekir."
+        "NSAppleMusicUsageDescription": "Bölüm şarkılarını uygulama içinde çalmak için."
       },
       "appleTeamId": "RUXJ98MZ8W",
       "appStoreUrl": "https://apps.apple.com/app/id6749180146?action=write-review",
@@ -99,6 +99,19 @@
           ]
         }
       ]
+    },
+    "locales": {
+      "tr": "./i18n/native/tr.json",
+      "en": "./i18n/native/en.json",
+      "es": "./i18n/native/es.json",
+      "pt-BR": "./i18n/native/pt-BR.json",
+      "pt-PT": "./i18n/native/pt-PT.json",
+      "id": "./i18n/native/id.json",
+      "ar": "./i18n/native/ar.json",
+      "de": "./i18n/native/de.json",
+      "ja": "./i18n/native/ja.json",
+      "ko": "./i18n/native/ko.json",
+      "zh-Hant": "./i18n/native/zh-Hant.json"
     },
     "web": {
       "bundler": "metro",

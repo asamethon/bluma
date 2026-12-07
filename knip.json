@@ -7,7 +7,8 @@
     "scripts/**/*.{js,cjs}",
     "targets/*/expo-target.config.js",
     "modules/*/index.ts",
-    "features/flags/hooks/useFlag.ts"
+    "features/flags/hooks/useFlag.ts",
+    "modules/*/src/*.ios.tsx"
   ],
   "project": [
     "**/*.{ts,tsx,js,cjs}",
@@ -15,7 +16,8 @@
   ],
   "ignoreExportsUsedInFile": true,
   "ignore": [
-    "__tests__/support/chapterFirestore.ts"
+    "__tests__/support/chapterFirestore.ts",
+    "scripts/nativePatches/**/*.ts"
   ],
   "ignoreDependencies": [
     "expo-modules-jsi"

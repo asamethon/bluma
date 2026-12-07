@@ -1,6 +1,5 @@
-import { Button, Switch, Text } from '@/components/ui';
+import { Button, Text } from '@/components/ui';
 import { isMusicKitAvailable } from '@/modules/bluma-music-kit';
-import { StyleSheet, View } from 'react-native';
 import type { AmbienceTest } from '../hooks/useAmbienceTest';
 import { TEST_SONG, type MusicTest } from '../hooks/useMusicTest';
 import { useWidgetTest } from '../hooks/useWidgetTest';
@@ -9,26 +8,26 @@ import { VolumeBar } from './VolumeBar';
 
 const yesNo = (value: boolean | undefined) => (value == null ? '—' : value ? 'evet' : 'hayır');
 
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
 export function MusicPanel({ music }: { music: MusicTest }) {
-  const playback = music.mode === 'preview'
-    ? `önizleme · ${music.previewStatus.playing ? 'çalıyor' : 'duraklatıldı'} · ${Math.round(music.previewStatus.currentTime)} sn`
-    : music.status;
   return (
     <TestSection title="Apple Music (MusicKit)">
       <StatusLine label="Modül" value={isMusicKitAvailable ? 'yüklü' : 'binary’de yok'} />
       <StatusLine label="Yetki" value={music.auth} />
       <StatusLine label="Katalog çalabilir (abonelik)" value={yesNo(music.subscription?.canPlayCatalogContent)} />
       <StatusLine label="Abone olabilir" value={yesNo(music.subscription?.canBecomeSubscriber)} />
+      <StatusLine label="Bölgede çalınabilir (canPlay)" value={yesNo(music.canPlay ?? undefined)} />
       <StatusLine label="Şarkı" value={`${TEST_SONG.title} · ${TEST_SONG.artist}`} />
-      <StatusLine label="Oynatma" value={playback} />
+      <StatusLine label="Oynatma" value={`${music.status} · ${clock(music.progress.time)} / ${clock(music.progress.duration)}`} />
       {music.error ? <Text variant="caption" tone="error">{music.error}</Text> : null}
       <ButtonRow>
         <Button label="Yetki iste" size="sm" variant="outline" onPress={music.requestAuth} />
+        <Button label="Bölge" size="sm" variant="outline" onPress={music.checkRegion} />
         <Button label="Çal" size="sm" icon="play" onPress={music.play} />
         <Button label="Duraklat" size="sm" variant="secondary" onPress={music.pause} />
         <Button label="Durdur" size="sm" variant="secondary" onPress={music.stop} />
       </ButtonRow>
-      <Text variant="caption" tone="textSecondary">Abonelik yoksa Çal, 30 sn iTunes önizlemesini çalar.</Text>
     </TestSection>
   );
 }
@@ -39,13 +38,6 @@ export function AmbiencePanel({ ambience }: { ambience: AmbienceTest }) {
       <StatusLine label="Durum" value={ambience.playing ? 'döngüde çalıyor' : 'durdu'} />
       <StatusLine label="Ses seviyesi" value={`%${Math.round(ambience.volume * 100)}`} />
       <VolumeBar value={ambience.volume} onChange={ambience.setVolume} />
-      <View style={styles.switchRow}>
-        <View style={styles.flex}>
-          <Text variant="label">Kilit ekranı kontrolü</Text>
-          <Text variant="caption" tone="textSecondary">Açıkken ambiyans diğer sesleri durdurur (doNotMix).</Text>
-        </View>
-        <Switch checked={ambience.lockScreen} onChange={ambience.setLockScreen} />
-      </View>
       <ButtonRow>
         <Button label="Çal" size="sm" icon="play" onPress={ambience.play} />
         <Button label="Durdur" size="sm" variant="secondary" onPress={ambience.stop} />
@@ -68,8 +60,3 @@ export function WidgetPanel() {
     </TestSection>
   );
 }
-
-const styles = StyleSheet.create({
-  switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  flex: { flex: 1 },
-});

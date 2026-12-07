@@ -16,6 +16,8 @@ final class SongNotFoundException: GenericException<String> {
  */
 public class BlumaMusicKitModule: Module {
   private var stateObserver: AnyCancellable?
+  /// Son `play` edilen şarkının süresi (sn); MusicBar'daki süre ve ilerleme için.
+  private var currentDuration: TimeInterval = 0
 
   public func definition() -> ModuleDefinition {
     Name("BlumaMusicKit")
@@ -39,12 +41,29 @@ public class BlumaMusicKitModule: Module {
       ]
     }
 
+    /// Şarkı kullanıcının bölgesindeki katalogda var ve çalınabilir mi? Yetki yoksa
+    /// ya da istek başarısızsa `false`: çağıran YouTube yoluna düşer.
+    AsyncFunction("canPlay") { (songId: String) async -> Bool in
+      let request = MusicCatalogResourceRequest<Song>(matching: \.id, equalTo: MusicItemID(songId))
+      guard let song = try? await request.response().items.first else { return false }
+      return song.playParameters != nil
+    }
+
+    /// Çalan şarkının konumu ve süresi (sn). Çalmıyorsa konum 0 olabilir.
+    AsyncFunction("progress") { () -> [String: Double] in
+      [
+        "time": ApplicationMusicPlayer.shared.playbackTime,
+        "duration": self.currentDuration,
+      ]
+    }.runOnQueue(.main)
+
     /// `songId`: Apple Music katalog kimliği (iTunes Search `trackId`).
     AsyncFunction("play") { (songId: String) async throws in
       let request = MusicCatalogResourceRequest<Song>(matching: \.id, equalTo: MusicItemID(songId))
       guard let song = try await request.response().items.first else {
         throw SongNotFoundException(songId)
       }
+      self.currentDuration = song.duration ?? 0
       try await MainActor.run {
         ApplicationMusicPlayer.shared.queue = [song]
       }

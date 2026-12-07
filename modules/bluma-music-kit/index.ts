@@ -5,11 +5,15 @@ type EventSubscription = { remove(): void };
 export type MusicAuthorization = 'authorized' | 'denied' | 'restricted' | 'notDetermined' | 'unknown' | 'unavailable';
 export type MusicPlaybackStatus = 'playing' | 'paused' | 'stopped' | 'interrupted' | 'seeking' | 'unknown';
 export type MusicSubscriptionStatus = { canPlayCatalogContent: boolean; canBecomeSubscriber: boolean };
+/** Saniye cinsinden; süre bilinmiyorsa 0. */
+export type MusicProgress = { time: number; duration: number };
 
 type NativeModule = {
   authorizationStatus(): Promise<MusicAuthorization>;
   requestAuthorization(): Promise<MusicAuthorization>;
   subscriptionStatus(): Promise<MusicSubscriptionStatus>;
+  canPlay(songId: string): Promise<boolean>;
+  progress(): Promise<MusicProgress>;
   play(songId: string): Promise<void>;
   pause(): Promise<void>;
   stop(): Promise<void>;
@@ -31,6 +35,9 @@ export const musicKit = {
   authorizationStatus: (): Promise<MusicAuthorization> => native?.authorizationStatus() ?? Promise.resolve('unavailable'),
   requestAuthorization: (): Promise<MusicAuthorization> => native?.requestAuthorization() ?? Promise.resolve('unavailable'),
   subscriptionStatus: (): Promise<MusicSubscriptionStatus> => native?.subscriptionStatus() ?? Promise.resolve(NO_SUBSCRIPTION),
+  /** Bölgede çalınabilir mi; modül ya da yetki yoksa `false`. */
+  canPlay: (songId: string): Promise<boolean> => native?.canPlay(songId) ?? Promise.resolve(false),
+  progress: (): Promise<MusicProgress> => native?.progress() ?? Promise.resolve({ time: 0, duration: 0 }),
   /** Modül yoksa `false`: çağıran yedek yola geçer. */
   play: async (songId: string): Promise<boolean> => {
     if (!native) return false;

@@ -1,28 +1,27 @@
-import { musicKit, type MusicAuthorization, type MusicPlaybackStatus, type MusicSubscriptionStatus } from '@/modules/bluma-music-kit';
-import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import {
+  musicKit,
+  type MusicAuthorization,
+  type MusicPlaybackStatus,
+  type MusicProgress,
+  type MusicSubscriptionStatus,
+} from '@/modules/bluma-music-kit';
 import { useEffect, useState } from 'react';
 
 /** Sabit test şarkısı: Erik Satie, Gymnopédie No. 1 (Apple Music katalog kimliği). */
 export const TEST_SONG = { id: '847718927', title: 'Gymnopédie No. 1', artist: 'Erik Satie' };
 
-type Mode = 'musickit' | 'preview' | null;
-
-/** 30 sn önizleme adresi iTunes lookup'tan çalışma anında alınır (adres kalıcı değil). */
-async function previewUrl(): Promise<string | null> {
-  const response = await fetch(`https://itunes.apple.com/lookup?id=${TEST_SONG.id}&country=tr`);
-  const json = (await response.json()) as { results?: { previewUrl?: string }[] };
-  return json.results?.[0]?.previewUrl ?? null;
-}
-
-/** Apple Music testi: yetki, abonelik, tam çalma (MusicKit) ya da abonelik yoksa önizleme. */
+/**
+ * Apple Music testi: yetki, abonelik, bölge kontrolü (`canPlay`), tam çalma ve
+ * konum/süre. 30 sn önizleme fon müziği olarak kullanılmaz (karar §0-3).
+ */
 export function useMusicTest() {
   const [auth, setAuth] = useState<MusicAuthorization>('unknown');
   const [subscription, setSubscription] = useState<MusicSubscriptionStatus | null>(null);
   const [status, setStatus] = useState<MusicPlaybackStatus>('stopped');
-  const [mode, setMode] = useState<Mode>(null);
+  const [canPlay, setCanPlay] = useState<boolean | null>(null);
+  const [progress, setProgress] = useState<MusicProgress>({ time: 0, duration: 0 });
   const [error, setError] = useState<string | null>(null);
-  const preview = useAudioPlayer(null);
-  const previewStatus = useAudioPlayerStatus(preview);
+  const playing = status === 'playing';
 
   // Dış sistem aboneliği: MusicKit oynatıcı durumu ve açılıştaki yetki/abonelik okuması.
   useEffect(() => {
@@ -30,6 +29,13 @@ export function useMusicTest() {
     void musicKit.subscriptionStatus().then(setSubscription);
     return musicKit.onPlaybackStateChange(setStatus);
   }, []);
+
+  // Dış sistem: çalarken saniyede bir konum (MusicBar ilerleme çizgisinin kaynağı).
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => void musicKit.progress().then(setProgress), 1000);
+    return () => clearInterval(timer);
+  }, [playing]);
 
   const run = async (task: () => Promise<void>) => {
     setError(null);
@@ -45,36 +51,19 @@ export function useMusicTest() {
     setSubscription(await musicKit.subscriptionStatus());
   });
 
+  const checkRegion = () => run(async () => setCanPlay(await musicKit.canPlay(TEST_SONG.id)));
+
   const play = () => run(async () => {
     const current = await musicKit.subscriptionStatus();
     setSubscription(current);
-    if (auth === 'authorized' && current.canPlayCatalogContent) {
-      preview.pause();
-      setMode('musickit');
-      await musicKit.play(TEST_SONG.id);
-      return;
-    }
-    const url = await previewUrl();
-    if (!url) throw new Error('Önizleme adresi bulunamadı');
-    setMode('preview');
-    preview.replace({ uri: url });
-    preview.play();
+    if (!current.canPlayCatalogContent) throw new Error('Abonelik yok: okuyucu bu durumda YouTube yoluna geçer.');
+    await musicKit.play(TEST_SONG.id);
   });
 
-  const pause = () => run(async () => {
-    if (mode === 'preview') preview.pause();
-    else await musicKit.pause();
-  });
+  const pause = () => run(() => musicKit.pause());
+  const stop = () => run(() => musicKit.stop());
 
-  const stop = () => run(async () => {
-    preview.pause();
-    void preview.seekTo(0);
-    await musicKit.stop();
-    setMode(null);
-  });
-
-  const playing = mode === 'preview' ? previewStatus.playing : status === 'playing';
-  return { auth, subscription, status, previewStatus, mode, playing, error, requestAuth, play, pause, stop };
+  return { auth, subscription, status, canPlay, progress, playing, error, requestAuth, checkRegion, play, pause, stop };
 }
 
 export type MusicTest = ReturnType<typeof useMusicTest>;
