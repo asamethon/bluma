@@ -259,7 +259,20 @@
     "themeSepia": "Sepia",
     "themeDark": "Oscuro",
     "themeBlack": "Negro",
-    "playVideo": "Reproducir vídeo"
+    "playVideo": "Reproducir vídeo",
+    "whileReading": "Mientras lees",
+    "paragraphComments": "Comentarios de párrafo",
+    "paragraphCommentsHint": "Un pequeño contador al final de los párrafos comentados",
+    "moodSuggestion": "Sugerencia de ambiente",
+    "moodSuggestionHint": "Sugerir un sonido acorde al ambiente del capítulo",
+    "songPath": "Reproducción de canciones",
+    "songPathHint": "Cómo se reproducen las canciones del capítulo",
+    "songPathAsk": "Preguntar la primera vez",
+    "songPaths": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Abrir en Spotify"
+    }
   },
   "commentsScreen": {
     "title": "Comentarios ({{count}})",

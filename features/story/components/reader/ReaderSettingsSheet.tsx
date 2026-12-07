@@ -8,9 +8,10 @@ import {
 } from '@/store/preferencesStore';
 import type { ReadingFont, ReadingLineSpacing } from '@/store/slices/preferencesSlice';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { ReaderThemePicker } from './ReaderThemePicker';
+import { ReaderWhileReading } from './settings/ReaderWhileReading';
 import type { ReaderColors } from './types';
 
 type Props = { visible: boolean; colors: ReaderColors; onClose: () => void };
@@ -36,7 +37,7 @@ export function ReaderSettingsSheet({ visible, colors: reading, onClose }: Props
 
   return (
     <Sheet visible={visible} onClose={onClose} title={t('reader.settings')} palette={reading}>
-      <View style={styles.settingsBlock}>
+      <ScrollView contentContainerStyle={styles.settingsBlock} showsVerticalScrollIndicator={false}>
         <View style={[styles.previewBox, { backgroundColor: reading.background, borderColor: reading.border }]}>
           <Text
             numberOfLines={3}
@@ -96,7 +97,9 @@ export function ReaderSettingsSheet({ visible, colors: reading, onClose }: Props
             onChange={value => void preferencesActions.setReadingLineSpacing(value as ReadingLineSpacing)}
           />
         </View>
-      </View>
+
+        <ReaderWhileReading colors={reading} />
+      </ScrollView>
     </Sheet>
   );
 }

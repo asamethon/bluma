@@ -1,11 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Story } from '@/types';
 import { store } from './index';
+import { loadReaderPreferences } from './readerPreferences';
 import { patchPreferences } from './slices/preferencesSlice';
 import type { ReadingFont, ReadingLineSpacing, ReadingTheme } from './slices/preferencesSlice';
 import { logger } from '@/utils/logger';
 
-export type {  ReadingFont, ReadingLineSpacing, ReadingTheme } from './slices/preferencesSlice';
+export type { ReadingFont, ReadingLineSpacing, ReadingTheme } from './slices/preferencesSlice';
 
 const MATURE_KEY = 'pref_showMatureContent';
 const READING_THEME_KEY = 'pref_readingTheme';
@@ -70,12 +71,13 @@ const clampFontSize = (value: number) => Math.max(
 export const preferencesActions = {
   async load() {
     try {
-      const [mature, readingTheme, readingFont, readingLineSpacing, readingFontSize] = await Promise.all([
+      const [mature, readingTheme, readingFont, readingLineSpacing, readingFontSize, reader] = await Promise.all([
         AsyncStorage.getItem(MATURE_KEY),
         AsyncStorage.getItem(READING_THEME_KEY),
         AsyncStorage.getItem(READING_FONT_KEY),
         AsyncStorage.getItem(READING_LINE_SPACING_KEY),
         AsyncStorage.getItem(READING_FONT_SIZE_KEY),
+        loadReaderPreferences(),
       ]);
       store.dispatch(patchPreferences({
         showMatureContent: mature === 'true',
@@ -83,6 +85,7 @@ export const preferencesActions = {
         readingFont: (readingFont as ReadingFont) || 'serif',
         readingLineSpacing: (readingLineSpacing as ReadingLineSpacing) || 'normal',
         readingFontSize: clampFontSize(Number(readingFontSize) || READING_FONT_SIZE.default),
+        ...reader,
       }));
     } catch (e) {
       logger.error('Preferences load error:', e);

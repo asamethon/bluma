@@ -259,7 +259,20 @@
     "themeSepia": "세피아",
     "themeDark": "다크",
     "themeBlack": "블랙",
-    "playVideo": "동영상 재생"
+    "playVideo": "동영상 재생",
+    "whileReading": "읽는 동안",
+    "paragraphComments": "문단 댓글",
+    "paragraphCommentsHint": "댓글이 있는 문단 끝에 작은 숫자 표시",
+    "moodSuggestion": "분위기 사운드 추천",
+    "moodSuggestionHint": "챕터 분위기에 맞는 소리 추천",
+    "songPath": "노래 재생 방식",
+    "songPathHint": "챕터 노래를 어떻게 재생할지",
+    "songPathAsk": "처음 재생할 때 묻기",
+    "songPaths": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify에서 열기"
+    }
   },
   "commentsScreen": {
     "title": "댓글 ({{count}})",

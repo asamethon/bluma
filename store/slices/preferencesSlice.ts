@@ -3,6 +3,8 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 export type ReadingTheme = 'light' | 'sepia' | 'dark' | 'black';
 export type ReadingFont = 'serif' | 'sans';
 export type ReadingLineSpacing = 'compact' | 'normal' | 'relaxed';
+/** Bölüm şarkısının çalma yolu (v4 Faz 3); `null` = henüz seçilmedi, ilk ▶'de sorulur. */
+export type SongPath = 'appleMusic' | 'youtube' | 'spotify';
 
 interface PreferencesState {
   showMatureContent: boolean;
@@ -12,6 +14,10 @@ interface PreferencesState {
   readingLineSpacing: ReadingLineSpacing;
   /** Okuma gövdesinin punto ölçüsü — okuyucu ayarlarından değiştirilir. */
   readingFontSize: number;
+  /** Okuma Ayarları › Okurken (v4 Faz 3). */
+  paragraphComments: boolean;
+  moodSuggestion: boolean;
+  songPath: SongPath | null;
 }
 
 const initialState: PreferencesState = {
@@ -21,6 +27,9 @@ const initialState: PreferencesState = {
   readingFont: 'serif',
   readingLineSpacing: 'normal',
   readingFontSize: 19,
+  paragraphComments: true,
+  moodSuggestion: true,
+  songPath: null,
 };
 
 const preferencesSlice = createSlice({
