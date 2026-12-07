@@ -11,13 +11,18 @@ import { createLimits } from './limits.js';
 import { actionRoutes } from './routes/actions.js';
 import { feedRoutes } from './routes/feed.js';
 import { handle } from './routes/handle.js';
+import { readerRoutes } from './routes/reader.js';
+import { createPresenceCounter } from './services/presence.js';
 import { noopNotifier } from './services/reportNotices.js';
 
 // Yalnız medya servisinin döndürdüğü adresler (NSFW kapısından geçmiş).
 const DEFAULT_MEDIA_ORIGIN = 'https://blumaimg.d4tecompany.com/';
 
+const DISABLED_SONGS = { enabled: false };
+
 export function createApp({
   pool, verifyClaims, flags = {}, mediaOrigin = DEFAULT_MEDIA_ORIGIN, limitScale = 1, notifier = noopNotifier,
+  songs = DISABLED_SONGS,
 }) {
   const auth = createAuth(verifyClaims);
   const limits = createLimits(limitScale);
@@ -51,6 +56,7 @@ export function createApp({
 
   app.use('/v1', feedRoutes(pool, auth));
   app.use('/v1', actionRoutes(pool, auth, limits, { mediaOrigin, notifier }));
+  app.use('/v1', readerRoutes(pool, auth, limits, { songs, presenceCounts: createPresenceCounter() }));
 
   app.use((_req, res) => res.status(404).json({ error: 'not_found' }));
   app.use((error, _req, res, _next) => {

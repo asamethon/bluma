@@ -18,6 +18,9 @@ export const CATEGORY_FIELD = {
   new_chapter: 'storyNotifications',
   conversation_announcement: 'storyNotifications',
   board_post: 'commentNotifications',
+  // v4 Faz 3 (server/feed/services/readerNotices.js): bölüm hatırlatması ve anket sonucu.
+  chapter_reminder: 'storyNotifications',
+  poll_result: 'storyNotifications',
 };
 
 export function createPushRepository(db) {

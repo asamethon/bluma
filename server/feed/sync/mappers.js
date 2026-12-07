@@ -96,9 +96,18 @@ export function storyRow(doc) {
     is_hidden: data.isHidden === true || Boolean(data.deletingAt),
     chapter_ids: textArray(data.chapterIds, 128),
     chapter_titles: textArray(data.chapterTitles, 200),
+    ...nextChapterColumns(data.nextChapter),
     created_at: toDate(data.createdAt) ?? toDate(doc.createTime),
     updated_at: toDate(data.updatedAt),
   };
+}
+
+/** stories.nextChapter (v4 Faz 3/4): eksik ya da bozuksa plan yok sayılır. */
+function nextChapterColumns(value) {
+  const chapterId = value && typeof value === 'object' ? text(value.chapterId) : null;
+  const at = chapterId ? toDate(value.publishAt) : null;
+  if (!chapterId || !at) return { next_chapter_id: null, next_chapter_at: null, next_chapter_premiere: false };
+  return { next_chapter_id: chapterId.slice(0, 128), next_chapter_at: at, next_chapter_premiere: value.premiere === true };
 }
 
 /** Dokümanın satır anahtarı: silme olayında `data()` boş olabilir, yoldan çıkarılır. */

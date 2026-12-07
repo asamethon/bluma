@@ -12,6 +12,7 @@
 import { applicationDefault, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { createPool } from '../db.js';
+import { firestoreNotifier } from '../lib/firestoreNotifier.js';
 import { storyEventHooks } from './events.js';
 import { blockRow, conversationRow, followRow, storyRow, userRow } from './mappers.js';
 import { mirrorSource } from './mirrorSource.js';
@@ -35,7 +36,7 @@ const mirrors = [
   mirrorSource(pool, { source: 'follows', table: 'follows', query: firestore.collectionGroup('following'), toRow: followRow }),
   mirrorSource(pool, { source: 'blocks', table: 'blocks', query: firestore.collectionGroup('blocked'), toRow: blockRow }),
   mirrorSource(pool, { source: 'conversations', table: 'conversations', query: firestore.collection('conversations'), toRow: conversationRow }),
-  mirrorSource(pool, { source: 'stories', table: 'stories', query: publishedStories, toRow: storyRow, hooks: storyEventHooks(pool) }),
+  mirrorSource(pool, { source: 'stories', table: 'stories', query: publishedStories, toRow: storyRow, hooks: storyEventHooks(pool, { notifier: firestoreNotifier }) }),
 ];
 
 const timer = setInterval(() => {

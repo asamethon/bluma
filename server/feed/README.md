@@ -213,6 +213,13 @@ npx knip --directory server/feed
 | `MEDIA_ORIGIN` | `https://blumaimg.d4tecompany.com/` | Gönderi görseli yalnız bu önekle kabul edilir |
 | `FOR_YOU_WINDOW_HOURS` | `72` | Senin İçin'in ilk (taze) bölümü |
 | `FOR_YOU_FALLBACK_DAYS` | `30` | Taze bölüm bitince akış bu güne kadar eskilerle sürer |
+| `YOUTUBE_API_KEY` | — | YouTube Data API v3 anahtarı (VPS IP'siyle kısıtlı). Yoksa `GET /v1/songs/:id/youtube` 503, YouTube işleri atlanır |
+| `YOUTUBE_DAILY_SEARCH_LIMIT` | `100` | Günlük `search.list` sayısı (100 birim/arama; 10.000 birimlik kotanın tamamı) |
+
+Saatlik işler (`jobs.js`, API sürecinde): 1 günden eski `presence` satırları silinir; 30 günü dolan bölüm
+anketleri kapanır ve "Haber ver" bildirimi gider; YouTube anahtarı varsa 25 günü geçen eşleşmeler
+`videos.list` ile yenilenir ve kuyruktaki şarkılar kota ölçüsünde aranır. Sync süreci `new_chapter` olayında
+anketleri kapatıp hatırlatma bildirimlerini yazar (Firestore, servis hesabı).
 
 ## Testler
 
@@ -227,7 +234,9 @@ cd server/feed && TEST_DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_t
 Kapsam: doğrulama, etiket/bahsetme, sıralama formülü ve sayfalama, gizli hesap,
 iki yönlü engel, sessize alma, yanıt izni ve ağaç, silme sayaçları, anket,
 Takip birleşimi (paylaşım + pano), new-count, Gündem/etiket, Teoriler, olay
-kartı farkı ve tekilliği, şikâyet ve moderasyon kuyruğu.
+kartı farkı ve tekilliği, şikâyet ve moderasyon kuyruğu; okuyucu: bölüm anketi,
+hatırlatma ve bekleyen sayısı, yayında/30 günde tek bildirim, şu an okuyor, YouTube eşleştirme
+(aday seçimi, kota, kuyruk, yenileme; dış API'ler sahte).
 
 ## Yerelde deneme
 
@@ -257,6 +266,16 @@ DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev FEATURE_FLAGS='{"fee
 TEST_DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_test npm test
 # Firestore emülatörüne karşı sync:
 firebase emulators:exec --only firestore --project demo-bluma "DATABASE_URL=... node sync/index.js"
+```
+
+Okuyucu (Faz 3) demo verisi: anket (oylarla), 2 gün sonrasına prömiyerli plan + hatırlatmalar,
+"şu an okuyor" satırları (varsayılan 60 dk taze):
+
+```bash
+DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev node scripts/seed-reader-demo.js --story demo_sontren
+curl "http://localhost:8790/v1/chapters/demo_sontren_c12/poll?storyId=demo_sontren"
+curl http://localhost:8790/v1/stories/demo_sontren/next-chapter
+curl "http://localhost:8790/v1/presence?storyIds=demo_sontren"
 ```
 
 Uygulamayı yerel API'ye bağlamak: `EXPO_PUBLIC_FEED_API_URL=http://localhost:8790 npx expo start --dev-client`.

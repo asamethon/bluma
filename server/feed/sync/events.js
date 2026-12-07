@@ -9,6 +9,11 @@
 // bütün eski hikâyeler bir anda "yeni" görünürdü.
 //
 // Olay üretimi aynayı bekletmez: hata loglanır, yansıtma sürer.
+//
+// v4 Faz 3: `new_chapter` olayında hikâyenin açık anketleri kapanır, "Hatırlat"
+// ve "Haber ver" izleyicilerine kişi başına tek bildirim gider (services/chapterRelease.js).
+import { releaseChapter } from '../services/chapterRelease.js';
+import { noopNotifier } from '../services/reportNotices.js';
 
 const PREV_COLUMNS = 'id, author_id, chapters_count, chapter_ids, is_completed, is_hidden';
 const shown = row => Boolean(row) && !row.is_hidden;
@@ -40,8 +45,15 @@ export async function insertEvents(db, events) {
   }
 }
 
+async function afterEvents(pool, notifier, events, rows) {
+  const byId = new Map(rows.map(row => [row.id, row]));
+  for (const event of events.filter(item => item.type === 'new_chapter')) {
+    await releaseChapter(pool, notifier, event, byId.get(event.storyId));
+  }
+}
+
 /** mirrorSource kancaları (sync/mirrorSource.js). */
-export function storyEventHooks(pool) {
+export function storyEventHooks(pool, { notifier = noopNotifier } = {}) {
   const guard = work => async arg => {
     try {
       await work(arg);
@@ -57,11 +69,15 @@ export function storyEventHooks(pool) {
         return;
       }
       const byId = new Map(previous.map(row => [row.id, row]));
-      await insertEvents(pool, rows.flatMap(row => diffStory(byId.get(row.id) ?? null, row)));
+      const events = rows.flatMap(row => diffStory(byId.get(row.id) ?? null, row));
+      await insertEvents(pool, events);
+      await afterEvents(pool, notifier, events, rows);
     }),
     upsert: guard(async row => {
       const { rows: [prev] } = await pool.query(`SELECT ${PREV_COLUMNS} FROM stories WHERE id = $1`, [row.id]);
-      await insertEvents(pool, diffStory(prev ?? null, row));
+      const events = diffStory(prev ?? null, row);
+      await insertEvents(pool, events);
+      await afterEvents(pool, notifier, events, [row]);
     }),
   };
 }

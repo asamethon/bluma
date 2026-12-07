@@ -11,7 +11,7 @@ const TABLES = {
     'likes_count', 'comments_count', 'is_active', 'created_at', 'updated_at'] },
   stories: { keys: ['id'], columns: ['id', 'author_id', 'title', 'cover_image', 'category', 'chapters_count',
     'views_count', 'reading_time', 'is_completed', 'is_adult', 'is_hidden', 'chapter_ids', 'chapter_titles',
-    'created_at', 'updated_at'] },
+    'next_chapter_id', 'next_chapter_at', 'next_chapter_premiere', 'created_at', 'updated_at'] },
 };
 
 function upsertSql(table) {

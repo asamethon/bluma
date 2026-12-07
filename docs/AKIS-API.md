@@ -176,6 +176,32 @@ Kurallar:
 Şikâyet sonucunun bildirimle kişiye yazılması (tasarım: "24 saat içinde … Bildirimler'de") sunucuda yok:
 moderasyon ekranı (PR 6) sonucu Firestore bildirimi olarak yazar.
 
+### Okuyucu (Faz 3)
+
+Plan: `docs/V4-FAZ3-PLANI.md` §3, §7. Kimlikler (`chapterId`, `storyId`) Firestore kimlikleridir
+(`[A-Za-z0-9_-]`, ≤128). Hikâye aynada değilse (yayında değil), gizliyse ya da yazarla iki yönlü engel
+varsa uçlar `404` döner.
+
+| Uç | Kimlik | Yanıt |
+|---|---|---|
+| `GET /v1/songs/:trackId/youtube` | giriş | `200 { "videoId" }` · `202 { "status": "queued" }` (günlük arama kotası doldu; saatlik iş arar) · `404 no_match` · `503 youtube_disabled` (anahtar yok) · `502 upstream`. Ad ve sanatçı sunucunun iTunes lookup'ından; YouTube verisi 30 günden eski sunulmaz. |
+| `GET /v1/chapters/:chapterId/poll?storyId=` | misafir | `{ "question", "options": [{ "label", "votes"? }], "totalVotes", "closed", "myVote", "notify" }`. `votes` yalnız oy verdiysen, anket kapalıysa ya da yazarsan. `storyId` verilirse eşleşmeli. |
+| `POST /v1/chapters/:chapterId/poll/vote` `{ "option": 0-3 }` | giriş | Anket görünümü. `409 already_voted` (tek oy, değişmez) · `409 poll_closed` · `400 bad_option` |
+| `POST` / `DELETE /v1/chapters/:chapterId/poll/notify` | giriş | `{ "notify": true\|false }` ("Haber ver"). Kapalı ankette `409 poll_closed`. |
+| `PUT /v1/chapters/:chapterId/poll` `{ "storyId", "question" (≤200), "options": 2-4 (≤80, benzersiz) }` | yazar | Anket görünümü. Oy geldiyse `409 poll_has_votes`; başkasının hikâyesi `403 not_owner`. (Faz 4 editörü) |
+| `DELETE /v1/chapters/:chapterId/poll` | yazar | `204` |
+| `GET /v1/stories/:storyId/next-chapter` | misafir | `{ "chapterId", "publishAt", "premiere", "waiting", "waitingAvatars": [User ≤3], "reminded" }`. `waiting < 3` ise `waiting: null` ve avatar yok; avatarlar yalnız çağıranın takip ettiklerinden. Plan yoksa `404 no_next_chapter`. |
+| `POST` / `DELETE /v1/stories/:storyId/next-chapter/remind` | giriş | Aynı görünüm. Kendi hikâyene `409 own_story`. |
+| `POST /v1/presence/:storyId` | giriş | `204`. Okuyucu odakta ve uygulama ön plandayken 60 sn'de bir (ilki 15 sn sonra). Yazar sayılmaz. |
+| `DELETE /v1/presence/:storyId` | giriş | `204` (okuyucudan çıkış, en iyi çaba) |
+| `GET /v1/presence?storyIds=a,b` (≤50) | misafir | `{ "counts": { "a": 8 } }` — son 2 dakika; **3'ün altındaki hikâye yer almaz**. Sunucuda 15 sn önbellek. Kimin okuduğu hiçbir uçtan dönmez. |
+
+Anket kapanışı: hikâyenin sonraki bölümü yayınlanınca (sync, `new_chapter`) ya da en geç 30 gün sonra
+(saatlik iş). Yayında hatırlatma ve "Haber ver" izleyicilerine **kişi başına tek** Firestore bildirimi gider:
+`chapter_reminder` (`data: { storyId, chapterId: yeni bölüm }`) ya da `poll_result` (`chapterId`: anketin
+bölümü); `data.i18n` anahtarları `notifications.chapterReminderTitle/Message`, `pollResultTitle/Message`,
+parametreler `{ story, chapter }`. Yazarla engelli olan izleyiciye gitmez.
+
 ### Değişmeyenler
 
 `GET /health`, `GET /config` (`{ "flags": { "feed": true } }`), `GET /v1/me`.
