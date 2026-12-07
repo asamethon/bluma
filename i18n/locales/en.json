@@ -345,7 +345,24 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "Pause",
+    "songPlay": "Play",
+    "songPlaying": "Playing",
+    "songPaused": "Paused",
+    "musicNotice": {
+      "no_subscription": "No Apple Music subscription found",
+      "denied": "Apple Music access wasn’t allowed",
+      "not_in_region": "This song isn’t on Apple Music in your region",
+      "error": "Apple Music couldn’t play right now"
+    },
+    "musicNoticeBody": "You can listen to this song on YouTube. Change your choice in Reading Settings.",
+    "musicNoticePlayYouTube": "Play on YouTube",
+    "appleConnectTitle": "Connect Apple Music",
+    "appleConnectBody": "To hear the full song in Bluma, we need access to your Apple Music account. Only to play; we never add anything to your library.",
+    "appleConnectNote": "Next, your iPhone’s own permission prompt will appear.",
+    "appleConnectButton": "Connect",
+    "appleConnectYouTube": "Continue with YouTube"
   },
   "commentsScreen": {
     "title": "Comments ({{count}})",

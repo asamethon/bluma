@@ -1,9 +1,12 @@
 import type { SongPath } from '@/store/slices/preferencesSlice';
 import type { ReaderMood } from '@/types';
+import { logger } from '@/utils/logger';
 import { getAnalytics, logEvent } from '@react-native-firebase/analytics';
 
 // Okuyucu ölçümü (docs/V4-FAZ3-PLANI.md §11). Fire-and-forget, kişisel veri yok.
 const log = (name: string, params: Record<string, string | number>) => {
+  // Geliştirmede Metro günlüğünde görünür (simülatör testi); logger üretimde yazmaz.
+  logger.debug('[analytics]', name, params);
   logEvent(getAnalytics(), name, params).catch(() => {});
 };
 
@@ -32,4 +35,9 @@ export function trackSongPlay(path: SongPath, storyId: string, chapterId: string
 /** `song_path_select`: dinleme yolu seçildi. */
 export function trackSongPathSelect(path: SongPath, source: 'first_play' | 'settings' | 'fallback') {
   log('song_path_select', { path: PATH_PARAM[path], src: source });
+}
+
+/** `apple_music_auth`: Apple Music yolunun sonucu. */
+export function trackAppleMusicAuth(result: 'authorized' | 'denied' | 'no_subscription' | 'not_in_region') {
+  log('apple_music_auth', { result });
 }

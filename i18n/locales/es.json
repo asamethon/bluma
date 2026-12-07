@@ -323,7 +323,24 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "Pausar",
+    "songPlay": "Reproducir",
+    "songPlaying": "Sonando",
+    "songPaused": "En pausa",
+    "musicNotice": {
+      "no_subscription": "No se encontró una suscripción a Apple Music",
+      "denied": "No se permitió el acceso a Apple Music",
+      "not_in_region": "Esta canción no está en Apple Music en tu región",
+      "error": "Apple Music no puede reproducir ahora"
+    },
+    "musicNoticeBody": "Puedes escuchar esta canción en YouTube. Cambia tu elección en Ajustes de lectura.",
+    "musicNoticePlayYouTube": "Reproducir en YouTube",
+    "appleConnectTitle": "Conecta Apple Music",
+    "appleConnectBody": "Para escuchar la canción completa en Bluma necesitamos acceso a tu cuenta de Apple Music. Solo para reproducir; no añadimos nada a tu biblioteca.",
+    "appleConnectNote": "A continuación aparecerá el aviso de permiso de tu iPhone.",
+    "appleConnectButton": "Conectar",
+    "appleConnectYouTube": "Seguir con YouTube"
   },
   "commentsScreen": {
     "title": "Comentarios ({{count}})",

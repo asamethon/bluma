@@ -3,6 +3,7 @@ import { Spacing } from '@/constants/theme';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setReaderDemo } from '@/store/slices/readerExtrasSlice';
 import { StyleSheet, View } from 'react-native';
+import { AppleMusicFakePicker } from './AppleMusicFakePicker';
 import { TestSection } from './TestSection';
 
 /** Okuyucu demo verisi: editör gelene kadar okuyucunun yeni parçalarını denemek için. */
@@ -21,6 +22,7 @@ export function ReaderDemoPanel() {
         </View>
         <Switch checked={enabled} onChange={value => dispatch(setReaderDemo(value))} />
       </View>
+      <AppleMusicFakePicker />
     </TestSection>
   );
 }

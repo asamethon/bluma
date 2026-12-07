@@ -345,7 +345,24 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "Duraklat",
+    "songPlay": "Çal",
+    "songPlaying": "Çalıyor",
+    "songPaused": "Duraklatıldı",
+    "musicNotice": {
+      "no_subscription": "Apple Music aboneliği bulunamadı",
+      "denied": "Apple Music erişimine izin verilmedi",
+      "not_in_region": "Bu şarkı bölgende Apple Music’te yok",
+      "error": "Apple Music şu an çalamadı"
+    },
+    "musicNoticeBody": "Bu şarkıyı YouTube ile dinleyebilirsin. Seçimin Okuma Ayarları’nda değişir.",
+    "musicNoticePlayYouTube": "YouTube ile çal",
+    "appleConnectTitle": "Apple Music’i bağla",
+    "appleConnectBody": "Şarkının tamamını Bluma’da dinlemek için Apple Music hesabına erişim istiyoruz. Yalnızca çalmak için; kitaplığına bir şey eklemeyiz.",
+    "appleConnectNote": "Sıradaki adımda iPhone’un kendi izin penceresi açılır.",
+    "appleConnectButton": "Bağlan",
+    "appleConnectYouTube": "YouTube ile devam et"
   },
   "commentsScreen": {
     "title": "Yorumlar ({{count}})",

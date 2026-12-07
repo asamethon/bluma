@@ -323,7 +323,24 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "一時停止",
+    "songPlay": "再生",
+    "songPlaying": "再生中",
+    "songPaused": "一時停止中",
+    "musicNotice": {
+      "no_subscription": "Apple Musicのサブスクリプションが見つかりません",
+      "denied": "Apple Musicへのアクセスが許可されませんでした",
+      "not_in_region": "この曲はお住まいの地域のApple Musicにありません",
+      "error": "Apple Musicで今は再生できません"
+    },
+    "musicNoticeBody": "この曲はYouTubeで聴けます。選択は読書設定で変更できます。",
+    "musicNoticePlayYouTube": "YouTubeで再生",
+    "appleConnectTitle": "Apple Musicに接続",
+    "appleConnectBody": "Blumaで曲をフルで聴くには、Apple Musicアカウントへのアクセスが必要です。再生のためだけで、ライブラリには何も追加しません。",
+    "appleConnectNote": "次に、iPhoneの許可画面が表示されます。",
+    "appleConnectButton": "接続",
+    "appleConnectYouTube": "YouTubeで続ける"
   },
   "commentsScreen": {
     "title": "コメント({{count}})",

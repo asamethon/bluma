@@ -323,7 +323,24 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "Jeda",
+    "songPlay": "Putar",
+    "songPlaying": "Sedang diputar",
+    "songPaused": "Dijeda",
+    "musicNotice": {
+      "no_subscription": "Langganan Apple Music tidak ditemukan",
+      "denied": "Akses Apple Music tidak diizinkan",
+      "not_in_region": "Lagu ini tidak ada di Apple Music di wilayahmu",
+      "error": "Apple Music tidak bisa memutar sekarang"
+    },
+    "musicNoticeBody": "Kamu bisa mendengarkan lagu ini di YouTube. Ubah pilihanmu di Pengaturan Membaca.",
+    "musicNoticePlayYouTube": "Putar di YouTube",
+    "appleConnectTitle": "Hubungkan Apple Music",
+    "appleConnectBody": "Untuk mendengarkan lagu lengkap di Bluma, kami perlu akses ke akun Apple Music-mu. Hanya untuk memutar; kami tidak menambahkan apa pun ke perpustakaanmu.",
+    "appleConnectNote": "Berikutnya, jendela izin iPhone-mu akan muncul.",
+    "appleConnectButton": "Hubungkan",
+    "appleConnectYouTube": "Lanjut dengan YouTube"
   },
   "commentsScreen": {
     "title": "Komentar ({{count}})",

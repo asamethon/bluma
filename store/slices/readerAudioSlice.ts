@@ -1,5 +1,4 @@
 import type { ReaderMood } from '@/types';
-import type { SongPath } from './preferencesSlice';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 /** Ambiyans kanalının hâli: dosya hazırlanıyor ya da döngüde çalıyor. */
@@ -13,12 +12,6 @@ interface ReaderAudioState {
   /** "Bu bölümün ruh hali" önerisinin × ile kapatıldığı bölümler (cihazda kalıcı). */
   dismissedMoods: string[];
   dismissedLoaded: boolean;
-  /**
-   * Bluma içinde çalınması istenen bölüm şarkısı (Apple Music / YouTube).
-   * Oynatıcılar PR 3.7 (MusicBar) ve 3.8 (YouTube alanı) ile gelir; o zamana
-   * kadar kart "hazırlanıyor" satırı gösterir.
-   */
-  songRequest: { trackId: number; path: Exclude<SongPath, 'spotify'> } | null;
 }
 
 export const DEFAULT_AMBIENCE_VOLUME = 0.6;
@@ -34,7 +27,6 @@ const initialState: ReaderAudioState = {
   },
   dismissedMoods: [],
   dismissedLoaded: false,
-  songRequest: null,
 };
 
 const readerAudioSlice = createSlice({
@@ -52,9 +44,6 @@ const readerAudioSlice = createSlice({
     clearAmbience(state) {
       state.ambience = {};
     },
-    setSongRequest(state, action: PayloadAction<ReaderAudioState['songRequest']>) {
-      state.songRequest = action.payload;
-    },
     setDismissedMoods(state, action: PayloadAction<string[]>) {
       state.dismissedMoods = action.payload;
       state.dismissedLoaded = true;
@@ -62,7 +51,5 @@ const readerAudioSlice = createSlice({
   },
 });
 
-export const {
-  setAmbienceChannel, setAmbienceVolume, clearAmbience, setDismissedMoods, setSongRequest,
-} = readerAudioSlice.actions;
+export const { setAmbienceChannel, setAmbienceVolume, clearAmbience, setDismissedMoods } = readerAudioSlice.actions;
 export default readerAudioSlice.reducer;

@@ -323,7 +323,24 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "إيقاف مؤقت",
+    "songPlay": "تشغيل",
+    "songPlaying": "قيد التشغيل",
+    "songPaused": "متوقف مؤقتًا",
+    "musicNotice": {
+      "no_subscription": "لم يُعثر على اشتراك في Apple Music",
+      "denied": "لم يُسمح بالوصول إلى Apple Music",
+      "not_in_region": "هذه الأغنية غير متوفرة على Apple Music في منطقتك",
+      "error": "تعذّر التشغيل على Apple Music الآن"
+    },
+    "musicNoticeBody": "يمكنك الاستماع إلى هذه الأغنية على YouTube. يمكنك تغيير اختيارك من إعدادات القراءة.",
+    "musicNoticePlayYouTube": "تشغيل على YouTube",
+    "appleConnectTitle": "ربط Apple Music",
+    "appleConnectBody": "لسماع الأغنية كاملة في Bluma نحتاج إلى الوصول إلى حسابك في Apple Music. للتشغيل فقط؛ لن نضيف شيئًا إلى مكتبتك.",
+    "appleConnectNote": "في الخطوة التالية ستظهر نافذة الإذن الخاصة بجهاز iPhone.",
+    "appleConnectButton": "ربط",
+    "appleConnectYouTube": "المتابعة مع YouTube"
   },
   "commentsScreen": {
     "title": "التعليقات ({{count}})",

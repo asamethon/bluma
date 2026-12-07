@@ -6,35 +6,43 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
+import type { ReaderOverlay } from '../../../hooks/useReaderUi';
 import { useReaderFeatures } from '../../../hooks/useReaderFeatures';
+import { useSongStatus } from '../../../hooks/useSongState';
 import { playChapterSong } from '../../../services/song/songPlayback';
 import type { ReaderColors } from '../types';
+import { MusicNotice } from './MusicNotice';
 import { SongPathFooter } from './SongPathFooter';
+import { SongPlayButton } from './SongPlayButton';
 
 type Props = {
   colors: ReaderColors;
   song: ChapterSong | null;
   storyId: string;
   chapterKey: string | null;
-  /** Dinleme yolu sayfası: ilk ▶'de (`play`) ya da "Değiştir" ile. */
-  onChoosePath: (play: boolean) => void;
+  /** Dinleme yolu (ilk ▶ ya da "Değiştir") ve Apple Music bağlama sayfaları. */
+  onOpen: (overlay: Exclude<ReaderOverlay, null>) => void;
 };
 
 /**
  * Bölüm künyesinin altında, metinle kayan bölüm şarkısı kartı. Şarkısız
- * bölümde hiç çizilmez. ▶ seçili yoldan çalar; yol seçilmemişse önce sorar.
+ * bölümde hiç çizilmez. ▶ seçili yoldan çalar; yol seçilmemişse önce sorar,
+ * Apple Music izni yoksa önce bağlama açıklamasını açar.
  */
-export function ChapterSongCard({ colors, song, storyId, chapterKey, onChoosePath }: Props) {
+export function ChapterSongCard({ colors, song, storyId, chapterKey, onOpen }: Props) {
   const { t } = useTranslation();
   const { borders } = useTheme();
   const features = useReaderFeatures();
   const saved = useAppSelector(state => state.preferences.songPath);
+  const status = useSongStatus(song?.trackId);
   if (!features.song || !song || !chapterKey) return null;
   const path = saved === 'appleMusic' && !features.appleMusic ? null : saved;
 
-  const play = () => {
-    if (!path) return onChoosePath(true);
-    void playChapterSong({ song, path, storyId, chapterId: chapterKey, source: 'card' });
+  const play = (chosen = path) => {
+    if (!chosen) return onOpen('songPathPlay');
+    void playChapterSong({ song, path: chosen, storyId, chapterId: chapterKey, source: 'card' }).then(result => {
+      if (result === 'connect') onOpen('appleConnect');
+    });
   };
   const spotify = path === 'spotify';
 
@@ -55,24 +63,24 @@ export function ChapterSongCard({ colors, song, storyId, chapterKey, onChoosePat
         {spotify ? (
           <Pressable
             accessibilityRole="link"
-            onPress={play}
+            onPress={() => play()}
             style={({ pressed }) => [styles.spotify, { borderColor: colors.border, opacity: pressed ? Motion.pressOpacity : 1 }]}
           >
             <Ionicons name="open-outline" size={16} color={colors.text} />
             <Text variant="label" color={colors.text}>{t('reader.songPaths.spotify')}</Text>
           </Pressable>
         ) : (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('reader.playSong', { title: song.title })}
-            onPress={play}
-            style={({ pressed }) => [styles.play, { backgroundColor: colors.accent, opacity: pressed ? Motion.pressOpacity : 1 }]}
-          >
-            <Ionicons name="play" size={22} color={colors.onAccent} />
-          </Pressable>
+          <SongPlayButton
+            status={status === 'pending' ? null : status}
+            onPlay={() => play()}
+            size={48}
+            background={colors.accent}
+            color={colors.onAccent}
+          />
         )}
       </View>
-      <SongPathFooter colors={colors} path={path} trackId={song.trackId} onChange={() => onChoosePath(false)} />
+      <SongPathFooter colors={colors} path={path} trackId={song.trackId} onChange={() => onOpen('songPath')} />
+      <MusicNotice colors={colors} trackId={song.trackId} onPlayYouTube={() => play('youtube')} />
     </View>
   );
 }
@@ -83,7 +91,6 @@ const styles = StyleSheet.create({
   art: { width: 56, height: 56, borderRadius: 8, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   copy: { flex: 1, minWidth: 0 },
   title: { marginTop: 2 },
-  play: { width: 48, height: 48, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
   spotify: {
     height: 36,
     paddingHorizontal: 14,

@@ -323,7 +323,24 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify"
-    }
+    },
+    "songPause": "暂停",
+    "songPlay": "播放",
+    "songPlaying": "正在播放",
+    "songPaused": "已暂停",
+    "musicNotice": {
+      "no_subscription": "未找到 Apple Music 订阅",
+      "denied": "未允许访问 Apple Music",
+      "not_in_region": "你所在地区的 Apple Music 没有这首歌",
+      "error": "Apple Music 暂时无法播放"
+    },
+    "musicNoticeBody": "你可以在 YouTube 上听这首歌。可在阅读设置中更改选择。",
+    "musicNoticePlayYouTube": "在 YouTube 播放",
+    "appleConnectTitle": "连接 Apple Music",
+    "appleConnectBody": "要在 Bluma 中收听完整歌曲，我们需要访问你的 Apple Music 帐户。仅用于播放，不会向你的资料库添加任何内容。",
+    "appleConnectNote": "下一步将出现 iPhone 自带的权限窗口。",
+    "appleConnectButton": "连接",
+    "appleConnectYouTube": "继续使用 YouTube"
   },
   "commentsScreen": {
     "title": "评论（{{count}}）",
