@@ -321,6 +321,30 @@
       "cafe": "kafe",
       "night": "gece",
       "sea": "deniz"
+    },
+    "chapterSong": "Bölüm şarkısı",
+    "playSong": "{{title}} çal",
+    "songPathNote": {
+      "appleMusic": "ile Bluma’da çalar",
+      "youtube": "ile okuyucunun üstünde çalar",
+      "spotify": "uygulamasında açılır"
+    },
+    "songPlayerSoon": "Oynatıcı bir sonraki güncellemeyle geliyor",
+    "songPathChange": "Değiştir",
+    "songPathTitle": "Şarkıları nasıl dinlersin?",
+    "songPathIntro": "Bir kez seç; Okuma Ayarları’ndan istediğin zaman değiştirebilirsin.",
+    "songPathDescription": {
+      "appleMusic": "Aboneysen şarkı Bluma’da baştan sona çalar, okurken arka planda sürer.",
+      "youtube": "Herkes için. Okuyucunun üstünde küçük bir video alanında çalar; uygulamadan çıkınca durur.",
+      "spotify": "Şarkı Spotify uygulamasında açılır, Bluma’da çalmaz."
+    },
+    "youtubeTerms": "YouTube Hizmet Şartları geçerlidir",
+    "songPathContinue": "Devam",
+    "itunesCredit": "Şarkı bilgileri iTunes’un izniyle",
+    "brandBadge": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify"
     }
   },
   "commentsScreen": {

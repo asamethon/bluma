@@ -1,11 +1,8 @@
 import { Text } from '@/components/ui';
 import { Radius, Spacing, useTheme } from '@/constants/theme';
-import { formatDuration } from '@/features/feed/utils/itunesSong';
 import { StyleSheet, View } from 'react-native';
 import type { ReaderExtras } from '../../hooks/useReaderExtras';
 import type { ReaderColors } from './types';
-
-const MOOD_LABELS = { rain: 'Yağmur', fireplace: 'Şömine', cafe: 'Kafe', night: 'Gece', sea: 'Deniz' } as const;
 
 const dateLabel = (ms: number) => new Date(ms).toLocaleString('tr-TR', {
   day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit',
@@ -13,18 +10,16 @@ const dateLabel = (ms: number) => new Date(ms).toLocaleString('tr-TR', {
 
 /**
  * Yer tutucu (PR 3.2): okuyucu ek verisinin geldiğini gösterir. Yalnız demo
- * verisi açıkken (iç build) görünür; gerçek bileşenler sonraki PR'larda
- * (şarkı kartı, ruh hali önerisi, bölüm sonu, geri sayım) bunun yerini alır.
+ * verisi açıkken (iç build) görünür. Şarkı ve ruh hali artık gerçek
+ * bileşenlerde (PR 3.5, 3.6); kalanların (anket, plan, paragraf sayaçları)
+ * yerini bölüm sonu, geri sayım ve paragraf işaretleri alacak.
  */
 export function ReaderExtrasPreview({ data, colors }: { data: ReaderExtras; colors: ReaderColors }) {
   const { borders } = useTheme();
   if (!data.demo) return null;
   const { extras, nextChapter, stats } = data;
-  const song = extras?.song;
   const markers = stats ? Object.values(stats.paragraphCounts) : [];
   const lines = [
-    ['Şarkı', song ? `${song.title} · ${song.artist} · ${formatDuration(song.durationMs) ?? '?'} (${song.trackId})` : 'yok'],
-    ['Ruh hali', extras?.mood ? MOOD_LABELS[extras.mood] : 'yok'],
     ['Anket', extras?.hasPoll ? 'var (bölüm sonunda)' : 'yok'],
     ['Sonraki bölüm', nextChapter
       ? `Bölüm ${nextChapter.number} · ${dateLabel(nextChapter.publishAt)}${nextChapter.premiere ? ' · prömiyer' : ''}`

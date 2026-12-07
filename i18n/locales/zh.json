@@ -299,6 +299,30 @@
       "cafe": "咖啡馆",
       "night": "夜晚",
       "sea": "海"
+    },
+    "chapterSong": "本章歌曲",
+    "playSong": "播放{{title}}",
+    "songPathNote": {
+      "appleMusic": "在 Bluma 中播放",
+      "youtube": "在阅读区上方播放",
+      "spotify": "在应用中打开"
+    },
+    "songPlayerSoon": "播放器将在下次更新中推出",
+    "songPathChange": "更改",
+    "songPathTitle": "你想怎么听？",
+    "songPathIntro": "选一次即可；随时可在阅读设置中更改。",
+    "songPathDescription": {
+      "appleMusic": "订阅用户可在 Bluma 中完整播放，阅读时在后台继续。",
+      "youtube": "所有人可用。在阅读区上方的小视频区域播放；离开应用时停止。",
+      "spotify": "歌曲在 Spotify 应用中打开，不在 Bluma 中播放。"
+    },
+    "youtubeTerms": "适用 YouTube 服务条款",
+    "songPathContinue": "继续",
+    "itunesCredit": "歌曲信息由 iTunes 提供",
+    "brandBadge": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify"
     }
   },
   "commentsScreen": {

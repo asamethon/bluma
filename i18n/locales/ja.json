@@ -299,6 +299,30 @@
       "cafe": "カフェ",
       "night": "夜",
       "sea": "海"
+    },
+    "chapterSong": "章の曲",
+    "playSong": "{{title}}を再生",
+    "songPathNote": {
+      "appleMusic": "Blumaで再生",
+      "youtube": "本文の上で再生",
+      "spotify": "アプリで開く"
+    },
+    "songPlayerSoon": "プレーヤーは次のアップデートで登場します",
+    "songPathChange": "変更",
+    "songPathTitle": "どの方法で聴きますか？",
+    "songPathIntro": "一度選べばOK。読書設定からいつでも変更できます。",
+    "songPathDescription": {
+      "appleMusic": "登録していれば曲がBlumaでフル再生され、読書中もバックグラウンドで続きます。",
+      "youtube": "誰でも利用可。本文の上の小さな動画エリアで再生され、アプリを離れると止まります。",
+      "spotify": "曲はSpotifyアプリで開き、Blumaでは再生されません。"
+    },
+    "youtubeTerms": "YouTube利用規約が適用されます",
+    "songPathContinue": "続ける",
+    "itunesCredit": "楽曲情報はiTunesの提供によるものです",
+    "brandBadge": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify"
     }
   },
   "commentsScreen": {

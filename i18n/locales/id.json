@@ -299,6 +299,30 @@
       "cafe": "kafe",
       "night": "malam",
       "sea": "laut"
+    },
+    "chapterSong": "Lagu bab",
+    "playSong": "Putar {{title}}",
+    "songPathNote": {
+      "appleMusic": "diputar di Bluma",
+      "youtube": "diputar di atas pembaca",
+      "spotify": "dibuka di aplikasi"
+    },
+    "songPlayerSoon": "Pemutar hadir di pembaruan berikutnya",
+    "songPathChange": "Ubah",
+    "songPathTitle": "Mau dengar lewat mana?",
+    "songPathIntro": "Pilih sekali; kamu bisa mengubahnya kapan saja di Pengaturan Membaca.",
+    "songPathDescription": {
+      "appleMusic": "Kalau berlangganan, lagu diputar penuh di Bluma dan tetap berjalan di latar saat membaca.",
+      "youtube": "Untuk semua orang. Diputar di area video kecil di atas pembaca; berhenti saat kamu keluar dari aplikasi.",
+      "spotify": "Lagu dibuka di aplikasi Spotify, tidak diputar di Bluma."
+    },
+    "youtubeTerms": "Persyaratan Layanan YouTube berlaku",
+    "songPathContinue": "Lanjut",
+    "itunesCredit": "Informasi lagu disediakan oleh iTunes",
+    "brandBadge": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify"
     }
   },
   "commentsScreen": {

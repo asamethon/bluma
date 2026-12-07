@@ -299,6 +299,30 @@
       "cafe": "café",
       "night": "noche",
       "sea": "mar"
+    },
+    "chapterSong": "Canción del capítulo",
+    "playSong": "Reproducir {{title}}",
+    "songPathNote": {
+      "appleMusic": "suena en Bluma",
+      "youtube": "suena sobre el lector",
+      "spotify": "se abre en la app"
+    },
+    "songPlayerSoon": "El reproductor llega en la próxima actualización",
+    "songPathChange": "Cambiar",
+    "songPathTitle": "¿Cómo quieres escuchar?",
+    "songPathIntro": "Elige una vez; puedes cambiarlo cuando quieras en Ajustes de lectura.",
+    "songPathDescription": {
+      "appleMusic": "Si estás suscrito, la canción completa suena en Bluma y sigue de fondo mientras lees.",
+      "youtube": "Para todos. Suena en una pequeña zona de vídeo sobre el lector; se detiene al salir de la app.",
+      "spotify": "La canción se abre en la app de Spotify, no en Bluma."
+    },
+    "youtubeTerms": "Se aplican los Términos del Servicio de YouTube",
+    "songPathContinue": "Continuar",
+    "itunesCredit": "Información de canciones cortesía de iTunes",
+    "brandBadge": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify"
     }
   },
   "commentsScreen": {

@@ -1,3 +1,4 @@
+import type { SongPath } from '@/store/slices/preferencesSlice';
 import type { ReaderMood } from '@/types';
 import { getAnalytics, logEvent } from '@react-native-firebase/analytics';
 
@@ -19,4 +20,16 @@ export function trackMoodSuggestion(action: 'shown' | 'start' | 'dismiss', mood:
 /** `sound_panel_open`: Ses paneli açıldı. */
 export function trackSoundPanelOpen(source: 'top_bar' | 'music_bar') {
   log('sound_panel_open', { src: source });
+}
+
+const PATH_PARAM: Record<SongPath, string> = { appleMusic: 'apple_music', youtube: 'youtube', spotify: 'spotify' };
+
+/** `song_play`: bölüm şarkısı çalındı ya da Spotify'da açıldı. */
+export function trackSongPlay(path: SongPath, storyId: string, chapterId: string, source: 'card' | 'panel' | 'music_bar') {
+  log('song_play', { path: PATH_PARAM[path], story_id: storyId, chapter_id: chapterId, src: source });
+}
+
+/** `song_path_select`: dinleme yolu seçildi. */
+export function trackSongPathSelect(path: SongPath, source: 'first_play' | 'settings' | 'fallback') {
+  log('song_path_select', { path: PATH_PARAM[path], src: source });
 }

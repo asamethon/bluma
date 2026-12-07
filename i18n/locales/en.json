@@ -321,6 +321,30 @@
       "cafe": "café",
       "night": "night",
       "sea": "sea"
+    },
+    "chapterSong": "Chapter song",
+    "playSong": "Play {{title}}",
+    "songPathNote": {
+      "appleMusic": "plays in Bluma",
+      "youtube": "plays above the reader",
+      "spotify": "opens in the app"
+    },
+    "songPlayerSoon": "The player is coming in the next update",
+    "songPathChange": "Change",
+    "songPathTitle": "How do you want to listen?",
+    "songPathIntro": "Choose once; you can change it anytime in Reading Settings.",
+    "songPathDescription": {
+      "appleMusic": "If you subscribe, the full song plays in Bluma and keeps going in the background while you read.",
+      "youtube": "For everyone. Plays in a small video area above the reader; stops when you leave the app.",
+      "spotify": "The song opens in the Spotify app, not in Bluma."
+    },
+    "youtubeTerms": "YouTube Terms of Service apply",
+    "songPathContinue": "Continue",
+    "itunesCredit": "Song information provided courtesy of iTunes",
+    "brandBadge": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify"
     }
   },
   "commentsScreen": {

@@ -128,6 +128,8 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         chapters={chapters.chapters}
         chapterIndex={reader.chapterIndex}
         mood={extras.extras?.mood ?? null}
+        song={extras.extras?.song ?? null}
+        chapterKey={extras.chapterKey}
         overlay={ui.overlay}
         onClose={ui.closeOverlay}
         onSelectChapter={chapters.goTo}
