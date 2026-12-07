@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
 import WebView from 'react-native-webview';
-import { attachYouTubePlayer } from '../../../../services/song/youtubePlayer';
+import { prefersHostingSource, recordYouTube } from '../../../../services/song/youtubeDebug';
+import { YOUTUBE_WEBVIEW_SETTINGS, attachYouTubePlayer } from '../../../../services/song/youtubePlayer';
 import { onYouTubeMessage } from '../../../../services/song/youtubePlayback';
 import { YT_PLAYER_HTML, ytPlayerUrl } from '../../../../services/song/ytPlayerHtml';
 
@@ -9,28 +9,31 @@ type Props = { videoId: string | null; width: number; height: number };
 
 /**
  * Gömülü YouTube oynatıcısı: üstünde hiçbir öğe yok, kontroller ve reklam
- * YouTube'un. Sayfa Hosting'den açılır; yoksa (HTTP hatası) aynı HTML Bluma
- * alanıyla yüklenir. Kimlik gelene kadar siyah kutuda bekleme göstergesi.
+ * YouTube'un. Sayfa uygulamanın paketinden, Bluma alanı `baseUrl` verilerek
+ * yüklenir. Kimlik gelene kadar siyah kutuda bekleme göstergesi.
+ *
+ * Boyut WebView'ın kapsayıcısına AÇIKÇA verilir: react-native-webview onu
+ * `flex: 1` ile sarar; ortalayan bir ebeveynde genişlik 0'a düşüyor, ses
+ * çalarken görüntü siyah kalıyordu (iOS görünmeyen videoyu da oynatmıyor).
  */
 export function YouTubePlayerView({ videoId, width, height }: Props) {
-  const [inline, setInline] = useState(false);
   if (!videoId) {
     return (
-      <View style={[styles.frame, { width, height }]}>
+      <View style={[styles.frame, styles.waiting, { width, height }]}>
         <ActivityIndicator color="#FFFFFF" />
       </View>
     );
   }
   const url = ytPlayerUrl(videoId);
+  const hosting = prefersHostingSource();
   return (
     <View style={[styles.frame, { width, height }]}>
       <WebView
         ref={attachYouTubePlayer}
-        source={inline ? { html: YT_PLAYER_HTML, baseUrl: url } : { uri: url }}
+        source={hosting ? { uri: url } : { html: YT_PLAYER_HTML, baseUrl: url }}
+        containerStyle={{ width, height }}
         style={styles.web}
-        allowsInlineMediaPlayback
-        mediaPlaybackRequiresUserAction={false}
-        allowsFullscreenVideo={false}
+        {...YOUTUBE_WEBVIEW_SETTINGS}
         scrollEnabled={false}
         bounces={false}
         originWhitelist={['https://*']}
@@ -41,9 +44,15 @@ export function YouTubePlayerView({ videoId, width, height }: Props) {
           void Linking.openURL(request.url);
           return false;
         }}
-        onHttpError={event => {
-          if (!inline && event.nativeEvent.statusCode >= 400) setInline(true);
+        onLayout={event => {
+          const layout = event.nativeEvent.layout;
+          recordYouTube('boyut', `${Math.round(layout.width)}×${Math.round(layout.height)} (istenen ${width}×${height})`);
         }}
+        onLoadStart={() => recordYouTube('kaynak', hosting ? `hosting ${url}` : 'uygulama içi HTML')}
+        onLoadEnd={event => recordYouTube('yüklendi', event.nativeEvent.loading ? 'sürüyor' : 'tamam')}
+        onHttpError={event => recordYouTube('http', String(event.nativeEvent.statusCode))}
+        onError={event => recordYouTube('hata', event.nativeEvent.description)}
+        onContentProcessDidTerminate={() => recordYouTube('hata', 'WebView içerik süreci kapandı')}
         onMessage={event => onYouTubeMessage(event.nativeEvent.data)}
       />
     </View>
@@ -51,6 +60,7 @@ export function YouTubePlayerView({ videoId, width, height }: Props) {
 }
 
 const styles = StyleSheet.create({
-  frame: { borderRadius: 8, overflow: 'hidden', backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' },
-  web: { flex: 1, alignSelf: 'stretch', backgroundColor: '#000' },
+  frame: { borderRadius: 8, overflow: 'hidden', backgroundColor: '#000' },
+  waiting: { alignItems: 'center', justifyContent: 'center' },
+  web: { flex: 1, backgroundColor: '#000' },
 });

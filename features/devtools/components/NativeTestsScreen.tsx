@@ -10,6 +10,7 @@ import { ReaderDemoPanel } from './ReaderDemoPanel';
 import { SelectionOverlay } from './SelectionOverlay';
 import { SelectionPanel } from './SelectionPanel';
 import { AmbiencePanel, MusicPanel, WidgetPanel } from './TestPanels';
+import { YouTubeDebugPanel } from './YouTubeDebugPanel';
 import { YouTubePanel } from './YouTubePanel';
 import { TestSection } from './TestSection';
 
@@ -45,6 +46,7 @@ export function NativeTestsScreen() {
         </TestSection>
         <MusicPanel music={music} />
         <AmbiencePanel ambience={ambience} />
+        <YouTubeDebugPanel />
         <YouTubePanel />
         <WidgetPanel />
         <TestSection title="Gönderi yazma alanı">

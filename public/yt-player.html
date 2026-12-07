@@ -10,24 +10,64 @@
 <body>
 <div id="p"></div>
 <script>
-// Bluma okuyucusunun YouTube müzik alanı (v4 Faz 3, PR 3.8). Uygulama bu sayfayı
-// WebView'da ?v=<videoId> ile açar; YouTube referer'sız gömmeyi reddettiği için
-// sayfa Bluma alanından sunulur. Otomatik oynatma yok: uygulama okurun dokunuşundan
-// sonra window.bluma.play() çağırır. İletiler: ready, state:<n>, time:<sn>:<süre>, error:<kod>.
+// Bluma okuyucusunun YouTube müzik alanı (v4 Faz 3). Uygulama bu sayfanın kendi
+// paketindeki kopyasını Bluma alanını baseUrl vererek yükler (YouTube referer'sız
+// gömmeyi reddeder; sayfa uygulamayla birlikte OTA ile güncellenir). Hosting'deki
+// kopya yedek ve tanı karşılaştırması içindir. Otomatik oynatma yok: okur ▶'ye
+// basınca uygulama window.bluma.play() çağırır; oynatıcı hazır değilse istek
+// kuyrukta bekler. İletiler: ready, state:<n>, time:<sn>:<süre>, error:<kod>, diag:<json>.
 (function () {
   var id = new URLSearchParams(location.search).get('v') || '';
-  var native = window.ReactNativeWebView;
   var player = null;
+  var ready = false;
+  var wantPlay = false;
+  var pendingSeek = null;
+  var stopped = false;
   var ticker = null;
-  function send(message) { if (native) native.postMessage(message); }
+  // Köprü belgenin başında henüz kurulmamış olabilir: her iletide yeniden bakılır.
+  function send(message) { var native = window.ReactNativeWebView; if (native) native.postMessage(message); }
   function tick() {
-    if (!player || !player.getCurrentTime) return;
+    if (!ready) return;
     send('time:' + Math.floor(player.getCurrentTime()) + ':' + Math.round(player.getDuration() || 0));
   }
+  function box(element) {
+    if (!element) return null;
+    var r = element.getBoundingClientRect();
+    var s = getComputedStyle(element);
+    return { tag: element.tagName, w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.left),
+      y: Math.round(r.top), display: s.display, visibility: s.visibility, opacity: s.opacity };
+  }
+  // Tanı: iframe'in boyu ve görünürlüğü, ortadaki öğe (üstte katman var mı), oynatıcı
+  // durumu. iframe başka kökenden olduğu için içindeki <video> buradan okunamaz.
+  function diag(reason) {
+    var center = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+    var data = ready && player.getVideoData ? player.getVideoData() : null;
+    send('diag:' + JSON.stringify({
+      reason: reason, href: location.href, view: innerWidth + 'x' + innerHeight, dpr: devicePixelRatio,
+      hidden: document.hidden, frame: box(document.getElementById('p')),
+      center: center ? center.tagName + (center.id ? '#' + center.id : '') : null,
+      ready: ready, wantPlay: wantPlay, stopped: stopped, state: ready ? player.getPlayerState() : null,
+      quality: ready ? player.getPlaybackQuality() : null,
+      levels: ready ? player.getAvailableQualityLevels() : null,
+      loaded: ready ? player.getVideoLoadedFraction() : null,
+      video: data ? { id: data.video_id, title: data.title } : null, ua: navigator.userAgent
+    }));
+  }
+  function start() {
+    var at = pendingSeek;
+    pendingSeek = null;
+    // stopVideo'dan sonra seekTo tutmuyor: video kalınan saniyeden yeniden yüklenir.
+    if (stopped) { stopped = false; player.loadVideoById({ videoId: id, startSeconds: at || 0 }); return; }
+    if (at !== null) player.seekTo(at, true);
+    player.playVideo();
+  }
   window.bluma = {
-    play: function () { if (player && player.playVideo) player.playVideo(); },
-    pause: function () { if (player && player.pauseVideo) player.pauseVideo(); },
-    seek: function (s) { if (player && player.seekTo) player.seekTo(s, true); }
+    play: function () { wantPlay = true; if (ready) start(); },
+    pause: function () { wantPlay = false; if (ready) player.pauseVideo(); },
+    // Arka plana geçişte: video tamamen bırakılır, kilit ekranında oynatıcı kalmaz.
+    stop: function () { wantPlay = false; if (ready) { player.stopVideo(); stopped = true; } },
+    seek: function (s) { if (ready && !stopped) player.seekTo(s, true); else pendingSeek = s; },
+    diag: function () { diag('istek'); }
   };
   if (!/^[A-Za-z0-9_-]{11}$/.test(id)) { send('error:2'); return; }
   window.onYouTubeIframeAPIReady = function () {
@@ -35,12 +75,17 @@
       width: '100%', height: '100%', videoId: id,
       playerVars: { playsinline: 1, rel: 0 },
       events: {
-        onReady: function () { send('ready'); },
-        onError: function (event) { send('error:' + event.data); },
+        onReady: function () {
+          ready = true;
+          send('ready');
+          diag('ready');
+          if (wantPlay) start();
+        },
+        onError: function (event) { send('error:' + event.data); diag('error'); },
         onStateChange: function (event) {
           send('state:' + event.data);
           clearInterval(ticker);
-          if (event.data === 1) { tick(); ticker = setInterval(tick, 1000); } else tick();
+          if (event.data === 1) { tick(); ticker = setInterval(tick, 1000); diag('playing'); } else tick();
         }
       }
     });
