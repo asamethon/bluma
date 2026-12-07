@@ -71,7 +71,7 @@ export function ChapterSongCard({ colors, song, storyId, chapterKey, onOpen }: P
           </Pressable>
         ) : (
           <SongPlayButton
-            status={status === 'pending' ? null : status}
+            status={status}
             onPlay={() => play()}
             size={48}
             background={colors.accent}

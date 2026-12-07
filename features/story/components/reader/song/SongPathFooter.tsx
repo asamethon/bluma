@@ -20,13 +20,11 @@ export function SongPathFooter({ colors, path, trackId, onChange }: Props) {
   const { t } = useTranslation();
   const status = useSongStatus(trackId);
   const icon = path === 'spotify' ? 'open-outline' : 'play';
-  const label = !path
-    ? t('reader.songPathNone')
-    : status === 'pending' ? t('reader.songPlayerSoon') : t(`reader.songPathAction.${path}`);
+  const label = path ? t(`reader.songPathAction.${path}`) : t('reader.songPathNone');
 
   return (
     <View style={styles.row}>
-      {status && status !== 'pending' ? (
+      {status && status !== 'loading' ? (
         <SongProgressLabel colors={colors} paused={status === 'paused'} />
       ) : (
         <>

@@ -324,7 +324,6 @@
     },
     "chapterSong": "Bölüm şarkısı",
     "playSong": "{{title}} çal",
-    "songPlayerSoon": "Oynatıcı bir sonraki güncellemeyle geliyor",
     "songPathChange": "Değiştir",
     "songPathTitle": "Şarkıları nasıl dinlersin?",
     "songPathIntro": "Bir kez seç; Okuma Ayarları’ndan istediğin zaman değiştirebilirsin.",
@@ -370,7 +369,23 @@
       "youtube": "YouTube’da duraklatıldı"
     },
     "songPathNone": "Dinleme yolunu ilk çalışta seçersin",
-    "songPathPick": "Seç"
+    "songPathPick": "Seç",
+    "youtubeArea": {
+      "expand": "Büyüt",
+      "shrink": "Küçült",
+      "close": "Kapat",
+      "closeHint": "Kapatınca şarkı durur.",
+      "play": "Çal",
+      "stopped": "Uygulamadan çıkınca durdu.",
+      "resume": "Devam et",
+      "resolving": "YouTube’da aranıyor…",
+      "queued": "Bu şarkının YouTube eşleşmesi sırada; yarın hazır olur.",
+      "no_match": "Bu şarkı YouTube’da bulunamadı.",
+      "error": "YouTube’a şu an ulaşılamıyor.",
+      "unplayable": "Bu video Bluma’da oynatılamıyor.",
+      "retry": "Tekrar dene",
+      "dismiss": "YouTube alanını kapat"
+    }
   },
   "commentsScreen": {
     "title": "Yorumlar ({{count}})",

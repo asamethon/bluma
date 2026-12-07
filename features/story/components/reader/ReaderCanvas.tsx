@@ -35,6 +35,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
   const readingFont = useAppSelector(state => state.preferences.readingFont);
   const lineSpacing = useAppSelector(state => state.preferences.readingLineSpacing);
   const fontSize = useAppSelector(state => state.preferences.readingFontSize);
+  const youtubeOpen = useAppSelector(state => state.readerSong.youtube !== null);
   const index = reader.chapterIndex;
 
   return (
@@ -45,7 +46,8 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
       contentContainerStyle={[
         styles.body,
         width > ContentMaxWidth.content && styles.wideBody,
-        { paddingTop: ui.chromeHeight + 20 },
+        // YouTube alanı açıkken metin onun altından başlar: alan metni örtmez.
+        { paddingTop: ui.chromeHeight + 20 + (youtubeOpen ? ui.youtubeHeight : 0) },
       ]}
       onScroll={event => {
         ui.handleScroll(event);

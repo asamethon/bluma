@@ -10,7 +10,11 @@ import { appleMusicClient } from '../services/song/appleMusicClient';
  */
 export function useAppleMusicSession() {
   const active = useAppSelector(state => state.readerSong.nowPlaying?.path === 'appleMusic');
-  const playing = useAppSelector(state => state.readerSong.nowPlaying?.status === 'playing');
+  // Yalnız Apple Music: YouTube konumu kendi oynatıcısından gelir, burada ezilmez.
+  const playing = useAppSelector(state => {
+    const now = state.readerSong.nowPlaying;
+    return now?.path === 'appleMusic' && now.status === 'playing';
+  });
   const fake = useAppSelector(state => state.readerSong.appleMusicFake);
 
   useEffect(() => {

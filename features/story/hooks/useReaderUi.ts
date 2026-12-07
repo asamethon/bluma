@@ -3,13 +3,19 @@ import { Animated, type NativeScrollEvent, type NativeSyntheticEvent, type Scrol
 
 export type ReaderOverlay = 'settings' | 'sound' | 'songPath' | 'songPathPlay' | 'appleConnect' | 'chapters' | 'report' | 'list' | 'share' | null;
 
-type State = { chromeVisible: boolean; overlay: ReaderOverlay };
-type Action = { type: 'chrome'; value: boolean } | { type: 'overlay'; value: ReaderOverlay };
+/** `youtubeHeight`: YouTube müzik alanının ölçülen yüksekliği; metnin üst boşluğu o kadar artar. */
+type State = { chromeVisible: boolean; overlay: ReaderOverlay; youtubeHeight: number };
+type Action =
+  | { type: 'chrome'; value: boolean }
+  | { type: 'overlay'; value: ReaderOverlay }
+  | { type: 'youtube'; value: number };
 
-const initialState: State = { chromeVisible: true, overlay: null };
-const reducer = (state: State, action: Action): State => (
-  action.type === 'chrome' ? { ...state, chromeVisible: action.value } : { ...state, overlay: action.value }
-);
+const initialState: State = { chromeVisible: true, overlay: null, youtubeHeight: 0 };
+const reducer = (state: State, action: Action): State => {
+  if (action.type === 'chrome') return { ...state, chromeVisible: action.value };
+  if (action.type === 'overlay') return { ...state, overlay: action.value };
+  return state.youtubeHeight === action.value ? state : { ...state, youtubeHeight: action.value };
+};
 
 /** Yön değişimini gürültüden ayıran eşik: parmağın küçük titremesi çubukları oynatmaz. */
 const DIRECTION_THRESHOLD = 28;
@@ -76,6 +82,7 @@ export function useReaderUi(safeTop: number) {
     scrollRef,
     closeOverlay: useCallback(() => dispatch({ type: 'overlay', value: null }), []),
     openOverlay: useCallback((value: Exclude<ReaderOverlay, null>) => dispatch({ type: 'overlay', value }), []),
+    setYouTubeHeight: useCallback((value: number) => dispatch({ type: 'youtube', value: Math.round(value) }), []),
     scrollToTop,
     toggleChrome,
   };

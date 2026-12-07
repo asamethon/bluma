@@ -3,7 +3,7 @@ import type { NowPlaying } from '@/store/slices/readerSongSlice';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
-import { pauseSong, resumeSong } from '../../../services/song/appleMusicPlayback';
+import { pauseSong, resumeSong } from '../../../services/song/songControls';
 
 type Props = {
   /** Bu şarkının Bluma içi durumu; null = çalmıyor (▶ `onPlay`). */
@@ -16,7 +16,7 @@ type Props = {
 
 /**
  * ▶ / ⏸ / yükleniyor — şarkı kartı, MusicBar ve Ses paneli aynı düğmeyi kullanır.
- * Duraklatılmış şarkı ▶ ile sürer (şimdilik baştan; bkz. resumeSong).
+ * Duraklatılmış şarkı ▶ ile sürer (Apple Music şimdilik baştan; bkz. resumeAppleMusic).
  */
 export function SongPlayButton({ status, onPlay, size, background, color }: Props) {
   const { t } = useTranslation();

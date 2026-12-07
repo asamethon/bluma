@@ -302,7 +302,6 @@
     },
     "chapterSong": "Kapitelsong",
     "playSong": "{{title}} abspielen",
-    "songPlayerSoon": "Der Player kommt mit dem nächsten Update",
     "songPathChange": "Ändern",
     "songPathTitle": "Wie möchtest du hören?",
     "songPathIntro": "Einmal wählen; in den Leseeinstellungen jederzeit änderbar.",
@@ -348,7 +347,23 @@
       "youtube": "Auf YouTube pausiert"
     },
     "songPathNone": "Beim ersten Abspielen wählst du, wie du hörst",
-    "songPathPick": "Wählen"
+    "songPathPick": "Wählen",
+    "youtubeArea": {
+      "expand": "Vergrößern",
+      "shrink": "Verkleinern",
+      "close": "Schließen",
+      "closeHint": "Beim Schließen stoppt der Song.",
+      "play": "Abspielen",
+      "stopped": "Beim Verlassen der App angehalten.",
+      "resume": "Fortsetzen",
+      "resolving": "Suche auf YouTube…",
+      "queued": "Der YouTube-Treffer für diesen Song ist in der Warteschlange; morgen ist er bereit.",
+      "no_match": "Dieser Song wurde auf YouTube nicht gefunden.",
+      "error": "YouTube ist gerade nicht erreichbar.",
+      "unplayable": "Dieses Video kann in Bluma nicht abgespielt werden.",
+      "retry": "Erneut versuchen",
+      "dismiss": "YouTube-Bereich schließen"
+    }
   },
   "commentsScreen": {
     "title": "Kommentare ({{count}})",

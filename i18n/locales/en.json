@@ -324,7 +324,6 @@
     },
     "chapterSong": "Chapter song",
     "playSong": "Play {{title}}",
-    "songPlayerSoon": "The player is coming in the next update",
     "songPathChange": "Change",
     "songPathTitle": "How do you want to listen?",
     "songPathIntro": "Choose once; you can change it anytime in Reading Settings.",
@@ -370,7 +369,23 @@
       "youtube": "Paused on YouTube"
     },
     "songPathNone": "You’ll pick how to listen on first play",
-    "songPathPick": "Choose"
+    "songPathPick": "Choose",
+    "youtubeArea": {
+      "expand": "Expand",
+      "shrink": "Shrink",
+      "close": "Close",
+      "closeHint": "Closing stops the song.",
+      "play": "Play",
+      "stopped": "Stopped when you left the app.",
+      "resume": "Resume",
+      "resolving": "Searching YouTube…",
+      "queued": "This song’s YouTube match is queued; it’ll be ready tomorrow.",
+      "no_match": "This song wasn’t found on YouTube.",
+      "error": "YouTube can’t be reached right now.",
+      "unplayable": "This video can’t be played in Bluma.",
+      "retry": "Try again",
+      "dismiss": "Close the YouTube area"
+    }
   },
   "commentsScreen": {
     "title": "Comments ({{count}})",

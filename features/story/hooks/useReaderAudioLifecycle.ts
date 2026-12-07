@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { stopAllAmbience } from '../services/ambience/ambienceEngine';
 import { leaveReaderAudioSession } from '../services/readerAudioSession';
-import { stopSong } from '../services/song/appleMusicPlayback';
+import { stopSong } from '../services/song/songControls';
 
 /**
  * Ses ömrü (karar §10-4): hikâye içinde bölümden bölüme şarkı ve ambiyans

@@ -302,7 +302,6 @@
     },
     "chapterSong": "أغنية الفصل",
     "playSong": "تشغيل {{title}}",
-    "songPlayerSoon": "المشغّل قادم في التحديث التالي",
     "songPathChange": "تغيير",
     "songPathTitle": "كيف تريد الاستماع؟",
     "songPathIntro": "اختر مرة واحدة؛ يمكنك تغييرها متى شئت من إعدادات القراءة.",
@@ -348,7 +347,23 @@
       "youtube": "متوقفة مؤقتًا على YouTube"
     },
     "songPathNone": "ستختار طريقة الاستماع عند أول تشغيل",
-    "songPathPick": "اختر"
+    "songPathPick": "اختر",
+    "youtubeArea": {
+      "expand": "تكبير",
+      "shrink": "تصغير",
+      "close": "إغلاق",
+      "closeHint": "الإغلاق يوقف الأغنية.",
+      "play": "تشغيل",
+      "stopped": "توقفت عند مغادرة التطبيق.",
+      "resume": "متابعة",
+      "resolving": "جارٍ البحث في YouTube…",
+      "queued": "مطابقة هذه الأغنية على YouTube في الانتظار؛ ستكون جاهزة غدًا.",
+      "no_match": "لم يُعثر على هذه الأغنية في YouTube.",
+      "error": "تعذّر الوصول إلى YouTube الآن.",
+      "unplayable": "لا يمكن تشغيل هذا الفيديو في Bluma.",
+      "retry": "أعد المحاولة",
+      "dismiss": "إغلاق منطقة YouTube"
+    }
   },
   "commentsScreen": {
     "title": "التعليقات ({{count}})",
