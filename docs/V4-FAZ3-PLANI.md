@@ -251,11 +251,15 @@ Sıra numarası kullanılmaz (başa paragraf eklenince bütün yorumlar kayar). 
 1. **Anahtar** (`features/story/utils/paragraphKey.ts`, saf TS + test): normalize (NFC, `_`/`*` silinir,
    `toLocaleLowerCase('tr')`, noktalama → boşluk, boşluk sıkıştırma) → kelime 1-2 gram simhash64, 16 hex.
    Bölümde tekrar eden metne `~2`, `~3` soneki. Medya paragrafı ve boş kalan (`***`) anahtar almaz, işaret almaz.
-   **Açık karar (3.9'dan önce):** paragraf birimi bugün okuyucunun bölmesi (`\n\n`). 7 Ara 2026'da yayındaki
-   80 hikâyenin 336 bölümüne (≥300 karakter) bakıldı: 148'inde blok ≈ satır, **109'u tek blok** (yalnız tek `\n`
-   ile yazılmış; bütün bölüm tek paragraf → tek işaret), 67'si karışık. Seçenek: birimi boş olmayan satır yapıp
-   okuyucuda her satırı ayrı paragraf göstermek (o bölümlerin görünümü değişir: satır arası paragraf boşluğu).
-   Henüz anahtarlı yorum yazılmadığı için birim değişikliği göç gerektirmez.
+   **Birim = dolu satır (karar 7 Ara 2026, Samet).** Yorum birimi `\n` ile ayrılan, boş olmayan her satırdır;
+   anahtar, çapa ve sayaçlar satır düzeyinde. Neden: yayındaki 80 hikâyenin 336 bölümünün (≥300 karakter)
+   109'u yalnız tek `\n` ile yazılmış (okuyucuda bütün bölüm tek görsel paragraf), 67'si karışık; `\n\n` birimi
+   bunlarda bölüme tek işaret verirdi. **Okuyucunun görünümü değişmez:** görsel paragraflar bugünkü gibi `\n\n`
+   ile ayrılır, satır araları açılmaz, ilk harf büyütmesi ve tırnak görsel paragrafa uygulanır. İşaret, yorumu
+   olan satırın son görsel satırının sonunda çıkar (yalnız yorumu varsa); konum görsel paragrafın
+   `onTextLayout`'undan ya da satır başına ayrı (arasız, piksel piksel aynı) Text ile bulunur, hangisi görünümü
+   bozmuyorsa. Seçim menüsündeki "Yorum yaz" seçimin başladığı satıra bağlanır. 3.9'da 336 bölümlük örneklemle
+   satır başına anahtarın çakışma (`~N` oranı) ve düzenleme sonrası eşleşme oranı ölçülüp raporlanır.
 2. **Çapa:** Bir paragrafa ilk yorum yazıldığında o anki anahtarı **çapa** olur ve yorum dokümanına
    `paragraphKey` olarak yazılır. Sonraki yorumlar, paragraf mevcut bir çapayla eşleşiyorsa o çapayı kullanır
    (yeni anahtar üretmez). Böylece metin düzenlense de bir paragrafın bütün yorumları tek anahtar altında kalır
@@ -395,6 +399,21 @@ Sync ve işler:
 
 Ambiyans dosyaları kod değişikliği istemez: görsel servisinin `/i` statik yolu (`DATA_DIR`) altına
 `sounds/` klasörü → `https://blumaimg.d4tecompany.com/i/sounds/rain-v1.m4a`.
+
+### Deploy zamanlaması (karar 7 Ara 2026, Samet)
+
+Faz 3 PR'ları birleştikçe **deploy yapılmaz**; her parça ilk gerçekten gerektiği PR'da yayınlanır. Claude
+raporlarında o PR'a gelene kadar deploy adımı önermez.
+
+- **Firestore kuralları + indeksler** (PR 3.2'de yazıldı): paragraf yorumları gerçek veriye yazmaya başladığında
+  (3.9-3.10). O zamana kadar `chapterExtras` yalnız bayrak açıkken okunur; bayraklar kapalı. Yayındaki kurallar
+  yeni alt koleksiyonu tanımadığı için okuma varsayılan olarak reddedilir; istemci bunu boş ek sayar.
+- **Sunucu** (003 göçü, okuyucu uçları, push-worker türleri): PR 3.8'de YouTube anahtarıyla tek seferde.
+  `YOUTUBE_API_KEY` yokken saatlik işlerin YouTube adımları hiç kurulmaz, hata loglanmaz (test:
+  `songs.test.js` › "saatlik işler, anahtarsız"); `/v1/songs/:id/youtube` 503 döner.
+- **Hosting** (`yt-player.html`): PR 3.8.
+- **Ambiyans dosyaları** (VPS `DATA_DIR/sounds/`): Samet sesleri seçtiğinde; o zamana kadar uygulama içi yer
+  tutucu `assets/sounds/ambience-test.m4a`.
 
 ### Samet'in deploy adımları (Claude hiçbirini çalıştırmaz)
 
