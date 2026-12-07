@@ -3,7 +3,10 @@
 import { createApp } from './app.js';
 import { verifyFirebaseClaims } from './auth.js';
 import { createPool } from './db.js';
+import { startJobs } from './jobs.js';
 import { firestoreNotifier } from './lib/firestoreNotifier.js';
+import { createYouTube, itunes } from './lib/musicApis.js';
+import { createSongMatcher } from './services/songMatch.js';
 
 const PORT = Number(process.env.PORT || 8790);
 // Yalnızca loopback: dış dünyaya Caddy/nginx konuşur (görsel servisiyle aynı).
@@ -24,13 +27,22 @@ const flags = (() => {
   }
 })();
 
+// YouTube eşleştirmesi: anahtar yoksa uç 503 döner, işler YouTube adımlarını atlar.
+const youtube = createYouTube();
+const dailyLimit = Number(process.env.YOUTUBE_DAILY_SEARCH_LIMIT || 100);
+const matcher = createSongMatcher({ pool, itunes, youtube, dailyLimit });
+const songs = { enabled: youtube.enabled, find: trackId => matcher.find(trackId) };
+
 const app = createApp({
   pool,
   verifyClaims: verifyFirebaseClaims,
   flags,
   mediaOrigin: process.env.MEDIA_ORIGIN || undefined,
   notifier: firestoreNotifier,
+  songs,
 });
+
+startJobs({ pool, notifier: firestoreNotifier, songs: matcher, youtubeEnabled: youtube.enabled });
 
 const server = app.listen(PORT, HOST, () => console.log(`Bluma Akış servisi ${HOST}:${PORT}`));
 

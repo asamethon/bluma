@@ -1,4 +1,4 @@
-// Firestore'a bildirim yazan Admin SDK istemcisi (yalnız API süreci).
+// Firestore'a bildirim yazan Admin SDK istemcisi (API ve sync süreçleri).
 // Kimlik: GOOGLE_APPLICATION_CREDENTIALS (servis hesabı JSON'u) — sync
 // süreciyle aynı dosya. Emülatörde FIRESTORE_EMULATOR_HOST yeterli.
 // İlk kullanımda kurulur: kimlik bilgisi yoksa API yine açılır, yalnız
@@ -31,5 +31,19 @@ export const firestoreNotifier = {
       });
     }
     await batch.commit();
+  },
+  /** Okuyucu bildirimleri (services/readerNotices.js): 500'lük batch'ler. */
+  async readerNotices(notices) {
+    for (let start = 0; start < notices.length; start += 500) {
+      const batch = db().batch();
+      for (const notice of notices.slice(start, start + 500)) {
+        batch.create(db().collection('notifications').doc(), {
+          ...notice,
+          createdAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+      }
+      await batch.commit();
+    }
   },
 };

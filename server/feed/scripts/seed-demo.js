@@ -11,16 +11,7 @@
 import pg from 'pg';
 import { createPost } from '../services/createPost.js';
 import { DEMO_STORIES, DEMO_USERS, THEORY_REPLIES, demoPosts, newPosts } from './demoContent.js';
-
-function guard(url) {
-  if (process.env.NODE_ENV === 'production') throw new Error('NODE_ENV=production: demo verisi yazılmaz.');
-  let parsed;
-  try { parsed = new URL(url); } catch { throw new Error('DATABASE_URL geçersiz ya da yok.'); }
-  const host = parsed.hostname.replace(/^\[|\]$/g, '');
-  const db = parsed.pathname.slice(1);
-  if (!['localhost', '127.0.0.1', '::1'].includes(host)) throw new Error(`Yerel olmayan sunucu (${host}): durdu.`);
-  if (!/dev/.test(db)) throw new Error(`Veritabanı adında "dev" yok (${db}): durdu.`);
-}
+import { assertLocalDevDb } from './localDb.js';
 
 function args(argv) {
   const out = { scenario: 'full', addNew: 0, viewer: null };
@@ -62,7 +53,7 @@ async function insertPost(client, post) {
 
 async function main() {
   const url = process.env.DATABASE_URL;
-  guard(url);
+  assertLocalDevDb(url);
   const opts = args(process.argv.slice(2));
   const pool = new pg.Pool({ connectionString: url, max: 2 });
   const client = await pool.connect();
