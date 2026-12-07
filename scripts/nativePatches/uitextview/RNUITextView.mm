@@ -312,17 +312,16 @@ static NSArray<NSString *> *RNUITextViewStringArray(const std::vector<std::strin
   }];
 
   if (_eventEmitter != nullptr) {
+    // Bluma: __block değişkenler C++ lambda'sına yakalanamaz; olay doğrudan
+    // kurulur. Alanlar adla atanır (codegen yapı sırası değişse de bozulmaz).
+    facebook::react::RNUITextViewEventEmitter::OnTextLayout event{};
+    event.target = static_cast<int>(self.tag);
+    event.lines = lines;
+    event.lastLineRight = CGRectGetMaxX(lastLineUsedRect);
+    event.lastLineTop = CGRectGetMinY(lastLineRect);
+    event.lastLineHeight = CGRectGetHeight(lastLineRect);
     std::dynamic_pointer_cast<const facebook::react::RNUITextViewEventEmitter>(_eventEmitter)
-    ->onTextLayout([&] {
-      // Bluma: alanlar adla atanır (codegen yapı sırası değişse de bozulmaz)
-      facebook::react::RNUITextViewEventEmitter::OnTextLayout event{};
-      event.target = static_cast<int>(self.tag);
-      event.lines = lines;
-      event.lastLineRight = CGRectGetMaxX(lastLineUsedRect);
-      event.lastLineTop = CGRectGetMinY(lastLineRect);
-      event.lastLineHeight = CGRectGetHeight(lastLineRect);
-      return event;
-    }());
+    ->onTextLayout(event);
   };
 }
 
