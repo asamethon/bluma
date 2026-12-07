@@ -7,6 +7,20 @@ import { trackAmbiencePlay, trackMoodSuggestion } from '../services/readerEvents
 import { useReaderFeatures } from './useReaderFeatures';
 
 /**
+ * Son "shown" bildirilen bölüm. Okuyucu yeniden bağlanınca ya da görünürlük
+ * bir kare gidip gelince (yüklenme, ses durumu) aynı bölüm iki kez sayılmasın;
+ * başka bölüme geçip dönünce yeniden sayılır.
+ */
+let lastShown: string | null = null;
+
+function reportShown(chapterKey: string, mood: ReaderMood) {
+  const key = `${chapterKey}:${mood}`;
+  if (lastShown === key) return;
+  lastShown = key;
+  trackMoodSuggestion('shown', mood);
+}
+
+/**
  * "Bu bölümün ruh hali" önerisi: ambiyans açık, ayar açık, bölümün ruh hali
  * var, bu bölümde × ile kapatılmamış ve o ses zaten çalmıyorsa görünür.
  * `chapterKey`: kalıcı bölüm kimliği (demo verisinde kimliksiz bölüm için yedek).
@@ -26,7 +40,7 @@ export function useMoodSuggestion(chapterKey: string | null, mood: ReaderMood | 
   }, [wanted]);
 
   useEffect(() => {
-    if (visible && mood) trackMoodSuggestion('shown', mood);
+    if (visible && mood && chapterKey) reportShown(chapterKey, mood);
   }, [chapterKey, mood, visible]);
 
   return {

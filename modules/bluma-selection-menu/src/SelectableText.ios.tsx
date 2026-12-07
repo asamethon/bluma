@@ -13,8 +13,12 @@ const WEIGHTS: Record<string, NativeWeight> = {
   '600': 'semibold', '700': 'semibold', '800': 'bold', '900': 'heavy',
 };
 
-/** Codegen enum'u sayısal ağırlığı kabul etmez; kütüphanenin `flattenStyles`'ı gibi çevrilir. */
-function nativeStyle(style: TextStyle) {
+/**
+ * Codegen enum'u sayısal ağırlığı kabul etmez; kütüphanenin `flattenStyles`'ı gibi çevrilir.
+ * `cursor` (yalnız web) atılır: `expo start`'ın ürettiği expo-env.d.ts onu `string`
+ * yapar ve yerel stil tipine uymaz; native görünüm zaten okumaz.
+ */
+function nativeStyle({ cursor, ...style }: TextStyle) {
   return {
     ...style,
     fontWeight: WEIGHTS[String(style.fontWeight ?? 'normal')] ?? 'normal',

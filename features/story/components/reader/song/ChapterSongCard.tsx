@@ -48,7 +48,7 @@ export function ChapterSongCard({ colors, song, storyId, chapterKey, onOpen }: P
 
   return (
     <View style={styles.wrap}>
-      <View style={[styles.card, { borderColor: colors.border, borderWidth: borders.hair, backgroundColor: colors.background }]}>
+      <View style={[styles.card, { borderColor: colors.border, borderWidth: borders.hair, backgroundColor: colors.surface }]}>
         <View style={[styles.art, { backgroundColor: colors.accentSoft }]}>
           <Ionicons name="musical-notes-outline" size={24} color={colors.accent} />
           {song.artworkUrl ? (

@@ -19,7 +19,7 @@ export function MusicNotice({ colors, trackId, onPlayYouTube }: Props) {
   if (!reason) return null;
 
   return (
-    <View style={[styles.box, { backgroundColor: colors.surface }]}>
+    <View style={[styles.box, { backgroundColor: colors.surfaceVariant }]}>
       <Ionicons name="warning-outline" size={18} color={theme.warning} />
       <View style={styles.flex}>
         <Text variant="label" color={colors.text}>{t(`reader.musicNotice.${reason}`)}</Text>
@@ -29,7 +29,7 @@ export function MusicNotice({ colors, trackId, onPlayYouTube }: Props) {
           onPress={onPlayYouTube}
           style={({ pressed }) => [
             styles.button,
-            { borderColor: colors.border, borderWidth: borders.hair, backgroundColor: colors.background },
+            { borderColor: colors.borderStrong, borderWidth: borders.hair, backgroundColor: colors.background },
             { opacity: pressed ? Motion.pressOpacity : 1 },
           ]}
         >

@@ -20,11 +20,14 @@ export const READING_FONT_SIZE = { min: 15, max: 26, step: 1, default: 19 } as c
 export function getReadingPalette(theme: ReadingTheme) {
   switch (theme) {
     case 'sepia':
-      return { background: '#F4ECD8', surface: '#EFE4CC', text: '#3B2F1E', textSecondary: '#6B5D45', border: '#DCCBA5' };
+      return { background: '#F4ECD8', surface: '#EFE4CC', text: '#3B2F1E', textSecondary: '#6B5D45', border: '#DCCBA5',
+        surfaceVariant: 'rgba(59,47,30,0.06)', borderStrong: '#CDB98D' };
     case 'dark':
-      return { background: '#1C1C1E', surface: '#242426', text: '#EDEDED', textSecondary: '#A0A0A5', border: '#3A3A3C' };
+      return { background: '#1C1C1E', surface: '#242426', text: '#EDEDED', textSecondary: '#A0A0A5', border: '#3A3A3C',
+        surfaceVariant: 'rgba(237,237,237,0.07)', borderStrong: '#4A4A4E' };
     case 'black':
-      return { background: '#000000', surface: '#0A0A0A', text: '#E6E6E6', textSecondary: '#8A8A8E', border: '#1F1F1F' };
+      return { background: '#000000', surface: '#0A0A0A', text: '#E6E6E6', textSecondary: '#8A8A8E', border: '#1F1F1F',
+        surfaceVariant: 'rgba(230,230,230,0.07)', borderStrong: '#333336' };
     case 'light':
     default:
       return null;
