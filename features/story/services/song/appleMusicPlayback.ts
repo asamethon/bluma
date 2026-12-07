@@ -40,6 +40,7 @@ async function playAuthorized(song: ChapterSong): Promise<AppleMusicStart> {
   }));
   try {
     await client.play(String(song.trackId));
+    markPlaying(song.trackId);
     return 'playing';
   } catch {
     store.dispatch(setNowPlaying(null));
@@ -69,7 +70,18 @@ export function resumeSong() {
   const now = store.getState().readerSong.nowPlaying;
   if (!now || now.path !== 'appleMusic') return;
   store.dispatch(setSongStatus('loading'));
-  appleMusicClient().play(String(now.trackId)).catch(() => store.dispatch(setNowPlaying(null)));
+  appleMusicClient().play(String(now.trackId))
+    .then(() => markPlaying(now.trackId))
+    .catch(() => store.dispatch(setNowPlaying(null)));
+}
+
+/**
+ * play() çözüldüyse çalıyor: oynatıcının ilk "playing" olayı, oturum dinleyicisi
+ * (useAppleMusicSession) daha abone olmadan gelebilir.
+ */
+function markPlaying(trackId: number) {
+  const now = store.getState().readerSong.nowPlaying;
+  if (now?.trackId === trackId && now.status === 'loading') store.dispatch(setSongStatus('playing'));
 }
 
 /** Hikâyeden çıkış: şarkı durur (MusicKit'te ses seviyesi yok, kısma yerine durdurma). */

@@ -26,10 +26,13 @@ export const readerChromeStyles = StyleSheet.create({
   chromeTitleText: { fontSize: 15 },
   chromeSubtitle: { flexDirection: 'row', alignItems: 'center', gap: 3 },
 
-  bottomChrome: {
+  /** Alt katman: MusicBar (varsa) + alt çubuk birlikte kayar ve gizlenir. */
+  bottomDock: {
     position: 'absolute',
     bottom: 0, left: 0, right: 0,
     zIndex: 10,
+  },
+  bottomChrome: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.lg,

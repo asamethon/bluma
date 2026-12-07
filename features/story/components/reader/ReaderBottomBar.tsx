@@ -81,11 +81,8 @@ export function ReaderBottomBar(props: Props) {
   return (
     <Animated.View
       style={[
-        styles.bottomChrome,
+        styles.bottomDock,
         {
-          paddingBottom: props.safeBottom + 12,
-          backgroundColor: props.colors.background,
-          borderTopColor: props.colors.border,
           opacity: props.animation,
           transform: [{
             translateY: props.animation.interpolate({
@@ -94,9 +91,15 @@ export function ReaderBottomBar(props: Props) {
           }],
         },
       ]}
-      pointerEvents={props.visible ? 'auto' : 'none'}
+      pointerEvents={props.visible ? 'box-none' : 'none'}
     >
       <MusicBar colors={props.colors} onOpenSound={props.onOpenSound} />
+      <View
+        style={[
+          styles.bottomChrome,
+          { paddingBottom: props.safeBottom + 12, backgroundColor: props.colors.background, borderTopColor: props.colors.border },
+        ]}
+      >
       {stat(liked ? 'heart' : 'heart-outline', formatCompactCount(props.story.likesCount), liked, colors.bloom, like, t('reader.likeStory'))}
       {stat('chatbubble-outline', formatCompactCount(props.story.commentsCount), false, colors.bloom, openComments, t('notifSettings.comments'))}
       {stat(
@@ -110,6 +113,7 @@ export function ReaderBottomBar(props: Props) {
       ) : props.hasNext ? (
         <Button label={t('reader.nextChapter')} variant="primary" size="sm" iconRight="arrow-forward" onPress={props.onNext} />
       ) : null}
+      </View>
     </Animated.View>
   );
 }

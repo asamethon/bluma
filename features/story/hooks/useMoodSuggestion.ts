@@ -34,7 +34,7 @@ export function useMoodSuggestion(chapterKey: string | null, mood: ReaderMood | 
     start: () => {
       if (!mood) return;
       trackMoodSuggestion('start', mood);
-      trackAmbiencePlay(mood, 'mood', false);
+      trackAmbiencePlay(mood, 'mood');
       void startAmbience(mood);
     },
     dismiss: () => {

@@ -45,7 +45,7 @@ export function MusicBar({ colors, onOpenSound }: Props) {
       {mixing ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t('reader.ambienceMixing', { n: mixing })}
+          accessibilityLabel={mixing > 1 ? t('reader.ambienceMixing', { n: mixing }) : t('reader.ambience')}
           hitSlop={8}
           onPress={openSound}
           style={({ pressed }) => [styles.chip, { backgroundColor: colors.surface, opacity: pressed ? Motion.pressOpacity : 1 }]}
@@ -80,10 +80,6 @@ function MusicBarProgress({ color }: { color: string }) {
 
 const styles = StyleSheet.create({
   bar: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: '100%',
     height: 58,
     flexDirection: 'row',
     alignItems: 'center',

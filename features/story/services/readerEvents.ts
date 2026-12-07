@@ -1,3 +1,4 @@
+import { store } from '@/store';
 import type { SongPath } from '@/store/slices/preferencesSlice';
 import type { ReaderMood } from '@/types';
 import { logger } from '@/utils/logger';
@@ -10,8 +11,9 @@ const log = (name: string, params: Record<string, string | number>) => {
   logEvent(getAnalytics(), name, params).catch(() => {});
 };
 
-/** `ambience_play`: bir ambiyans sesi başlatıldı. */
-export function trackAmbiencePlay(sound: ReaderMood, source: 'mood' | 'panel', withSong: boolean) {
+/** `ambience_play`: bir ambiyans sesi başlatıldı; `with_song` o an Bluma'da şarkı çalıyor mu. */
+export function trackAmbiencePlay(sound: ReaderMood, source: 'mood' | 'panel') {
+  const withSong = store.getState().readerSong.nowPlaying?.status === 'playing';
   log('ambience_play', { sound, src: source, with_song: withSong ? 1 : 0 });
 }
 
