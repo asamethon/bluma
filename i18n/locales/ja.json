@@ -259,7 +259,20 @@
     "themeSepia": "セピア",
     "themeDark": "ダーク",
     "themeBlack": "ブラック",
-    "playVideo": "動画を再生"
+    "playVideo": "動画を再生",
+    "whileReading": "読書中",
+    "paragraphComments": "段落コメント",
+    "paragraphCommentsHint": "コメントのある段落の末尾に小さなカウンター",
+    "moodSuggestion": "環境音のおすすめ",
+    "moodSuggestionHint": "章の雰囲気に合う音をおすすめ",
+    "songPath": "曲の再生方法",
+    "songPathHint": "章の曲をどう再生するか",
+    "songPathAsk": "最初の再生時に確認",
+    "songPaths": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotifyで開く"
+    }
   },
   "commentsScreen": {
     "title": "コメント({{count}})",

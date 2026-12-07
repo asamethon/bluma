@@ -259,7 +259,20 @@
     "themeSepia": "护眼",
     "themeDark": "深色",
     "themeBlack": "纯黑",
-    "playVideo": "播放视频"
+    "playVideo": "播放视频",
+    "whileReading": "阅读时",
+    "paragraphComments": "段落评论",
+    "paragraphCommentsHint": "在有评论的段落末尾显示小计数",
+    "moodSuggestion": "氛围音推荐",
+    "moodSuggestionHint": "推荐符合章节氛围的声音",
+    "songPath": "歌曲播放方式",
+    "songPathHint": "章节歌曲如何播放",
+    "songPathAsk": "首次播放时询问",
+    "songPaths": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "在 Spotify 中打开"
+    }
   },
   "commentsScreen": {
     "title": "评论（{{count}}）",

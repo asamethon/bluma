@@ -259,7 +259,20 @@
     "themeSepia": "Sepia",
     "themeDark": "Dunkel",
     "themeBlack": "Schwarz",
-    "playVideo": "Video abspielen"
+    "playVideo": "Video abspielen",
+    "whileReading": "Beim Lesen",
+    "paragraphComments": "Absatzkommentare",
+    "paragraphCommentsHint": "Kleiner Zähler am Ende kommentierter Absätze",
+    "moodSuggestion": "Ambiente-Vorschlag",
+    "moodSuggestionHint": "Einen zur Stimmung des Kapitels passenden Klang vorschlagen",
+    "songPath": "Song-Wiedergabe",
+    "songPathHint": "Wie Kapitelsongs abgespielt werden",
+    "songPathAsk": "Beim ersten Abspielen fragen",
+    "songPaths": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "In Spotify öffnen"
+    }
   },
   "commentsScreen": {
     "title": "Kommentare ({{count}})",

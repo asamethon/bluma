@@ -259,7 +259,20 @@
     "themeSepia": "Sepia",
     "themeDark": "Gelap",
     "themeBlack": "Hitam",
-    "playVideo": "Putar video"
+    "playVideo": "Putar video",
+    "whileReading": "Saat membaca",
+    "paragraphComments": "Komentar paragraf",
+    "paragraphCommentsHint": "Penghitung kecil di akhir paragraf yang dikomentari",
+    "moodSuggestion": "Saran suasana",
+    "moodSuggestionHint": "Sarankan suara yang cocok dengan suasana bab",
+    "songPath": "Cara memutar lagu",
+    "songPathHint": "Bagaimana lagu bab diputar",
+    "songPathAsk": "Tanya saat pertama diputar",
+    "songPaths": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Buka di Spotify"
+    }
   },
   "commentsScreen": {
     "title": "Komentar ({{count}})",

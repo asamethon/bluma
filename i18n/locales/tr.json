@@ -281,7 +281,20 @@
     "themeSepia": "Sepya",
     "themeDark": "Koyu",
     "themeBlack": "Siyah",
-    "playVideo": "Videoyu oynat"
+    "playVideo": "Videoyu oynat",
+    "whileReading": "Okurken",
+    "paragraphComments": "Paragraf yorumları",
+    "paragraphCommentsHint": "Yorumlu paragrafların sonunda küçük sayaç",
+    "moodSuggestion": "Ambiyans önerisi",
+    "moodSuggestionHint": "Bölümün ruh haline uygun sesi öner",
+    "songPath": "Şarkı çalma yolu",
+    "songPathHint": "Bölüm şarkıları nasıl çalsın",
+    "songPathAsk": "İlk çalışta sor",
+    "songPaths": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify'da aç"
+    }
   },
   "commentsScreen": {
     "title": "Yorumlar ({{count}})",

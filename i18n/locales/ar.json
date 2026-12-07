@@ -259,7 +259,20 @@
     "themeSepia": "سيبيا",
     "themeDark": "داكن",
     "themeBlack": "أسود",
-    "playVideo": "تشغيل الفيديو"
+    "playVideo": "تشغيل الفيديو",
+    "whileReading": "أثناء القراءة",
+    "paragraphComments": "تعليقات الفقرات",
+    "paragraphCommentsHint": "عدّاد صغير في نهاية الفقرات التي عليها تعليقات",
+    "moodSuggestion": "اقتراح الأجواء",
+    "moodSuggestionHint": "اقتراح صوت يناسب أجواء الفصل",
+    "songPath": "طريقة تشغيل الأغاني",
+    "songPathHint": "كيف تُشغَّل أغاني الفصول",
+    "songPathAsk": "اسأل عند أول تشغيل",
+    "songPaths": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "افتح في Spotify"
+    }
   },
   "commentsScreen": {
     "title": "التعليقات ({{count}})",
