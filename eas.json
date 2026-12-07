@@ -21,6 +21,13 @@
         "image": "latest"
       }
     },
+    "simulator": {
+      "extends": "preview",
+      "developmentClient": true,
+      "ios": {
+        "simulator": true
+      }
+    },
     "production": {
       "channel": "production",
       "environment": "production",
