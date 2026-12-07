@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-const { assertGroup, assertBuild, assertChannel, assertStoreRuntime } = require('../scripts/ota/guards.cjs');
+const {
+  assertGroup, assertBuild, assertChannel, assertPreviewRuntime, assertStoreRuntime,
+} = require('../scripts/ota/guards.cjs');
 
 const update = { group: 'group', branch: 'production-candidate',
   platform: 'ios', runtimeVersion: 'native-hash', isRollBackToEmbedded: false };
@@ -39,5 +41,26 @@ describe('OTA yayın korumaları', () => {
     expect(() => assertStoreRuntime('ios', 'drifted-hash', store)).toThrow(/uyuşmuyor/);
     expect(() => assertStoreRuntime('android', 'store-hash', store)).toThrow(/kayd/);
     expect(() => assertStoreRuntime('ios', 'store-hash', store)).not.toThrow();
+  });
+});
+
+describe('preview runtime koruması', () => {
+  // build:list yanıtı en yeniden eskiye; 7 Aralık'taki gerçek sıra: önce simülatör build'i.
+  const phone = { id: 'eca27669-x', status: 'FINISHED', platform: 'IOS', buildProfile: 'preview',
+    runtime: { version: '705b15b' }, gitCommitHash: 'ce368f1aaa', completedAt: '2026-12-07T14:53:37Z' };
+  const simulator = { ...phone, id: '1dbe3198-x', buildProfile: 'simulator', runtime: { version: 'afcee04' } };
+
+  it('telefondaki preview build\'iyle aynı runtime\'a yayına izin verir, simülatör build\'ini saymaz', () => {
+    expect(assertPreviewRuntime('ios', '705b15b', [simulator, phone])).toBe(phone);
+  });
+  it('runtime tutmazsa durur ve iki değeri yazar', () => {
+    expect(() => assertPreviewRuntime('ios', 'bb924a3', [phone]))
+      .toThrow(/bb924a3.*eca27669.*705b15b.*--new-runtime/s);
+  });
+  it('yalnız simülatör build\'i, başka platform ya da bitmemiş build varsa da durur', () => {
+    expect(() => assertPreviewRuntime('ios', 'afcee04', [simulator])).toThrow(/preview build'i yok/);
+    expect(() => assertPreviewRuntime('android', '705b15b', [phone])).toThrow(/preview build'i yok/);
+    expect(() => assertPreviewRuntime('ios', '705b15b', [{ ...phone, status: 'ERRORED' }])).toThrow(/yok/);
+    expect(() => assertPreviewRuntime('ios', '705b15b', undefined)).toThrow(/yok/);
   });
 });

@@ -36,6 +36,27 @@ function assertStoreRuntime(platform, runtime, store) {
     + platform + '.json. Native değişiklik varsa yeni build alıp `yarn ota:record-build` çalıştırın.');
 }
 
+/**
+ * Preview paketi telefondaki son preview build'ine inmeli. Yalnız `preview`
+ * profili sayılır: aynı kanala giden simülatör build'i telefonu temsil etmez.
+ * 7 Aralık 2026'da paket bb924a30'a gitti, telefon 705b15b'deydi; fark
+ * yayından sonra görüldü.
+ */
+function assertPreviewRuntime(platform, runtime, builds) {
+  const latest = (Array.isArray(builds) ? builds : []).find(build =>
+    build.status === 'FINISHED' && build.buildProfile === 'preview'
+    && build.platform?.toLowerCase() === platform);
+  const hint = 'Native değişiklik bilerek yapıldıysa yeni preview build alın ya da '
+    + '`--new-runtime` ile yayınlayın (paket yalnız o runtime\'ı taşıyan build\'lere iner). Fark: '
+    + `.ota/fingerprint-${platform}.json ile \`npx expo-updates fingerprint:generate\` (build commit'inde).`;
+  assert.ok(latest?.runtime?.version, `${platform} için bitmiş preview build'i yok. ${hint}`);
+  assert.equal(runtime, latest.runtime.version,
+    `${platform}: yayınlanacak runtime ${runtime}, son preview build'i `
+    + `(${latest.id ?? '?'}, ${latest.gitCommitHash?.slice(0, 7) ?? '?'}, ${latest.completedAt ?? '?'}) `
+    + `${latest.runtime.version}. Bu paket telefona inmez. ${hint}`);
+  return latest;
+}
+
 function assertChannel(channel, name) {
   assert.equal(channel.name, name);
   assert.ok(!channel.isPaused, `${name} kanalı duraklatılmış.`);
@@ -47,4 +68,4 @@ function assertChannel(channel, name) {
   `${name} kanalı aynı adlı dala bağlı olmalı.`);
 }
 
-module.exports = { assertGroup, assertBuild, assertChannel, assertStoreRuntime };
+module.exports = { assertGroup, assertBuild, assertChannel, assertPreviewRuntime, assertStoreRuntime };
