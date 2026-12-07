@@ -109,3 +109,28 @@ describe('eşleştirme, kota ve yenileme', () => {
     await off.close();
   });
 });
+
+describe('saatlik işler, anahtarsız', () => {
+  let pool;
+  before(async () => { pool = await setupDb(); });
+  after(() => pool.end());
+
+  it('YOUTUBE_API_KEY yokken YouTube adımları hiç çağrılmaz, hata loglanmaz', async () => {
+    const { runHourly } = await import('../jobs.js');
+    const { createYouTube } = await import('../lib/musicApis.js');
+    const youtube = createYouTube('');
+    assert.equal(youtube.enabled, false);
+    const touched = [];
+    const songs = { refresh: async () => touched.push('refresh'), processQueue: async () => touched.push('queue') };
+    const errors = [];
+    const original = console.error;
+    console.error = (...args) => errors.push(args);
+    try {
+      await runHourly({ pool, notifier: { readerNotices: async () => {} }, songs, youtubeEnabled: youtube.enabled });
+    } finally {
+      console.error = original;
+    }
+    assert.deepEqual(touched, []);
+    assert.deepEqual(errors, []);
+  });
+});
