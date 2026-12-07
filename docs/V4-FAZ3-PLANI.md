@@ -251,6 +251,11 @@ Sıra numarası kullanılmaz (başa paragraf eklenince bütün yorumlar kayar). 
 1. **Anahtar** (`features/story/utils/paragraphKey.ts`, saf TS + test): normalize (NFC, `_`/`*` silinir,
    `toLocaleLowerCase('tr')`, noktalama → boşluk, boşluk sıkıştırma) → kelime 1-2 gram simhash64, 16 hex.
    Bölümde tekrar eden metne `~2`, `~3` soneki. Medya paragrafı ve boş kalan (`***`) anahtar almaz, işaret almaz.
+   **Açık karar (3.9'dan önce):** paragraf birimi bugün okuyucunun bölmesi (`\n\n`). 7 Ara 2026'da yayındaki
+   80 hikâyenin 336 bölümüne (≥300 karakter) bakıldı: 148'inde blok ≈ satır, **109'u tek blok** (yalnız tek `\n`
+   ile yazılmış; bütün bölüm tek paragraf → tek işaret), 67'si karışık. Seçenek: birimi boş olmayan satır yapıp
+   okuyucuda her satırı ayrı paragraf göstermek (o bölümlerin görünümü değişir: satır arası paragraf boşluğu).
+   Henüz anahtarlı yorum yazılmadığı için birim değişikliği göç gerektirmez.
 2. **Çapa:** Bir paragrafa ilk yorum yazıldığında o anki anahtarı **çapa** olur ve yorum dokümanına
    `paragraphKey` olarak yazılır. Sonraki yorumlar, paragraf mevcut bir çapayla eşleşiyorsa o çapayı kullanır
    (yeni anahtar üretmez). Böylece metin düzenlense de bir paragrafın bütün yorumları tek anahtar altında kalır

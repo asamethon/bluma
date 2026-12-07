@@ -72,5 +72,14 @@ describe('buildReaderDemo', () => {
     expect(demo.nextChapter.number).toBe(5);
     expect(demo.nextChapter.publishAt).toBe(2 * 24 * 3_600_000);
     expect(demo.extras.song?.trackId).toBe(847718927);
+    expect(demo.stats.commentsCount).toBe(3 + 24 + 120 + 5);
+  });
+
+  it('kısa bölümde sayaçları baştan dağıtır; tek \\n ile yazılan bölüm tek paragraftır', () => {
+    const short = buildReaderDemo({ paragraphs: ['Bir', 'İki'], chapterNumber: 1, now: 0 });
+    expect(Object.values(short.stats.paragraphCounts)).toEqual([3, 24]);
+    const single = buildReaderDemo({ paragraphs: ['Satır bir\nSatır iki\nSatır üç'], chapterNumber: 2, now: 0 });
+    expect(Object.values(single.stats.paragraphCounts)).toEqual([3]);
+    expect(single.stats.commentsCount).toBe(8);
   });
 });

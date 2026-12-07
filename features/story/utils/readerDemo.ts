@@ -26,9 +26,14 @@ const DEMO_EXTRAS: ChapterExtras = {
   premiereStartsAt: null,
 };
 
-/** Sahte paragraf sayaçları: 1., 3. ve 6. yorumlanabilir paragraf (≥20 accent, 99+ için 120). */
+/**
+ * Sahte paragraf sayaçları (≥20 accent, 99+ için 120). Uzun bölümde 1., 3. ve 6.
+ * yorumlanabilir paragrafa; kısa bölümde baştan sırayla. Tek `\n` ile yazılmış
+ * bölüm okuyucuda tek paragraftır (bölme `\n\n`), o yüzden tek sayaç alır.
+ */
 const DEMO_COUNTS = [3, 24, 120];
-const DEMO_POSITIONS = [0, 2, 5];
+const SPREAD_POSITIONS = [0, 2, 5];
+const SHORT_POSITIONS = [0, 1, 2];
 
 export type ReaderDemo = {
   extras: ChapterExtras;
@@ -43,7 +48,8 @@ export function buildReaderDemo(params: {
 }): ReaderDemo {
   const keys = paragraphKeys(params.paragraphs).filter((key): key is string => !!key);
   const paragraphCounts: Record<string, number> = {};
-  DEMO_POSITIONS.forEach((position, index) => {
+  const positions = keys.length > SPREAD_POSITIONS[2] ? SPREAD_POSITIONS : SHORT_POSITIONS;
+  positions.forEach((position, index) => {
     const key = keys[position];
     if (key) paragraphCounts[key] = DEMO_COUNTS[index];
   });
