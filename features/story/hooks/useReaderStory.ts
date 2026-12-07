@@ -46,7 +46,7 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
   const chapterId = !story?.chaptersInSubcollection
     ? null
     : chapterBody === null || bodyIndex !== chapterIndex ? undefined : resolveChapterId(story, chapterIndex, chapterBody);
-  const { like: chapterLike, setLike: setChapterLike } = useChapterLike({
+  const { like: chapterLike, setLike: setChapterLike, stats: chapterStats } = useChapterLike({
     storyId,
     chapterIndex,
     chapterId,
@@ -134,6 +134,7 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
     chapterId: chapterId ?? null,
     chapterIndex,
     chapterLike,
+    chapterStats,
     isChapterLoading,
     isLoading,
     legacyChapters,

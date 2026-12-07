@@ -15,5 +15,14 @@ export type {
   PushPermission,
   PushPromptReason,
 } from './notification';
-export type { Comment, Story, StoryCategory } from './story';
+export type {
+  ChapterCommentStats,
+  ChapterExtras,
+  ChapterSong,
+  Comment,
+  NextChapterInfo,
+  ReaderMood,
+  Story,
+  StoryCategory,
+} from './story';
 export type { BoardPostPolicy, PrivacySettings, User } from './user';

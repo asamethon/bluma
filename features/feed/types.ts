@@ -3,6 +3,8 @@
  * Kimlikler metindir, zamanlar ISO 8601.
  */
 
+import type { Song } from '@/types/song';
+
 export interface FeedUser {
   id: string;
   username: string | null;
@@ -31,15 +33,7 @@ export interface FeedMediaItem {
   alt: string | null;
 }
 
-export interface FeedSong {
-  provider: 'itunes';
-  trackId: number;
-  title: string;
-  artist: string;
-  artworkUrl: string;
-  durationMs: number | null;
-  appleMusicUrl: string | null;
-}
+export type FeedSong = Song;
 
 export interface FeedPoll {
   options: { label: string; votes: number }[];

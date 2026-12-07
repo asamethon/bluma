@@ -11,6 +11,10 @@ export const FLAG_DEFAULTS = {
   ambience: false,
   paragraphComments: false,
   widgets: false,
+  chapterEnd: false,
+  premiere: false,
+  presence: false,
+  selectionMenu: false,
 } as const;
 
 export type FlagName = keyof typeof FLAG_DEFAULTS;

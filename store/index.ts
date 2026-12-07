@@ -15,6 +15,7 @@ import moderationReducer from './slices/moderationSlice';
 import notificationReducer from './slices/notificationSlice';
 import preferencesReducer from './slices/preferencesSlice';
 import privacyReducer from './slices/privacySlice';
+import readerExtrasReducer from './slices/readerExtrasSlice';
 import readingListReducer from './slices/readingListSlice';
 import storyReducer from './slices/storySlice';
 import storyDraftReducer from './slices/storyDraftSlice';
@@ -26,6 +27,7 @@ export const store = configureStore({
     storyDraft: storyDraftReducer,
     preferences: preferencesReducer,
     readingList: readingListReducer,
+    readerExtras: readerExtrasReducer,
     moderation: moderationReducer,
     privacy: privacyReducer,
     challenge: challengeReducer,

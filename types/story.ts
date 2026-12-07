@@ -1,4 +1,5 @@
 import type { FirestoreDate } from './firestore';
+import type { Song } from './song';
 import type { User } from './user';
 
 export type StoryCategory =
@@ -52,6 +53,47 @@ export interface Story {
   chapterIds?: string[];
   /** Her bölüm metninin özeti; eski sürümün kaydırdığı içeriği tanımak için. */
   chapterHashes?: string[];
+  /** Planlı sonraki bölüm (Faz 4 editörü yazar, yayında `null`). Ham hâli: `readNextChapter` ile okunur. */
+  nextChapter?: {
+    chapterId?: unknown;
+    number?: unknown;
+    title?: unknown;
+    publishAt?: FirestoreDate;
+    premiere?: unknown;
+  } | null;
+}
+
+/** Okuyucunun ambiyans önerisi (bölümün ruh hali). */
+export type ReaderMood = 'rain' | 'fireplace' | 'cafe' | 'night' | 'sea';
+
+/** Bölüm şarkısı: aramanın yapıldığı mağaza ülkesiyle (bölge dışı uyarısı). */
+export type ChapterSong = Song & { storefront: string };
+
+/**
+ * `stories/{storyId}/chapterExtras/{chapterId}`: bölümün durağan ekleri.
+ * Zamanlar milisaniyeye çevrilmiş hâliyle (bkz. utils/chapterExtras).
+ */
+export interface ChapterExtras {
+  song: ChapterSong | null;
+  mood: ReaderMood | null;
+  hasPoll: boolean;
+  premiereStartsAt: number | null;
+}
+
+/** Planlı sonraki bölüm, okunmuş ve doğrulanmış hâliyle. */
+export interface NextChapterInfo {
+  chapterId: string;
+  number: number;
+  title: string;
+  publishAt: number;
+  premiere: boolean;
+}
+
+/** `chapterStats/{chapterId}` içindeki paragraf ve bölüm yorum sayaçları. */
+export interface ChapterCommentStats {
+  paragraphCounts: Record<string, number>;
+  paragraphAnchors: Record<string, string>;
+  commentsCount: number;
 }
 
 export interface Comment {

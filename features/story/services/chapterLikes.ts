@@ -11,6 +11,7 @@ import { notificationActions } from '../../../store/notificationStore';
 import { getStoryById } from './storyApi';
 import { logger } from '@/utils/logger';
 import { safeCount } from '@/utils/format';
+import { parseCommentStats } from '../utils/chapterExtras';
 
 /**
  * Bölüm beğenisinin sayacı. Kalıcı kimliği bilinen bölümde
@@ -30,7 +31,13 @@ async function getChapterLike(storyId: string, chapterIndex: number, chapterId: 
     getDoc(counter),
     user?.id ? getDoc(doc(collection(counter, 'likes'), user.id)) : Promise.resolve(null),
   ]);
-  return { liked: !!likeSnap?.exists(), count: safeCount(counterSnap.data()?.likesCount) };
+  const data = counterSnap.data();
+  return {
+    liked: !!likeSnap?.exists(),
+    count: safeCount(data?.likesCount),
+    // Aynı doküman paragraf ve bölüm yorum sayaçlarını da taşır: işaretler için ek okuma yok.
+    stats: chapterId ? parseCommentStats(data) : null,
+  };
 }
 
 /**
