@@ -1,0 +1,25 @@
+import { setAudioModeAsync } from 'expo-audio';
+
+/**
+ * Okuyucunun ses oturumu. Bölüm şarkısı (Apple Music / YouTube) ve ambiyans
+ * BİRLİKTE çalar: oturum her zaman `mixWithOthers`. Kilit ekranı oynatıcısı
+ * (Now Playing / `setActiveForLockScreen`) hiç kullanılmaz: expo-audio onu
+ * yalnız `doNotMix` ile açabiliyor ve iPhone 11 denemesinde Apple Music'i
+ * ambiyansla birlikte çaldırmıyordu (docs/V4-FAZ3-PLANI.md §0-1).
+ */
+export function enterReaderAudioSession(): Promise<void> {
+  return setAudioModeAsync({
+    playsInSilentMode: true,
+    shouldPlayInBackground: true,
+    interruptionMode: 'mixWithOthers',
+  }).catch(() => {});
+}
+
+/** Okuyucudan çıkınca arka plan çalma kapanır; karıştırma kipi korunur. */
+export function leaveReaderAudioSession(): Promise<void> {
+  return setAudioModeAsync({
+    playsInSilentMode: true,
+    shouldPlayInBackground: false,
+    interruptionMode: 'mixWithOthers',
+  }).catch(() => {});
+}

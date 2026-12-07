@@ -4,12 +4,11 @@ import { useState } from 'react';
 // CC0: ffmpeg ile üretilmiş 20 sn kahverengi gürültü (assets/sounds/ambience-test.m4a).
 const AMBIENCE = require('@/assets/sounds/ambience-test.m4a');
 
-/** Ambiyans testi: döngüde çalan yerel ses, ses seviyesi ve kilit ekranı kontrolü. */
+/** Ambiyans testi: döngüde çalan yerel ses ve ses seviyesi. Kilit ekranı oynatıcısı yok (karar §0-1). */
 export function useAmbienceTest() {
   const player = useAudioPlayer(AMBIENCE);
   const status = useAudioPlayerStatus(player);
   const [volume, setVolumeState] = useState(0.6);
-  const [lockScreen, setLockScreenState] = useState(false);
 
   const play = () => {
     player.loop = true;
@@ -24,12 +23,8 @@ export function useAmbienceTest() {
     setVolumeState(value);
     player.volume = value;
   };
-  const setLockScreen = (on: boolean) => {
-    setLockScreenState(on);
-    player.setActiveForLockScreen(on, { title: 'Bluma ambiyans testi', artist: 'Bluma' });
-  };
 
-  return { playing: status.playing, volume, lockScreen, play, stop, setVolume, setLockScreen };
+  return { playing: status.playing, volume, play, stop, setVolume };
 }
 
 export type AmbienceTest = ReturnType<typeof useAmbienceTest>;

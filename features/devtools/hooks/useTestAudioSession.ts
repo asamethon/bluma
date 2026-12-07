@@ -1,23 +1,16 @@
-import { setAudioModeAsync } from 'expo-audio';
+import { enterReaderAudioSession, leaveReaderAudioSession } from '@/features/story/services/readerAudioSession';
 import { useEffect } from 'react';
 
 /**
- * Test ekranı açıkken ses oturumu "playback" kategorisinde: sessiz modda ve
- * arka planda çalar. mixWithOthers ile Apple Music ve ambiyans birlikte
- * çalabilir. Ekrandan çıkınca arka plan çalma kapatılır.
+ * Test ekranı açıkken okuyucunun ses oturumu kullanılır (playback,
+ * mixWithOthers, arka planda çalar); ekrandan çıkınca arka plan çalma kapanır.
  */
-export function useTestAudioSession(lockScreen: boolean) {
+export function useTestAudioSession() {
+  // Dış sistem: uygulamanın ses oturumu.
   useEffect(() => {
-    void setAudioModeAsync({
-      playsInSilentMode: true,
-      shouldPlayInBackground: true,
-      // Kilit ekranı kontrolleri expo-audio'da yalnız doNotMix ile çalışır.
-      interruptionMode: lockScreen ? 'doNotMix' : 'mixWithOthers',
-    }).catch(() => {});
-  }, [lockScreen]);
-
-  useEffect(() => () => {
-    void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false, interruptionMode: 'mixWithOthers' })
-      .catch(() => {});
+    void enterReaderAudioSession();
+    return () => {
+      void leaveReaderAudioSession();
+    };
   }, []);
 }

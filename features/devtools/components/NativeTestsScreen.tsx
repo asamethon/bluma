@@ -4,8 +4,12 @@ import { Stack, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet } from 'react-native';
 import { useAmbienceTest } from '../hooks/useAmbienceTest';
 import { useMusicTest } from '../hooks/useMusicTest';
+import { useSelectionTest } from '../hooks/useSelectionTest';
 import { useTestAudioSession } from '../hooks/useTestAudioSession';
+import { SelectionOverlay } from './SelectionOverlay';
+import { SelectionPanel } from './SelectionPanel';
 import { AmbiencePanel, MusicPanel, WidgetPanel } from './TestPanels';
+import { YouTubePanel } from './YouTubePanel';
 import { TestSection } from './TestSection';
 
 /**
@@ -17,7 +21,8 @@ export function NativeTestsScreen() {
   const router = useRouter();
   const music = useMusicTest();
   const ambience = useAmbienceTest();
-  useTestAudioSession(ambience.lockScreen);
+  const selection = useSelectionTest();
+  useTestAudioSession();
 
   const playBoth = () => {
     ambience.play();
@@ -28,15 +33,17 @@ export function NativeTestsScreen() {
     <Screen>
       <Stack.Screen options={{ headerShown: false }} />
       <PageHeader title="Native testler" onBack={router.back} />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} onScrollBeginDrag={selection.hideOverlay}>
         <Text variant="caption" tone="textSecondary">
-          Ses oturumu: playback, arka planda çalar. Uygulamayı arka plana alıp kilit ekranını deneyebilirsin.
+          Ses oturumu: okuyucunun oturumu (playback, mixWithOthers, arka planda çalar, kilit ekranı oynatıcısı yok).
         </Text>
+        <SelectionPanel selection={selection} />
         <TestSection title="Birlikte">
           <Button label="İkisini birlikte başlat" icon="play" onPress={playBoth} />
         </TestSection>
         <MusicPanel music={music} />
         <AmbiencePanel ambience={ambience} />
+        <YouTubePanel />
         <WidgetPanel />
         <TestSection title="Gönderi yazma alanı">
           <Text variant="caption" tone="textSecondary">
@@ -45,6 +52,7 @@ export function NativeTestsScreen() {
           <Button label="Yeni gönderi ekranını aç" icon="create-outline" onPress={() => router.push('/post/compose')} />
         </TestSection>
       </ScrollView>
+      <SelectionOverlay selection={selection} />
     </Screen>
   );
 }
