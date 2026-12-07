@@ -10,6 +10,7 @@ jest.mock('@/store', () => {
   const readerSong = jest.requireActual('@/store/slices/readerSongSlice').default;
   return { store: configureStore({ reducer: { readerSong } }) };
 });
+jest.mock('@/features/story/services/song/youtubeApi', () => ({ findYouTubeVideo: jest.fn(async () => ({ status: 'matched', videoId: 'dQw4w9WgXcQ' })) }));
 jest.mock('@/utils/logger', () => ({ logger: { debug: jest.fn() } }));
 jest.mock('@/features/devtools/utils/internalBuild', () => ({ isInternalBuild: false }));
 jest.mock('@/modules/bluma-music-kit', () => ({ isMusicKitAvailable: false, musicKit: {} }));
@@ -45,9 +46,11 @@ describe('bölüm şarkısını çalma', () => {
     expect(store.getState().readerSong.nowPlaying).toBeNull();
   });
 
-  it('YouTube isteği oynatıcı gelene kadar (PR 3.8) bekleyen olarak store\'a yazılır', async () => {
+  it('YouTube yolu alanı kompakt açar, video kimliği gelince oynatıcı hazır olur', async () => {
     await playChapterSong({ song: SONG, path: 'youtube', storyId: 's1', chapterId: 'c1', source: 'card' });
-    expect(store.getState().readerSong.nowPlaying).toMatchObject({ trackId: 847718927, path: 'youtube', status: 'pending' });
+    await Promise.resolve();
+    expect(store.getState().readerSong.nowPlaying).toMatchObject({ trackId: 847718927, path: 'youtube', status: 'loading' });
+    expect(store.getState().readerSong.youtube).toMatchObject({ phase: 'ready', videoId: 'dQw4w9WgXcQ', size: 'compact' });
     expect(Linking.openURL).not.toHaveBeenCalled();
   });
 });

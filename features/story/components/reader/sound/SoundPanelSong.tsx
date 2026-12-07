@@ -8,10 +8,10 @@ import { StyleSheet, View } from 'react-native';
 import { SongPlayButton } from '../song/SongPlayButton';
 import type { ReaderColors } from '../types';
 
-/** Ses panelinin başında, Bluma'da çalan bölüm şarkısı ve ⏸/▶ (Ses-Paneli panosu). */
+/** Ses panelinin başında, Bluma'da çalan bölüm şarkısı (Apple Music ya da YouTube) ve ⏸/▶ (Ses-Paneli panosu). */
 export function SoundPanelSong({ colors }: { colors: ReaderColors }) {
   const { t } = useTranslation();
-  const now = useAppSelector(state => (state.readerSong.nowPlaying?.path === 'appleMusic' ? state.readerSong.nowPlaying : null));
+  const now = useAppSelector(state => state.readerSong.nowPlaying);
   if (!now) return null;
 
   return (

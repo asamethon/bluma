@@ -2,7 +2,7 @@ import { store } from '@/store';
 import { readerPreferenceActions } from '@/store/readerPreferences';
 import type { SongPath } from '@/store/slices/preferencesSlice';
 import { trackSongPathSelect } from '../readerEvents';
-import { stopSong } from './appleMusicPlayback';
+import { stopSong } from './songControls';
 
 type Source = Parameters<typeof trackSongPathSelect>[1];
 

@@ -302,7 +302,6 @@
     },
     "chapterSong": "本章歌曲",
     "playSong": "播放{{title}}",
-    "songPlayerSoon": "播放器将在下次更新中推出",
     "songPathChange": "更改",
     "songPathTitle": "你想怎么听？",
     "songPathIntro": "选一次即可；随时可在阅读设置中更改。",
@@ -348,7 +347,23 @@
       "youtube": "已在 YouTube 上暂停"
     },
     "songPathNone": "首次播放时选择收听方式",
-    "songPathPick": "选择"
+    "songPathPick": "选择",
+    "youtubeArea": {
+      "expand": "放大",
+      "shrink": "缩小",
+      "close": "关闭",
+      "closeHint": "关闭后歌曲会停止。",
+      "play": "播放",
+      "stopped": "离开应用时已停止。",
+      "resume": "继续",
+      "resolving": "正在 YouTube 上搜索…",
+      "queued": "这首歌的 YouTube 匹配正在排队，明天就绪。",
+      "no_match": "在 YouTube 上找不到这首歌。",
+      "error": "目前无法连接 YouTube。",
+      "unplayable": "此视频无法在 Bluma 中播放。",
+      "retry": "重试",
+      "dismiss": "关闭 YouTube 区域"
+    }
   },
   "commentsScreen": {
     "title": "评论（{{count}}）",

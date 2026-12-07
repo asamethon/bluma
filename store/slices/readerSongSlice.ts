@@ -3,12 +3,26 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 /**
  * Bluma içinde çalan bölüm şarkısı (v4 Faz 3). Apple Music MusicBar'da,
- * YouTube kendi alanında (PR 3.8; o zamana kadar `pending`). Spotify burada
- * hiç yer almaz: yalnız bağlantıdır.
+ * YouTube üst çubuğun altındaki kendi alanında. Spotify burada hiç yer almaz:
+ * yalnız bağlantıdır.
  */
 export type NowPlaying = Pick<ChapterSong, 'trackId' | 'title' | 'artist' | 'artworkUrl' | 'durationMs'> & {
   path: 'appleMusic' | 'youtube';
-  status: 'loading' | 'playing' | 'paused' | 'pending';
+  status: 'loading' | 'playing' | 'paused';
+};
+
+/**
+ * YouTube müzik alanı. `phase`: sunucu eşleşmesi (aranıyor, hazır, sırada,
+ * bulunamadı, hata). `size`: kompakt 200×200, geniş 16:9, kapalı 60 pt satır
+ * (oynatıcı sökülür, şarkı durur). `backgroundStopped`: uygulama arka plana
+ * geçince durdu ("Devam et").
+ */
+export type YouTubeArea = {
+  trackId: number;
+  phase: 'resolving' | 'ready' | 'queued' | 'no_match' | 'error' | 'unplayable';
+  videoId: string | null;
+  size: 'compact' | 'wide' | 'closed';
+  backgroundStopped: boolean;
 };
 
 /** Apple Music yolu kullanılamadı: kart altında YouTube'a geçiş notu. */
@@ -23,6 +37,7 @@ interface ReaderSongState {
   progress: { time: number; duration: number };
   notice: { trackId: number; reason: MusicNoticeReason } | null;
   appleMusicFake: AppleMusicFake;
+  youtube: YouTubeArea | null;
 }
 
 const initialState: ReaderSongState = {
@@ -30,6 +45,7 @@ const initialState: ReaderSongState = {
   progress: { time: 0, duration: 0 },
   notice: null,
   appleMusicFake: 'off',
+  youtube: null,
 };
 
 const readerSongSlice = createSlice({
@@ -52,8 +68,16 @@ const readerSongSlice = createSlice({
     setAppleMusicFake(state, action: PayloadAction<AppleMusicFake>) {
       state.appleMusicFake = action.payload;
     },
+    setYouTubeArea(state, action: PayloadAction<YouTubeArea | null>) {
+      state.youtube = action.payload;
+    },
+    patchYouTubeArea(state, action: PayloadAction<Partial<Omit<YouTubeArea, 'trackId'>>>) {
+      if (state.youtube) Object.assign(state.youtube, action.payload);
+    },
   },
 });
 
-export const { setNowPlaying, setSongStatus, setSongProgress, setMusicNotice, setAppleMusicFake } = readerSongSlice.actions;
+export const {
+  setNowPlaying, setSongStatus, setSongProgress, setMusicNotice, setAppleMusicFake, setYouTubeArea, patchYouTubeArea,
+} = readerSongSlice.actions;
 export default readerSongSlice.reducer;

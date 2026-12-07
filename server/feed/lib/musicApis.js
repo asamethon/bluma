@@ -27,9 +27,12 @@ export const itunes = {
   },
 };
 
-/** YouTube Data API v3. Anahtar yoksa `enabled` false: uç 503, işler çalışmaz. */
-export function createYouTube(apiKey = process.env.YOUTUBE_API_KEY) {
-  const base = 'https://www.googleapis.com/youtube/v3';
+/**
+ * YouTube Data API v3. Anahtar yoksa `enabled` false: uç 503, işler çalışmaz.
+ * `YOUTUBE_API_BASE` yalnız yerel deneme içindir (scripts/fake-youtube.js); VPS'te tanımlanmaz.
+ */
+export function createYouTube(apiKey = process.env.YOUTUBE_API_KEY, base = process.env.YOUTUBE_API_BASE
+  || 'https://www.googleapis.com/youtube/v3') {
   return {
     enabled: Boolean(apiKey),
     /** search.list (100 birim): gömülebilir video adayları. */

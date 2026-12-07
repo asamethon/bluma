@@ -56,8 +56,8 @@ function fallback(song: ChapterSong, reason: MusicNoticeReason): AppleMusicStart
   return 'fallback';
 }
 
-/** MusicBar / kart ⏸. */
-export function pauseSong() {
+/** MusicBar / kart ⏸ (Apple Music yolu; yönlendirme songControls'ta). */
+export function pauseAppleMusic() {
   void appleMusicClient().pause();
   store.dispatch(setSongStatus('paused'));
 }
@@ -66,7 +66,7 @@ export function pauseSong() {
  * ▶ (duraklatılmışken): MusicKit modülünde `resume()` yok, şarkı baştan başlar
  * (docs/V4-KODLAMA-PLANI.md §5, bekleyen native değişiklik #1).
  */
-export function resumeSong() {
+export function resumeAppleMusic() {
   const now = store.getState().readerSong.nowPlaying;
   if (!now || now.path !== 'appleMusic') return;
   store.dispatch(setSongStatus('loading'));
@@ -84,10 +84,7 @@ function markPlaying(trackId: number) {
   if (now?.trackId === trackId && now.status === 'loading') store.dispatch(setSongStatus('playing'));
 }
 
-/** Hikâyeden çıkış: şarkı durur (MusicKit'te ses seviyesi yok, kısma yerine durdurma). */
-export function stopSong() {
-  const now = store.getState().readerSong.nowPlaying;
-  if (!now) return;
-  if (now.path === 'appleMusic') void appleMusicClient().stop();
-  store.dispatch(setNowPlaying(null));
+/** MusicKit'te ses seviyesi yok: kısma yerine durdurma. */
+export function stopAppleMusic() {
+  void appleMusicClient().stop();
 }

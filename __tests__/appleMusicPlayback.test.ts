@@ -1,7 +1,8 @@
 import { store } from '@/store';
 import { readerPreferenceActions } from '@/store/readerPreferences';
 import { setAppleMusicFake, type AppleMusicFake } from '@/store/slices/readerSongSlice';
-import { connectAppleMusic, pauseSong, startAppleMusic, stopSong } from '@/features/story/services/song/appleMusicPlayback';
+import { connectAppleMusic, startAppleMusic } from '@/features/story/services/song/appleMusicPlayback';
+import { pauseSong, stopSong } from '@/features/story/services/song/songControls';
 import { resetFakeMusicKit } from '@/features/story/services/song/fakeMusicKit';
 import { changeSongPath } from '@/features/story/services/song/songPath';
 import { playChapterSong } from '@/features/story/services/song/songPlayback';
@@ -18,6 +19,7 @@ jest.mock('@/store/readerPreferences', () => ({ readerPreferenceActions: { setSo
 jest.mock('@/features/devtools/utils/internalBuild', () => ({ isInternalBuild: true }));
 jest.mock('@/modules/bluma-music-kit', () => ({ isMusicKitAvailable: false, musicKit: {} }));
 jest.mock('react-native', () => ({ Linking: { openURL: jest.fn(async () => true) } }));
+jest.mock('@/features/story/services/song/youtubeApi', () => ({ findYouTubeVideo: jest.fn(async () => ({ status: 'matched', videoId: 'dQw4w9WgXcQ' })) }));
 jest.mock('@/utils/logger', () => ({ logger: { debug: jest.fn() } }));
 jest.mock('@react-native-firebase/analytics', () => ({ getAnalytics: jest.fn(), logEvent: jest.fn(async () => {}) }));
 

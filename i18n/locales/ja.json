@@ -302,7 +302,6 @@
     },
     "chapterSong": "章の曲",
     "playSong": "{{title}}を再生",
-    "songPlayerSoon": "プレーヤーは次のアップデートで登場します",
     "songPathChange": "変更",
     "songPathTitle": "どの方法で聴きますか？",
     "songPathIntro": "一度選べばOK。読書設定からいつでも変更できます。",
@@ -348,7 +347,23 @@
       "youtube": "YouTubeで一時停止中"
     },
     "songPathNone": "初回再生時に聴き方を選びます",
-    "songPathPick": "選ぶ"
+    "songPathPick": "選ぶ",
+    "youtubeArea": {
+      "expand": "拡大",
+      "shrink": "縮小",
+      "close": "閉じる",
+      "closeHint": "閉じると曲が止まります。",
+      "play": "再生",
+      "stopped": "アプリを離れたので停止しました。",
+      "resume": "再開",
+      "resolving": "YouTubeで検索中…",
+      "queued": "この曲のYouTube照合は順番待ちです。明日には準備できます。",
+      "no_match": "この曲はYouTubeで見つかりませんでした。",
+      "error": "現在YouTubeに接続できません。",
+      "unplayable": "この動画はBlumaでは再生できません。",
+      "retry": "再試行",
+      "dismiss": "YouTubeエリアを閉じる"
+    }
   },
   "commentsScreen": {
     "title": "コメント({{count}})",

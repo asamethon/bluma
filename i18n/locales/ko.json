@@ -302,7 +302,6 @@
     },
     "chapterSong": "챕터 노래",
     "playSong": "{{title}} 재생",
-    "songPlayerSoon": "플레이어는 다음 업데이트에서 제공됩니다",
     "songPathChange": "변경",
     "songPathTitle": "어떻게 들을까요?",
     "songPathIntro": "한 번만 고르세요. 읽기 설정에서 언제든 바꿀 수 있어요.",
@@ -348,7 +347,23 @@
       "youtube": "YouTube에서 일시정지됨"
     },
     "songPathNone": "처음 재생할 때 듣는 방법을 고릅니다",
-    "songPathPick": "선택"
+    "songPathPick": "선택",
+    "youtubeArea": {
+      "expand": "크게",
+      "shrink": "작게",
+      "close": "닫기",
+      "closeHint": "닫으면 노래가 멈춥니다.",
+      "play": "재생",
+      "stopped": "앱을 나가서 멈췄습니다.",
+      "resume": "계속",
+      "resolving": "YouTube에서 찾는 중…",
+      "queued": "이 노래의 YouTube 매칭이 대기 중입니다. 내일 준비됩니다.",
+      "no_match": "YouTube에서 이 노래를 찾지 못했습니다.",
+      "error": "지금은 YouTube에 연결할 수 없습니다.",
+      "unplayable": "이 동영상은 Bluma에서 재생할 수 없습니다.",
+      "retry": "다시 시도",
+      "dismiss": "YouTube 영역 닫기"
+    }
   },
   "commentsScreen": {
     "title": "댓글 ({{count}})",

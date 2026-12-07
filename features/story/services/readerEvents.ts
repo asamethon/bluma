@@ -39,6 +39,15 @@ export function trackSongPathSelect(path: SongPath, source: 'first_play' | 'sett
   log('song_path_select', { path: PATH_PARAM[path], src: source });
 }
 
+/**
+ * `youtube_area`: alan eylemleri (büyüt, küçült, kapat, arka plandan devam) ve
+ * açılıştaki eşleşme sonucu (`open` + `result`).
+ */
+export function trackYouTubeArea(event: { action: 'expand' | 'shrink' | 'close' | 'resume' }
+  | { action: 'open'; result: 'ok' | 'queued' | 'no_match' | 'error' }) {
+  log('youtube_area', event);
+}
+
 /** `apple_music_auth`: Apple Music yolunun sonucu. */
 export function trackAppleMusicAuth(result: 'authorized' | 'denied' | 'no_subscription' | 'not_in_region') {
   log('apple_music_auth', { result });

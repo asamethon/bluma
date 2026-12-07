@@ -302,7 +302,6 @@
     },
     "chapterSong": "Lagu bab",
     "playSong": "Putar {{title}}",
-    "songPlayerSoon": "Pemutar hadir di pembaruan berikutnya",
     "songPathChange": "Ubah",
     "songPathTitle": "Mau dengar lewat mana?",
     "songPathIntro": "Pilih sekali; kamu bisa mengubahnya kapan saja di Pengaturan Membaca.",
@@ -348,7 +347,23 @@
       "youtube": "Dijeda di YouTube"
     },
     "songPathNone": "Kamu memilih cara mendengar saat pertama diputar",
-    "songPathPick": "Pilih"
+    "songPathPick": "Pilih",
+    "youtubeArea": {
+      "expand": "Perbesar",
+      "shrink": "Perkecil",
+      "close": "Tutup",
+      "closeHint": "Menutup akan menghentikan lagu.",
+      "play": "Putar",
+      "stopped": "Berhenti saat kamu keluar dari aplikasi.",
+      "resume": "Lanjutkan",
+      "resolving": "Mencari di YouTube…",
+      "queued": "Pencocokan YouTube untuk lagu ini sedang antre; siap besok.",
+      "no_match": "Lagu ini tidak ditemukan di YouTube.",
+      "error": "YouTube tidak dapat dijangkau saat ini.",
+      "unplayable": "Video ini tidak dapat diputar di Bluma.",
+      "retry": "Coba lagi",
+      "dismiss": "Tutup area YouTube"
+    }
   },
   "commentsScreen": {
     "title": "Komentar ({{count}})",
