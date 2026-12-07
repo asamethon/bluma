@@ -302,11 +302,6 @@
     },
     "chapterSong": "Kapitelsong",
     "playSong": "{{title}} abspielen",
-    "songPathNote": {
-      "appleMusic": "spielt in Bluma",
-      "youtube": "spielt über dem Text",
-      "spotify": "öffnet sich in der App"
-    },
     "songPlayerSoon": "Der Player kommt mit dem nächsten Update",
     "songPathChange": "Ändern",
     "songPathTitle": "Wie möchtest du hören?",
@@ -326,8 +321,6 @@
     },
     "songPause": "Pause",
     "songPlay": "Abspielen",
-    "songPlaying": "Läuft",
-    "songPaused": "Pausiert",
     "musicNotice": {
       "no_subscription": "Kein Apple Music-Abo gefunden",
       "denied": "Zugriff auf Apple Music nicht erlaubt",
@@ -340,7 +333,22 @@
     "appleConnectBody": "Um den ganzen Song in Bluma zu hören, brauchen wir Zugriff auf dein Apple Music-Konto. Nur zum Abspielen; wir fügen deiner Mediathek nichts hinzu.",
     "appleConnectNote": "Als Nächstes erscheint die Berechtigungsabfrage deines iPhones.",
     "appleConnectButton": "Verbinden",
-    "appleConnectYouTube": "Mit YouTube fortfahren"
+    "appleConnectYouTube": "Mit YouTube fortfahren",
+    "songPathAction": {
+      "appleMusic": "Spielt in Apple Music",
+      "youtube": "Spielt auf YouTube, über dem Text",
+      "spotify": "Öffnet in Spotify, nicht in Bluma"
+    },
+    "songPlayingOn": {
+      "appleMusic": "Läuft in Apple Music",
+      "youtube": "Läuft auf YouTube"
+    },
+    "songPausedOn": {
+      "appleMusic": "In Apple Music pausiert",
+      "youtube": "Auf YouTube pausiert"
+    },
+    "songPathNone": "Beim ersten Abspielen wählst du, wie du hörst",
+    "songPathPick": "Wählen"
   },
   "commentsScreen": {
     "title": "Kommentare ({{count}})",

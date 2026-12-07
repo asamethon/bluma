@@ -324,11 +324,6 @@
     },
     "chapterSong": "Bölüm şarkısı",
     "playSong": "{{title}} çal",
-    "songPathNote": {
-      "appleMusic": "ile Bluma’da çalar",
-      "youtube": "ile okuyucunun üstünde çalar",
-      "spotify": "uygulamasında açılır"
-    },
     "songPlayerSoon": "Oynatıcı bir sonraki güncellemeyle geliyor",
     "songPathChange": "Değiştir",
     "songPathTitle": "Şarkıları nasıl dinlersin?",
@@ -348,8 +343,6 @@
     },
     "songPause": "Duraklat",
     "songPlay": "Çal",
-    "songPlaying": "Çalıyor",
-    "songPaused": "Duraklatıldı",
     "musicNotice": {
       "no_subscription": "Apple Music aboneliği bulunamadı",
       "denied": "Apple Music erişimine izin verilmedi",
@@ -362,7 +355,22 @@
     "appleConnectBody": "Şarkının tamamını Bluma’da dinlemek için Apple Music hesabına erişim istiyoruz. Yalnızca çalmak için; kitaplığına bir şey eklemeyiz.",
     "appleConnectNote": "Sıradaki adımda iPhone’un kendi izin penceresi açılır.",
     "appleConnectButton": "Bağlan",
-    "appleConnectYouTube": "YouTube ile devam et"
+    "appleConnectYouTube": "YouTube ile devam et",
+    "songPathAction": {
+      "appleMusic": "Apple Music’te çalar",
+      "youtube": "YouTube’da, okuyucunun üstünde çalar",
+      "spotify": "Spotify’da açılır, Bluma’da çalmaz"
+    },
+    "songPlayingOn": {
+      "appleMusic": "Apple Music’te çalıyor",
+      "youtube": "YouTube’da çalıyor"
+    },
+    "songPausedOn": {
+      "appleMusic": "Apple Music’te duraklatıldı",
+      "youtube": "YouTube’da duraklatıldı"
+    },
+    "songPathNone": "Dinleme yolunu ilk çalışta seçersin",
+    "songPathPick": "Seç"
   },
   "commentsScreen": {
     "title": "Yorumlar ({{count}})",

@@ -1,7 +1,6 @@
 import { Sheet, Text } from '@/components/ui';
 import { Motion, Radius, Spacing } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
-import { readerPreferenceActions } from '@/store/readerPreferences';
 import type { SongPath } from '@/store/slices/preferencesSlice';
 import type { ChapterSong } from '@/types';
 import { useState } from 'react';
@@ -9,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import type { ReaderOverlay } from '../../../hooks/useReaderUi';
 import { useReaderFeatures } from '../../../hooks/useReaderFeatures';
-import { trackSongPathSelect } from '../../../services/readerEvents';
+import { changeSongPath } from '../../../services/song/songPath';
 import { playChapterSong } from '../../../services/song/songPlayback';
 import type { ReaderColors } from '../types';
 import { ListeningPathOption } from './ListeningPathOption';
@@ -44,8 +43,7 @@ export function ListeningPathSheet({ visible, play, colors, song, storyId, chapt
   const palette = { surface: colors.surface, text: colors.text, textSecondary: colors.textSecondary, border: colors.border };
 
   const confirm = () => {
-    trackSongPathSelect(selected, play ? 'first_play' : 'settings');
-    void readerPreferenceActions.setSongPath(selected);
+    void changeSongPath(selected, play ? 'first_play' : 'settings');
     setQueued(play ? selected : null);
     setChoice(null);
     onClose();

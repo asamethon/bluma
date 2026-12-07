@@ -302,11 +302,6 @@
     },
     "chapterSong": "本章歌曲",
     "playSong": "播放{{title}}",
-    "songPathNote": {
-      "appleMusic": "在 Bluma 中播放",
-      "youtube": "在阅读区上方播放",
-      "spotify": "在应用中打开"
-    },
     "songPlayerSoon": "播放器将在下次更新中推出",
     "songPathChange": "更改",
     "songPathTitle": "你想怎么听？",
@@ -326,8 +321,6 @@
     },
     "songPause": "暂停",
     "songPlay": "播放",
-    "songPlaying": "正在播放",
-    "songPaused": "已暂停",
     "musicNotice": {
       "no_subscription": "未找到 Apple Music 订阅",
       "denied": "未允许访问 Apple Music",
@@ -340,7 +333,22 @@
     "appleConnectBody": "要在 Bluma 中收听完整歌曲，我们需要访问你的 Apple Music 帐户。仅用于播放，不会向你的资料库添加任何内容。",
     "appleConnectNote": "下一步将出现 iPhone 自带的权限窗口。",
     "appleConnectButton": "连接",
-    "appleConnectYouTube": "继续使用 YouTube"
+    "appleConnectYouTube": "继续使用 YouTube",
+    "songPathAction": {
+      "appleMusic": "在 Apple Music 中播放",
+      "youtube": "在 YouTube 上播放，位于正文上方",
+      "spotify": "在 Spotify 中打开，不在 Bluma 播放"
+    },
+    "songPlayingOn": {
+      "appleMusic": "正在 Apple Music 中播放",
+      "youtube": "正在 YouTube 上播放"
+    },
+    "songPausedOn": {
+      "appleMusic": "已在 Apple Music 中暂停",
+      "youtube": "已在 YouTube 上暂停"
+    },
+    "songPathNone": "首次播放时选择收听方式",
+    "songPathPick": "选择"
   },
   "commentsScreen": {
     "title": "评论（{{count}}）",

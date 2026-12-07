@@ -302,11 +302,6 @@
     },
     "chapterSong": "Música do capítulo",
     "playSong": "Tocar {{title}}",
-    "songPathNote": {
-      "appleMusic": "toca no Bluma",
-      "youtube": "toca acima do leitor",
-      "spotify": "abre no app"
-    },
     "songPlayerSoon": "O player chega na próxima atualização",
     "songPathChange": "Alterar",
     "songPathTitle": "Como você quer ouvir?",
@@ -326,8 +321,6 @@
     },
     "songPause": "Pausar",
     "songPlay": "Tocar",
-    "songPlaying": "Tocando",
-    "songPaused": "Pausado",
     "musicNotice": {
       "no_subscription": "Nenhuma assinatura do Apple Music encontrada",
       "denied": "O acesso ao Apple Music não foi permitido",
@@ -340,7 +333,22 @@
     "appleConnectBody": "Para ouvir a música inteira no Bluma, precisamos de acesso à sua conta do Apple Music. Só para tocar; não adicionamos nada à sua biblioteca.",
     "appleConnectNote": "Em seguida, o próprio aviso de permissão do iPhone vai aparecer.",
     "appleConnectButton": "Conectar",
-    "appleConnectYouTube": "Continuar com o YouTube"
+    "appleConnectYouTube": "Continuar com o YouTube",
+    "songPathAction": {
+      "appleMusic": "Toca no Apple Music",
+      "youtube": "Toca no YouTube, acima do leitor",
+      "spotify": "Abre no Spotify, não no Bluma"
+    },
+    "songPlayingOn": {
+      "appleMusic": "Tocando no Apple Music",
+      "youtube": "Tocando no YouTube"
+    },
+    "songPausedOn": {
+      "appleMusic": "Pausado no Apple Music",
+      "youtube": "Pausado no YouTube"
+    },
+    "songPathNone": "Você escolhe como ouvir na primeira vez",
+    "songPathPick": "Escolher"
   },
   "commentsScreen": {
     "title": "Comentários ({{count}})",

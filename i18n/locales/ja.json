@@ -302,11 +302,6 @@
     },
     "chapterSong": "章の曲",
     "playSong": "{{title}}を再生",
-    "songPathNote": {
-      "appleMusic": "Blumaで再生",
-      "youtube": "本文の上で再生",
-      "spotify": "アプリで開く"
-    },
     "songPlayerSoon": "プレーヤーは次のアップデートで登場します",
     "songPathChange": "変更",
     "songPathTitle": "どの方法で聴きますか？",
@@ -326,8 +321,6 @@
     },
     "songPause": "一時停止",
     "songPlay": "再生",
-    "songPlaying": "再生中",
-    "songPaused": "一時停止中",
     "musicNotice": {
       "no_subscription": "Apple Musicのサブスクリプションが見つかりません",
       "denied": "Apple Musicへのアクセスが許可されませんでした",
@@ -340,7 +333,22 @@
     "appleConnectBody": "Blumaで曲をフルで聴くには、Apple Musicアカウントへのアクセスが必要です。再生のためだけで、ライブラリには何も追加しません。",
     "appleConnectNote": "次に、iPhoneの許可画面が表示されます。",
     "appleConnectButton": "接続",
-    "appleConnectYouTube": "YouTubeで続ける"
+    "appleConnectYouTube": "YouTubeで続ける",
+    "songPathAction": {
+      "appleMusic": "Apple Musicで再生",
+      "youtube": "YouTubeで、本文の上で再生",
+      "spotify": "Spotifyで開く（Blumaでは再生しない）"
+    },
+    "songPlayingOn": {
+      "appleMusic": "Apple Musicで再生中",
+      "youtube": "YouTubeで再生中"
+    },
+    "songPausedOn": {
+      "appleMusic": "Apple Musicで一時停止中",
+      "youtube": "YouTubeで一時停止中"
+    },
+    "songPathNone": "初回再生時に聴き方を選びます",
+    "songPathPick": "選ぶ"
   },
   "commentsScreen": {
     "title": "コメント({{count}})",

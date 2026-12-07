@@ -302,11 +302,6 @@
     },
     "chapterSong": "챕터 노래",
     "playSong": "{{title}} 재생",
-    "songPathNote": {
-      "appleMusic": "Bluma에서 재생",
-      "youtube": "본문 위에서 재생",
-      "spotify": "앱에서 열림"
-    },
     "songPlayerSoon": "플레이어는 다음 업데이트에서 제공됩니다",
     "songPathChange": "변경",
     "songPathTitle": "어떻게 들을까요?",
@@ -326,8 +321,6 @@
     },
     "songPause": "일시정지",
     "songPlay": "재생",
-    "songPlaying": "재생 중",
-    "songPaused": "일시정지됨",
     "musicNotice": {
       "no_subscription": "Apple Music 구독을 찾을 수 없어요",
       "denied": "Apple Music 접근이 허용되지 않았어요",
@@ -340,7 +333,22 @@
     "appleConnectBody": "Bluma에서 노래 전체를 들으려면 Apple Music 계정 접근 권한이 필요해요. 재생에만 쓰며 보관함에는 아무것도 추가하지 않아요.",
     "appleConnectNote": "다음 단계에서 iPhone 권한 창이 열려요.",
     "appleConnectButton": "연결",
-    "appleConnectYouTube": "YouTube로 계속"
+    "appleConnectYouTube": "YouTube로 계속",
+    "songPathAction": {
+      "appleMusic": "Apple Music에서 재생",
+      "youtube": "YouTube에서, 본문 위에서 재생",
+      "spotify": "Spotify에서 열림 (Bluma에서 재생 안 됨)"
+    },
+    "songPlayingOn": {
+      "appleMusic": "Apple Music에서 재생 중",
+      "youtube": "YouTube에서 재생 중"
+    },
+    "songPausedOn": {
+      "appleMusic": "Apple Music에서 일시정지됨",
+      "youtube": "YouTube에서 일시정지됨"
+    },
+    "songPathNone": "처음 재생할 때 듣는 방법을 고릅니다",
+    "songPathPick": "선택"
   },
   "commentsScreen": {
     "title": "댓글 ({{count}})",

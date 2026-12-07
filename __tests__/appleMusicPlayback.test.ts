@@ -3,6 +3,8 @@ import { readerPreferenceActions } from '@/store/readerPreferences';
 import { setAppleMusicFake, type AppleMusicFake } from '@/store/slices/readerSongSlice';
 import { connectAppleMusic, pauseSong, startAppleMusic, stopSong } from '@/features/story/services/song/appleMusicPlayback';
 import { resetFakeMusicKit } from '@/features/story/services/song/fakeMusicKit';
+import { changeSongPath } from '@/features/story/services/song/songPath';
+import { playChapterSong } from '@/features/story/services/song/songPlayback';
 import { formatSongProgress, formatSongTime } from '@/features/story/utils/songTime';
 import type { ChapterSong } from '@/types';
 import { logEvent } from '@react-native-firebase/analytics';
@@ -15,6 +17,7 @@ jest.mock('@/store', () => {
 jest.mock('@/store/readerPreferences', () => ({ readerPreferenceActions: { setSongPath: jest.fn(async () => {}) } }));
 jest.mock('@/features/devtools/utils/internalBuild', () => ({ isInternalBuild: true }));
 jest.mock('@/modules/bluma-music-kit', () => ({ isMusicKitAvailable: false, musicKit: {} }));
+jest.mock('react-native', () => ({ Linking: { openURL: jest.fn(async () => true) } }));
 jest.mock('@/utils/logger', () => ({ logger: { debug: jest.fn() } }));
 jest.mock('@react-native-firebase/analytics', () => ({ getAnalytics: jest.fn(), logEvent: jest.fn(async () => {}) }));
 
@@ -82,5 +85,26 @@ describe('şarkı süresi', () => {
     expect(formatSongTime(-3)).toBe('0:00');
     expect(formatSongProgress(94, 222)).toBe('1:34 / 3:42');
     expect(formatSongProgress(5, 0)).toBe('0:05');
+  });
+});
+
+describe('dinleme yolu değişince', () => {
+  it("Spotify'a geçiş Apple Music'te çalan şarkıyı durdurur; aynı yola dönüş dokunmaz", async () => {
+    fake('ok');
+    expect(await startAppleMusic(SONG)).toBe('playing');
+    await changeSongPath('appleMusic', 'settings');
+    expect(song().nowPlaying?.status).toBe('playing');
+    await changeSongPath('spotify', 'settings');
+    expect(song().nowPlaying).toBeNull();
+    expect(readerPreferenceActions.setSongPath).toHaveBeenLastCalledWith('spotify');
+  });
+
+  it("tek seferlik Spotify bağlantısı yolu değiştirmez, çalan şarkıyı duraklatır", async () => {
+    fake('ok');
+    await startAppleMusic(SONG);
+    jest.mocked(readerPreferenceActions.setSongPath).mockClear();
+    await playChapterSong({ song: SONG, path: 'spotify', storyId: 's1', chapterId: 'c1', source: 'card' });
+    expect(song().nowPlaying?.status).toBe('paused');
+    expect(readerPreferenceActions.setSongPath).not.toHaveBeenCalled();
   });
 });
