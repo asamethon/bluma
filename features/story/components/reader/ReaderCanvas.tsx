@@ -11,6 +11,7 @@ import { ReaderChapterHeader } from './ReaderChapterHeader';
 import { ReaderChapterTail } from './ReaderChapterTail';
 import { ReaderExtrasPreview } from './ReaderExtrasPreview';
 import { ReaderStoryHeader } from './ReaderStoryHeader';
+import { ChapterSongCard } from './song/ChapterSongCard';
 import { MoodSuggestion } from './sound/MoodSuggestion';
 import type { ReaderChaptersState, ReaderColors, ReaderStoryState, ReaderUiState } from './types';
 
@@ -67,6 +68,13 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           title={chapters.chapters[index]?.title ?? null}
           minutes={reader.readerContent.readingMinutes}
           onOpenChapters={() => ui.openOverlay('chapters')}
+        />
+        <ChapterSongCard
+          colors={reading}
+          song={extras.extras?.song ?? null}
+          storyId={story.id}
+          chapterKey={extras.chapterKey}
+          onChoosePath={play => ui.openOverlay(play ? 'songPathPlay' : 'songPath')}
         />
         <MoodSuggestion colors={reading} chapterKey={extras.chapterKey} mood={extras.extras?.mood ?? null} />
         <ReaderExtrasPreview data={extras} colors={reading} />

@@ -5,6 +5,7 @@ import type { SongPath } from '@/store/slices/preferencesSlice';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
+import { trackSongPathSelect } from '../../../services/readerEvents';
 import type { ReaderColors } from '../types';
 
 type Props = { colors: ReaderColors; value: SongPath | null; appleMusic: boolean; onPicked: () => void };
@@ -23,6 +24,7 @@ export function SongPathOptions({ colors, value, appleMusic, onPicked }: Props) 
             accessibilityRole="radio"
             accessibilityState={{ selected }}
             onPress={() => {
+              trackSongPathSelect(path, 'settings');
               void readerPreferenceActions.setSongPath(path);
               onPicked();
             }}

@@ -299,6 +299,30 @@
       "cafe": "카페",
       "night": "밤",
       "sea": "바다"
+    },
+    "chapterSong": "챕터 노래",
+    "playSong": "{{title}} 재생",
+    "songPathNote": {
+      "appleMusic": "Bluma에서 재생",
+      "youtube": "본문 위에서 재생",
+      "spotify": "앱에서 열림"
+    },
+    "songPlayerSoon": "플레이어는 다음 업데이트에서 제공됩니다",
+    "songPathChange": "변경",
+    "songPathTitle": "어떻게 들을까요?",
+    "songPathIntro": "한 번만 고르세요. 읽기 설정에서 언제든 바꿀 수 있어요.",
+    "songPathDescription": {
+      "appleMusic": "구독 중이면 노래가 Bluma에서 끝까지 재생되고, 읽는 동안 백그라운드에서 계속됩니다.",
+      "youtube": "누구나 이용 가능. 본문 위 작은 동영상 영역에서 재생되며 앱을 나가면 멈춥니다.",
+      "spotify": "노래가 Spotify 앱에서 열리며 Bluma에서는 재생되지 않습니다."
+    },
+    "youtubeTerms": "YouTube 서비스 약관이 적용됩니다",
+    "songPathContinue": "계속",
+    "itunesCredit": "노래 정보 제공: iTunes",
+    "brandBadge": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify"
     }
   },
   "commentsScreen": {

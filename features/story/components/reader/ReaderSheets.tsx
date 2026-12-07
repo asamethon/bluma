@@ -2,12 +2,13 @@ import AddToListSheet from '@/features/library/components/AddToListSheet';
 import { ShareStorySheet } from '@/features/messaging/components/ShareStorySheet';
 import ReportSheet from '@/features/moderation/components/ReportSheet';
 import type { ReaderChapter } from '@/features/story/utils/readerContent';
-import type { ReaderMood, Story } from '@/types';
+import type { ChapterSong, ReaderMood, Story } from '@/types';
 import { buildStoryShareUrl } from '@/utils/deepLinks';
 import { Share } from 'react-native';
 import type { ReaderOverlay } from '../../hooks/useReaderUi';
 import { ReaderChaptersSheet } from './ReaderChaptersSheet';
 import { ReaderSettingsSheet } from './ReaderSettingsSheet';
+import { ListeningPathSheet } from './song/ListeningPathSheet';
 import { SoundPanel } from './sound/SoundPanel';
 import type { ReaderColors } from './types';
 
@@ -18,6 +19,8 @@ type Props = {
   chapterIndex: number;
   /** Bölümün ruh hali: Ses panelinde "Bölüme uygun" rozeti. */
   mood: ReaderMood | null;
+  song: ChapterSong | null;
+  chapterKey: string | null;
   overlay: ReaderOverlay;
   onClose: () => void;
   onSelectChapter: (index: number) => void;
@@ -38,6 +41,15 @@ export function ReaderSheets(props: Props) {
     <>
       <ReaderSettingsSheet visible={overlay === 'settings'} colors={props.colors} onClose={onClose} />
       <SoundPanel visible={overlay === 'sound'} colors={props.colors} mood={props.mood} onClose={onClose} />
+      <ListeningPathSheet
+        visible={overlay === 'songPath' || overlay === 'songPathPlay'}
+        play={overlay === 'songPathPlay'}
+        colors={props.colors}
+        song={props.song}
+        storyId={story.id}
+        chapterKey={props.chapterKey}
+        onClose={onClose}
+      />
       <ReaderChaptersSheet
         visible={overlay === 'chapters'}
         chapters={props.chapters}

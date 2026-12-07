@@ -299,6 +299,30 @@
       "cafe": "مقهى",
       "night": "ليل",
       "sea": "بحر"
+    },
+    "chapterSong": "أغنية الفصل",
+    "playSong": "تشغيل {{title}}",
+    "songPathNote": {
+      "appleMusic": "تعمل داخل Bluma",
+      "youtube": "تعمل فوق القارئ",
+      "spotify": "تُفتح في التطبيق"
+    },
+    "songPlayerSoon": "المشغّل قادم في التحديث التالي",
+    "songPathChange": "تغيير",
+    "songPathTitle": "كيف تريد الاستماع؟",
+    "songPathIntro": "اختر مرة واحدة؛ يمكنك تغييرها متى شئت من إعدادات القراءة.",
+    "songPathDescription": {
+      "appleMusic": "إن كنت مشتركًا تعمل الأغنية كاملة داخل Bluma وتستمر في الخلفية أثناء القراءة.",
+      "youtube": "للجميع. تعمل في مساحة فيديو صغيرة فوق القارئ؛ وتتوقف عند الخروج من التطبيق.",
+      "spotify": "تُفتح الأغنية في تطبيق Spotify ولا تعمل داخل Bluma."
+    },
+    "youtubeTerms": "تنطبق شروط خدمة YouTube",
+    "songPathContinue": "متابعة",
+    "itunesCredit": "معلومات الأغاني مقدّمة من iTunes",
+    "brandBadge": {
+      "appleMusic": "Apple Music",
+      "youtube": "YouTube",
+      "spotify": "Spotify"
     }
   },
   "commentsScreen": {
