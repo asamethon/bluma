@@ -272,6 +272,33 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Abrir no Spotify"
+    },
+    "sound": "Som",
+    "soundPlaying": "Som, a tocar",
+    "ambience": "Ambiente",
+    "ambienceMixing": "Ambiente · {{n}} sons a misturar",
+    "stopAll": "Parar tudo",
+    "ambienceNote": "O ambiente toca em segundo plano sem limite e continua ao mudar de capítulo. O volume da música ajusta-se com os botões do telemóvel.",
+    "ambienceVolume": "Volume de {{sound}}",
+    "moodMatches": "Combina com o capítulo",
+    "moodTitle": "Ambiente deste capítulo: {{mood}}",
+    "moodHint": "Se quiseres, deixa tocar em fundo",
+    "moodStart": "Iniciar",
+    "moodStartLabel": "Iniciar som de {{mood}}",
+    "moodDismiss": "Não sugerir neste capítulo",
+    "moods": {
+      "rain": "Chuva",
+      "fireplace": "Lareira",
+      "cafe": "Café",
+      "night": "Noite",
+      "sea": "Mar"
+    },
+    "moodsInline": {
+      "rain": "chuva",
+      "fireplace": "lareira",
+      "cafe": "café",
+      "night": "noite",
+      "sea": "mar"
     }
   },
   "commentsScreen": {

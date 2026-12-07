@@ -272,6 +272,33 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "افتح في Spotify"
+    },
+    "sound": "الصوت",
+    "soundPlaying": "الصوت، قيد التشغيل",
+    "ambience": "الأجواء",
+    "ambienceMixing": "الأجواء · {{n}} أصوات ممزوجة",
+    "stopAll": "إيقاف الكل",
+    "ambienceNote": "تعمل الأجواء في الخلفية دون حد وتستمر عند تغيير الفصل. يُضبط صوت الأغنية بأزرار الصوت في الهاتف.",
+    "ambienceVolume": "مستوى صوت {{sound}}",
+    "moodMatches": "يناسب الفصل",
+    "moodTitle": "أجواء هذا الفصل: {{mood}}",
+    "moodHint": "شغّله في الخلفية إن أردت",
+    "moodStart": "تشغيل",
+    "moodStartLabel": "تشغيل صوت {{mood}}",
+    "moodDismiss": "لا تقترح في هذا الفصل",
+    "moods": {
+      "rain": "مطر",
+      "fireplace": "مدفأة",
+      "cafe": "مقهى",
+      "night": "ليل",
+      "sea": "بحر"
+    },
+    "moodsInline": {
+      "rain": "مطر",
+      "fireplace": "مدفأة",
+      "cafe": "مقهى",
+      "night": "ليل",
+      "sea": "بحر"
     }
   },
   "commentsScreen": {

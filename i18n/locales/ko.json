@@ -272,6 +272,33 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify에서 열기"
+    },
+    "sound": "사운드",
+    "soundPlaying": "사운드 재생 중",
+    "ambience": "분위기 사운드",
+    "ambienceMixing": "분위기 사운드 · {{n}}개 섞는 중",
+    "stopAll": "모두 중지",
+    "ambienceNote": "분위기 사운드는 백그라운드에서 계속 재생되며 챕터를 바꿔도 이어집니다. 노래 음량은 휴대폰 음량 버튼으로 조절하세요.",
+    "ambienceVolume": "{{sound}} 음량",
+    "moodMatches": "챕터와 어울림",
+    "moodTitle": "이 챕터의 분위기: {{mood}}",
+    "moodHint": "원하면 배경으로 틀어 두세요",
+    "moodStart": "시작",
+    "moodStartLabel": "{{mood}} 소리 시작",
+    "moodDismiss": "이 챕터에서는 추천하지 않기",
+    "moods": {
+      "rain": "비",
+      "fireplace": "벽난로",
+      "cafe": "카페",
+      "night": "밤",
+      "sea": "바다"
+    },
+    "moodsInline": {
+      "rain": "비",
+      "fireplace": "벽난로",
+      "cafe": "카페",
+      "night": "밤",
+      "sea": "바다"
     }
   },
   "commentsScreen": {

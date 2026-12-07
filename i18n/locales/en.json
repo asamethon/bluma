@@ -294,6 +294,33 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Open in Spotify"
+    },
+    "sound": "Sound",
+    "soundPlaying": "Sound, playing",
+    "ambience": "Ambience",
+    "ambienceMixing": "Ambience · {{n}} sounds mixing",
+    "stopAll": "Stop all",
+    "ambienceNote": "Ambience plays in the background without limit and continues when the chapter changes. Use your phone's volume buttons for the song.",
+    "ambienceVolume": "{{sound}} volume",
+    "moodMatches": "Fits the chapter",
+    "moodTitle": "This chapter's mood: {{mood}}",
+    "moodHint": "Let it play in the background if you like",
+    "moodStart": "Start",
+    "moodStartLabel": "Start {{mood}} sound",
+    "moodDismiss": "Don't suggest in this chapter",
+    "moods": {
+      "rain": "Rain",
+      "fireplace": "Fireplace",
+      "cafe": "Café",
+      "night": "Night",
+      "sea": "Sea"
+    },
+    "moodsInline": {
+      "rain": "rain",
+      "fireplace": "fireplace",
+      "cafe": "café",
+      "night": "night",
+      "sea": "sea"
     }
   },
   "commentsScreen": {

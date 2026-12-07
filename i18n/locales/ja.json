@@ -272,6 +272,33 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotifyで開く"
+    },
+    "sound": "サウンド",
+    "soundPlaying": "サウンド再生中",
+    "ambience": "環境音",
+    "ambienceMixing": "環境音 · {{n}}つをミックス中",
+    "stopAll": "すべて停止",
+    "ambienceNote": "環境音はバックグラウンドで無制限に流れ、章を移っても続きます。曲の音量は本体の音量ボタンで調整します。",
+    "ambienceVolume": "{{sound}}の音量",
+    "moodMatches": "この章に合う",
+    "moodTitle": "この章の雰囲気：{{mood}}",
+    "moodHint": "よければバックグラウンドで流しましょう",
+    "moodStart": "開始",
+    "moodStartLabel": "{{mood}}の音を開始",
+    "moodDismiss": "この章では提案しない",
+    "moods": {
+      "rain": "雨",
+      "fireplace": "暖炉",
+      "cafe": "カフェ",
+      "night": "夜",
+      "sea": "海"
+    },
+    "moodsInline": {
+      "rain": "雨",
+      "fireplace": "暖炉",
+      "cafe": "カフェ",
+      "night": "夜",
+      "sea": "海"
     }
   },
   "commentsScreen": {

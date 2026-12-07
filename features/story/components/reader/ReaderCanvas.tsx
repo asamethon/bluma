@@ -11,6 +11,7 @@ import { ReaderChapterHeader } from './ReaderChapterHeader';
 import { ReaderChapterTail } from './ReaderChapterTail';
 import { ReaderExtrasPreview } from './ReaderExtrasPreview';
 import { ReaderStoryHeader } from './ReaderStoryHeader';
+import { MoodSuggestion } from './sound/MoodSuggestion';
 import type { ReaderChaptersState, ReaderColors, ReaderStoryState, ReaderUiState } from './types';
 
 type Props = {
@@ -67,6 +68,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           minutes={reader.readerContent.readingMinutes}
           onOpenChapters={() => ui.openOverlay('chapters')}
         />
+        <MoodSuggestion colors={reading} chapterKey={extras.chapterKey} mood={extras.extras?.mood ?? null} />
         <ReaderExtrasPreview data={extras} colors={reading} />
         <ReaderBody
           paragraphs={reader.readerContent.paragraphs}

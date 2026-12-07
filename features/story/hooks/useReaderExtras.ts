@@ -21,6 +21,11 @@ export type ReaderExtras = {
   nextChapter: NextChapterInfo | null;
   stats: ChapterCommentStats | null;
   demo: boolean;
+  /**
+   * Bölüme bağlı cihaz kayıtlarının anahtarı (ruh hali önerisini kapatma):
+   * kalıcı bölüm kimliği; demo verisinde kimliksiz eski bölüm için yedek.
+   */
+  chapterKey: string | null;
 };
 
 /**
@@ -50,11 +55,15 @@ export function useReaderExtras({ story, chapterId, chapterIndex, stats, paragra
   const rawNext = story?.nextChapter;
   const nextChapter = useMemo(() => readNextChapter(rawNext), [rawNext]);
 
-  if (demo) return { extras: demo.extras, nextChapter: demo.nextChapter, stats: demo.stats, demo: true };
+  if (demo) {
+    const chapterKey = chapterId ?? `demo-${storyId}-${chapterIndex}`;
+    return { extras: demo.extras, nextChapter: demo.nextChapter, stats: demo.stats, demo: true, chapterKey };
+  }
   return {
     extras: chapterId && needsExtras ? stored ?? null : null,
     nextChapter,
     stats: chapterId ? stats : null,
     demo: false,
+    chapterKey: chapterId,
   };
 }

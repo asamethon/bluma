@@ -272,6 +272,33 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Buka di Spotify"
+    },
+    "sound": "Suara",
+    "soundPlaying": "Suara, sedang diputar",
+    "ambience": "Suasana",
+    "ambienceMixing": "Suasana · {{n}} suara dicampur",
+    "stopAll": "Hentikan semua",
+    "ambienceNote": "Suara suasana diputar di latar tanpa batas dan tetap berlanjut saat bab berganti. Volume lagu diatur dengan tombol volume ponsel.",
+    "ambienceVolume": "Volume {{sound}}",
+    "moodMatches": "Cocok dengan bab",
+    "moodTitle": "Suasana bab ini: {{mood}}",
+    "moodHint": "Putar di latar jika kamu mau",
+    "moodStart": "Mulai",
+    "moodStartLabel": "Mulai suara {{mood}}",
+    "moodDismiss": "Jangan sarankan di bab ini",
+    "moods": {
+      "rain": "Hujan",
+      "fireplace": "Perapian",
+      "cafe": "Kafe",
+      "night": "Malam",
+      "sea": "Laut"
+    },
+    "moodsInline": {
+      "rain": "hujan",
+      "fireplace": "perapian",
+      "cafe": "kafe",
+      "night": "malam",
+      "sea": "laut"
     }
   },
   "commentsScreen": {

@@ -294,6 +294,33 @@
       "appleMusic": "Apple Music",
       "youtube": "YouTube",
       "spotify": "Spotify'da aç"
+    },
+    "sound": "Ses",
+    "soundPlaying": "Ses, çalıyor",
+    "ambience": "Ambiyans",
+    "ambienceMixing": "Ambiyans · {{n}} ses karışıyor",
+    "stopAll": "Hepsini durdur",
+    "ambienceNote": "Ambiyans arka planda sınırsız çalar, bölüm değişince sürer. Şarkının sesi telefonun ses tuşlarıyla ayarlanır.",
+    "ambienceVolume": "{{sound}} ses seviyesi",
+    "moodMatches": "Bölüme uygun",
+    "moodTitle": "Bu bölümün ruh hali: {{mood}}",
+    "moodHint": "İstersen arka planda çalsın",
+    "moodStart": "Başlat",
+    "moodStartLabel": "{{mood}} sesini başlat",
+    "moodDismiss": "Bu bölümde önerme",
+    "moods": {
+      "rain": "Yağmur",
+      "fireplace": "Şömine",
+      "cafe": "Kafe",
+      "night": "Gece",
+      "sea": "Deniz"
+    },
+    "moodsInline": {
+      "rain": "yağmur",
+      "fireplace": "şömine",
+      "cafe": "kafe",
+      "night": "gece",
+      "sea": "deniz"
     }
   },
   "commentsScreen": {

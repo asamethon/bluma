@@ -1,10 +1,9 @@
-import { Button, Text } from '@/components/ui';
+import { Button, Slider, Text } from '@/components/ui';
 import { isMusicKitAvailable } from '@/modules/bluma-music-kit';
 import type { AmbienceTest } from '../hooks/useAmbienceTest';
 import { TEST_SONG, type MusicTest } from '../hooks/useMusicTest';
 import { useWidgetTest } from '../hooks/useWidgetTest';
 import { ButtonRow, StatusLine, TestSection } from './TestSection';
-import { VolumeBar } from './VolumeBar';
 
 const yesNo = (value: boolean | undefined) => (value == null ? '—' : value ? 'evet' : 'hayır');
 
@@ -37,7 +36,7 @@ export function AmbiencePanel({ ambience }: { ambience: AmbienceTest }) {
     <TestSection title="Ambiyans">
       <StatusLine label="Durum" value={ambience.playing ? 'döngüde çalıyor' : 'durdu'} />
       <StatusLine label="Ses seviyesi" value={`%${Math.round(ambience.volume * 100)}`} />
-      <VolumeBar value={ambience.volume} onChange={ambience.setVolume} />
+      <Slider value={ambience.volume} onChange={ambience.setVolume} accessibilityLabel="Ses seviyesi" />
       <ButtonRow>
         <Button label="Çal" size="sm" icon="play" onPress={ambience.play} />
         <Button label="Durdur" size="sm" variant="secondary" onPress={ambience.stop} />

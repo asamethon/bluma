@@ -6,6 +6,7 @@ import type { Animated as AnimatedType } from 'react-native';
 import { Animated, Pressable, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { ReaderMenu } from './ReaderMenu';
+import { ReaderSoundButton } from './sound/ReaderSoundButton';
 import type { ReaderColors } from './types';
 
 type Props = {
@@ -22,6 +23,7 @@ type Props = {
   currentUserId?: string;
   onBack: () => void;
   onOpenChapters: () => void;
+  onOpenSound: () => void;
   onOpenSettings: () => void;
   onOpenList: () => void;
   onReport: () => void;
@@ -75,6 +77,7 @@ export function ReaderTopBar(props: Props) {
           <Ionicons name="chevron-down" size={11} color={props.colors.textSecondary} />
         </View>
       </Pressable>
+      <ReaderSoundButton colors={props.colors} glassScheme={props.glassScheme} onPress={props.onOpenSound} />
       <IconButton
         icon="text"
         size={38}
