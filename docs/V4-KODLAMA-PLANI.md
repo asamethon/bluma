@@ -130,6 +130,10 @@ Tarihler hedeftir. Wrapped (20 Aralık) bu planın dışında ama aynı haftalar
 ### Faz 6: Bitiriş (13-31 Ocak)
 - 11 dil: yeni metinler önce Türkçe yazılır, bu fazda diğer 10 dile çevrilir.
 - Firebase olayları (aşağıda), uçtan uca test, maliyet ölçümü (Firestore okuma/yazma ve VPS yükü, bir haftalık beta verisiyle).
+- Uçtan uca testte cihazda henüz doğrulanmamış olanlar:
+  - **Android seçim menüsü cihazda doğrulanmadı** (Faz 3 PR 3.1; preview build `14892dd6` derlendi, Android cihaz
+    yoktu). Tasarım kipi ve A1, tutamaç sürüklerken seçim güncellemesi, paragraf sonu işareti, ambiyans + YouTube
+    karışımı. Ayrıntı: `V4-SPIKE-NOTLARI.md` §1.
 - Toplulukla beta (TestFlight + Play dahili test).
 - Mağaza: v4 binary'si, "Yenilikler" metni, yeni ekran görüntüleri (`design-refs` altyapısı ve goldie).
 
