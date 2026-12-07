@@ -4,7 +4,7 @@
 `docs/V4-BILESENLER.md` (#7, #8, #15, #30-40), `docs/V4-SPIKE-NOTLARI.md`, `docs/AKIS-API.md`,
 tasarım `design-refs/v4-tasarim/tur2-okuyucu/` (18 pano + `canvas.json` notları).
 
-Bu doküman yalnız plandır; onaydan sonra aşağıdaki PR sırasıyla ilerlenir.
+Plan 7 Aralık 2026'da onaylandı; açık soruların cevapları §10'da karar olarak işlendi. PR'lar §8 sırasıyla ilerler.
 
 ## 0. Verilmiş kararlar (değişmez)
 
@@ -151,8 +151,10 @@ function bumpsOneParagraph() {
 ```
 
 Not: Sayaç ispatı (yorum dokümanı aynı yazımda oluşuyor mu) kurala bağlanmadı, çünkü yorum kimliği kuralda
-bilinmiyor; bugünkü `stories.commentsCount` yoluyla aynı güven düzeyi. Şişirmenin etkisi bir işaretteki sayı.
-Sıkılaştırma gerekirse sayaçları push-worker'a almak alternatif (her istemciyi kapsar ama silmeyi izlemek zor).
+bilinmiyor; bugünkü `stories.commentsCount` yoluyla aynı güven düzeyi. Şişirmeye karşı **`reconcile-counters.js`
+her gece** `paragraphCounts`'u ve `chapterStats.commentsCount`'u gerçek yorum dokümanlarından yeniden hesaplar
+(paragraf yorumları `paragraphKey`'e göre gruplanır; sıfıra inen anahtar silinir). Eski sürümün yazdığı bölüm
+yorumları da böylece `commentsCount`'a girer.
 
 Deploy: `firebase deploy --only firestore:rules,firestore:indexes` (Samet).
 
@@ -257,7 +259,8 @@ Sıra numarası kullanılmaz (başa paragraf eklenince bütün yorumlar kayar). 
    `paragraphAnchors[çapa] = yeni anahtar` yazar. Küçük düzenlemeler zincirlenir, sürüklenme birikmez.
    Eski sürümün düzenlemesi bunu güncellemez; o durumda eşik içi değişiklik yine tanınır, fazlası bölüme düşer.
 5. **Düşen yorumlar:** Hiçbir paragrafla eşleşmeyen çapanın yorumları kaybolmaz: bölüm yorumlarında
-   `paragraphExcerpt` alıntısıyla görünür (gösterim biçimi açık soru §10-9).
+   `paragraphExcerpt` alıntısıyla görünür. Paragrafı yerinde duran paragraf yorumları bölüm yorumlarında
+   **görünmez** (yeni istemci). Eski sürüm hepsini düz bölüm yorumu olarak gösterir; bu kabul edildi (§10-9).
 6. **Sınırlar:** 4 kelimeden kısa satırlar yalnız birebir eşleşir. Eşik gerçek bölüm verisiyle bir kez daha
    ölçülür (PR 3.8'de `server/push-worker` altında salt okuma ölçüm betiği, Samet çalıştırır).
 
@@ -275,8 +278,9 @@ siler; içerik bütün sürümlerde paylaşıldığı için güvenilmez.
   Akış'ta paylaş · Yorum yaz · Kopyala). Spike'ın yolu A sistem menüsüne madde ekliyordu. Tasarıma uymak için
   native taraf sistem menüsünü boş döndürüp seçim tutamaçlarını korur ve `{paragraphIndex, start, end, rect}`
   olayını JS'e yollar; menüyü JS çizer. Bunun iki platformda tutamaçları kaybetmeden çalıştığı **PR 3.1'in
-  cihaz denemesinde** doğrulanır. Olmazsa: (A1) sistem menüsüne dört madde, sistem görünümünde; ya da (C)
-  uzun basınca alt sayfada cümle seçici. İkisi de tasarım değişikliği → Samet'e sorulur (§10-1).
+  cihaz denemesinde** doğrulanır. **Olmazsa A1** (karar §10-1): sistem menüsüne maddeler, sistem görünümünde;
+  rapora açıkça yazılır. Faz 3'te "Alıntı kartı" maddesi gizli, yani menüde üç madde: Akış'ta paylaş · Yorum
+  yaz · Kopyala (Kopyala sistemin kendi maddesi kalır).
 - **İşaret ile birlikte:** iOS'ta paragraflar UITextView'a geçince paragraf sonu işaretinin konumu (son satırın
   sonu) `onTextLayout` ile ölçülemeyebilir; uitextview'ın satır bilgisi olayı denemede kontrol edilir, yoksa
   yamaya eklenir.
@@ -308,14 +312,23 @@ abonelikleri feature hook'larında.
 
 - **Üst çubuk:** Aa'nın soluna "Ses" (headset). Şarkı ya da ambiyans çalarken içinde sabit küçük nokta.
 - **SongCard (okuyucu)** + **MoodSuggestion:** bölüm künyesinin altında, metinle birlikte kayar. Şarkısız bölümde
-  kart hiç yok. Durumlar: hazır · çalıyor · duraklatıldı. "Değiştir" → ListeningPathSheet.
+  kart hiç yok. Durumlar: hazır · çalıyor · duraklatıldı. "Değiştir" dinleme yolunu değiştirir → ListeningPathSheet.
+  MoodSuggestion'da küçük ×: o bölümde bir daha çıkmaz, cihazda kalıcı (AsyncStorage, `chapterId` listesi).
 - **ListeningPathSheet:** ilk ▶'de bir kez; sonra Okuma Ayarları › Şarkı çalma yolu. Apple Music seçeneği yalnız
-  iOS'ta ve modül varsa (§10-7).
-- **AppleMusicConnect → sistem izni → çal.** Reddedilirse ya da abonelik yoksa "Apple Music aboneliği bulunamadı ·
-  YouTube ile çal". Bölgede yoksa (`canPlay` false) aynı yedek.
+  iOS'ta ve modül varsa; Android'de hiç görünmez. YouTube seçeneğinin altında tek satır "YouTube Hizmet Şartları
+  geçerlidir" bağlantısı; sayfanın en altında küçük "Şarkı bilgileri iTunes'un izniyle" (provided courtesy of
+  iTunes) satırı. Aynı satır Ayarlar › Hakkında'da da.
+- **AppleMusicConnect → sistem izni → çal.** Reddedilirse ya da abonelik yoksa (veya bölgede yoksa, `canPlay`
+  false) kayıtlı yol **YouTube'a geçer** ve tek satır not çıkar ("Apple Music aboneliği bulunamadı · YouTube ile
+  çalıyor"); geri almak Okuma Ayarları › Şarkı çalma yolu'ndan.
 - **MusicBar:** alt çubuğun hemen üstünde; kapak, ad, süre, duraklat; üst kenarda 2 px şarkı ilerlemesi; ambiyans
   sayacı → Ses paneli. Çubuklarla birlikte gizlenir, şarkı sürer.
-- **YouTubeMusicArea:** üst çubuğun altında sabit; kompakt 200×200 (varsayılan) · geniş 400×225 · kapalı (60 px
+- **Ömür (karar §10-4):** Hikâye içinde bölümden bölüme şarkı ve ambiyans sürer. Hikâyeden çıkınca ikisi fade-out
+  ile durur. Uygulama arka plana geçince Apple Music ve ambiyans sürer, YouTube durur. Sonraki bölümün farklı
+  şarkısı varsa çalan şarkı biter, yenisi kendiliğinden başlamaz (kart "hazır" hâlinde bekler).
+- **YouTubeMusicArea:** üst çubuğun altında sabit; çubuklar gizlenince güvenli alanın hemen altına kayar. Alan
+  açıkken metnin üst boşluğu alan yüksekliği kadar artar, okuma yeri korunur (boşluk değişiminde kaydırma
+  konumu aynı miktarda düzeltilir). Kompakt 200×200 (varsayılan) · geniş 400×225 · kapalı (60 px
   satır, şarkı durur) · arka plandan dönüş ("Devam et"). Oynatıcı, Firebase Hosting'de duran küçük bir IFrame
   Player API sayfasıyla WebView'da açılır (`public/yt-player.html`; YouTube artık referer'sız gömmeyi 152/153
   hatasıyla reddediyor). Arka plana geçişte JS ile `pauseVideo()` (iOS'ta arka plan ses modu açık olduğu için
@@ -329,10 +342,16 @@ abonelikleri feature hook'larında.
   Son satır sağ kenara dayandığında işaret alt satıra kaçmasın diye paragraf sonuna görünmez dar boşluk eklenir,
   konum `onTextLayout`'un son satırından alınır. Metin kaymaz.
 - **ParagraphCommentsSheet:** başta paragrafın kendisi (serif, alıntı tonu), Popüler · Yeni, boş hâl "İlk yorumu
-  sen yaz", Yazar rozeti. Sadık Okur rozeti Faz 4 verisi gelince (§10-11).
+  sen yaz", Yazar rozeti. Faz 3'te yalnız Yazar rozeti; Sadık Okur Faz 4 verisi gelince.
 - **Bölüm sonu sırası:** anket → sonraki bölüm kartı ya da CountdownCard → beğen/yorum/paylaş → yazar künyesi ve
-  takip → (prömiyerse) PremiereChatEntry. Önceki bölüm sessiz satır. Planlıysa alt çubuğun birincil aksiyonu
-  "Hatırlat / Hatırlatıldı".
+  takip → (prömiyerse) PremiereChatEntry (`premiere` bayrağı arkasında yer tutucu). Önceki bölüm sessiz satır.
+  Planlıysa alt çubuğun birincil aksiyonu "Hatırlat / Hatırlatıldı".
+- **Sayılar:** Alt çubuk hikâye sayılarını gösterir (bugünkü gibi); bölüm sonundaki beğeni/yorum bölümündür
+  (`chapterStats.likesCount` / `commentsCount`).
+- **Anket kapandı hâli:** mevcut Akış `PollCard` sonuç görünümü. Anket sonraki bölüm yayınlanınca ya da en geç
+  30 gün sonra kapanır.
+- **"N kişi bekliyor" avatarları:** yalnız izleyicinin takip ettikleri arasından; yoksa avatarsız sayı.
+- **Üst çubuk prömiyer işareti:** yalnız prömiyerin 1 saatlik süresinde ("Bölüm 12 / 12 · prömiyer").
 
 ## 7. Sunucu değişiklikleri (`server/feed`)
 
@@ -346,14 +365,16 @@ genel kuralları aynı.
 | `POST /v1/chapters/:chapterId/poll/vote` `{ option }` | giriş | tek oy, değişmez (`already_voted` 409, `poll_closed` 409) |
 | `POST` / `DELETE /v1/chapters/:chapterId/poll/notify` | giriş | "Haber ver" |
 | `PUT` / `DELETE /v1/chapters/:chapterId/poll` | yazar | Faz 4 editörü için; Faz 3'te test edilir, istemci kullanmaz |
-| `GET /v1/stories/:storyId/next-chapter` | misafir | `{ chapterId, waiting, waitingAvatars:[≤3], reminded }`; `waiting < 3` ise sayı ve avatar dönmez |
+| `GET /v1/stories/:storyId/next-chapter` | misafir | `{ chapterId, waiting, waitingAvatars:[≤3], reminded }`; `waiting < 3` ise sayı ve avatar dönmez; avatarlar yalnız çağıranın takip ettiklerinden (misafirde boş) |
 | `POST` / `DELETE /v1/stories/:storyId/next-chapter/remind` | giriş | hatırlatma |
 | `POST` / `DELETE /v1/presence/:storyId`, `GET /v1/presence?storyIds=` | giriş / misafir | §3 |
 
 Sync ve işler:
 - `sync/mappers.js`: hikâye aynasına `nextChapter` sütunları.
+- Anket kapanışı: `new_chapter` olayı ya da günlük işte `created_at < now() - 30 gün` (hangisi önce). 30 gün
+  kapanışında da `poll_result` izleyicilerine bildirim gider.
 - `sync/events.js` `new_chapter` olayında: hikâyenin açık anketlerini kapatır (`closed_at`), `chapter_watchers`
-  satırlarını (poll_result + yayınlanan bölümün reminder'ları) kişi başına **tek** bildirime indirip
+  satırlarını (poll_result + yayınlanan bölümün reminder'ları) kişi başına **tek** bildirime (karar §10-13) indirip
   `lib/firestoreNotifier.js` ile yazar, satırları siler. Bildirim türleri: `chapter_reminder`, `poll_result`
   (push-worker ve istemci bildirim listesi bunları tanır; metinler Türkçe, 11 dil Faz 6).
 - YouTube yenileme: günlük iş, `refreshed_at < now() - 25 gün` satırları 50'lik `videos.list` ile; silinmiş /
@@ -395,11 +416,11 @@ Dal adları `v4/faz3-N-…`, hepsi `v4/native`'e. Her PR'da `npx tsc --noEmit`, 
 | **3.8** YouTube | `yt-player.html`, YouTubeMusicArea dört hâli, arka planda duraklatma, `GET /songs/:id/youtube` istemcisi, 202/404 hâlleri. | 3.3, 3.6 | Yerel sunucuyla; uygulamayı arka plana al → durdu, dönüşte "Devam et"; geniş/kompakt; reklamlı video. Hosting deploy'u öncesi `baseUrl` yedeğiyle yerelde denenir. |
 | **3.9** paragraf işaretleri | çapa eşleştirme, `paragraphCounts` okuma, işaret bileşeni (44×44), ayardan kapatma, yayın yolunda yeniden çapalama, eşik ölçüm betiği. | 3.2 | Demo bölümünde işaretler; başa paragraf ekleyip yayınla → işaretler doğru paragrafta. |
 | **3.10** paragraf yorumları | ParagraphCommentsSheet (Popüler/Yeni, boş hâl, yaz, yanıtla, beğen), sayaç artışları, düşen yorumların bölüm yorumlarında görünmesi. | 3.9 | İki hesapla yorum; sayılar artıyor; yorum silince azalıyor. |
-| **3.11** seçim menüsü | SelectionMenu (JS katmanı): Yorum yaz (seçili cümle alıntılı sayfa), Akış'ta paylaş (bölüme bağlı taslak + alıntı), Kopyala, Alıntı kartı (§10-2). | 3.1 build, 3.10 | Seçim → dört aksiyon, iki platform. |
-| **3.12** bölüm sonu | sıra, PollCard (okuyucu, oy/haber ver/kapandı), sonraki bölüm kartı, ChapterEndActions, yazar künyesi + takip, `chapterStats.commentsCount`. | 3.3 | Demo anketine oy; ikinci hesapla yüzdeler; "Haber ver". |
+| **3.11** seçim menüsü | SelectionMenu (3.1 sonucuna göre JS katmanı ya da A1): Yorum yaz (seçili cümle alıntılı sayfa), Akış'ta paylaş (bölüme bağlı taslak + alıntı), Kopyala. Alıntı kartı Faz 3'te gizli. | 3.1 build, 3.10 | Seçim → üç aksiyon, iki platform. |
+| **3.12** bölüm sonu | sıra, PollCard (okuyucu, oy/haber ver/kapandı = Akış sonuç görünümü), sonraki bölüm kartı, ChapterEndActions (bölüm sayıları), yazar künyesi + takip, `chapterStats.commentsCount` + `reconcile-counters.js`'e gecelik `commentsCount`/`paragraphCounts` yeniden hesabı. | 3.3 | Demo anketine oy; ikinci hesapla yüzdeler; "Haber ver". |
 | **3.13** geri sayım + prömiyer | CountdownCard (okuyucu; Tur 1 bileşeni ortak), hatırlatma, alt çubuk birincil aksiyonu, PremiereChatEntry (`premiere` bayrağı; oda Faz 4). Yayında `chapter_reminder` / `poll_result` bildirimi. | 3.12 | Demo `nextChapter` ile; yerel sunucuda sahte yayın olayı → bildirim tek kez. |
-| **3.14** şu an okuyor | okuyucu sinyal hook'u, LiveReadersBadge, hikâye sayfası / StoryRow / StoryCardFeature. | 3.3 | Üç hesapla aynı hikâyeyi aç → 3. kişide sayı görünür; biri çıkınca 2 dk içinde kaybolur. |
-| **3.15** metinler + kapanış | gizlilik metni, YouTube şartları atfı (§10-16), analitik listesinin son kontrolü, `docs/AKIS-API.md` güncel. | hepsi | — |
+| **3.14** şu an okuyor | okuyucu sinyal hook'u, LiveReadersBadge, hikâye sayfası / StoryRow / StoryCardFeature / Akış olay kartları. | 3.3 | Üç hesapla aynı hikâyeyi aç → 3. kişide sayı görünür; biri çıkınca 2 dk içinde kaybolur. |
+| **3.15** metinler + kapanış | gizlilik metni, YouTube şartları satırı, iTunes atfı (ListeningPathSheet + Ayarlar › Hakkında), marka rozeti yer tutucuları, analitik listesinin son kontrolü, `docs/AKIS-API.md` güncel. | hepsi | — |
 
 **Editörsüz test yolu (okuyucu demo verisi):**
 - İstemci: gizli Native testler ekranına "Okuyucu demo verisi" anahtarı (yalnız `__DEV__` ve preview kanalı).
@@ -434,47 +455,40 @@ Dal adları `v4/faz3-N-…`, hepsi `v4/native`'e. Her PR'da `npx tsc --noEmit`, 
 > hesabınla birlikte dakikada bir sunucumuza gönderilir. Kimin okuduğu hiçbir kullanıcıya gösterilmez;
 > 3'ten az okur varken sayı gösterilmez. Bu kayıtlar en geç 24 saat içinde silinir.
 
-## 10. Açık sorular (tasarım ↔ kod)
+## 10. Kararlar (Samet, 7 Aralık 2026)
 
-1. **Seçim menüsünün görünümü.** Tasarım sistem menüsünü kaldırıp ters renkli kendi katmanımızı istiyor. PR 3.1
-   denemesi tutamaçları koruyarak bunu yapamazsa: sistem menüsüne dört madde (A1) mi, uzun basınca cümle
-   seçici sayfa (C) mi?
-2. **"Alıntı kartı" maddesi** Faz 5'in oluşturucusunu açıyor. Faz 3'te madde gizli mi kalsın (önerim), yoksa
-   görünüp "yakında" mı desin?
-3. **YouTube alanının yeri:** "çubuklar gizlense de alan görünür kalır". Üst çubuk çekilince alan aynı yerde mi
-   kalır (üstünde boşluk) yoksa güvenli alanın altına mı kayar? Alan açılınca metnin ilk satırları alanın altında
-   kalmasın diye içerik üst boşluğu alan kadar artsın mı (okuma yeri korunarak)?
-4. **Şarkı ve ambiyansın ömrü:** Hikâyeden çıkınca (Ana Sayfa'ya dönünce) ambiyans ve Apple Music sürsün mü?
-   Sonraki bölümün başka şarkısı varken çalan şarkı bitene kadar mı sürer (önerim), hemen mi değişir?
-5. **MoodSuggestion'ı kapatma:** "kapatıldı (o bölümde bir daha çıkmaz)" hâli var ama panoda kapatma düğmesi
-   yok. Kapatma nasıl olur, "bir daha çıkmaz" oturum boyunca mı kalıcı mı?
-6. **SongCard "Değiştir"** dinleme yolunu mu değiştirir (önerim, ListeningPathSheet açar)?
-7. **Android'de Apple Music** seçeneği gizli mi (önerim) yoksa "yalnız iPhone'da" notuyla pasif mi?
-8. **Abonelik yok → "YouTube ile çal"**: kayıtlı yol da YouTube'a geçsin mi (önerim; yoksa her bölümde aynı uyarı)?
-9. **Paragraf yorumları bölüm yorumlarında:** Bölüm yorum listesinde paragraf yorumları da görünsün mü (paragraf
-   alıntısıyla), yoksa yalnız paragrafı kaybolmuş olanlar mı? Eski sürüm hepsini düz bölüm yorumu olarak
-   gösterecek; bu kabul mü?
-10. **Sayıların kapsamı:** Alt çubukta ve bölüm sonundaki "212 · 31" bölümün mü hikâyenin mi? Bugün alt çubuk
-    hikâye sayılarını gösteriyor; bölüm sonu beğenisi bölüme ait. Bölüm yorum sayısı için `chapterStats.commentsCount`
-    öneriyorum; eski sürümün yorumları onu artırmaz, `reconcile-counters.js`'e bölüm sayımı eklenir.
-11. **Sadık Okur rozeti** paragraf yorumlarında: veri Faz 4'ün gecelik işinde. Faz 3'te yalnız "Yazar" rozeti olur.
-12. **Anketin "kapandı (sonuç)" hâli** bileşen tablosunda var, panoda çizilmemiş. Ayrıca son bölümdeki ya da
-    tamamlanmış hikâyedeki anket ne zaman kapanır (sonraki bölüm hiç gelmeyebilir)? Öneri: 30 gün üst sınır.
-13. **Bildirim çakışması:** Takipçi ve düzenli okur zaten "yeni bölüm" bildirimi alıyor. "Haber ver" / "Hatırlat"
-    diyen aynı kişiye ikinci bildirim mi gitsin, yoksa tek bildirim mi ("Mert 12. bölümü yayınladı · anket
-    sonucu açıklandı")? Öneri: sunucu tarafında tek bildirim; istemcinin `announceStory`'si bu kişileri bilmediği
-    için çift bildirim riski var, Faz 4'te yayın sunucuya geçince tam çözülür.
-14. **"42 kişi bekliyor" avatarları:** Kimlerin yüzü? Öneri: yalnız izleyicinin takip ettikleri; yoksa avatarsız sayı.
-15. **PremiereChatEntry** odası Faz 4'te. Faz 3'te bileşen `premiere` bayrağı arkasında yer tutucu verilerle kalsın mı?
-16. **YouTube şartlarına onay:** YouTube API politikası, uygulamanın kullanıcıya YouTube Hizmet Şartları'na
-    bağlı olduğunu söylemesini istiyor. Tasarımda yok. Önerim: ListeningPathSheet'te YouTube seçeneğinin altına
-    tek satır "YouTube Hizmet Şartları geçerlidir" bağlantısı. Uygun mu?
-17. **Marka rozetleri** yer tutucu. Apple Music, YouTube ve Spotify'ın resmî rozet/logo dosyalarını sen mi
-    sağlarsın? Apple'ın iTunes Search şartları kapak gösterirken "provided courtesy of iTunes" ibaresi istiyor;
-    tasarımda yok, nereye konsun?
-18. **Şu an okuyor Akış'ta:** `LiveReadersBadge` Tur 1'de olay kartlarında da var. Faz 3'e mi, ayrı küçük işe mi?
-19. **Üst çubuk künyesi** prömiyer bölümünde "Bölüm 12 / 12 · prömiyer": prömiyer işareti yalnız yayından sonraki
-    1 saat mi görünür?
+Açık soruların cevapları. Yukarıdaki bölümler bunlara göre güncellendi.
+
+1. **Seçim menüsü:** tasarımdaki kendi katmanımız denenir; tutamaçları koruyarak yapılamazsa **A1** (sistem
+   menüsüne maddeler). A1'e düşülürse PR 3.1 raporunda açıkça belirtilir.
+2. **Alıntı kartı** maddesi Faz 3'te gizli.
+3. **YouTube alanı** çubuklar gizlenince güvenli alanın hemen altına kayar; metnin üst boşluğu alan kadar artar,
+   okuma yeri korunur.
+4. **Ömür:** hikâye içinde bölümler arası şarkı ve ambiyans sürer; hikâyeden çıkınca ikisi fade-out ile durur.
+   Arka planda Apple Music ve ambiyans sürer, YouTube durur. Sonraki bölümün farklı şarkısı varsa çalan biter,
+   yenisi otomatik başlamaz.
+5. **MoodSuggestion:** küçük ×; o bölümde bir daha çıkmaz, cihazda kalıcı.
+6. **"Değiştir"** dinleme yolunu değiştirir.
+7. **Android'de Apple Music** seçeneği gizli.
+8. **Abonelik yoksa** kayıtlı yol YouTube'a geçer, tek satır not; ayarlardan geri alınır.
+9. **Bölüm yorumlarında** yalnız paragrafı kaybolmuş paragraf yorumları alıntıyla görünür. Eski sürümün
+   (hepsini düz gösterme) davranışı kabul.
+10. **Sayılar:** alt çubuk hikâye sayıları (bugünkü gibi), bölüm sonu bölüm sayıları. `chapterStats.commentsCount`
+    + `reconcile-counters.js` eklentisi.
+11. **Rozet:** Faz 3'te yalnız Yazar rozeti.
+12. **Anket** sonraki bölüm yayınlanınca ya da en geç 30 gün sonra kapanır. Kapandı hâli mevcut `PollCard` sonuç
+    görünümüyle.
+13. **Bildirim:** tek bildirim.
+14. **Avatarlar** yalnız izleyicinin takip ettiklerinden; yoksa avatarsız sayı.
+15. **PremiereChatEntry** `premiere` bayrağı arkasında yer tutucuyla.
+16. **YouTube Hizmet Şartları** satırı ListeningPathSheet'te YouTube seçeneğinin altında.
+17. **Marka rozetleri** Samet sağlayacak, şimdilik yer tutucu. "Provided courtesy of iTunes" ListeningPathSheet'in
+    altına ve Ayarlar › Hakkında'ya küçük satır.
+18. **LiveReadersBadge** Akış olay kartlarına da, PR 3.14'te.
+19. **Prömiyer işareti** üst çubukta yalnız prömiyerin 1 saatlik süresinde.
+
+Ek: `reconcile-counters.js` gece `paragraphCounts`'u gerçek paragraf yorumlarından yeniden hesaplar (kural
+sayacı ispat edemediği için şişirmeye karşı).
 
 ## 11. Analitik
 
