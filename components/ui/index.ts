@@ -8,6 +8,7 @@ export { Badge, CountBadge } from "./Badge";
 export { IconButton } from "./IconButton";
 export { MenuButton, type MenuItem } from "./MenuButton";
 export { Switch } from "./Switch";
+export { Slider } from "./Slider";
 export { TextField } from "./TextField";
 export { Divider, LabeledDivider } from "./Divider";
 export { ListRow } from "./ListRow";

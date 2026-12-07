@@ -7,9 +7,11 @@ import { useTranslation } from 'react-i18next';
 import { Animated, StatusBar, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReaderChapters } from '../../hooks/useReaderChapters';
+import { useReaderAudioLifecycle } from '../../hooks/useReaderAudioLifecycle';
 import { useReaderExtras } from '../../hooks/useReaderExtras';
 import { useReaderStory } from '../../hooks/useReaderStory';
 import { useReaderUi } from '../../hooks/useReaderUi';
+import { trackSoundPanelOpen } from '../../services/readerEvents';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { ReaderBottomBar } from './ReaderBottomBar';
 import { ReaderCanvas } from './ReaderCanvas';
@@ -45,6 +47,8 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
     stats: reader.chapterStats,
     paragraphs: reader.readerContent.paragraphs,
   });
+
+  useReaderAudioLifecycle(storyId);
 
   const guard = useReaderGuard(reader.story, reader.isLoading, insets.top);
   if (guard.blocked) return guard.blocked;
@@ -87,6 +91,10 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         currentUserId={currentUserId}
         onBack={router.back}
         onOpenChapters={() => ui.openOverlay('chapters')}
+        onOpenSound={() => {
+          trackSoundPanelOpen('top_bar');
+          ui.openOverlay('sound');
+        }}
         onOpenSettings={() => ui.openOverlay('settings')}
         onOpenList={() => ui.openOverlay('list')}
         onReport={() => ui.openOverlay('report')}
@@ -119,6 +127,7 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         colors={reading}
         chapters={chapters.chapters}
         chapterIndex={reader.chapterIndex}
+        mood={extras.extras?.mood ?? null}
         overlay={ui.overlay}
         onClose={ui.closeOverlay}
         onSelectChapter={chapters.goTo}
