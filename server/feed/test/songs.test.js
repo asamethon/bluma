@@ -9,16 +9,36 @@ import { setupDb, startApp } from './helpers.js';
 const SONG = { title: 'Gymnopedie No.1', artist: 'Erik Satie' };
 
 describe('pickVideo', () => {
-  it('Topic kanalını ve resmi sesi seçer; canlı/cover/karaoke elenir', () => {
+  it('Topic kanalını ve resmi sesi seçer; klip/canlı/cover/karaoke/lyric en sona düşer', () => {
     const candidates = [
       { videoId: 'live', title: 'Erik Satie - Gymnopedie No.1 (Live in Paris)', channelTitle: 'Piano Fan' },
       { videoId: 'cover', title: 'Gymnopedie No.1 piano cover', channelTitle: 'Someone' },
+      { videoId: 'plain', title: 'Gymnopedie No.1', channelTitle: 'Piano Classics' },
       { videoId: 'topic', title: 'Gymnopedie No.1', channelTitle: 'Erik Satie - Topic' },
       { videoId: 'official', title: 'Erik Satie - Gymnopedie No.1 (Official Audio)', channelTitle: 'Label' },
     ];
     assert.equal(pickVideo(candidates, SONG), 'topic');
     assert.equal(pickVideo(candidates.filter(item => item.videoId !== 'topic'), SONG), 'official');
-    assert.equal(pickVideo(candidates.slice(0, 2), SONG), null);
+    // Resmi ses ve Topic yoksa sıradan yükleme, sürümlerden önce gelir.
+    assert.equal(pickVideo(candidates.slice(0, 3), SONG), 'plain');
+    // Yalnız sürümler kaldıysa yine seçilir; sanatçı adı geçen önde.
+    assert.equal(pickVideo(candidates.slice(0, 2), SONG), 'live');
+  });
+
+  it('klip ve lyric video, sıradan yüklemenin ve Topic canlı kaydın arkasında', () => {
+    const song = { title: 'Gece Treni', artist: 'Kuzey Sesi' };
+    const clip = { videoId: 'clip', title: 'Kuzey Sesi - Gece Treni (Official Music Video)', channelTitle: 'Kuzey Sesi' };
+    const lyric = { videoId: 'lyric', title: 'Kuzey Sesi - Gece Treni (Lyric Video)', channelTitle: 'Kuzey Sesi' };
+    const karaoke = { videoId: 'karaoke', title: 'Gece Treni Karaoke', channelTitle: 'Sing' };
+    const topicLive = { videoId: 'topicLive', title: 'Gece Treni (Canlı)', channelTitle: 'Kuzey Sesi - Topic' };
+    const plain = { videoId: 'plain', title: 'Gece Treni', channelTitle: 'Müzik Arşivi' };
+    assert.equal(pickVideo([clip, lyric, karaoke, topicLive, plain], song), 'plain');
+    assert.equal(pickVideo([karaoke, lyric, clip], song), 'clip');
+  });
+
+  it('remix, slowed, nightcore gibi başka kayıtlar hiç seçilmez', () => {
+    const remix = { videoId: 'r', title: 'Gymnopedie No.1 (Slowed + Reverb)', channelTitle: 'Erik Satie - Topic' };
+    assert.equal(pickVideo([remix], SONG), null);
   });
 
   it('şarkı adı geçmeyen aday seçilmez; Türkçe karakter ve ekler tolere edilir', () => {
