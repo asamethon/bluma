@@ -19,7 +19,6 @@ import { ReaderCanvas } from './ReaderCanvas';
 import { useReaderGuard } from './ReaderGuard';
 import { ReaderSheets } from './ReaderSheets';
 import { ReaderTopBar } from './ReaderTopBar';
-import { YouTubeMusicArea } from './song/youtube/YouTubeMusicArea';
 
 type Props = { storyId: string; requestedChapter?: string };
 
@@ -82,14 +81,6 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         ui={ui}
         extras={extras}
       />
-      <YouTubeMusicArea
-        colors={reading}
-        song={extras.extras?.song ?? null}
-        animation={ui.chromeAnimation}
-        safeTop={insets.top}
-        chromeHeight={ui.chromeHeight}
-        onHeight={ui.setYouTubeHeight}
-      />
       <ReaderTopBar
         story={story}
         colors={reading}
@@ -123,6 +114,8 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         onNext={() => chapters.goTo(reader.chapterIndex + 1)}
         onShare={() => ui.openOverlay('share')}
         onOpenSound={() => ui.openOverlay('sound')}
+        youtubeOffscreen={ui.youtubeOffscreen}
+        onShowPlayer={ui.scrollToPlayer}
       />
       {/* Okuma rayı çubuklardan bağımsız: metne dalmışken de ilerleme görünür. */}
       <ProgressBar

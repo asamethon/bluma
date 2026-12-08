@@ -12,6 +12,7 @@ import { ReaderChapterTail } from './ReaderChapterTail';
 import { ReaderExtrasPreview } from './ReaderExtrasPreview';
 import { ReaderStoryHeader } from './ReaderStoryHeader';
 import { ChapterSongCard } from './song/ChapterSongCard';
+import { YouTubeMusicArea } from './song/youtube/YouTubeMusicArea';
 import { MoodSuggestion } from './sound/MoodSuggestion';
 import type { ReaderChaptersState, ReaderColors, ReaderStoryState, ReaderUiState } from './types';
 
@@ -28,6 +29,7 @@ type Props = {
 /**
  * Kitabın sayfası. Metin akışı çubuklardan bağımsızdır: üst boşluk sabittir,
  * çubuklar gizlenince satırlar YERİNDEN OYNAMAZ — okuma yeri kaybolmaz.
+ * YouTube oynatıcısı bölüm başında, şarkı kartının altında metinle kayar.
  */
 export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters, ui, extras }: Props) {
   const { colors, fonts } = useTheme();
@@ -35,8 +37,8 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
   const readingFont = useAppSelector(state => state.preferences.readingFont);
   const lineSpacing = useAppSelector(state => state.preferences.readingLineSpacing);
   const fontSize = useAppSelector(state => state.preferences.readingFontSize);
-  const youtubeOpen = useAppSelector(state => state.readerSong.youtube !== null);
   const index = reader.chapterIndex;
+  const topSpace = ui.chromeHeight + 20;
 
   return (
     <ScrollView
@@ -46,8 +48,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
       contentContainerStyle={[
         styles.body,
         width > ContentMaxWidth.content && styles.wideBody,
-        // YouTube alanı açıkken metin onun altından başlar: alan metni örtmez.
-        { paddingTop: ui.chromeHeight + 20 + (youtubeOpen ? ui.youtubeHeight : 0) },
+        { paddingTop: topSpace },
       ]}
       onScroll={event => {
         ui.handleScroll(event);
@@ -77,6 +78,11 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           storyId={story.id}
           chapterKey={extras.chapterKey}
           onOpen={ui.openOverlay}
+        />
+        <YouTubeMusicArea
+          colors={reading}
+          song={extras.extras?.song ?? null}
+          onFrame={(y, height) => ui.setPlayerFrame(topSpace + y, height)}
         />
         <MoodSuggestion colors={reading} chapterKey={extras.chapterKey} mood={extras.extras?.mood ?? null} />
         <ReaderExtrasPreview data={extras} colors={reading} />

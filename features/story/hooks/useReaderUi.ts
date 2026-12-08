@@ -3,22 +3,24 @@ import { Animated, type NativeScrollEvent, type NativeSyntheticEvent, type Scrol
 
 export type ReaderOverlay = 'settings' | 'sound' | 'songPath' | 'songPathPlay' | 'appleConnect' | 'chapters' | 'report' | 'list' | 'share' | null;
 
-/** `youtubeHeight`: YouTube müzik alanının ölçülen yüksekliği; metnin üst boşluğu o kadar artar. */
-type State = { chromeVisible: boolean; overlay: ReaderOverlay; youtubeHeight: number };
+/** `youtubeOffscreen`: metinle kayan YouTube oynatıcısı ekrandan çıktı (MusicBar onun yerine görünür). */
+type State = { chromeVisible: boolean; overlay: ReaderOverlay; youtubeOffscreen: boolean };
 type Action =
   | { type: 'chrome'; value: boolean }
   | { type: 'overlay'; value: ReaderOverlay }
-  | { type: 'youtube'; value: number };
+  | { type: 'youtube'; value: boolean };
 
-const initialState: State = { chromeVisible: true, overlay: null, youtubeHeight: 0 };
+const initialState: State = { chromeVisible: true, overlay: null, youtubeOffscreen: false };
 const reducer = (state: State, action: Action): State => {
   if (action.type === 'chrome') return { ...state, chromeVisible: action.value };
   if (action.type === 'overlay') return { ...state, overlay: action.value };
-  return state.youtubeHeight === action.value ? state : { ...state, youtubeHeight: action.value };
+  return state.youtubeOffscreen === action.value ? state : { ...state, youtubeOffscreen: action.value };
 };
 
 /** Yön değişimini gürültüden ayıran eşik: parmağın küçük titremesi çubukları oynatmaz. */
 const DIRECTION_THRESHOLD = 28;
+/** Oynatıcının bundan azı görünüyorsa ekrandan çıkmış sayılır. */
+const PLAYER_PEEK = 48;
 
 export function useReaderUi(safeTop: number) {
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -27,8 +29,17 @@ export function useReaderUi(safeTop: number) {
   const progress = useRef(new Animated.Value(0)).current;
   const scrollRef = useRef<ScrollView>(null);
   // Kaydırma defteri — imperative bir sistemin (ScrollView) konumu, render girdisi değil.
-  const scrollLog = useRef({ offset: 0, anchor: 0 });
+  // `player`: YouTube alanının içerikteki konumu (onLayout), görünürlük hesabı için.
+  const scrollLog = useRef({ offset: 0, anchor: 0, viewport: 0, player: { y: 0, height: 0 } });
   const chromeHeight = safeTop + 52;
+
+  /** Oynatıcı ekranda mı? Yalnız değişince render tetikler (reducer aynı state'i döndürür). */
+  const checkPlayer = useCallback(() => {
+    const { offset, viewport, player } = scrollLog.current;
+    const off = player.height > 0 && viewport > 0
+      && (player.y + player.height - PLAYER_PEEK < offset + chromeHeight || player.y + PLAYER_PEEK > offset + viewport);
+    dispatch({ type: 'youtube', value: off });
+  }, [chromeHeight]);
 
   const setChrome = useCallback((visible: boolean) => {
     dispatch({ type: 'chrome', value: visible });
@@ -56,6 +67,8 @@ export function useReaderUi(safeTop: number) {
     const log = scrollLog.current;
     const goingUp = y < log.offset;
     log.offset = y;
+    log.viewport = layoutMeasurement.height;
+    checkPlayer();
     if (y <= chromeHeight) {
       log.anchor = y;
       if (!state.chromeVisible) setChrome(true);
@@ -64,14 +77,27 @@ export function useReaderUi(safeTop: number) {
     if (Math.abs(y - log.anchor) < DIRECTION_THRESHOLD) return;
     log.anchor = y;
     if (goingUp !== state.chromeVisible) setChrome(goingUp);
-  }, [chromeHeight, progress, setChrome, state.chromeVisible]);
+  }, [checkPlayer, chromeHeight, progress, setChrome, state.chromeVisible]);
 
   const scrollToTop = useCallback(() => {
-    scrollLog.current = { offset: 0, anchor: 0 };
+    Object.assign(scrollLog.current, { offset: 0, anchor: 0 });
     progress.setValue(0);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
     setChrome(true);
-  }, [progress, setChrome]);
+    checkPlayer();
+  }, [checkPlayer, progress, setChrome]);
+
+  /** YouTube alanının içerikteki yeri değişti (açıldı, boyu değişti, bölüm değişti). */
+  const setPlayerFrame = useCallback((y: number, height: number) => {
+    scrollLog.current.player = { y, height };
+    checkPlayer();
+  }, [checkPlayer]);
+
+  /** MusicBar'da ada / kapağa dokunuş: okuyucu oynatıcının olduğu yere kayar. */
+  const scrollToPlayer = useCallback(() => {
+    const { player } = scrollLog.current;
+    scrollRef.current?.scrollTo({ y: Math.max(0, player.y - chromeHeight - 12), animated: true });
+  }, [chromeHeight]);
 
   return {
     ...state,
@@ -82,8 +108,9 @@ export function useReaderUi(safeTop: number) {
     scrollRef,
     closeOverlay: useCallback(() => dispatch({ type: 'overlay', value: null }), []),
     openOverlay: useCallback((value: Exclude<ReaderOverlay, null>) => dispatch({ type: 'overlay', value }), []),
-    setYouTubeHeight: useCallback((value: number) => dispatch({ type: 'youtube', value: Math.round(value) }), []),
+    scrollToPlayer,
     scrollToTop,
+    setPlayerFrame,
     toggleChrome,
   };
 }

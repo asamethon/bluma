@@ -307,7 +307,7 @@
     "songPathIntro": "Pilih sekali; kamu bisa mengubahnya kapan saja di Pengaturan Membaca.",
     "songPathDescription": {
       "appleMusic": "Kalau berlangganan, lagu diputar penuh di Bluma dan tetap berjalan di latar saat membaca.",
-      "youtube": "Untuk semua orang. Diputar di area video kecil di atas pembaca; berhenti saat kamu keluar dari aplikasi.",
+      "youtube": "Untuk semua orang. Diputar di area video kecil di awal bab yang ikut bergulir dengan teks; berhenti saat kamu keluar dari aplikasi.",
       "spotify": "Lagu dibuka di aplikasi Spotify, tidak diputar di Bluma."
     },
     "youtubeTerms": "Persyaratan Layanan YouTube berlaku",
@@ -335,7 +335,7 @@
     "appleConnectYouTube": "Lanjut dengan YouTube",
     "songPathAction": {
       "appleMusic": "Diputar di Apple Music",
-      "youtube": "Diputar di YouTube, di atas pembaca",
+      "youtube": "Diputar di YouTube, di awal bab",
       "spotify": "Dibuka di Spotify, tidak di Bluma"
     },
     "songPlayingOn": {
@@ -353,6 +353,7 @@
       "shrink": "Perkecil",
       "close": "Tutup",
       "closeHint": "Menutup akan menghentikan lagu.",
+      "showPlayer": "Gulir ke pemutar",
       "play": "Putar",
       "stopped": "Berhenti saat kamu keluar dari aplikasi.",
       "resume": "Lanjutkan",
