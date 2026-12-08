@@ -285,6 +285,8 @@
     "whileReading": "While reading",
     "paragraphComments": "Paragraph comments",
     "paragraphCommentsHint": "A small counter at the end of commented paragraphs",
+    "paragraphMarker_one": "{{count}} paragraph comment",
+    "paragraphMarker_other": "{{count}} paragraph comments",
     "moodSuggestion": "Ambience suggestion",
     "moodSuggestionHint": "Suggest a sound that fits the chapter's mood",
     "songPath": "Song playback",

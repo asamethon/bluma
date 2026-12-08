@@ -278,6 +278,16 @@ Sıra numarası kullanılmaz (başa paragraf eklenince bütün yorumlar kayar). 
 6. **Sınırlar:** 4 kelimeden kısa satırlar yalnız birebir eşleşir. Eşik gerçek bölüm verisiyle bir kez daha
    ölçülür (PR 3.8'de `server/push-worker` altında salt okuma ölçüm betiği, Samet çalıştırır).
 
+**Uygulamada (PR 3.9, 8 Ara 2026):**
+- **Kod yerleri:** Eşleştirme `features/story/utils/paragraphAnchors.ts` (`chapterLines`, `matchAnchors`, `reanchor`; eşik 14, en az 4 kelime). Okuyucuda `useParagraphMarkers` var.
+- **İşaretin konumu:** İşaret `onTextLayout` ile ölçülmüyor. Paragraf Text'inin içinde satır sonuna konan satır içi bir View (`body/ParagraphCommentMarker.tsx`). Satırlar aynı Text'te kalır, görünüm değişmez.
+- **Satır sonu boşlukları:** İşaretli satırda silinir, çünkü yayındaki metinlerde çok ve işareti alt satıra itiyordu.
+- **Sağ kenar:** İşaretten önce sözcük birleştirici (U+2060) var. Sağ kenara dayanan satırda işaret tek başına alt satıra kaçmaz, son sözcükle birlikte iner.
+- **Dokunma:** PR 3.10'a kadar bölüm yorumlarını açar.
+- **Yeniden çapalama:** Yayından ÖNCE değil, yayın başarılı olduktan SONRA yapılır (`services/paragraphReanchor.ts`). Yalnız gövdesi değişen bölümlerde çalışır, yayını bekletmez. Başarısız yayında çapa yazılmasın diye bu sıra seçildi.
+- **Eşik ölçümü:** `server/push-worker/measure-paragraph-keys.js` (salt okuma; `--file` ile yerel metin). Anahtarın JS kopyası `server/push-worker/paragraphKey.js`, eşitliğini `__tests__/paragraphKeyPort.test.ts` denetler.
+- **Kurallar:** Deploy bütün dosyayı değiştirdiği için `firestore.rules`'a wrapped-2026 dalındaki üç blok da eklendi (`users/{uid}/wrapped`, `stats`, `config`). Böylece v4 deploy'u yayındaysa Wrapped'ı kapatmaz. 3.0.1 yolları için `scripts/tests/legacyClient301.rules.test.cjs` var.
+
 Elenen yol: metne görünmez paragraf kimlikleri gömmek. Eski editör ve kopyala-yapıştır bunları çoğaltır ya da
 siler; içerik bütün sürümlerde paylaşıldığı için güvenilmez.
 

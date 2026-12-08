@@ -8,6 +8,7 @@ import { doc, getDocs, getFirestore, increment, runTransaction, serverTimestamp 
 import type { StudioChapter } from '../utils/chapterContent';
 import { chapterIdentityFields } from '../utils/chapterIdentity';
 import { persistChapterDraft } from './chapterDraftStorage';
+import { changedChapters, reanchorChapters } from './paragraphReanchor';
 import { chapterMetadata, chapterPublication } from './chapterMetadata';
 import { chapterCollection, writeChapterSnapshot } from './chapterWrites';
 import { applyStoryChange } from './listeners/storyFeedListeners';
@@ -30,6 +31,7 @@ export async function publishChapterDraft(storyId: string, chapters: StudioChapt
     const ref = doc(db, 'stories', storyId);
     const chaptersRef = chapterCollection(storyId, 'chapters');
     const existing = await getDocs(chaptersRef);
+    const edited = changedChapters(chapters, existing);
     const result = await runTransaction(db, async transaction => {
       const snapshot = await transaction.get(ref);
       if (!snapshot.exists()) throw new Error(i18n.t('studio.publishStoryMissing'));
@@ -46,6 +48,7 @@ export async function publishChapterDraft(storyId: string, chapters: StudioChapt
       return { ...publication, updates, title: current.title };
     });
     forgetStory(storyId);
+    if (edited.length) void reanchorChapters(storyId, edited);
     applyStoryChange(storyId, result.updates);
     if (result.firstPublish) publishSideEffects(user, storyId, result.title);
     else if (result.newChapterNumber) {

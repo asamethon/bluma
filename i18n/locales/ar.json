@@ -263,6 +263,8 @@
     "whileReading": "أثناء القراءة",
     "paragraphComments": "تعليقات الفقرات",
     "paragraphCommentsHint": "عدّاد صغير في نهاية الفقرات التي عليها تعليقات",
+    "paragraphMarker_one": "{{count}} تعليق على الفقرة",
+    "paragraphMarker_other": "{{count}} تعليقات على الفقرة",
     "moodSuggestion": "اقتراح الأجواء",
     "moodSuggestionHint": "اقتراح صوت يناسب أجواء الفصل",
     "songPath": "طريقة تشغيل الأغاني",

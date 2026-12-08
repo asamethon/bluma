@@ -263,6 +263,8 @@
     "whileReading": "読書中",
     "paragraphComments": "段落コメント",
     "paragraphCommentsHint": "コメントのある段落の末尾に小さなカウンター",
+    "paragraphMarker_one": "段落へのコメント {{count}} 件",
+    "paragraphMarker_other": "段落へのコメント {{count}} 件",
     "moodSuggestion": "環境音のおすすめ",
     "moodSuggestionHint": "章の雰囲気に合う音をおすすめ",
     "songPath": "曲の再生方法",

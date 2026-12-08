@@ -1,5 +1,5 @@
 import type { ChapterCommentStats, ChapterExtras, NextChapterInfo } from '@/types';
-import { paragraphKeys } from './paragraphKey';
+import { chapterLines } from './paragraphAnchors';
 
 /**
  * Okuyucu demo verisi (yalnız iç build'ler, Native testler › "Okuyucu demo
@@ -46,7 +46,8 @@ export function buildReaderDemo(params: {
   chapterNumber: number;
   now: number;
 }): ReaderDemo {
-  const keys = paragraphKeys(params.paragraphs).filter((key): key is string => !!key);
+  // Birim satır (§4): demo sayaçları da satır anahtarlarına yazılır.
+  const keys = chapterLines(params.paragraphs).flat().map(line => line.key).filter((key): key is string => !!key);
   const paragraphCounts: Record<string, number> = {};
   const positions = keys.length > SPREAD_POSITIONS[2] ? SPREAD_POSITIONS : SHORT_POSITIONS;
   positions.forEach((position, index) => {

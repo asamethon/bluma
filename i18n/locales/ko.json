@@ -263,6 +263,8 @@
     "whileReading": "읽는 동안",
     "paragraphComments": "문단 댓글",
     "paragraphCommentsHint": "댓글이 있는 문단 끝에 작은 숫자 표시",
+    "paragraphMarker_one": "문단 댓글 {{count}}개",
+    "paragraphMarker_other": "문단 댓글 {{count}}개",
     "moodSuggestion": "분위기 사운드 추천",
     "moodSuggestionHint": "챕터 분위기에 맞는 소리 추천",
     "songPath": "노래 재생 방식",

@@ -263,6 +263,8 @@
     "whileReading": "Beim Lesen",
     "paragraphComments": "Absatzkommentare",
     "paragraphCommentsHint": "Kleiner Zähler am Ende kommentierter Absätze",
+    "paragraphMarker_one": "{{count}} Absatzkommentar",
+    "paragraphMarker_other": "{{count}} Absatzkommentare",
     "moodSuggestion": "Ambiente-Vorschlag",
     "moodSuggestionHint": "Einen zur Stimmung des Kapitels passenden Klang vorschlagen",
     "songPath": "Song-Wiedergabe",

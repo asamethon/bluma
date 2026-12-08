@@ -263,6 +263,8 @@
     "whileReading": "Durante a leitura",
     "paragraphComments": "Comentários de parágrafo",
     "paragraphCommentsHint": "Um pequeno contador no fim dos parágrafos comentados",
+    "paragraphMarker_one": "{{count}} comentário do parágrafo",
+    "paragraphMarker_other": "{{count}} comentários do parágrafo",
     "moodSuggestion": "Sugestão de ambiente",
     "moodSuggestionHint": "Sugerir um som adequado ao ambiente do capítulo",
     "songPath": "Reprodução de músicas",
