@@ -3,9 +3,9 @@ import {
   patchYouTubeArea, setMusicNotice, setNowPlaying, setSongProgress, setSongStatus, setYouTubeArea, type YouTubeArea,
 } from '@/store/slices/readerSongSlice';
 import type { ChapterSong } from '@/types';
-import { logger } from '@/utils/logger';
 import { trackYouTubeArea } from '../readerEvents';
 import { findYouTubeVideo } from './youtubeApi';
+import { recordYouTube } from './youtubeDebug';
 import { youTubeCommand, youTubeSeek } from './youtubePlayer';
 
 const area = () => store.getState().readerSong.youtube;
@@ -40,7 +40,10 @@ export function pauseYouTube() {
   store.dispatch(setSongStatus('paused'));
 }
 
-/** ▶ / "Çal" / "Devam et": kapalıysa oynatıcı yeniden takılır ve hazır olunca çalar. */
+/**
+ * ▶ / "Çal" / "Devam et": kapalıysa oynatıcı yeniden takılır ve hazır olunca
+ * çalar. Arka planda durdurulmuşsa video bırakılmıştır: kalınan saniyeye gidilir.
+ */
 export function resumeYouTube() {
   const current = area();
   if (!current || current.phase !== 'ready') return;
@@ -50,6 +53,8 @@ export function resumeYouTube() {
     patch({ size: 'compact', backgroundStopped: false });
     return;
   }
+  const { time } = store.getState().readerSong.progress;
+  if (current.backgroundStopped && time > 1) youTubeSeek(time);
   patch({ backgroundStopped: false });
   store.dispatch(setSongStatus('loading'));
   youTubeCommand('play');
@@ -57,8 +62,9 @@ export function resumeYouTube() {
 
 /** Oynatıcıdan gelen iletiler (public/yt-player.html). */
 export function onYouTubeMessage(message: string) {
-  if (!message.startsWith('time:')) logger.debug('[youtube]', message);
   const now = store.getState().readerSong.nowPlaying;
+  if (message.startsWith('diag:')) return recordYouTube('diag', message.slice(5));
+  if (!message.startsWith('time:')) recordYouTube('ileti', message);
   if (message === 'ready') {
     if (now?.path !== 'youtube' || now.status !== 'loading') return;
     // Kapat → Çal: oynatıcı yeniden takıldı; kalınan yerden sürer.
@@ -72,7 +78,8 @@ export function onYouTubeMessage(message: string) {
     // 1 çalıyor, 2 duraklatıldı, 0 bitti, 3 yükleniyor (YT.PlayerState).
     if (a === '1') store.dispatch(setSongStatus('playing'));
     else if (a === '2' || a === '0') store.dispatch(setSongStatus('paused'));
-  } else if (kind === 'time' && now?.path === 'youtube') {
+  } else if (kind === 'time' && now?.path === 'youtube' && !area()?.backgroundStopped) {
+    // Arka planda durdurulunca oynatıcı 0 bildirir; kalınan yer korunur.
     store.dispatch(setSongProgress({ time: Number(a) || 0, duration: Number(b) || (now.durationMs ?? 0) / 1000 }));
   } else if (kind === 'error') {
     // 101 / 150: sahibi gömmeye izin vermiyor; 2 / 5 / 100: video yok ya da oynatılamıyor.
@@ -101,11 +108,14 @@ export function dismissYouTube() {
 
 /**
  * Uygulama arka plana geçti: YouTube kuralı gereği durur (iOS'ta arka plan ses
- * kipi açık olduğu için WebView kendiliğinden durmaz). Dönüşte "Devam et".
+ * kipi açık olduğu için WebView kendiliğinden durmaz). Duraklatmak yerine video
+ * bırakılır: kilit ekranında oynatıcı kalmaz. Kalınan saniye store'da durur,
+ * dönüşte "Devam et" oradan sürer.
  */
 export function pauseYouTubeForBackground() {
   const now = store.getState().readerSong.nowPlaying;
   if (now?.path !== 'youtube' || now.status !== 'playing') return;
-  pauseYouTube();
   patch({ backgroundStopped: true });
+  youTubeCommand('stop');
+  store.dispatch(setSongStatus('paused'));
 }

@@ -70,17 +70,21 @@ describe('YouTube müzik alanı', () => {
     expect(state().nowPlaying).toBeNull();
   });
 
-  it('arka plana geçişte çalıyorsa durur, "Devam et" yeniden çalar', async () => {
+  it('arka plana geçişte video bırakılır (kilit ekranında oynatıcı kalmaz), "Devam et" kalınan yerden çalar', async () => {
     matched();
     await startYouTube(SONG);
     onYouTubeMessage('state:1');
+    onYouTubeMessage('time:42:213');
     pauseYouTubeForBackground();
     expect(state().youtube?.backgroundStopped).toBe(true);
     expect(state().nowPlaying?.status).toBe('paused');
-    expect(injected.at(-1)).toContain('pause()');
+    expect(injected.at(-1)).toContain('stop()');
+    // Durdurulan oynatıcı 0 bildirir; kalınan yer korunur.
+    onYouTubeMessage('time:0:213');
+    expect(state().progress.time).toBe(42);
     resumeYouTube();
     expect(state().youtube?.backgroundStopped).toBe(false);
-    expect(injected.at(-1)).toContain('play()');
+    expect(injected.slice(-2)).toEqual([expect.stringContaining('seek(42)'), expect.stringContaining('play()')]);
     expect(events().at(-1)).toEqual({ action: 'resume' });
   });
 
