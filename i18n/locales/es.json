@@ -1524,5 +1524,29 @@
       "romance": "Romantizm",
       "fantasy": "Fantastik Kurgu"
     }
+  },
+  "appIcon": {
+    "prompt": {
+      "title": "Elige un icono de Año Nuevo",
+      "body": "Dale a Bluma un aire festivo en tu pantalla de inicio. Elige uno de los tres iconos; puedes volver al original cuando quieras en Ajustes.",
+      "accept": "Elegir",
+      "dismiss": "Ahora no"
+    },
+    "settings": {
+      "section": "Apariencia",
+      "title": "Icono de la app"
+    },
+    "picker": {
+      "sub": "Elige el icono de Bluma en tu pantalla de inicio. Los iconos de Año Nuevo vuelven al original al terminar la temporada."
+    },
+    "option": {
+      "default": "Normal",
+      "kis-gecesi": "Noche de invierno",
+      "karli-cicek": "Flor nevada",
+      "kislik-bluma": "Bluma de invierno"
+    },
+    "androidPending": "El icono cambiará cuando salgas de la app.",
+    "seasonEnd": "Se acabaron las fiestas: tu icono vuelve a la normalidad.",
+    "error": "No se pudo cambiar el icono. Inténtalo más tarde."
   }
 }

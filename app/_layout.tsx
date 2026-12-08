@@ -16,6 +16,8 @@ import { useNavigationTheme } from '@/features/bootstrap/hooks/useNavigationThem
 import { useNotificationRouting } from '@/features/bootstrap/hooks/useNotificationRouting';
 import { useScreenTracking } from '@/features/bootstrap/hooks/useScreenTracking';
 import { useOtaUpdates } from '@/features/updates/hooks/useOtaUpdates';
+import { SeasonEndNotice } from '@/features/appIcon/components/SeasonEndNotice';
+import { useAppIconGate } from '@/features/appIcon/hooks/useAppIconGate';
 import { useCelebrationGate } from '@/features/celebration/hooks/useCelebrationGate';
 import { useMilestoneGate } from '@/features/milestone/hooks/useMilestoneGate';
 import { DeviceBannedScreen } from '@/features/moderation/components/DeviceBannedScreen';
@@ -57,6 +59,7 @@ function RootLayoutInner() {
   useScreenTracking();
   useNotificationRouting(appReady);
   useOtaUpdates(appReady);
+  useAppIconGate(appReady);
   useMilestoneGate(appReady);
   useCelebrationGate(appReady);
 
@@ -87,10 +90,12 @@ function RootLayoutInner() {
                   <Stack.Screen name="milestone" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                   <Stack.Screen name="celebration" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                   <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
+                  <Stack.Screen name="app-icon" options={{ presentation: 'modal' }} />
                 </Stack>
                 <StatusBar style="auto" />
                 <AuthGateSheet />
                 <PushPromptSheet />
+                <SeasonEndNotice />
               </GuestProvider>
               <BootSplash visible={!appReady} onIntroFinished={onIntroFinished} />
             </ErrorBoundary>

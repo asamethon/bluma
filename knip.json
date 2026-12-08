@@ -4,6 +4,7 @@
     "app/**/*.{ts,tsx}",
     "plugins/**/*.js",
     "goldie/*.config.ts",
+    "fingerprint.config.js",
     "scripts/**/*.{js,cjs}"
   ],
   "project": [

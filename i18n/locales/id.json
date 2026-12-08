@@ -1523,5 +1523,29 @@
       "romance": "Romantizm",
       "fantasy": "Fantastik Kurgu"
     }
+  },
+  "appIcon": {
+    "prompt": {
+      "title": "Pilih ikon Tahun Baru",
+      "body": "Bikin Bluma tampil meriah di layar utamamu. Pilih salah satu dari tiga ikon; kamu bisa kembali ke ikon biasa kapan saja di Pengaturan.",
+      "accept": "Pilih",
+      "dismiss": "Nanti saja"
+    },
+    "settings": {
+      "section": "Tampilan",
+      "title": "Ikon aplikasi"
+    },
+    "picker": {
+      "sub": "Pilih ikon Bluma di layar utamamu. Ikon Tahun Baru kembali seperti biasa saat musimnya berakhir."
+    },
+    "option": {
+      "default": "Biasa",
+      "kis-gecesi": "Malam Musim Dingin",
+      "karli-cicek": "Bunga Bersalju",
+      "kislik-bluma": "Bluma Musim Dingin"
+    },
+    "androidPending": "Ikon akan berganti saat kamu keluar dari aplikasi.",
+    "seasonEnd": "Musim liburan sudah usai, ikonmu kembali seperti biasa.",
+    "error": "Ikon tidak bisa diganti. Coba lagi nanti."
   }
 }

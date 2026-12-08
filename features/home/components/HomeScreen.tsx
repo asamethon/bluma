@@ -20,6 +20,7 @@ import { createHomeStyles } from '../styles/homeStyles';
 import { HomeEmptyState } from './HomeEmptyState';
 import { PushPermissionBanner } from '@/features/notifications/components/PushPermissionBanner';
 import { WrappedEntryCard } from '@/features/wrapped/components/entry/WrappedEntryCard';
+import { SeasonalIconCard } from '@/features/appIcon/components/SeasonalIconCard';
 import { HomeHeader } from './HomeHeader';
 import { HomeSectionView } from './HomeSectionView';
 import { HomeStoryGridItem } from './HomeStoryGridItem';
@@ -126,6 +127,7 @@ export function HomeScreen() {
             />
             {!category.category && <PushPermissionBanner snoozable />}
             {!category.category && <WrappedEntryCard />}
+            {!category.category && <SeasonalIconCard />}
             {category.category ? (
               <View style={styles.section}>
                 <SectionHeader title={selectedTitle || ''} />

@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["BlumaAppIconModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.blumaappicon.BlumaAppIconModule"]
+  }
+}

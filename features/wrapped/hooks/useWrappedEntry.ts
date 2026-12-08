@@ -44,6 +44,8 @@ export function useWrappedEntry() {
 
   return {
     visible,
+    /** Görünürlük kararı kesinleşti (yerel kayıt okundu, üyede özet yüklendi ya da hata). */
+    settled: hidden !== null && (isGuest || !wrapped.uid || wrapped.status === 'ready' || wrapped.status === 'error'),
     guest: isGuest,
     count: wrapped.plan?.cards.length ?? 0,
     /** 0-1 hikâye: "uğradığın her hikâye" demek dürüst olmaz. */
