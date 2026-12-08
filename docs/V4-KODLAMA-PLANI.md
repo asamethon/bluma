@@ -79,6 +79,7 @@ gelen bir yedekle çalışır; yedek her maddede yazılı.
 |---|---|---|---|---|
 | 1 | `modules/bluma-music-kit`: `resume()` (`ApplicationMusicPlayer.shared.play()`, kuyruğu değiştirmeden) | Duraklatılan Apple Music şarkısını kaldığı yerden sürdürmek | MusicBar'da ▶, `play(id)` ile şarkıyı **baştan** başlatır | Faz 3 PR 3.7 |
 | 2 | **SDK 57 / RN 0.86.2+ (Hermes V1 bellek gerilemesi)** kararı | expo-doctor uyarısı: SDK 56'daki Hermes sürümünde bilinen bellek sorunu; çözüm sürüm yükseltmesi | SDK 56 ile sürüyor; cihaz testlerinde bellek sorunu görülmedi | Faz 3 PR 3.2 raporu |
+| 3 | **Alternatif uygulama ikonu sistemi** (`release/3.0.2`'den port): `modules/bluma-app-icon`, `plugins/withAppIcons.js`, `assets/app-icons/` (liste: `icons.json`), `features/appIcon`, `fingerprint.config.js`. İkon adları aynı kalmalı (iOS `AppIcon-<id>`, Android `.AppIcon_<id>`); Android'de varsayılan başlatıcı bileşeni `.MainActivity` adında alias olarak kalır, gerçek aktivite `MainActivityImpl`. Seneye ve özel günler için ek ikonlar bu build'e. Build numarası ≥32 (iOS) / ≥25 (Android). | Yılbaşı ikonları 3.0.2'de geldi; v4 binary'sinde olmazsa alternatif ikondaki kullanıcı ikonu kaybeder ve sezon sonu dönüşü çalışmaz. Sezon ikonları uzaktan (`config/seasonalIcon`) yönetilir. | v4 build'lerinde ikon arayüzü görünmez (modül yok → `supportsAlternateIcons()` false). | 3.0.2 planı (`docs/3.0.2-PLANI.md`, `release/3.0.2`) |
 
 ## Teknik riskler (önce spike)
 
