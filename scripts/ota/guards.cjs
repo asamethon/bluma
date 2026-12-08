@@ -27,14 +27,44 @@ function assertBuild(builds, update) {
   `${update.platform} / ${update.runtimeVersion} için bitmiş production build yok. Önce native build gerekir.`);
 }
 
-/** Yüklenecek paketin runtime'ı mağazadaki build'inkiyle aynı olmalı. */
+/**
+ * Mağazadaki build'ler: platform başına liste (3.0.1 ve 3.0.2 aynı anda yaşar).
+ * Eski biçim (tek nesne) tek elemanlı listeye çevrilir.
+ */
+function storeEntries(store, platform) {
+  const value = store?.[platform];
+  if (Array.isArray(value)) return value;
+  return value ? [value] : [];
+}
+
+/**
+ * Yüklenecek paketin runtime'ı mağazadaki build'lerden BİRİNİNKİYLE aynı olmalı.
+ * Eşleşen kaydı döner: yayın hangi mağaza build'ine ineceğini yazsın.
+ */
 function assertStoreRuntime(platform, runtime, store) {
-  const entry = store?.[platform];
-  assert.ok(entry?.runtime, `${platform} için mağaza runtime kaydı yok (scripts/ota/store-runtimes.json).`);
-  assert.equal(runtime, entry.runtime,
-    `${platform} runtime ${runtime} mağazadaki ${entry.build} build'iyle (${entry.runtime}) uyuşmuyor; `
-    + 'bu paket kimseye inmez. Fark: .ota/fingerprint-' + platform + '.json ile scripts/ota/fingerprints/'
-    + platform + '.json. Native değişiklik varsa yeni build alıp `yarn ota:record-build` çalıştırın.');
+  const entries = storeEntries(store, platform);
+  assert.ok(entries.length > 0, `${platform} için mağaza runtime kaydı yok (scripts/ota/store-runtimes.json).`);
+  const match = entries.find(entry => entry.runtime === runtime);
+  assert.ok(match,
+    `${platform} runtime ${runtime} mağazadaki hiçbir build'le (${entries.map(e => `${e.build}: ${e.runtime}`).join(', ')}) `
+    + 'uyuşmuyor; bu paket kimseye inmez. Fark: .ota/fingerprint-' + platform + '.json ile scripts/ota/fingerprints/'
+    + platform + '-<build>.json. Native değişiklik varsa yeni build alıp `node scripts/ota/release.cjs record-build` çalıştırın.');
+  return match;
+}
+
+/** `--pin-store-runtime 3.0.1`: sabitlenecek mağaza build'i sürüm adıyla seçilir ("3.0.1" ya da "3.0.1 (29)"). */
+function selectStoreEntry(platform, store, version) {
+  assert.ok(version?.trim(), '--pin-store-runtime için mağaza sürümü gerekli, örn. --pin-store-runtime 3.0.1');
+  const matches = storeEntries(store, platform).filter(entry =>
+    entry.build === version || entry.build?.startsWith(`${version} `));
+  assert.equal(matches.length, 1, `${platform}: mağaza kaydında "${version}" için tek bir build bulunmalı (bulunan: ${matches.length}).`);
+  return matches[0];
+}
+
+/** Aynı build adı yeniden kaydedilirse günceller, değilse ekler. */
+function upsertStoreEntry(store, platform, entry) {
+  const rest = storeEntries(store, platform).filter(existing => existing.build !== entry.build);
+  return { ...store, [platform]: [...rest, entry] };
 }
 
 function assertChannel(channel, name) {
@@ -63,4 +93,5 @@ function nativeInputChanges(changed, nativeConfigText) {
     !(file.startsWith('assets/') && AUDIO.test(file) && !nativeConfigText.includes(basename(file))));
 }
 
-module.exports = { assertGroup, assertBuild, assertChannel, assertStoreRuntime, nativeInputChanges };
+module.exports = { assertGroup, assertBuild, assertChannel, assertStoreRuntime, nativeInputChanges,
+  selectStoreEntry, storeEntries, upsertStoreEntry };

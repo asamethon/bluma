@@ -3,11 +3,13 @@ const { createHash } = require('node:crypto');
 const { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { root, run } = require('./eas.cjs');
-const { assertStoreRuntime, nativeInputChanges } = require('./guards.cjs');
+const { assertStoreRuntime, nativeInputChanges, selectStoreEntry, upsertStoreEntry } = require('./guards.cjs');
 
 /**
- * Mağazadaki binary'lerin runtime'ı. Build'ler yerelde (`eas build --local`)
- * alındığı için EAS'ın build listesi boş; tek doğru kaynak bu dosya.
+ * Mağazadaki binary'lerin runtime'ları, platform başına liste: güncellemeyen
+ * kullanıcılar eski build'de kaldığı için birden çok mağaza build'i aynı anda
+ * yaşar (3.0.1 ve 3.0.2). Build'ler yerelde alındığı için EAS'ın build listesi
+ * boş; tek doğru kaynak bu dosya.
  */
 const STORE = join(root, 'scripts/ota/store-runtimes.json');
 /** Build anındaki fingerprint dökümü: sapma olursa hangi paket değişti görülsün. */
@@ -61,8 +63,8 @@ function assertMatchesStore(platform) {
   for (const target of platformsOf(platform)) {
     const result = fingerprint(target);
     writeFileSync(join(root, '.ota', `fingerprint-${target}.json`), JSON.stringify(result, null, 2));
-    assertStoreRuntime(target, result.hash, store);
-    console.log(`${target} runtime mağazadaki ${store[target].build} ile aynı (${result.hash.slice(0, 8)}).`);
+    const entry = assertStoreRuntime(target, result.hash, store);
+    console.log(`${target} runtime mağazadaki ${entry.build} ile aynı (${result.hash.slice(0, 8)}).`);
   }
 }
 
@@ -76,12 +78,12 @@ function assertMatchesStore(platform) {
  * girdilerde tek satır değişmişse kapak açılmaz, yeni build gerekir. Tek
  * istisna: native yapılandırmada adı geçmeyen ses dosyası (bkz. nativeInputChanges).
  */
-function pinStoreRuntime(platform) {
+function pinStoreRuntime(platform, version) {
   const store = readStore();
   const config = configHash();
   let configText = null;
   for (const target of platformsOf(platform)) {
-    const entry = store[target];
+    const entry = selectStoreEntry(target, store, version);
     assert.ok(entry?.runtime && entry.nativeCommit && entry.configHash,
       `${target} için sabitleme kaydı eksik (runtime, nativeCommit, configHash).`);
     const diff = run('git', ['diff', '--name-only', entry.nativeCommit, 'HEAD', '--', ...NATIVE_INPUTS], true).trim();
@@ -94,19 +96,24 @@ function pinStoreRuntime(platform) {
   }
 }
 
-/** Yeni native build mağazaya gönderilince çalıştırılır: runtime ve döküm kaydedilir. */
+/**
+ * Yeni native build mağazaya gönderilince çalıştırılır: runtime ve döküm
+ * kaydedilir. Eski build'lerin kaydı SİLİNMEZ (onlara da OTA gidiyor); aynı
+ * build adı yeniden kaydedilirse güncellenir.
+ */
 function recordBuild(platform, build) {
-  const store = readStore();
+  let store = readStore();
   mkdirSync(SNAPSHOTS, { recursive: true });
+  const snapshot = build.replace(/[^\w.]+/g, '-').replace(/-+$/, '');
   for (const target of platformsOf(platform)) {
     const result = fingerprint(target);
-    writeFileSync(join(SNAPSHOTS, `${target}.json`), `${JSON.stringify(result, null, 2)}\n`);
-    store[target] = {
+    writeFileSync(join(SNAPSHOTS, `${target}-${snapshot}.json`), `${JSON.stringify(result, null, 2)}\n`);
+    store = upsertStoreEntry(store, target, {
       runtime: result.hash,
       build,
       nativeCommit: run('git', ['rev-parse', 'HEAD'], true).trim(),
       configHash: configHash(),
-    };
+    });
     console.log(`${target}: ${build} → ${result.hash}`);
   }
   writeFileSync(STORE, `${JSON.stringify(store, null, 2)}\n`);
