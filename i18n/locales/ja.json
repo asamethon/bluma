@@ -309,7 +309,7 @@
     "songPathIntro": "一度選べばOK。読書設定からいつでも変更できます。",
     "songPathDescription": {
       "appleMusic": "登録していれば曲がBlumaでフル再生され、読書中もバックグラウンドで続きます。",
-      "youtube": "誰でも利用可。本文の上の小さな動画エリアで再生され、アプリを離れると止まります。",
+      "youtube": "誰でも利用可。章の冒頭にある、本文と一緒にスクロールする小さな動画エリアで再生され、アプリを離れると止まります。",
       "spotify": "曲はSpotifyアプリで開き、Blumaでは再生されません。"
     },
     "youtubeTerms": "YouTube利用規約が適用されます",
@@ -337,7 +337,7 @@
     "appleConnectYouTube": "YouTubeで続ける",
     "songPathAction": {
       "appleMusic": "Apple Musicで再生",
-      "youtube": "YouTubeで、本文の上で再生",
+      "youtube": "YouTubeで、章の冒頭で再生",
       "spotify": "Spotifyで開く（Blumaでは再生しない）"
     },
     "songPlayingOn": {
@@ -355,6 +355,7 @@
       "shrink": "縮小",
       "close": "閉じる",
       "closeHint": "閉じると曲が止まります。",
+      "showPlayer": "プレーヤーへ移動",
       "play": "再生",
       "stopped": "アプリを離れたので停止しました。",
       "resume": "再開",

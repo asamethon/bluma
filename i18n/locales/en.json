@@ -331,7 +331,7 @@
     "songPathIntro": "Choose once; you can change it anytime in Reading Settings.",
     "songPathDescription": {
       "appleMusic": "If you subscribe, the full song plays in Bluma and keeps going in the background while you read.",
-      "youtube": "For everyone. Plays in a small video area above the reader; stops when you leave the app.",
+      "youtube": "For everyone. Plays in a small video area at the start of the chapter that scrolls with the text; stops when you leave the app.",
       "spotify": "The song opens in the Spotify app, not in Bluma."
     },
     "youtubeTerms": "YouTube Terms of Service apply",
@@ -359,7 +359,7 @@
     "appleConnectYouTube": "Continue with YouTube",
     "songPathAction": {
       "appleMusic": "Plays in Apple Music",
-      "youtube": "Plays on YouTube, above the reader",
+      "youtube": "Plays on YouTube, at the start of the chapter",
       "spotify": "Opens in Spotify, not in Bluma"
     },
     "songPlayingOn": {
@@ -377,6 +377,7 @@
       "shrink": "Shrink",
       "close": "Close",
       "closeHint": "Closing stops the song.",
+      "showPlayer": "Scrolls to the player",
       "play": "Play",
       "stopped": "Stopped when you left the app.",
       "resume": "Resume",

@@ -309,7 +309,7 @@
     "songPathIntro": "选一次即可；随时可在阅读设置中更改。",
     "songPathDescription": {
       "appleMusic": "订阅用户可在 Bluma 中完整播放，阅读时在后台继续。",
-      "youtube": "所有人可用。在阅读区上方的小视频区域播放；离开应用时停止。",
+      "youtube": "所有人可用。在章节开头随正文滚动的小视频区域播放；离开应用时停止。",
       "spotify": "歌曲在 Spotify 应用中打开，不在 Bluma 中播放。"
     },
     "youtubeTerms": "适用 YouTube 服务条款",
@@ -337,7 +337,7 @@
     "appleConnectYouTube": "继续使用 YouTube",
     "songPathAction": {
       "appleMusic": "在 Apple Music 中播放",
-      "youtube": "在 YouTube 上播放，位于正文上方",
+      "youtube": "在 YouTube 上播放，位于章节开头",
       "spotify": "在 Spotify 中打开，不在 Bluma 播放"
     },
     "songPlayingOn": {
@@ -355,6 +355,7 @@
       "shrink": "缩小",
       "close": "关闭",
       "closeHint": "关闭后歌曲会停止。",
+      "showPlayer": "滚动到播放器",
       "play": "播放",
       "stopped": "离开应用时已停止。",
       "resume": "继续",

@@ -309,7 +309,7 @@
     "songPathIntro": "Escolhe uma vez; podes mudar quando quiseres nas Definições de leitura.",
     "songPathDescription": {
       "appleMusic": "Se fores assinante, a música toca inteira no Bluma e continua em fundo enquanto lês.",
-      "youtube": "Para todos. Toca numa pequena área de vídeo acima do leitor; para quando sais da app.",
+      "youtube": "Para todos. Toca numa pequena área de vídeo no início do capítulo, que se desloca com o texto; para quando sais da app.",
       "spotify": "A música abre na app do Spotify, não no Bluma."
     },
     "youtubeTerms": "Aplicam-se os Termos de Serviço do YouTube",
@@ -337,7 +337,7 @@
     "appleConnectYouTube": "Continuar com o YouTube",
     "songPathAction": {
       "appleMusic": "Toca no Apple Music",
-      "youtube": "Toca no YouTube, sobre o leitor",
+      "youtube": "Toca no YouTube, no início do capítulo",
       "spotify": "Abre no Spotify, não no Bluma"
     },
     "songPlayingOn": {
@@ -355,6 +355,7 @@
       "shrink": "Reduzir",
       "close": "Fechar",
       "closeHint": "Ao fechar, a música para.",
+      "showPlayer": "Vai até o leitor",
       "play": "Tocar",
       "stopped": "Parou quando saíste da app.",
       "resume": "Continuar",

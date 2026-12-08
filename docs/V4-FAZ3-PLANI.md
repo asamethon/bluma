@@ -346,17 +346,20 @@ abonelikleri feature hook'larında.
   false) kayıtlı yol **YouTube'a geçer** ve tek satır not çıkar ("Apple Music aboneliği bulunamadı · YouTube ile
   çalıyor"); geri almak Okuma Ayarları › Şarkı çalma yolu'ndan.
 - **MusicBar:** alt çubuğun hemen üstünde; kapak, ad, süre, duraklat; üst kenarda 2 px şarkı ilerlemesi; ambiyans
-  sayacı → Ses paneli. Çubuklarla birlikte gizlenir, şarkı sürer.
+  sayacı → Ses paneli. Çubuklarla birlikte gizlenir, şarkı sürer. Apple Music çalarken hep; YouTube'da yalnız
+  oynatıcı ekrandan çıkınca (kapatılmamışsa), ada / kapağa dokunuş okuyucuyu oynatıcıya kaydırır (karar §10-20).
 - **Ömür (karar §10-4):** Hikâye içinde bölümden bölüme şarkı ve ambiyans sürer. Hikâyeden çıkınca ikisi fade-out
   ile durur. Uygulama arka plana geçince Apple Music ve ambiyans sürer, YouTube durur. Sonraki bölümün farklı
   şarkısı varsa çalan şarkı biter, yenisi kendiliğinden başlamaz (kart "hazır" hâlinde bekler).
-- **YouTubeMusicArea:** üst çubuğun altında sabit; çubuklar gizlenince güvenli alanın hemen altına kayar. Alan
-  açıkken metnin üst boşluğu alan yüksekliği kadar artar, okuma yeri korunur (boşluk değişiminde kaydırma
-  konumu aynı miktarda düzeltilir). Kompakt 200×200 (varsayılan) · geniş 400×225 · kapalı (60 px
-  satır, şarkı durur) · arka plandan dönüş ("Devam et"). Oynatıcı, Firebase Hosting'de duran küçük bir IFrame
-  Player API sayfasıyla WebView'da açılır (`public/yt-player.html`; YouTube artık referer'sız gömmeyi 152/153
-  hatasıyla reddediyor). Arka plana geçişte JS ile `pauseVideo()` (iOS'ta arka plan ses modu açık olduğu için
-  WebView kendiliğinden durmaz; bu kural ihlali olurdu). Otomatik oynatma yok; çalma kullanıcının dokunuşuyla.
+- **YouTubeMusicArea (karar §10-20, 3.8.2):** bölümün başında, şarkı kartının hemen altında kenardan kenara bir
+  bant; metinle birlikte kayar (web sayfasındaki gömülü video gibi). Metnin üst boşluğu sabittir. Kompakt 200×200
+  (varsayılan) · geniş 16:9 (sütun − 40) · kapalı (60 px satır, şarkı durur) · arka plandan dönüş ("Devam et").
+  Oynatıcı ekrandan çıkınca (48 pt'den azı görünüyorsa) MusicBar belirir, geri gelince kaybolur. Bölüm değişince
+  alan yeni bölümün başında durur; aynı WebView kalır, çalan şarkı kaldığı yerden sürer. Oynatıcı sayfası
+  uygulamanın paketinden `baseUrl` = Hosting adresiyle yüklenir (`public/yt-player.html` aynısı; YouTube
+  referer'sız gömmeyi 152/153 hatasıyla reddediyor). Arka plana geçişte `stopVideo()` (kilit ekranında oynatıcı
+  kalmaz; kalınan saniye saklanır, "Devam et" oradan sürer). Otomatik oynatma yok; çalma kullanıcının dokunuşuyla
+  ve ekrandaki oynatıcıdan başlar (kartın ▶'i alanı hemen altında açar).
 - **SoundPanel:** üstte bölüm şarkısı, altta 5 ambiyans (anahtar + seviye), birden fazlası karışır, "Hepsini
   durdur". Dosyalar ilk açılışta indirilip `documentDirectory/ambience/` altında önbelleğe alınır, döngüde çalar.
   Adresler sürümlü (`rain-v1.m4a`): değişince yeni ad, OTA ile.
@@ -384,7 +387,7 @@ genel kuralları aynı.
 
 | Uç | Kimlik | Açıklama |
 |---|---|---|
-| `GET /v1/songs/:trackId/youtube` | giriş | `200 { videoId }` · `202 { status: "queued" }` (kota doldu, ertesi gün) · `404 no_match`. Önbellekte yoksa: sunucu iTunes `lookup?id=` ile adı/sanatçıyı kendisi alır (istemcinin gönderdiğine güvenmez), kota varsa `search.list` (`type=video`, `videoEmbeddable=true`, en iyi aday: "Topic" kanalı / "official audio"), kaydeder. |
+| `GET /v1/songs/:trackId/youtube` | giriş | `200 { videoId }` · `202 { status: "queued" }` (kota doldu, ertesi gün) · `404 no_match`. Önbellekte yoksa: sunucu iTunes `lookup?id=` ile adı/sanatçıyı kendisi alır (istemcinin gönderdiğine güvenmez), kota varsa `search.list` (`type=video`, `videoEmbeddable=true`, en iyi aday: "Topic" kanalı / "official audio"; klip, canlı, cover, karaoke, lyric video en sonda; remix/slowed hiç), kaydeder. |
 | `GET /v1/chapters/:chapterId/poll?storyId=` | misafir | `{ question, options:[{label, votes?}], totalVotes, closed, myVote, notify }`; oy vermeden yüzdeler dönmez. |
 | `POST /v1/chapters/:chapterId/poll/vote` `{ option }` | giriş | tek oy, değişmez (`already_voted` 409, `poll_closed` 409) |
 | `POST` / `DELETE /v1/chapters/:chapterId/poll/notify` | giriş | "Haber ver" |
@@ -502,7 +505,7 @@ Açık soruların cevapları. Yukarıdaki bölümler bunlara göre güncellendi.
    menüsüne maddeler). A1'e düşülürse PR 3.1 raporunda açıkça belirtilir.
 2. **Alıntı kartı** maddesi Faz 3'te gizli.
 3. **YouTube alanı** çubuklar gizlenince güvenli alanın hemen altına kayar; metnin üst boşluğu alan kadar artar,
-   okuma yeri korunur.
+   okuma yeri korunur. **8 Aralık'ta değişti → §10-20.**
 4. **Ömür:** hikâye içinde bölümler arası şarkı ve ambiyans sürer; hikâyeden çıkınca ikisi fade-out ile durur.
    Arka planda Apple Music ve ambiyans sürer, YouTube durur. Sonraki bölümün farklı şarkısı varsa çalan biter,
    yenisi otomatik başlamaz.
@@ -525,6 +528,16 @@ Açık soruların cevapları. Yukarıdaki bölümler bunlara göre güncellendi.
     altına ve Ayarlar › Hakkında'ya küçük satır.
 18. **LiveReadersBadge** Akış olay kartlarına da, PR 3.14'te.
 19. **Prömiyer işareti** üst çubukta yalnız prömiyerin 1 saatlik süresinde.
+20. **Tasarım farkı — YouTube alanı satır içi (Samet, 8 Aralık 2026, PR 3.8.2).** Panolardaki (YouTube-Kompakt /
+    YouTube-Genis) "üst çubuğun altında sabit alan" bırakıldı. Alan bölümün başında, şarkı kartının altında,
+    içerikle birlikte durur ve aşağı kaydırınca metin gibi yukarıda kalır. Oynatıcı ekrandan çıkınca altta
+    Apple Music'teki MusicBar'ın aynısı belirir (kapak, ad, süre, ⏸/▶, ilerleme çizgisi, ambiyans sayacı),
+    oynatıcı yeniden ekrana girince kaybolur. Çubuklar gizlenince bar da gizlenir, şarkı sürer. Bara ad / kapağa
+    dokunmak okuyucuyu oynatıcıya kaydırır. Çalma her zaman görünür oynatıcıdan başlar. Arka plan kuralı aynı
+    (durur, kilit ekranında kayıt yok, dönüşte "Devam et"). Bölüm değişince oynatıcı yeni bölümün başında
+    durur; çalan şarkı aynıysa kaldığı yerden sürer (farklıysa §10-4: çalan biter, yenisi kartın ▶'iyle).
+    Eşleştirmede Topic kanalı ve "Official Audio" öncelikli; klip, canlı kayıt, cover, karaoke ve lyric video
+    elenmez, en sona düşer (`server/feed/lib/pickVideo.js`).
 
 Ek: `reconcile-counters.js` gece `paragraphCounts`'u gerçek paragraf yorumlarından yeniden hesaplar (kural
 sayacı ispat edemediği için şişirmeye karşı).

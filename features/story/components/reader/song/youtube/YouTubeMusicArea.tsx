@@ -1,8 +1,8 @@
-import { useTheme } from '@/constants/theme';
+import { ContentMaxWidth, Spacing, useTheme } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
 import type { YouTubeArea } from '@/store/slices/readerSongSlice';
 import type { ChapterSong } from '@/types';
-import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useYouTubeBackgroundPause } from '../../../../hooks/useYouTubeBackgroundPause';
 import { startYouTube } from '../../../../services/song/youtubePlayback';
 import type { ReaderColors } from '../../types';
@@ -14,16 +14,18 @@ type Props = {
   colors: ReaderColors;
   /** Bölümün şarkısı: "Tekrar dene" aynı şarkıyı yeniden ister. */
   song: ChapterSong | null;
-  animation: Animated.Value;
-  safeTop: number;
-  chromeHeight: number;
-  onHeight: (height: number) => void;
+  /** Alanın içerikteki yeri ve boyu (okuyucu üst boşluğuna göre `y`). */
+  onFrame: (y: number, height: number) => void;
 };
 
+/** Okuma sütununun genişliği: geniş ekranda metin 680 pt'de durur (readerStyles.wideBody). */
+const columnWidth = (screen: number) => (screen > ContentMaxWidth.content ? 680 : screen);
+
 /**
- * YouTube müzik alanı (YouTube-Kompakt / YouTube-Genis panoları): üst çubuğun
- * altında sabit, çubuklar gizlenince güvenli alanın hemen altına kayar.
- * Kompakt 200×200 · geniş 16:9 (ekran − 40) · kapalı 60 pt satır.
+ * YouTube müzik alanı (YouTube-Kompakt / YouTube-Genis panoları): bölümün
+ * başında, şarkı kartının altında, metinle birlikte kayar — web sayfasındaki
+ * gömülü video gibi. Kenardan kenara bant; kompakt 200×200 · geniş 16:9
+ * (sütun − 40) · kapalı 60 pt satır. Ekrandan çıkınca MusicBar onun yerini tutar.
  */
 export function YouTubeMusicArea(props: Props) {
   const area = useAppSelector(state => state.readerSong.youtube);
@@ -31,7 +33,7 @@ export function YouTubeMusicArea(props: Props) {
   return <AreaFrame {...props} area={area} />;
 }
 
-function AreaFrame({ colors, song, animation, safeTop, chromeHeight, onHeight, area }: Props & { area: YouTubeArea }) {
+function AreaFrame({ colors, song, onFrame, area }: Props & { area: YouTubeArea }) {
   const { borders } = useTheme();
   const { width } = useWindowDimensions();
   const now = useAppSelector(state => state.readerSong.nowPlaying);
@@ -40,21 +42,19 @@ function AreaFrame({ colors, song, animation, safeTop, chromeHeight, onHeight, a
   const artist = now?.trackId === area.trackId ? now.artist : song?.artist ?? '';
   const row = area.size === 'closed' || !['resolving', 'ready'].includes(area.phase);
   const wide = area.size === 'wide';
-  const playerWidth = wide ? width - 40 : 200;
+  const playerWidth = wide ? columnWidth(width) - 40 : 200;
   const playerHeight = wide ? Math.round((playerWidth * 9) / 16) : 200;
 
   return (
-    <Animated.View
-      onLayout={event => onHeight(event.nativeEvent.layout.height)}
+    <View
+      onLayout={event => onFrame(event.nativeEvent.layout.y, event.nativeEvent.layout.height)}
       style={[
         styles.area,
         {
           backgroundColor: colors.surface,
-          borderBottomColor: colors.border,
+          borderColor: colors.border,
+          borderTopWidth: borders.hair,
           borderBottomWidth: borders.hair,
-          top: chromeHeight,
-          // Çubuk animasyonu native sürücüde: konum `top` değil dönüşümle kayar.
-          transform: [{ translateY: animation.interpolate({ inputRange: [0, 1], outputRange: [safeTop - chromeHeight, 0] }) }],
         },
       ]}
     >
@@ -72,12 +72,13 @@ function AreaFrame({ colors, song, animation, safeTop, chromeHeight, onHeight, a
           <YouTubeAreaMeta colors={colors} area={area} title={title} artist={artist} />
         </View>
       )}
-    </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  area: { position: 'absolute', left: 0, right: 0 },
+  // Okuma sütununun yatay boşluğunu (Spacing.xxl) taşar: kenardan kenara bant.
+  area: { marginHorizontal: -Spacing.xxl, marginBottom: Spacing.md },
   compact: { flexDirection: 'row', gap: 14, paddingVertical: 16, paddingHorizontal: 20 },
   wide: { paddingVertical: 14, paddingHorizontal: 20 },
 });

@@ -1,42 +1,56 @@
 // YouTube adayları arasından şarkının kendisini seçer. Saf fonksiyon.
-// Öncelik: "- Topic" kanalı (YouTube'un otomatik müzik kanalı), "official audio",
-// başlıkta şarkı adı ve sanatçı. Canlı, cover, karaoke, remix, slowed gibi
-// sürümler (şarkı adında geçmiyorsa) elenir. Şarkı adı geçmeyen aday seçilmez.
+// Sıra üç kat: (1) "- Topic" kanalı (YouTube'un otomatik müzik kanalı) ya da
+// "official audio"; (2) diğerleri; (3) klip, canlı kayıt, cover, karaoke, lyric
+// video — bunlar elenmez, yalnız en sona düşer. Kat içinde puan: sanatçı adı,
+// "official". Remix, slowed, nightcore gibi başka kayıtlar (şarkı adında
+// geçmiyorsa) hiç seçilmez. Şarkı adı geçmeyen aday da seçilmez.
 
 const normalize = value => String(value ?? '')
   .normalize('NFKD').replace(/[̀-ͯ]/g, '')
-  .toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  .toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-const VARIANTS = ['live', 'canli', 'cover', 'karaoke', 'remix', 'slowed', 'reverb', 'sped up', 'nightcore',
-  'lyrics', 'sozleri', 'instrumental', '8d', 'speed up', 'acoustic', 'akustik'];
+/** Başka bir kayıt: seçilmez. */
+const OTHER_RECORDINGS = ['remix', 'slowed', 'reverb', 'sped up', 'speed up', 'nightcore', 'instrumental', '8d'];
+/** Şarkının kendisi ama tercih edilmeyen sürüm: en sona. */
+const LAST_RESORT = ['live', 'canli', 'concert', 'konser', 'cover', 'karaoke', 'lyrics', 'lyric',
+  'lyric video', 'sozleri', 'acoustic', 'akustik', 'official video', 'official music video', 'music video', 'video clip',
+  'klip', 'video klip', 'mv'];
 
 /** Şarkı adını parantez ve tire eklerinden arındırır: "Ah (Remastered 2011) - Single" → "ah". */
 const coreTitle = title => normalize(String(title).replace(/\(.*?\)|\[.*?\]/g, ' ').split(' - ')[0]);
 
-export function scoreCandidate(candidate, { title, artist }) {
+const has = (text, word) => ` ${text} `.includes(` ${word} `);
+
+/** Aday için { tier, score } ya da null (seçilmez). Küçük kat önce gelir. */
+function scoreCandidate(candidate, { title, artist }) {
   const name = normalize(candidate.title);
   const channel = normalize(candidate.channelTitle);
   const song = coreTitle(title);
+  const songWords = normalize(title);
   const singer = normalize(artist);
-  if (!song || !` ${name} `.includes(` ${song} `)) return null;
-  let score = 2;
-  if (/ topic$/.test(channel)) score += 4;
-  if (name.includes('official audio') || name.includes('resmi ses')) score += 3;
-  else if (name.includes('official')) score += 1;
+  if (!song || !has(name, song)) return null;
+  // Şarkının adında geçen kelime ("Live Forever") sürüm işareti sayılmaz.
+  const marked = list => list.some(word => has(name, word) && !has(songWords, word));
+  if (marked(OTHER_RECORDINGS)) return null;
+  const topic = / topic$/.test(channel);
+  const audio = name.includes('official audio') || name.includes('resmi ses');
+  const tier = marked(LAST_RESORT) ? 2 : topic || audio ? 0 : 1;
+  let score = 0;
+  if (topic) score += 2;
+  if (audio) score += 1;
+  if (name.includes('official')) score += 1;
   if (singer && (name.includes(singer) || channel.includes(singer))) score += 2;
-  const songWords = ` ${normalize(title)} `;
-  for (const variant of VARIANTS) {
-    if (` ${name} `.includes(` ${variant} `) && !songWords.includes(` ${variant} `)) score -= 5;
-  }
-  return score > 0 ? score : null;
+  return { tier, score };
 }
 
 /** En iyi aday videonun kimliği ya da null. Eşitlikte YouTube sırası korunur. */
 export function pickVideo(candidates, song) {
   let best = null;
   for (const candidate of candidates) {
-    const score = scoreCandidate(candidate, song);
-    if (score !== null && (!best || score > best.score)) best = { score, videoId: candidate.videoId };
+    const rank = scoreCandidate(candidate, song);
+    if (!rank) continue;
+    const better = !best || rank.tier < best.tier || (rank.tier === best.tier && rank.score > best.score);
+    if (better) best = { ...rank, videoId: candidate.videoId };
   }
   return best?.videoId ?? null;
 }

@@ -29,11 +29,16 @@ type Props = {
   onShare: () => void;
   /** MusicBar'daki ambiyans sayacı Ses panelini açar. */
   onOpenSound: () => void;
+  /** Metinle kayan YouTube oynatıcısı ekranda değil: MusicBar onun yerine görünür. */
+  youtubeOffscreen: boolean;
+  /** MusicBar'da ada / kapağa dokunuş: oynatıcıya kaydırır. */
+  onShowPlayer: () => void;
 };
 
 /**
  * Alt çubuk: hikâye aksiyonları solda, okumayı sürdüren birincil aksiyon sağda.
- * Apple Music çalarken MusicBar hemen üstünde, çubukla birlikte gizlenir.
+ * Apple Music çalarken (ya da YouTube oynatıcısı ekrandan çıkınca) MusicBar
+ * hemen üstünde, çubukla birlikte gizlenir.
  */
 export function ReaderBottomBar(props: Props) {
   const { colors } = useTheme();
@@ -87,7 +92,12 @@ export function ReaderBottomBar(props: Props) {
       ]}
       pointerEvents={props.visible ? 'box-none' : 'none'}
     >
-      <MusicBar colors={props.colors} onOpenSound={props.onOpenSound} />
+      <MusicBar
+        colors={props.colors}
+        onOpenSound={props.onOpenSound}
+        youtubeOffscreen={props.youtubeOffscreen}
+        onShowPlayer={props.onShowPlayer}
+      />
       <View
         style={[
           styles.bottomChrome,
