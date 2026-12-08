@@ -182,6 +182,30 @@ bilgileri. CI ayrıca bu kaydı ve EAS metadata dosyasını 90 gün saklar.
 İlk production build/OTA grubunu ve her yayından önceki sağlam grup UUID'sini
 operasyon kaydına ekleyin; yalnızca “son grup” ifadesine güvenmeyin.
 
+## İki mağaza runtime'ı (3.0.1 + 3.0.2, Aralık 2026)
+
+Güncellemeyen kullanıcılar eski binary'de kalır; 3.0.2 yayına girince iki
+üretim runtime'ı birlikte yaşar. Bir EAS Update yalnız kendi runtime'ına iner,
+bu yüzden her düzeltme **runtime başına ayrı** yayınlanır.
+
+- `scripts/ota/store-runtimes.json` platform başına **liste** tutar. Yeni
+  mağaza build'i gönderilince (build'in commit'inde, temiz ağaçta):
+  `node scripts/ota/release.cjs record-build --platform all --build "3.0.2 (31)"`.
+  Eski kayıt silinmez; aynı build adı yeniden kaydedilirse güncellenir.
+  (`ota:record-build` adlı yarn betiği kasten yok: `package.json` scripts
+  fingerprint girdisidir.)
+- `publish --channel production-candidate`, paketin fingerprint'i listedeki
+  herhangi bir build'le eşleşirse geçer ve hangisi olduğunu yazar.
+- Kaçış kapağı artık sürüm ister: `--pin-store-runtime 3.0.1`. Kapak yalnız o
+  build'in `nativeCommit`'ine göre bakar; `release/3.0.2`'den 3.0.1'e sabitleme
+  (modül/plugin farkı yüzünden) reddedilir, doğru davranış budur.
+- Dal düzeni: Wrapped/3.0.x JS düzeltmeleri `wrapped-2026`'ya yapılır ve
+  `release/3.0.2`'ye merge edilir (tek yön). 3.0.1 runtime'ı `wrapped-2026`'dan,
+  3.0.2 runtime'ı `release/3.0.2`'den yayınlanır.
+- Her yayın iki candidate grubu → iki promote → iki rollout üretir. "Sağlam
+  grup" kaydı runtime başına tutulur; rollback ve `embedded` da runtime
+  başınadır.
+
 ## Acil geri alma
 
 ```bash

@@ -2,16 +2,15 @@ const assert = require('node:assert/strict');
 const { writeFileSync, mkdirSync } = require('node:fs');
 const { parseArgs } = require('node:util');
 const { run, eas, easJson } = require('./eas.cjs');
-const { assertGroup, assertBuild, assertChannel } = require('./guards.cjs');
+const { assertGroup, assertBuild, assertChannel, storeEntries } = require('./guards.cjs');
 const { assertMatchesStore, pinStoreRuntime, readStore, recordBuild } = require('./fingerprint.cjs');
 
 const action = process.argv[2];
 const { values: options } = parseArgs({
   args: process.argv.slice(3),
   options: {
-    ...Object.fromEntries(['channel', 'message', 'group', 'percentage', 'runtime', 'platform', 'build']
-      .map(name => [name, { type: 'string' }])),
-    'pin-store-runtime': { type: 'boolean' },
+    ...Object.fromEntries(['channel', 'message', 'group', 'percentage', 'runtime', 'platform', 'build',
+      'pin-store-runtime'].map(name => [name, { type: 'string' }])),
   },
 });
 const platform = options.platform ?? 'all';
@@ -36,7 +35,7 @@ function getGroup(branch) {
 function validateProductionBuilds(updates) {
   const store = readStore();
   for (const update of updates) {
-    if (store[update.platform]?.runtime === update.runtimeVersion) continue;
+    if (storeEntries(store, update.platform).some(entry => entry.runtime === update.runtimeVersion)) continue;
     const builds = easJson(['build:list', '--channel', 'production', '--status', 'finished',
       '--runtime-version', update.runtimeVersion, '--platform', update.platform,
       '--limit', '1', '--non-interactive']);
@@ -66,7 +65,8 @@ function publish() {
   validateChannel(channel);
   // Mağazaya inmeyecek paket hiç üretilmez (preview build'leri farklı olabilir).
   if (channel === 'production-candidate') {
-    if (options['pin-store-runtime']) pinStoreRuntime(platform);
+    // --pin-store-runtime 3.0.1: hangi mağaza build'ine sabitleneceği açıkça seçilir.
+    if (options['pin-store-runtime'] !== undefined) pinStoreRuntime(platform, options['pin-store-runtime']);
     else assertMatchesStore(platform);
   }
   const environment = channel === 'preview' ? 'preview' : 'production';

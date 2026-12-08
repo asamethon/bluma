@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-const { assertGroup, assertBuild, assertChannel, assertStoreRuntime, nativeInputChanges } = require('../scripts/ota/guards.cjs');
+const { assertGroup, assertBuild, assertChannel, assertStoreRuntime, nativeInputChanges,
+  selectStoreEntry, upsertStoreEntry } = require('../scripts/ota/guards.cjs');
 const { readdirSync, readFileSync, statSync } = require('node:fs');
 const { join } = require('node:path');
 
@@ -41,6 +42,33 @@ describe('OTA yayın korumaları', () => {
     expect(() => assertStoreRuntime('ios', 'drifted-hash', store)).toThrow(/uyuşmuyor/);
     expect(() => assertStoreRuntime('android', 'store-hash', store)).toThrow(/kayd/);
     expect(() => assertStoreRuntime('ios', 'store-hash', store)).not.toThrow();
+  });
+
+  describe('birden çok mağaza build\'i (3.0.1 + 3.0.2)', () => {
+    const v301 = { runtime: 'hash-301', build: '3.0.1 (29)', nativeCommit: 'a', configHash: 'x' };
+    const v302 = { runtime: 'hash-302', build: '3.0.2 (31)', nativeCommit: 'b', configHash: 'y' };
+    const store = { ios: [v301, v302] };
+
+    it('paket hangi build\'le eşleşiyorsa onu döner, hiçbiriyle eşleşmezse durur', () => {
+      expect(assertStoreRuntime('ios', 'hash-301', store)).toBe(v301);
+      expect(assertStoreRuntime('ios', 'hash-302', store)).toBe(v302);
+      expect(() => assertStoreRuntime('ios', 'drifted', store)).toThrow(/3\.0\.1 \(29\).*3\.0\.2 \(31\)/);
+    });
+    it('sabitleme sürüm adıyla tek build seçer; belirsiz ya da eksik seçim reddedilir', () => {
+      expect(selectStoreEntry('ios', store, '3.0.1')).toBe(v301);
+      expect(selectStoreEntry('ios', store, '3.0.2 (31)')).toBe(v302);
+      expect(() => selectStoreEntry('ios', store, '3.0')).toThrow();
+      expect(() => selectStoreEntry('ios', store, '')).toThrow();
+      expect(() => selectStoreEntry('android', store, '3.0.1')).toThrow();
+    });
+    it('yeni build kaydı eskisini silmez; aynı build yeniden kaydedilirse güncellenir', () => {
+      const legacy = { ios: v301 };
+      const added = upsertStoreEntry(legacy, 'ios', v302);
+      expect(added.ios).toEqual([v301, v302]);
+      const again = upsertStoreEntry(added, 'ios', { ...v302, runtime: 'hash-302b' });
+      expect(again.ios).toHaveLength(2);
+      expect(again.ios[1].runtime).toBe('hash-302b');
+    });
   });
 });
 
