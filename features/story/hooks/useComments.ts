@@ -7,8 +7,9 @@ import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 import type { Comment } from '@/types';
 import { belongsToChapter } from '../utils/chapterIdentity';
-import { hiddenInChapterComments } from '../utils/paragraphComments';
-import { useLiveParagraphAnchors } from './useLiveParagraphAnchors';
+import { countWithReplies } from '../utils/paragraphComments';
+import { useCommentParagraphRedirect } from './useCommentParagraphRedirect';
+import { useParagraphCommentVisibility } from './useParagraphCommentVisibility';
 
 const EMPTY_COMMENTS: Comment[] = [];
 
@@ -37,7 +38,10 @@ const reducer = (state: State, action: Action): State => {
   return { ...state, content: '', replyingTo: null };
 };
 
-export function useComments(storyId: string, chapterIndex?: number, chapterId?: string) {
+/** `focus`: listede odaklanılan yorum (bildirim); satırı yerindeyse okuyucuya yönlenir. */
+type Focus = { commentId?: string; skip: boolean };
+
+export function useComments(storyId: string, chapterIndex?: number, chapterId?: string, focus?: Focus) {
   const { t } = useTranslation();
   const currentUser = useAppSelector(state => state.auth.user);
   const comments = useAppSelector(state => state.story.storyComments) || EMPTY_COMMENTS;
@@ -52,12 +56,14 @@ export function useComments(storyId: string, chapterIndex?: number, chapterId?: 
     return storyActions.cleanupCommentsListener;
   }, [storyId]);
 
-  // Paragrafı yerinde duran paragraf yorumları bölüm görünümünde gizli (okuyucudaki işaretinde);
-  // paragrafı kaybolanlar alıntısıyla burada kalır. Bütün hikâye görünümünde hepsi alıntılı görünür.
-  const live = useLiveParagraphAnchors(storyId, chapterIndex, chapterId);
-  const visible = useMemo(() => state.filterChapter && chapterIndex !== undefined
-    ? comments.filter(comment => belongsToChapter(comment, chapterIndex, chapterId) && !hiddenInChapterComments(comment, live))
-    : comments, [chapterId, chapterIndex, comments, live, state.filterChapter]);
+  // Satırı yerinde duran paragraf yorumları iki sekmede de gizli (okuyucudaki işaretinde);
+  // satırı kaybolanlar alıntısıyla kalır. Başlıktaki sayı listede görünenle aynı.
+  const { hidden, linkOf, settled } = useParagraphCommentVisibility(storyId, comments);
+  const visible = useMemo(() => comments.filter(comment => !hidden(comment)
+    && (!state.filterChapter || chapterIndex === undefined || belongsToChapter(comment, chapterIndex, chapterId))),
+  [chapterId, chapterIndex, comments, hidden, state.filterChapter]);
+  const visibleCount = useMemo(() => countWithReplies(visible), [visible]);
+  useCommentParagraphRedirect(storyId, focus?.commentId, comments, linkOf, !!focus?.skip);
 
   const requireUser = useCallback((messageKey: string) => {
     if (currentUser?.id) return true;
@@ -116,6 +122,8 @@ export function useComments(storyId: string, chapterIndex?: number, chapterId?: 
     currentUser,
     hasMore,
     visible,
+    visibleCount,
+    settled,
     closeReport,
     loadMore: storyActions.loadMoreComments,
     like,

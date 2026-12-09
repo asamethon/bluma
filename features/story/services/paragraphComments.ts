@@ -16,7 +16,8 @@ import {
   where,
 } from '@react-native-firebase/firestore';
 import { parseCommentStats } from '../utils/chapterExtras';
-import { liveAnchors, type ParagraphSort } from '../utils/paragraphComments';
+import { getStoryById } from './storyReads';
+import { liveAnchors, type ChapterLiveness, type LiveChapter, type ParagraphSort } from '../utils/paragraphComments';
 import { buildReaderParagraphs } from '../utils/readerContent';
 
 /** Paragraf yorumunun dokümana eklenen alanları (docs/V4-FAZ3-PLANI.md §2). */
@@ -119,6 +120,24 @@ export async function loadLiveAnchors(storyId: string, chapterIndex: number, cha
     logger.warn('Live anchors skipped:', error);
     return null;
   }
+}
+
+/**
+ * Listedeki paragraf yorumlarının bölümleri için satır durumu. Bölümün sırası
+ * hikâyenin `chapterIds` listesinden bulunur (rota bölüm kimliği taşımasa da,
+ * örneğin bildirimden gelişte); hikâye okunamazsa hepsi `unknown` (gizli).
+ */
+export async function loadChaptersLiveness(storyId: string, chapterIds: readonly string[]): Promise<ChapterLiveness> {
+  const story = await getStoryById(storyId);
+  type Entry = [string, LiveChapter | 'lost' | 'unknown'];
+  const entries = await Promise.all(chapterIds.map(async (id): Promise<Entry> => {
+    if (!story) return [id, 'unknown'];
+    const index = story.chapterIds?.indexOf(id) ?? -1;
+    if (index < 0) return [id, 'lost'];
+    const anchors = await loadLiveAnchors(storyId, index, id);
+    return [id, anchors ? { index, anchors } : 'unknown'];
+  }));
+  return new Map(entries);
 }
 
 /**

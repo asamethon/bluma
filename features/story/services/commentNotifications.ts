@@ -1,14 +1,16 @@
 import i18n from '@/i18n';
 import { store } from '@/store';
 import { notificationActions } from '@/store/notificationStore';
-import { createMentionNotification } from '@/features/notifications/services/storyNotifications';
+import { createMentionNotification, type ParagraphLink } from '@/features/notifications/services/storyNotifications';
 import { getUserByUsername } from '@/features/auth/services/userByUsername';
 import { getCommentById } from './commentRecords';
 import { getStoryById } from './storyApi';
 
 // Yorum bildirimleri (yanıt / yazar ve @etiket). Asla await edilmez: çağıran `void` ile ateşler.
 
-export async function notifyComment(storyId: string, commentId: string, parentId: string | undefined, content: string, chapterIndex?: number) {
+export async function notifyComment(
+  storyId: string, commentId: string, parentId: string | undefined, content: string, chapterIndex?: number, paragraph?: ParagraphLink,
+) {
   const user = store.getState().auth.user;
   if (!user) return;
   const [story, parent] = await Promise.all([
@@ -27,10 +29,11 @@ export async function notifyComment(storyId: string, commentId: string, parentId
     commentId,
     parentId,
     chapterIndex,
+    paragraph,
   );
 }
 
-export async function notifyMentions(storyId: string, commentId: string, content: string, chapterIndex?: number) {
+export async function notifyMentions(storyId: string, commentId: string, content: string, chapterIndex?: number, paragraph?: ParagraphLink) {
   try {
     const user = store.getState().auth.user;
     if (!user?.id) return;
@@ -57,6 +60,7 @@ export async function notifyMentions(storyId: string, commentId: string, content
             content,
             commentId,
             chapterIndex,
+            paragraph,
           );
         } catch {
           // ignore

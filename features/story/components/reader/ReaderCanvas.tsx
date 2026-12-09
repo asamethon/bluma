@@ -104,6 +104,8 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           loading={reader.isChapterLoading}
           stats={extras.stats}
           onOpenParagraph={ui.openParagraph}
+          focusParagraph={ui.focusParagraph}
+          onFocusLayout={ui.focusLayout}
         />
         <ReaderChapterTail
           story={story}

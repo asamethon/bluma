@@ -39,6 +39,12 @@ export function notificationTarget(input: {
   }
   if (story && (type === 'comment' || type === 'mention')) {
     const commentId = segment((data as any)?.commentId);
+    const paragraph = segment((data as any)?.paragraphKey);
+    // Paragraf yorumu: okuyucu bölümü açar, satıra kayar, o satırın sayfasını açar
+    // (satır kaybolduysa genel listeye döner). Eski bildirimlerde alan yok.
+    if (paragraph && chapterIndex !== undefined) {
+      return route(`/story/${story}?chapter=${chapterIndex}&paragraph=${paragraph}${commentId ? `&commentId=${commentId}` : ''}`);
+    }
     const base = chapterIndex === undefined ? '' : `?chapter=${chapterIndex}`;
     const suffix = commentId ? (base ? `${base}&commentId=${commentId}` : `?commentId=${commentId}`) : base;
     return route(`/story/${story}/comments${suffix}`);

@@ -1,5 +1,5 @@
 import { useCallback, useReducer, useRef } from 'react';
-import { Animated, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView } from 'react-native';
+import { Animated, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView } from 'react-native';
 import type { ParagraphTarget } from '../utils/paragraphComments';
 
 export type ReaderOverlay = 'settings' | 'sound' | 'songPath' | 'songPathPlay' | 'appleConnect' | 'chapters' | 'report' | 'list' | 'share' | null;
@@ -8,18 +8,24 @@ export type ReaderOverlay = 'settings' | 'sound' | 'songPath' | 'songPathPlay' |
  * `youtubeOffscreen`: metinle kayan YouTube oynatıcısı ekrandan çıktı (MusicBar onun yerine görünür).
  * `paragraph`: açık paragraf yorumları sayfasının satırı (PR 3.10).
  */
-type State = { chromeVisible: boolean; overlay: ReaderOverlay; youtubeOffscreen: boolean; paragraph: ParagraphTarget | null };
+type State = {
+  chromeVisible: boolean; overlay: ReaderOverlay; youtubeOffscreen: boolean; paragraph: ParagraphTarget | null;
+  /** Bildirimden gelişte kayılacak görsel paragraf (yeri ölçülünce temizlenir). */
+  focusParagraph: number | null;
+};
 type Action =
   | { type: 'chrome'; value: boolean }
   | { type: 'overlay'; value: ReaderOverlay }
   | { type: 'paragraph'; value: ParagraphTarget | null }
+  | { type: 'focus'; value: number | null }
   | { type: 'youtube'; value: boolean };
 
-const initialState: State = { chromeVisible: true, overlay: null, youtubeOffscreen: false, paragraph: null };
+const initialState: State = { chromeVisible: true, overlay: null, youtubeOffscreen: false, paragraph: null, focusParagraph: null };
 const reducer = (state: State, action: Action): State => {
   if (action.type === 'chrome') return { ...state, chromeVisible: action.value };
   if (action.type === 'overlay') return { ...state, overlay: action.value };
   if (action.type === 'paragraph') return { ...state, paragraph: action.value };
+  if (action.type === 'focus') return { ...state, focusParagraph: action.value };
   return state.youtubeOffscreen === action.value ? state : { ...state, youtubeOffscreen: action.value };
 };
 
@@ -105,6 +111,14 @@ export function useReaderUi(safeTop: number) {
     scrollRef.current?.scrollTo({ y: Math.max(0, player.y - chromeHeight - 12), animated: true });
   }, [chromeHeight]);
 
+  /** Hedef paragraf ölçüldü: üst çubuğun hemen altına kayar. */
+  const focusLayout = useCallback((event: LayoutChangeEvent) => {
+    event.currentTarget.measureInWindow((_x, y) => {
+      scrollRef.current?.scrollTo({ y: Math.max(0, scrollLog.current.offset + y - chromeHeight - 16), animated: false });
+      dispatch({ type: 'focus', value: null });
+    });
+  }, [chromeHeight]);
+
   return {
     ...state,
     chromeAnimation,
@@ -116,6 +130,8 @@ export function useReaderUi(safeTop: number) {
     openOverlay: useCallback((value: Exclude<ReaderOverlay, null>) => dispatch({ type: 'overlay', value }), []),
     openParagraph: useCallback((value: ParagraphTarget) => dispatch({ type: 'paragraph', value }), []),
     closeParagraph: useCallback(() => dispatch({ type: 'paragraph', value: null }), []),
+    focusLayout,
+    focusOn: useCallback((paragraph: number) => dispatch({ type: 'focus', value: paragraph }), []),
     scrollToPlayer,
     scrollToTop,
     setPlayerFrame,

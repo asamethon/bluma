@@ -426,6 +426,19 @@ curl -s https://blumaapi.d4tecompany.com/v1/feed/for-you; echo
 EAS ortamlarına (preview, production) `EXPO_PUBLIC_FEED_API_URL=https://blumaapi.d4tecompany.com`.
 Bayrak açılana kadar uygulama yalnız `/config`'i okur.
 
+**Bayraklar (`/etc/systemd/system/bluma-feed.service.d/flags.conf`): değer TEK TIRNAKLA yazılır.**
+
+```ini
+[Service]
+Environment='FEATURE_FLAGS={"feed":true,"paragraphComments":true}'
+```
+
+Tırnaksız (`Environment=FEATURE_FLAGS={"feed":true}`) yazılırsa systemd çift tırnakları
+siler, JSON bozulur ve sunucu **bütün bayrakları kapalı** sayar (10 Aralık 2026'da oldu).
+Değiştirdikten sonra `systemctl daemon-reload && systemctl restart bluma-feed`; kontrol:
+`curl -s https://blumaapi.d4tecompany.com/config` bayrakları göstermeli.
+10 Aralık 2026 canlı değeri: `{"feed":true,"paragraphComments":true}`.
+
 ### 8d. Geri alma
 
 Uçlar uygulamada bayrağa bağlı: sorun olursa önce `FEATURE_FLAGS`'ten `feed`'i kaldır

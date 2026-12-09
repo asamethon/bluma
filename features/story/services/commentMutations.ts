@@ -52,9 +52,10 @@ export async function addComment(
     });
     if (chapterId && paragraph) void bumpParagraphCount(storyId, chapterId, paragraph.paragraphKey, 1);
     await updateDoc(doc(db, 'stories', storyId), { commentsCount: increment(1) });
-    void notifyComment(storyId, reference.id, parentId, content, chapterIndex)
+    const link = chapterId && paragraph ? { chapterId, paragraphKey: paragraph.paragraphKey } : undefined;
+    void notifyComment(storyId, reference.id, parentId, content, chapterIndex, link)
       .catch(error => logger.error('Comment notification error:', error));
-    void notifyMentions(storyId, reference.id, content, chapterIndex)
+    void notifyMentions(storyId, reference.id, content, chapterIndex, link)
       .catch(error => logger.error('Mention notification error:', error));
     if (!parentId) {
       try {
