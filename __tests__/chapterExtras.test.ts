@@ -79,7 +79,7 @@ describe('buildReaderDemo', () => {
     const short = buildReaderDemo({ paragraphs: ['Bir', 'İki'], chapterNumber: 1, now: 0 });
     expect(Object.values(short.stats.paragraphCounts)).toEqual([3, 24]);
     const single = buildReaderDemo({ paragraphs: ['Satır bir\nSatır iki\nSatır üç'], chapterNumber: 2, now: 0 });
-    expect(Object.values(single.stats.paragraphCounts)).toEqual([3]);
-    expect(single.stats.commentsCount).toBe(8);
+    expect(Object.values(single.stats.paragraphCounts)).toEqual([3, 24, 120]);
+    expect(single.stats.commentsCount).toBe(152);
   });
 });

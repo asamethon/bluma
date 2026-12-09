@@ -263,6 +263,8 @@
     "whileReading": "Saat membaca",
     "paragraphComments": "Komentar paragraf",
     "paragraphCommentsHint": "Penghitung kecil di akhir paragraf yang dikomentari",
+    "paragraphMarker_one": "{{count}} komentar paragraf",
+    "paragraphMarker_other": "{{count}} komentar paragraf",
     "moodSuggestion": "Saran suasana",
     "moodSuggestionHint": "Sarankan suara yang cocok dengan suasana bab",
     "songPath": "Cara memutar lagu",

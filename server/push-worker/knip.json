@@ -11,7 +11,10 @@
     "migrate-chapter-ids.js",
     "assign-chapter-ids.js",
     "check-feed-health.js",
-    "cron/alert.js"
+    "cron/alert.js",
+    "measure-paragraph-keys.js"
   ],
-  "project": ["**/*.js"]
+  "project": [
+    "**/*.js"
+  ]
 }

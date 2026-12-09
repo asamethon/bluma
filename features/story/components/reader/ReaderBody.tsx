@@ -2,10 +2,12 @@ import { Skeleton, Text } from '@/components/ui';
 import { alpha, useTheme } from '@/constants/theme';
 import { StoryMedia } from '@/features/story/components/StoryMedia';
 import { parseMediaToken } from '@/features/story/utils/mediaToken';
-import { renderInlineFormatting } from '@/features/story/utils/richText';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import type { ChapterCommentStats } from '@/types';
+import { useParagraphMarkers } from '../../hooks/useParagraphMarkers';
 import { readerStyles as styles } from '../../styles/readerStyles';
+import { markedParagraph } from './body/MarkedParagraph';
 import type { ReaderColors } from './types';
 
 const SKELETON_WIDTHS = ['96%', '99%', '92%', '97%', '88%', '99%', '94%', '61%'] as const;
@@ -19,11 +21,19 @@ type Props = {
   accentColor: string;
   colors: ReaderColors;
   loading: boolean;
+  /** Paragraf yorum sayaçları (`chapterStats`); işaretler bunlardan. */
+  stats: ChapterCommentStats | null;
+  onOpenParagraph: (anchor: string) => void;
 };
 
 export function ReaderBody(props: Props) {
   const { fonts } = useTheme();
   const { t } = useTranslation();
+  const markers = useParagraphMarkers(props.paragraphs, props.stats);
+  const italic = { fontFamily: fonts.serifBoldItalic };
+  const content = (text: string, index: number) => markedParagraph({
+    text, italicStyle: italic, markers: markers?.[index], colors: props.colors, onOpen: props.onOpenParagraph,
+  });
   const textStyle = {
     fontSize: props.fontSize,
     lineHeight: props.fontSize * props.lineHeightMultiplier,
@@ -68,14 +78,14 @@ export function ReaderBody(props: Props) {
                 {paragraph.charAt(0)}
               </Text>
               <Text style={[styles.bodyText, textStyle, styles.flexText]}>
-                {renderInlineFormatting(paragraph.slice(1), { fontFamily: fonts.serifBoldItalic })}
+                {content(paragraph.slice(1), index)}
               </Text>
             </View>
           );
         }
         return (
           <Text key={index} style={[styles.bodyText, textStyle, { marginTop: props.fontSize }]}>
-            {renderInlineFormatting(paragraph, { fontFamily: fonts.serifBoldItalic })}
+            {content(paragraph, index)}
           </Text>
         );
       })}

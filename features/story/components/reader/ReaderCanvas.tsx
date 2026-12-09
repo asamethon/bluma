@@ -5,6 +5,7 @@ import { READING_LINE_HEIGHT_MULTIPLIER } from '@/store/preferencesStore';
 import type { Story } from '@/types';
 import { Pressable, ScrollView, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
+import { useOpenChapterComments } from '../../hooks/useOpenChapterComments';
 import type { ReaderExtras } from '../../hooks/useReaderExtras';
 import { ReaderBody } from './ReaderBody';
 import { ReaderChapterHeader } from './ReaderChapterHeader';
@@ -39,6 +40,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
   const fontSize = useAppSelector(state => state.preferences.readingFontSize);
   const index = reader.chapterIndex;
   const topSpace = ui.chromeHeight + 20;
+  const openComments = useOpenChapterComments(story.id, index, reader.chapterId);
 
   return (
     <ScrollView
@@ -95,6 +97,8 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           accentColor={categoryColor(story.category, colors.primary)}
           colors={reading}
           loading={reader.isChapterLoading}
+          stats={extras.stats}
+          onOpenParagraph={openComments}
         />
         <ReaderChapterTail
           story={story}

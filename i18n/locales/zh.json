@@ -263,6 +263,8 @@
     "whileReading": "阅读时",
     "paragraphComments": "段落评论",
     "paragraphCommentsHint": "在有评论的段落末尾显示小计数",
+    "paragraphMarker_one": "{{count}} 条段落评论",
+    "paragraphMarker_other": "{{count}} 条段落评论",
     "moodSuggestion": "氛围音推荐",
     "moodSuggestionHint": "推荐符合章节氛围的声音",
     "songPath": "歌曲播放方式",

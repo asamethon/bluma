@@ -285,6 +285,8 @@
     "whileReading": "Okurken",
     "paragraphComments": "Paragraf yorumları",
     "paragraphCommentsHint": "Yorumlu paragrafların sonunda küçük sayaç",
+    "paragraphMarker_one": "{{count}} paragraf yorumu",
+    "paragraphMarker_other": "{{count}} paragraf yorumu",
     "moodSuggestion": "Ambiyans önerisi",
     "moodSuggestionHint": "Bölümün ruh haline uygun sesi öner",
     "songPath": "Şarkı çalma yolu",

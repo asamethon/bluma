@@ -6,11 +6,11 @@ import { useAppSelector } from '@/store/hooks';
 import { storyActions } from '@/store/storyStore';
 import type { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import type { Animated as AnimatedType } from 'react-native';
 import { Animated, Pressable, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
+import { useOpenChapterComments } from '../../hooks/useOpenChapterComments';
 import { MusicBar } from './song/MusicBar';
 import type { ReaderColors } from './types';
 
@@ -43,17 +43,11 @@ type Props = {
 export function ReaderBottomBar(props: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
-  const router = useRouter();
   const { requireAuth } = useGuestGate();
   const liked = useAppSelector(state => state.story.likedStories.some(item => item.id === props.story.id));
   const saved = useAppSelector(state => state.story.savedStories.some(item => item.id === props.story.id));
 
-  const openComments = () => {
-    if (requireAuth('comment')) {
-      const id = props.chapterId ? `&chapterId=${encodeURIComponent(props.chapterId)}` : '';
-      router.push(`/story/${props.story.id}/comments?chapter=${props.chapterIndex}${id}` as never);
-    }
-  };
+  const openComments = useOpenChapterComments(props.story.id, props.chapterIndex, props.chapterId);
   const like = () => {
     if (requireAuth('like')) void storyActions.likeStory(props.story.id);
   };
