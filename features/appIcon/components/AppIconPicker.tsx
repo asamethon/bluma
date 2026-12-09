@@ -1,6 +1,6 @@
 import { PageHeader, Screen, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -16,13 +16,15 @@ import { AppIconTile } from './AppIconTile';
 export function AppIconPicker() {
   const router = useRouter();
   const { t } = useTranslation();
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const { choices, current, pending } = useAppIconChoices();
 
+  const source = from === 'prompt' ? 'prompt' : 'settings';
   const select = useCallback((id: string) => {
-    void chooseAppIcon(id, 'settings').then(ok => {
+    void chooseAppIcon(id, source).then(ok => {
       if (!ok) Alert.alert(t('common.error'), t('appIcon.error'));
     });
-  }, [t]);
+  }, [source, t]);
 
   const rows: string[][] = [];
   for (let i = 0; i < choices.length; i += 2) rows.push(choices.slice(i, i + 2));

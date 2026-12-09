@@ -76,10 +76,10 @@ describe('ikon listesi tek kaynakta', () => {
   const tr = JSON.parse(fs.readFileSync('i18n/locales/tr.json', 'utf8'));
 
   it.each(icons.map(icon => icon.id))('%s: görselleri, önizlemesi ve adı var', id => {
-    for (const file of ['ios-light.png', 'ios-dark.png', 'ios-tinted.png', 'android-foreground.png', 'android-monochrome.png']) {
+    for (const file of ['ios-light.png', 'ios-dark.png', 'ios-tinted.png', 'android-foreground.png', 'android-background.png', 'android-monochrome.png', 'picker.png']) {
       expect(fs.existsSync(`assets/app-icons/${id}/${file}`)).toBe(true);
     }
-    expect(previews).toContain(`'${id}': require('@/assets/app-icons/${id}/ios-light.png')`);
+    expect(previews).toContain(`'${id}': require('@/assets/app-icons/${id}/picker.png')`);
     expect(typeof tr.appIcon.option[id]).toBe('string');
   });
 });

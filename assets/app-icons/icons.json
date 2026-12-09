@@ -1,7 +1,7 @@
 {
   "icons": [
-    { "id": "kis-gecesi", "androidBackground": "#1B2147" },
-    { "id": "karli-cicek", "androidBackground": "#EEF3FA" },
-    { "id": "kislik-bluma", "androidBackground": "#2F5D50" }
+    { "id": "kis-gecesi" },
+    { "id": "karli-cicek" },
+    { "id": "kislik-bluma" }
   ]
 }

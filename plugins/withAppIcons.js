@@ -118,35 +118,46 @@ function withAndroidAliases(config) {
   });
 }
 
+// Adaptive ikon katmanları 108dp; tasarım dosyaları 432 px = xxxhdpi.
+const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
+const LAYERS = ['foreground', 'background', 'monochrome'];
+
 function withAndroidIconResources(config) {
-  return withDangerousMod(config, ['android', config => {
+  return withDangerousMod(config, ['android', async config => {
+    // Expo'nun kendi ikon üreticisi (sharp/jimp); expo ile gelir.
+    const { compositeImagesAsync, generateImageAsync } = require(
+      require.resolve('@expo/image-utils', { paths: [require.resolve('expo/package.json')] }));
     const { platformProjectRoot, projectRoot } = config.modRequest;
     const res = path.join(platformProjectRoot, 'app/src/main/res');
-    const dir = name => {
-      const full = path.join(res, name);
-      fs.mkdirSync(full, { recursive: true });
-      return full;
+    const write = (folder, file, buffer) => {
+      fs.mkdirSync(path.join(res, folder), { recursive: true });
+      fs.writeFileSync(path.join(res, folder, file), buffer);
     };
-    for (const { id, androidBackground } of readIcons(projectRoot)) {
+    const resize = async (src, size) => (await generateImageAsync(
+      { projectRoot, cacheType: 'bluma-app-icons' },
+      { src, width: size, height: size, resizeMode: 'cover' })).source;
+
+    for (const { id } of readIcons(projectRoot)) {
       const name = androidRes(id);
-      const source = file => path.join(projectRoot, ICON_DIR, id, file);
-      // Tek yüksek çözünürlüklü bitmap; adaptive ikon 108dp'ye ölçekler.
-      fs.copyFileSync(source('android-foreground.png'), path.join(dir('drawable-nodpi'), `${name}_foreground.png`));
-      fs.copyFileSync(source('android-monochrome.png'), path.join(dir('drawable-nodpi'), `${name}_monochrome.png`));
-      // API 24-25 (adaptive yok): düz ikon.
-      fs.copyFileSync(source('ios-light.png'), path.join(dir('mipmap-nodpi'), `${name}.png`));
-      fs.writeFileSync(path.join(dir('mipmap-anydpi-v26'), `${name}.xml`), [
+      const source = layer => path.join(projectRoot, ICON_DIR, id, `android-${layer}.png`);
+      for (const [density, scale] of Object.entries(DENSITIES)) {
+        for (const layer of LAYERS) {
+          write(`mipmap-${density}`, `${name}_${layer}.png`, await resize(source(layer), 108 * scale));
+        }
+        // API 24-25 (adaptive yok): katmanlar üst üste, 48dp düz ikon.
+        const legacy = await compositeImagesAsync({
+          background: await resize(source('background'), 48 * scale),
+          foreground: await resize(source('foreground'), 48 * scale),
+        });
+        write(`mipmap-${density}`, `${name}.png`, legacy);
+      }
+      write('mipmap-anydpi-v26', `${name}.xml`, [
         '<?xml version="1.0" encoding="utf-8"?>',
         '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">',
-        `  <background android:drawable="@color/${name}_background"/>`,
-        `  <foreground android:drawable="@drawable/${name}_foreground"/>`,
-        `  <monochrome android:drawable="@drawable/${name}_monochrome"/>`,
+        `  <background android:drawable="@mipmap/${name}_background"/>`,
+        `  <foreground android:drawable="@mipmap/${name}_foreground"/>`,
+        `  <monochrome android:drawable="@mipmap/${name}_monochrome"/>`,
         '</adaptive-icon>',
-        '',
-      ].join('\n'));
-      fs.writeFileSync(path.join(dir('values'), `${name}_colors.xml`), [
-        '<?xml version="1.0" encoding="utf-8"?>',
-        `<resources><color name="${name}_background">${androidBackground}</color></resources>`,
         '',
       ].join('\n'));
     }

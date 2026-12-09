@@ -32,7 +32,8 @@ export async function resolveSeason(current: string, now = Date.now()): Promise<
   const cached = await readCache();
   const fromCache = parseIconSeason(cached?.data, APP_ICON_IDS, DEFAULT_SEASON);
   if (!needsRemoteRead(now, current, Math.max(fromCache.endsAt, DEFAULT_SEASON.endsAt), READ_GRACE_MS)) return fromCache;
-  if (cached && now - cached.fetchedAt < CONFIG_TTL_MS) return fromCache;
+  // Geliştirmede önbellek atlanır: emülatörde pencereyi değiştirip hemen denemek için.
+  if (!__DEV__ && cached && now - cached.fetchedAt < CONFIG_TTL_MS) return fromCache;
   try {
     const snapshot = await getDoc(doc(getFirestore(), 'config', 'seasonalIcon'));
     const data = snapshot.exists() ? serializable(snapshot.data() as Record<string, unknown>) : null;

@@ -16,7 +16,8 @@
     "__tests__/support/chapterFirestore.ts"
   ],
   "ignoreDependencies": [
-    "expo-modules-jsi"
+    "expo-modules-jsi",
+    "@expo/image-utils"
   ],
   "ignoreBinaries": [
     "firebase"

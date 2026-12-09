@@ -33,7 +33,7 @@ export function useSeasonalIconPrompt() {
     visible,
     accept: () => {
       closePrompt(true);
-      router.push('/app-icon');
+      router.push({ pathname: '/app-icon', params: { from: 'prompt' } });
     },
     dismiss: () => closePrompt(false),
   };
