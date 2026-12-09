@@ -11,6 +11,11 @@ const label = (count: number) => (count > 99 ? '99+' : String(count));
 /** Satır içi görünüm genişliği metinden önce bilinmeli (inline View ölçülmez). */
 const pillWidth = (text: string) => 20 + (text.length - 1) * 7;
 const GAP = 6;
+/** İşaretin kapladığı yatay yer (boşluk dahil); satır dışı konumlamada taşmayı ölçmek için. */
+export const markerSlotWidth = (count: number) => pillWidth(label(count)) + GAP;
+/** İşaretin yüksekliği ve satır içi taban çizgisine göre aşağı itilişi. */
+export const MARKER_HEIGHT = 20;
+export const MARKER_DROP = 4;
 
 type Props = {
   count: number;
@@ -31,7 +36,7 @@ export const ParagraphCommentMarker = memo(function ParagraphCommentMarker({ cou
   const busy = count >= BUSY;
   const width = pillWidth(text);
   return (
-    <View style={[styles.slot, { width: width + GAP }]}>
+    <View style={[styles.slot, { width: markerSlotWidth(count) }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('reader.paragraphMarker', { count })}
@@ -52,7 +57,7 @@ export const ParagraphCommentMarker = memo(function ParagraphCommentMarker({ cou
 
 const styles = StyleSheet.create({
   // Satır içi View taban çizgisine oturur; hafif aşağı itilerek x-yüksekliğine ortalanır.
-  slot: { height: 20, alignItems: 'flex-end', transform: [{ translateY: 4 }] },
+  slot: { height: MARKER_HEIGHT, alignItems: 'flex-end', transform: [{ translateY: MARKER_DROP }] },
   pill: { height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   count: { fontSize: 11, lineHeight: 14 },
 });

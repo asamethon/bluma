@@ -384,6 +384,11 @@
       "more": "Opsi komentar",
       "report": "Laporkan",
       "like": "{{count}} suka"
+    },
+    "selection": {
+      "shareFeed": "Bagikan ke Feed",
+      "comment": "Komentari",
+      "copy": "Salin"
     }
   },
   "commentsScreen": {
@@ -1519,7 +1524,8 @@
         "empty": "No chapters to link. Stories you start reading will show up here."
       },
       "tagPosts_one": "{{count}} post",
-      "tagPosts_other": "{{count}} posts"
+      "tagPosts_other": "{{count}} posts",
+      "removeQuote": "Hapus kutipan"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

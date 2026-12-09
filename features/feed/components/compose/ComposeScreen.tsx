@@ -9,6 +9,7 @@ import { ChapterLinkFields } from './ChapterLinkFields';
 import { ChapterLinkSheet } from './ChapterLinkSheet';
 import { ComposeBody } from './ComposeBody';
 import { ComposeHeader } from './ComposeHeader';
+import { QuoteBlock } from '../cards/QuoteBlock';
 import { SongCard } from '../cards/SongCard';
 import { StoryAttachment } from '../cards/StoryAttachment';
 import { ComposeToolbar } from './ComposeToolbar';
@@ -75,6 +76,11 @@ export default function ComposeScreen() {
                 footer={storyCard}
               />
             ) : storyCard ? <View style={styles.story}>{storyCard}</View> : null}
+            {draft.quote ? (
+              <View style={styles.story}>
+                <QuoteBlock text={draft.quote.text} story={null} onRemove={composer.removeQuote} />
+              </View>
+            ) : null}
             {draft.song ? (
               <View style={styles.story}><SongCard song={draft.song} onRemove={() => composer.setSong(null)} /></View>
             ) : null}

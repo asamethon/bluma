@@ -384,6 +384,11 @@
       "more": "خيارات التعليق",
       "report": "إبلاغ",
       "like": "{{count}} إعجاب"
+    },
+    "selection": {
+      "shareFeed": "مشاركة في الخلاصة",
+      "comment": "علّق",
+      "copy": "نسخ"
     }
   },
   "commentsScreen": {
@@ -1519,7 +1524,8 @@
         "empty": "No chapters to link. Stories you start reading will show up here."
       },
       "tagPosts_one": "{{count}} post",
-      "tagPosts_other": "{{count}} posts"
+      "tagPosts_other": "{{count}} posts",
+      "removeQuote": "إزالة الاقتباس"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

@@ -406,6 +406,11 @@
       "more": "Comment options",
       "report": "Report",
       "like": "{{count}} likes"
+    },
+    "selection": {
+      "shareFeed": "Share to Feed",
+      "comment": "Comment",
+      "copy": "Copy"
     }
   },
   "commentsScreen": {
@@ -1520,7 +1525,8 @@
         "empty": "No chapters to link. Stories you start reading will show up here."
       },
       "tagPosts_one": "{{count}} post",
-      "tagPosts_other": "{{count}} posts"
+      "tagPosts_other": "{{count}} posts",
+      "removeQuote": "Remove quote"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

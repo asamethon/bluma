@@ -13,6 +13,8 @@ export type ParagraphTarget = {
   paragraph: number;
   /** İşaretteki yorum sayısı (açılış ölçümü için). */
   count: number;
+  /** Sayfa seçim menüsünden ("Yorum yaz") açıldı: yazılan yorumun ölçümü için. */
+  source?: 'selection';
 };
 
 export type ParagraphSort = 'popular' | 'recent';

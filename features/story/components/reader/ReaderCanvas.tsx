@@ -1,6 +1,7 @@
 import { ContentMaxWidth, categoryColor, useTheme } from '@/constants/theme';
 import { useResponsive } from '@/hooks/useResponsive';
-import { useAppSelector } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { clearReaderSelection, hideSelectionMenu } from '@/store/slices/readerSelectionSlice';
 import { READING_LINE_HEIGHT_MULTIPLIER } from '@/store/preferencesStore';
 import type { Story } from '@/types';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -39,6 +40,9 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
   const fontSize = useAppSelector(state => state.preferences.readingFontSize);
   const index = reader.chapterIndex;
   const topSpace = ui.chromeHeight + 20;
+  const dispatch = useAppDispatch();
+  // Seçim varken sayfaya dokunmak çubukları değil seçimi kapatır (sistemdeki gibi).
+  const selecting = useAppSelector(state => state.readerSelection.active !== null);
 
   return (
     <ScrollView
@@ -55,6 +59,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
         reader.saveScroll(event);
       }}
       scrollEventThrottle={32}
+      onScrollBeginDrag={() => dispatch(hideSelectionMenu())}
       onContentSizeChange={(_contentWidth, height) => {
         const ratio = reader.pendingScrollRatio.current;
         if (ratio == null) return;
@@ -62,7 +67,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
         requestAnimationFrame(() => ui.scrollRef.current?.scrollTo({ y: height * ratio, animated: false }));
       }}
     >
-      <Pressable onPress={ui.toggleChrome} accessibilityLabel={story.title}>
+      <Pressable onPress={selecting ? () => dispatch(clearReaderSelection()) : ui.toggleChrome} accessibilityLabel={story.title}>
         {index === 0 && <ReaderStoryHeader story={story} colors={reading} />}
         <ReaderChapterHeader
           colors={reading}
@@ -87,6 +92,8 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
         <MoodSuggestion colors={reading} chapterKey={extras.chapterKey} mood={extras.extras?.mood ?? null} />
         <ReaderExtrasPreview data={extras} colors={reading} />
         <ReaderBody
+          storyId={story.id}
+          chapterIndex={index}
           paragraphs={reader.readerContent.paragraphs}
           firstTextIndex={reader.readerContent.firstTextIndex}
           fontSize={fontSize}

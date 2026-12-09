@@ -90,7 +90,7 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
         return;
       }
       dispatch({ type: 'sent' });
-      trackParagraphCommentCreate('sheet');
+      trackParagraphCommentCreate(target?.source ?? 'sheet');
       void offerPushPrompt('comment');
     } catch (error) {
       logger.error('Paragraph comment error:', error);
