@@ -76,6 +76,8 @@ async function commitLike(uid, { conversationId, remove = false }) {
 
 before(async () => {
   // `legacyClientsRetired` açıkken sınanır: kanıt (existsAfter) gerçekten aranır.
+  // DİKKAT: emülatörün kuralını bu dosya boyunca katı sürümle değiştirir; öteki kural
+  // testleriyle paralel koşarsa onlar yanlış kurala çarpar. `sh scripts/tests/rules.sh` sıralı koşturur.
   const strict = original.replace(
     /function legacyClientsRetired\(\) \{\s*return false;\s*\}/,
     'function legacyClientsRetired() {\n      return true;\n    }',
