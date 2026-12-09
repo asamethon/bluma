@@ -109,4 +109,8 @@ export interface Comment {
   chapterIndex?: number;
   /** Bölümün kalıcı kimliği; eski yorumlarda yok (features/story/utils/chapterIdentity.ts). */
   chapterId?: string;
+  /** Paragraf yorumu (v4 Faz 3): satırın çapası, yazıldığı andaki sıra ve satır alıntısı. */
+  paragraphKey?: string;
+  paragraphOrder?: number;
+  paragraphExcerpt?: string;
 }

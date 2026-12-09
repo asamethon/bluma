@@ -388,6 +388,24 @@
       "unplayable": "Bu video Bluma’da oynatılamıyor.",
       "retry": "Tekrar dene",
       "dismiss": "YouTube alanını kapat"
+    },
+    "paragraphSheet": {
+      "title": "Paragraf yorumları · {{count}}",
+      "where": "{{paragraph}}. paragraf · {{chapter}}. bölüm",
+      "popular": "Popüler",
+      "recent": "Yeni",
+      "empty": "İlk yorumu sen yaz",
+      "emptyBody": "Bu satır hakkında ne düşünüyorsun?",
+      "failed": "Yorumlar yüklenemedi.",
+      "placeholder": "Bu paragrafa yorum yaz…",
+      "replyPlaceholder": "Yanıtını yaz…",
+      "replyingTo": "{{name}} adlı kişiye yanıt",
+      "reply": "Yanıtla",
+      "author": "Yazar",
+      "send": "Gönder",
+      "more": "Yorum seçenekleri",
+      "report": "Şikâyet et",
+      "like": "{{count}} beğeni"
     }
   },
   "commentsScreen": {

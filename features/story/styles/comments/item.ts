@@ -1,4 +1,4 @@
-import { Spacing, type Theme } from '@/constants/theme';
+import { Fonts, Spacing, type Theme } from '@/constants/theme';
 import { StyleSheet } from 'react-native';
 
 /** Tek yorum satırı ve yanıt ağacı. */
@@ -55,6 +55,17 @@ export const createCommentItemStyles = (colors: Theme['colors']) =>
       fontSize: 12,
       lineHeight: 16,
       color: colors.textSecondary,
+    },
+    // Paragraf yorumu (paragrafı metinde kaybolmuş): hangi satıra yazıldığı alıntıyla.
+    paragraphQuote: {
+      fontFamily: Fonts.serifItalic,
+      fontSize: 14,
+      lineHeight: 20,
+      color: colors.textSecondary,
+      borderLeftWidth: 2,
+      borderLeftColor: colors.border,
+      paddingLeft: Spacing.sm,
+      marginBottom: Spacing.sm,
     },
     commentContent: {
       fontSize: 14,

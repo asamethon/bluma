@@ -488,10 +488,15 @@ service cloud.firestore {
         // Yorum dokümanının aynı yazımda oluştuğu kuralda ispatlanamıyor (kimliği bilinmiyor;
         // stories.commentsCount ile aynı güven düzeyi): reconcile-counters.js her gece ikisini
         // gerçek yorumlardan yeniden hesaplar.
+        // React Native Firebase `increment(n)`'i double gönderir (4 → 5.0): sayaç int ya da
+        // tam sayı değerli float olabilir; kesirli değer reddedilir.
+        function wholeCount(value) {
+          return value is number && value >= 0 && (value is int || value == math.floor(value));
+        }
         function commentStepOk() {
           let after = request.resource.data.get('commentsCount', 0);
           let delta = after - priorValue('commentsCount');
-          return after is int && after >= 0 && delta >= -1 && delta <= 1;
+          return wholeCount(after) && delta >= -1 && delta <= 1;
         }
         function paragraphStepOk() {
           let before = resource == null ? {} : resource.data.get('paragraphCounts', {});
@@ -507,7 +512,7 @@ service cloud.firestore {
         function singleParagraphStep(before, after, key) {
           let next = after.get(key, 0);
           let delta = next - before.get(key, 0);
-          return key.size() <= 24 && next is int && next >= 0 && (delta == 1 || delta == -1);
+          return key.size() <= 24 && wholeCount(next) && (delta == 1 || delta == -1);
         }
         // Yazar yalnız çapaların son bilinen anahtarını taşır (yayında yeniden çapalama).
         function validAnchors() {

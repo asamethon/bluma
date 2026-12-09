@@ -366,6 +366,24 @@
       "unplayable": "此视频无法在 Bluma 中播放。",
       "retry": "重试",
       "dismiss": "关闭 YouTube 区域"
+    },
+    "paragraphSheet": {
+      "title": "段落评论 · {{count}}",
+      "where": "第 {{chapter}} 章 · 第 {{paragraph}} 段",
+      "popular": "热门",
+      "recent": "最新",
+      "empty": "来写第一条评论",
+      "emptyBody": "你怎么看这一句？",
+      "failed": "无法加载评论。",
+      "placeholder": "评论这一段…",
+      "replyPlaceholder": "写下你的回复…",
+      "replyingTo": "回复 {{name}}",
+      "reply": "回复",
+      "author": "作者",
+      "send": "发送",
+      "more": "评论选项",
+      "report": "举报",
+      "like": "{{count}} 个赞"
     }
   },
   "commentsScreen": {

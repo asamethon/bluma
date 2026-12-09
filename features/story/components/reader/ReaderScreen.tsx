@@ -135,6 +135,9 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         mood={extras.extras?.mood ?? null}
         song={extras.extras?.song ?? null}
         chapterKey={extras.chapterKey}
+        chapterId={reader.chapterId ?? null}
+        paragraph={ui.paragraph}
+        onCloseParagraph={ui.closeParagraph}
         overlay={ui.overlay}
         onClose={ui.closeOverlay}
         onOpen={ui.openOverlay}

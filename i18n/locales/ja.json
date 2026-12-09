@@ -366,6 +366,24 @@
       "unplayable": "この動画はBlumaでは再生できません。",
       "retry": "再試行",
       "dismiss": "YouTubeエリアを閉じる"
+    },
+    "paragraphSheet": {
+      "title": "段落のコメント · {{count}}",
+      "where": "第{{chapter}}章 · {{paragraph}}段落目",
+      "popular": "人気",
+      "recent": "新着",
+      "empty": "最初のコメントを書こう",
+      "emptyBody": "この一文をどう思う？",
+      "failed": "コメントを読み込めませんでした。",
+      "placeholder": "この段落にコメント…",
+      "replyPlaceholder": "返信を書く…",
+      "replyingTo": "{{name}}さんに返信",
+      "reply": "返信",
+      "author": "作者",
+      "send": "送信",
+      "more": "コメントのオプション",
+      "report": "報告",
+      "like": "いいね{{count}}件"
     }
   },
   "commentsScreen": {

@@ -366,6 +366,24 @@
       "unplayable": "Dieses Video kann in Bluma nicht abgespielt werden.",
       "retry": "Erneut versuchen",
       "dismiss": "YouTube-Bereich schließen"
+    },
+    "paragraphSheet": {
+      "title": "Absatzkommentare · {{count}}",
+      "where": "Absatz {{paragraph}} · Kapitel {{chapter}}",
+      "popular": "Beliebt",
+      "recent": "Neu",
+      "empty": "Schreib den ersten Kommentar",
+      "emptyBody": "Was denkst du über diese Zeile?",
+      "failed": "Kommentare konnten nicht geladen werden.",
+      "placeholder": "Kommentiere diesen Absatz…",
+      "replyPlaceholder": "Schreib deine Antwort…",
+      "replyingTo": "Antwort an {{name}}",
+      "reply": "Antworten",
+      "author": "Autor:in",
+      "send": "Senden",
+      "more": "Kommentaroptionen",
+      "report": "Melden",
+      "like": "{{count}} Likes"
     }
   },
   "commentsScreen": {

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import type { ChapterCommentStats } from '@/types';
 import { useParagraphMarkers } from '../../hooks/useParagraphMarkers';
+import { findParagraphTarget, type ParagraphTarget } from '../../utils/paragraphComments';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { markedParagraph } from './body/MarkedParagraph';
 import type { ReaderColors } from './types';
@@ -23,7 +24,7 @@ type Props = {
   loading: boolean;
   /** Paragraf yorum sayaçları (`chapterStats`); işaretler bunlardan. */
   stats: ChapterCommentStats | null;
-  onOpenParagraph: (anchor: string) => void;
+  onOpenParagraph: (target: ParagraphTarget) => void;
 };
 
 export function ReaderBody(props: Props) {
@@ -31,8 +32,12 @@ export function ReaderBody(props: Props) {
   const { t } = useTranslation();
   const markers = useParagraphMarkers(props.paragraphs, props.stats);
   const italic = { fontFamily: fonts.serifBoldItalic };
+  const open = (anchor: string) => {
+    const target = markers && findParagraphTarget(props.paragraphs, markers, anchor);
+    if (target) props.onOpenParagraph(target);
+  };
   const content = (text: string, index: number) => markedParagraph({
-    text, italicStyle: italic, markers: markers?.[index], colors: props.colors, onOpen: props.onOpenParagraph,
+    text, italicStyle: italic, markers: markers?.[index], colors: props.colors, onOpen: open,
   });
   const textStyle = {
     fontSize: props.fontSize,

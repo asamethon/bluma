@@ -38,6 +38,8 @@ function value(data) {
   if (data === null) return { nullValue: null };
   if (data instanceof Date) return { timestampValue: data.toISOString() };
   if (typeof data === 'number') return Number.isInteger(data) ? { integerValue: String(data) } : { doubleValue: data };
+  // `{ double: 2 }`: tam sayı değerli double (React Native Firebase increment'inin yazdığı biçim).
+  if (data && typeof data === 'object' && 'double' in data) return { doubleValue: data.double };
   if (typeof data === 'boolean') return { booleanValue: data };
   if (typeof data === 'object') return { mapValue: { fields: fields(data) } };
   return { stringValue: data };
@@ -130,6 +132,9 @@ test('chapterStats: okur tek paragrafı ±1 oynatır, toplu şişiremez', async 
   await expectWrite(stats, { paragraphCounts: { a1: 1, b2: 2 } }, reader, 403, 'anahtar bildirilmeden');
   await expectWrite(stats, { commentsCount: 1 }, reader, 200, 'bölüm yorumu -1');
   await expectWrite(stats, { paragraphCounts: { a1: 1, b2: 1, c3: -1 }, lastParagraphKey: 'c3' }, reader, 403, 'negatif');
+  // React Native Firebase increment'i double yazar: tam sayı değerli float geçer, kesirli geçmez.
+  await expectWrite(stats, { paragraphCounts: { a1: 2.0000001, b2: 1 }, lastParagraphKey: 'a1' }, reader, 403, 'kesirli sayaç');
+  await expectWrite(stats, { paragraphCounts: { a1: { double: 2 }, b2: 1 }, lastParagraphKey: 'a1' }, reader, 200, 'double +1 (RN increment)');
   await expectWrite(stats, { paragraphAnchors: { a1: 'ffff' } }, reader, 403, 'okur çapa yazamaz');
   await expectWrite(stats, { paragraphAnchors: { a1: 'ffff' } }, author, 200, 'yazar çapa taşır');
 });

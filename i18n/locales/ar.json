@@ -366,6 +366,24 @@
       "unplayable": "لا يمكن تشغيل هذا الفيديو في Bluma.",
       "retry": "أعد المحاولة",
       "dismiss": "إغلاق منطقة YouTube"
+    },
+    "paragraphSheet": {
+      "title": "تعليقات الفقرة · {{count}}",
+      "where": "الفقرة {{paragraph}} · الفصل {{chapter}}",
+      "popular": "الأكثر شيوعًا",
+      "recent": "الأحدث",
+      "empty": "كن أول من يعلّق",
+      "emptyBody": "ما رأيك في هذا السطر؟",
+      "failed": "تعذّر تحميل التعليقات.",
+      "placeholder": "علّق على هذه الفقرة…",
+      "replyPlaceholder": "اكتب ردّك…",
+      "replyingTo": "الرد على {{name}}",
+      "reply": "ردّ",
+      "author": "الكاتب",
+      "send": "إرسال",
+      "more": "خيارات التعليق",
+      "report": "إبلاغ",
+      "like": "{{count}} إعجاب"
     }
   },
   "commentsScreen": {

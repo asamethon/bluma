@@ -1,0 +1,134 @@
+import { useGuestGate } from '@/contexts/GuestContext';
+import { offerPushPrompt } from '@/features/notifications/services/pushPermission';
+import { useAppSelector } from '@/store/hooks';
+import { storyActions } from '@/store/storyStore';
+import type { Comment, User } from '@/types';
+import { logger } from '@/utils/logger';
+import { useCallback, useEffect, useMemo, useReducer } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert } from 'react-native';
+import { listenParagraphComments, loadLikedComments } from '../services/paragraphComments';
+import { trackParagraphCommentCreate, trackParagraphCommentsOpen } from '../services/readerEvents';
+import { threadComments, type ParagraphSort, type ParagraphTarget } from '../utils/paragraphComments';
+import { displayedLikes, initialParagraphComments, paragraphCommentsReducer } from './paragraphCommentsState';
+
+type Params = {
+  storyId: string;
+  chapterId: string | null;
+  chapterIndex: number;
+  /** Açık sayfanın satırı; null iken dinleyici yok. */
+  target: ParagraphTarget | null;
+};
+
+/**
+ * Paragraf yorumları sayfasının verisi (PR 3.10): satırın yorumlarını dinler,
+ * yazarları ve okurun beğenilerini tamamlar; yaz, yanıtla, beğen, sil.
+ * Sayfa kapanınca (target null) dinleyici kapanır ve durum sıfırlanır.
+ */
+export function useParagraphComments({ storyId, chapterId, chapterIndex, target }: Params) {
+  const { t } = useTranslation();
+  const { requireAuth } = useGuestGate();
+  const userId = useAppSelector(state => (state.auth.isGuest ? undefined : state.auth.user?.id));
+  const [state, dispatch] = useReducer(paragraphCommentsReducer, initialParagraphComments);
+  const anchor = target?.anchor ?? null;
+  const openedWith = target?.count ?? 0;
+
+  useEffect(() => {
+    dispatch({ type: 'reset' });
+    if (anchor && chapterId) trackParagraphCommentsOpen(storyId, chapterId, openedWith);
+  }, [anchor, chapterId, openedWith, storyId]);
+
+  useEffect(() => {
+    if (!anchor || !chapterId) return undefined;
+    // Bu dinleyicinin ömrü boyunca tamamlanan yazar/beğeni kimlikleri (tekrar okunmaz).
+    const seen = new Set<string>();
+    const checked = new Set<string>();
+    return listenParagraphComments(storyId, chapterId, anchor, state.sort, comments => {
+      dispatch({ type: 'comments', value: comments });
+      const authors = [...new Set(comments.map(comment => comment.userId))].filter(id => !seen.has(id));
+      authors.forEach(id => seen.add(id));
+      if (authors.length) {
+        void Promise.all(authors.map(id => storyActions.getUserById(id)))
+          .then(users => dispatch({ type: 'users', value: users.filter((user): user is User => !!user) }));
+      }
+      const unchecked = comments.map(comment => comment.id).filter(id => !checked.has(id));
+      unchecked.forEach(id => checked.add(id));
+      if (userId && unchecked.length) {
+        void loadLikedComments(storyId, unchecked, userId).then(ids => dispatch({ type: 'liked', value: ids }));
+      }
+    }, () => dispatch({ type: 'failed' }));
+  }, [anchor, chapterId, state.sort, storyId, userId]);
+
+  const unsaved = !!target && !chapterId;
+  const thread = useMemo(() => {
+    // Kalıcı kimliği olmayan bölümde (demo) yorum yok: dinleyici kurulmaz, boş hâl görünür.
+    if (unsaved) return [];
+    if (!state.comments) return null;
+    const withUsers = state.comments.map(comment => ({ ...comment, user: state.users[comment.userId] ?? comment.user }));
+    return threadComments(withUsers, state.sort);
+  }, [state.comments, state.sort, state.users, unsaved]);
+
+  const like = useCallback((comment: Comment) => {
+    if (!requireAuth('comment')) return;
+    const liked = !state.liked[comment.id];
+    dispatch({ type: 'like', id: comment.id, liked, base: comment.likesCount || 0 });
+    void storyActions.likeComment(storyId, comment.id)
+      .then(result => { if (!result.success) dispatch({ type: 'likeFailed', id: comment.id }); })
+      .catch(() => dispatch({ type: 'likeFailed', id: comment.id }));
+  }, [requireAuth, state.liked, storyId]);
+
+  const submit = useCallback(async () => {
+    const content = state.draft.trim();
+    if (!content || !target || !chapterId || state.submitting || !requireAuth('comment')) return;
+    dispatch({ type: 'submitting', value: true });
+    try {
+      const result = await storyActions.addComment(storyId, content, state.replyTo?.id, chapterIndex, chapterId, {
+        paragraphKey: target.anchor, paragraphOrder: target.order, paragraphExcerpt: target.excerpt,
+      });
+      if (!result.success) {
+        Alert.alert(t('common.error'), result.error || t('conversations.commentFailed'));
+        return;
+      }
+      dispatch({ type: 'sent' });
+      trackParagraphCommentCreate('sheet');
+      void offerPushPrompt('comment');
+    } catch (error) {
+      logger.error('Paragraph comment error:', error);
+      Alert.alert(t('common.error'), t('conversations.commentFailed'));
+    } finally {
+      dispatch({ type: 'submitting', value: false });
+    }
+  }, [chapterId, chapterIndex, requireAuth, state.draft, state.replyTo?.id, state.submitting, storyId, t, target]);
+
+  const remove = useCallback((comment: Comment) => {
+    void storyActions.deleteComment(storyId, comment.id).catch(error => logger.error('Delete comment error:', error));
+  }, [storyId]);
+  const confirmRemove = useCallback((comment: Comment) => Alert.alert(
+    t('commentsScreen.deleteTitle'),
+    t('commentsScreen.deleteConfirm'),
+    [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.delete'), style: 'destructive', onPress: () => remove(comment) },
+    ],
+  ), [remove, t]);
+
+  return {
+    sort: state.sort,
+    thread,
+    failed: state.failed,
+    total: state.comments?.length ?? 0,
+    draft: state.draft,
+    replyTo: state.replyTo,
+    submitting: state.submitting,
+    userId,
+    isLiked: (id: string) => !!state.liked[id],
+    likesOf: (comment: Comment) => displayedLikes(state, comment),
+    setSort: (value: ParagraphSort) => dispatch({ type: 'sort', value }),
+    setDraft: (value: string) => dispatch({ type: 'draft', value }),
+    setReplyTo: (value: Comment | null) => dispatch({ type: 'reply', value }),
+    like,
+    remove,
+    confirmRemove,
+    submit,
+  };
+}

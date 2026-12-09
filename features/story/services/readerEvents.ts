@@ -52,3 +52,13 @@ export function trackYouTubeArea(event: { action: 'expand' | 'shrink' | 'close' 
 export function trackAppleMusicAuth(result: 'authorized' | 'denied' | 'no_subscription' | 'not_in_region') {
   log('apple_music_auth', { result });
 }
+
+/** `paragraph_comments_open`: paragraf işaretinden yorum sayfası açıldı; `count` işaretteki sayı. */
+export function trackParagraphCommentsOpen(storyId: string, chapterId: string, count: number) {
+  log('paragraph_comments_open', { story_id: storyId, chapter_id: chapterId, count });
+}
+
+/** `paragraph_comment_create`: paragraf yorumu yazıldı (sayfadan; 3.11'de seçim menüsünden). */
+export function trackParagraphCommentCreate(source: 'sheet' | 'selection') {
+  log('paragraph_comment_create', { src: source });
+}

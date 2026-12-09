@@ -2,15 +2,13 @@ import { assertEmailVerified } from '@/features/auth/services/emailVerification'
 import i18n from '@/i18n';
 import { store } from '@/store';
 import { challengeActions } from '@/store/challengeStore';
-import { notificationActions } from '@/store/notificationStore';
 import { logger } from '@/utils/logger';
-import { createMentionNotification } from '@/features/notifications/services/storyNotifications';
-import { getUserByUsername } from '@/features/auth/services/userByUsername';
 import {
   addDoc,
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   getFirestore,
   increment,
@@ -20,70 +18,18 @@ import {
   where,
 } from '@react-native-firebase/firestore';
 import { toggleLikeState } from '@/lib/likeToggle';
-import { getCommentById } from './commentRecords';
+import { notifyComment, notifyMentions } from './commentNotifications';
+import { bumpParagraphCount, type ParagraphFields } from './paragraphComments';
 import { getStoryById } from './storyApi';
 
-async function notifyComment(storyId: string, commentId: string, parentId: string | undefined, content: string, chapterIndex?: number) {
-  const user = store.getState().auth.user;
-  if (!user) return;
-  const [story, parent] = await Promise.all([
-    getStoryById(storyId),
-    parentId ? getCommentById(storyId, parentId) : Promise.resolve(null),
-  ]);
-  const recipientId = parentId ? parent?.userId : story?.authorId;
-  if (!recipientId || recipientId === user.id) return;
-  void notificationActions.createCommentNotification(
-    user.id,
-    recipientId,
-    user.displayName || user.username || i18n.t('notifications.someone'),
-    story?.title || i18n.t('common.story'),
-    storyId,
-    content,
-    commentId,
-    parentId,
-    chapterIndex,
-  );
-}
-
-async function notifyMentions(storyId: string, commentId: string, content: string, chapterIndex?: number) {
-  try {
-    const user = store.getState().auth.user;
-    if (!user?.id) return;
-    const matches = content.match(/@([a-zA-Z0-9_]+)/g);
-    if (!matches) return;
-    const usernames = Array.from(new Set(matches.map(m => m.slice(1).toLowerCase()))).slice(0, 10);
-    if (usernames.length === 0) return;
-    const story = await getStoryById(storyId);
-    const storyTitle = story?.title || i18n.t('common.story');
-    await Promise.all(
-      usernames.map(async (username) => {
-        try {
-          // Tek arama noktası: eski adlara düşme mantığı da buradan gelsin,
-          // yoksa ad değiştiren birine atılan etiket bildirim üretmez.
-          const mentioned = await getUserByUsername(username);
-          const mentionedId = mentioned?.id;
-          if (!mentionedId || mentionedId === user.id) return;
-          await createMentionNotification(
-            user.id,
-            mentionedId,
-            user.displayName || user.username || '',
-            storyTitle,
-            storyId,
-            content,
-            commentId,
-            chapterIndex,
-          );
-        } catch {
-          // ignore
-        }
-      }),
-    );
-  } catch {
-    // ignore
-  }
-}
-
-export async function addComment(storyId: string, content: string, parentId?: string, chapterIndex?: number, chapterId?: string) {
+export async function addComment(
+  storyId: string,
+  content: string,
+  parentId?: string,
+  chapterIndex?: number,
+  chapterId?: string,
+  paragraph?: ParagraphFields,
+) {
   try {
     const user = store.getState().auth.user;
     if (!user?.id) throw new Error(i18n.t('errors.loginRequired'));
@@ -101,7 +47,10 @@ export async function addComment(storyId: string, content: string, parentId?: st
       updatedAt: serverTimestamp(),
       ...(typeof chapterIndex === 'number' ? { chapterIndex } : {}),
       ...(chapterId ? { chapterId } : {}),
+      // Paragraf yorumu yalnız kalıcı bölüm kimliğiyle (kural: paragraphKey → chapterId).
+      ...(chapterId && paragraph ? paragraph : {}),
     });
+    if (chapterId && paragraph) void bumpParagraphCount(storyId, chapterId, paragraph.paragraphKey, 1);
     await updateDoc(doc(db, 'stories', storyId), { commentsCount: increment(1) });
     void notifyComment(storyId, reference.id, parentId, content, chapterIndex)
       .catch(error => logger.error('Comment notification error:', error));
@@ -143,15 +92,25 @@ export async function addComment(storyId: string, content: string, parentId?: st
   }
 }
 
-async function deleteCommentDocument(storyId: string, reference: any) {
+type Snapshot = { ref: any; data: () => Record<string, unknown> | undefined };
+
+/** Silinen paragraf yorumunun sayacı: kural tek adıma izin verdiği için yorum başına -1. */
+const paragraphOf = (data: Record<string, unknown> | undefined) => (
+  typeof data?.paragraphKey === 'string' && typeof data.chapterId === 'string'
+    ? { chapterId: data.chapterId, key: data.paragraphKey }
+    : null
+);
+
+async function deleteCommentDocument(storyId: string, snapshot: Snapshot) {
   try {
-    const likes = await getDocs(collection(getFirestore(), 'stories', storyId, 'comments', reference.id, 'likes'));
+    const paragraph = paragraphOf(snapshot.data());
+    const likes = await getDocs(collection(getFirestore(), 'stories', storyId, 'comments', snapshot.ref.id, 'likes'));
     await Promise.all(likes.docs.map(item => deleteDoc(item.ref)));
-    await deleteDoc(reference);
-    return 1;
+    await deleteDoc(snapshot.ref);
+    return { count: 1, paragraph };
   } catch (error) {
-    logger.warn('Comment cleanup skipped:', reference.id, error);
-    return 0;
+    logger.warn('Comment cleanup skipped:', snapshot.ref.id, error);
+    return { count: 0, paragraph: null };
   }
 }
 
@@ -160,12 +119,15 @@ export async function deleteComment(storyId: string, commentId: string) {
     const db = getFirestore();
     const comments = collection(db, 'stories', storyId, 'comments');
     const reference = doc(comments, commentId);
-    const replies = await getDocs(query(comments, where('parentId', '==', commentId)));
-    const deleted = await Promise.all([
-      ...replies.docs.map(reply => deleteCommentDocument(storyId, reply.ref)),
-      deleteCommentDocument(storyId, reference),
+    const [parent, replies] = await Promise.all([
+      getDoc(reference),
+      getDocs(query(comments, where('parentId', '==', commentId))),
     ]);
-    const count = deleted.reduce<number>((total, value) => total + value, 0);
+    const deleted = await Promise.all([
+      ...replies.docs.map(reply => deleteCommentDocument(storyId, reply)),
+      deleteCommentDocument(storyId, { ref: reference, data: () => parent.data() }),
+    ]);
+    const count = deleted.reduce<number>((total, value) => total + value.count, 0);
     // Kural sayacı tek adım oynatmaya izin veriyor (firestore.rules
     // `isCounterBump`); toplu azaltma herkesin sayacı sıfırlamasına açıktı.
     // Silinen her belge için ayrı bir -1 yazılır; yarıda kalırsa push-worker
@@ -173,6 +135,9 @@ export async function deleteComment(storyId: string, commentId: string) {
     const story = doc(db, 'stories', storyId);
     for (let index = 0; index < count; index += 1) {
       await updateDoc(story, { commentsCount: increment(-1) });
+    }
+    for (const { paragraph } of deleted) {
+      if (paragraph) await bumpParagraphCount(storyId, paragraph.chapterId, paragraph.key, -1);
     }
     return { success: true };
   } catch (error) {

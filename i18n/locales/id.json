@@ -366,6 +366,24 @@
       "unplayable": "Video ini tidak dapat diputar di Bluma.",
       "retry": "Coba lagi",
       "dismiss": "Tutup area YouTube"
+    },
+    "paragraphSheet": {
+      "title": "Komentar paragraf · {{count}}",
+      "where": "Paragraf {{paragraph}} · Bab {{chapter}}",
+      "popular": "Populer",
+      "recent": "Terbaru",
+      "empty": "Jadilah yang pertama berkomentar",
+      "emptyBody": "Apa pendapatmu tentang baris ini?",
+      "failed": "Komentar tidak bisa dimuat.",
+      "placeholder": "Komentari paragraf ini…",
+      "replyPlaceholder": "Tulis balasanmu…",
+      "replyingTo": "Membalas {{name}}",
+      "reply": "Balas",
+      "author": "Penulis",
+      "send": "Kirim",
+      "more": "Opsi komentar",
+      "report": "Laporkan",
+      "like": "{{count}} suka"
     }
   },
   "commentsScreen": {
