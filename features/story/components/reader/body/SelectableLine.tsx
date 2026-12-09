@@ -41,11 +41,10 @@ type Props = {
 export const SelectableLine = memo(function SelectableLine({ shared, text, paragraph, line, anchor, order, marker, prefix }: Props) {
   const dispatch = useAppDispatch();
   const key = `${shared.storyId}:${shared.chapterIndex}:${paragraph}:${line}`;
-  const active = useAppSelector(state => state.readerSelection.active?.key === key);
+  // Yalnız iki sayaca abone olunur; seçim başlarken/sürerken ikisi de değişmez, satır
+  // yeniden çizilmez. Seçim başka satıra geçince bu satırın sayacı artar, vurgu kalkar.
   const clearToken = useAppSelector(state => state.readerSelection.clearToken);
-  // Seçim başka satıra geçince bu satırdaki vurgu da kalkmalı: etkinlik düştükçe sayaç artar.
-  const [lost, setLost] = useState({ active, count: 0 });
-  if (lost.active !== active) setLost({ active, count: lost.count + (active ? 0 : 1) });
+  const dropped = useAppSelector(state => state.readerSelection.dropped[key] ?? 0);
   const [lastLine, setLastLine] = useState<LastLine | null>(null);
   const [width, setWidth] = useState(0);
   const spans = useMemo(() => lineSpans(text, shared.italicStyle), [shared.italicStyle, text]);
@@ -87,7 +86,7 @@ export const SelectableLine = memo(function SelectableLine({ shared, text, parag
         style={shared.textStyle}
         selectionColor={shared.selectionColor}
         hideSystemMenu
-        clearSelectionToken={clearToken + lost.count}
+        clearSelectionToken={clearToken + dropped}
         onSelectionChange={onSelectionChange}
         onLastLine={marker ? setLastLine : undefined}
       />

@@ -1,12 +1,13 @@
 import { ContentMaxWidth, categoryColor, useTheme } from '@/constants/theme';
 import { useResponsive } from '@/hooks/useResponsive';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { clearReaderSelection, hideSelectionMenu } from '@/store/slices/readerSelectionSlice';
+import { hideSelectionMenu } from '@/store/slices/readerSelectionSlice';
 import { READING_LINE_HEIGHT_MULTIPLIER } from '@/store/preferencesStore';
 import type { Story } from '@/types';
 import { Pressable, ScrollView, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import type { ReaderExtras } from '../../hooks/useReaderExtras';
+import { useReaderPageTap } from '../../hooks/useReaderPageTap';
 import { ReaderBody } from './ReaderBody';
 import { ReaderChapterHeader } from './ReaderChapterHeader';
 import { ReaderChapterTail } from './ReaderChapterTail';
@@ -42,7 +43,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
   const topSpace = ui.chromeHeight + 20;
   const dispatch = useAppDispatch();
   // Seçim varken sayfaya dokunmak çubukları değil seçimi kapatır (sistemdeki gibi).
-  const selecting = useAppSelector(state => state.readerSelection.active !== null);
+  const pageTap = useReaderPageTap(ui.toggleChrome);
 
   return (
     <ScrollView
@@ -67,7 +68,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
         requestAnimationFrame(() => ui.scrollRef.current?.scrollTo({ y: height * ratio, animated: false }));
       }}
     >
-      <Pressable onPress={selecting ? () => dispatch(clearReaderSelection()) : ui.toggleChrome} accessibilityLabel={story.title}>
+      <Pressable onTouchStart={pageTap.onTouchStart} onPress={pageTap.onPress} accessibilityLabel={story.title}>
         {index === 0 && <ReaderStoryHeader story={story} colors={reading} />}
         <ReaderChapterHeader
           colors={reading}
