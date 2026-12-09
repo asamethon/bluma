@@ -1673,5 +1673,29 @@
       "empty": "No pending reports.",
       "error": "Couldn’t load the queue."
     }
+  },
+  "appIcon": {
+    "prompt": {
+      "title": "冬のアイコンを選ぶ",
+      "body": "ホーム画面のBlumaを冬の装いに。3つのアイコンから選べます。設定からいつでも元に戻せます。",
+      "accept": "選ぶ",
+      "dismiss": "今はしない"
+    },
+    "settings": {
+      "section": "表示",
+      "title": "アプリアイコン"
+    },
+    "picker": {
+      "sub": "ホーム画面のBlumaアイコンを選びましょう。冬のアイコンはシーズンが終わると元に戻ります。"
+    },
+    "option": {
+      "default": "通常",
+      "kis-gecesi": "冬の夜",
+      "karli-cicek": "雪の花",
+      "kislik-bluma": "冬のBluma"
+    },
+    "androidPending": "アプリを閉じるとアイコンが変わります。",
+    "seasonEnd": "冬が終わったので、アイコンを元に戻します。",
+    "error": "アイコンを変更できませんでした。しばらくしてからもう一度お試しください。"
   }
 }

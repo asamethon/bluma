@@ -1674,5 +1674,29 @@
       "empty": "No pending reports.",
       "error": "Couldn’t load the queue."
     }
+  },
+  "appIcon": {
+    "prompt": {
+      "title": "Escolhe um ícone de inverno",
+      "body": "Dá ao Bluma um ar de inverno no teu ecrã principal. Escolhe um dos três ícones; podes voltar ao normal quando quiseres nas Definições.",
+      "accept": "Escolher",
+      "dismiss": "Agora não"
+    },
+    "settings": {
+      "section": "Aspeto",
+      "title": "Ícone da app"
+    },
+    "picker": {
+      "sub": "Escolhe o ícone do Bluma no teu ecrã principal. Os ícones de inverno voltam ao normal quando a época termina."
+    },
+    "option": {
+      "default": "Normal",
+      "kis-gecesi": "Noite de inverno",
+      "karli-cicek": "Flor nevada",
+      "kislik-bluma": "Bluma de inverno"
+    },
+    "androidPending": "O ícone vai mudar quando saíres da app.",
+    "seasonEnd": "O inverno acabou: o teu ícone vai voltar ao normal.",
+    "error": "Não foi possível mudar o ícone. Tenta mais tarde."
   }
 }

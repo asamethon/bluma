@@ -148,6 +148,12 @@
       "./plugins/withAndroidSplashBackgroundFix",
       "./plugins/withWriteTabIcon",
       [
+        "./plugins/withAppIcons",
+        {
+          "android": true
+        }
+      ],
+      [
         "@sentry/react-native/expo",
         {
           "organization": "asamethon",

@@ -14,6 +14,7 @@ import { Stack, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, View } from 'react-native';
+import { AppIconSettings } from '@/features/appIcon/components/AppIconSettings';
 import { LanguageSettings } from './LanguageSettings';
 import { SettingsRow } from './SettingsRow';
 import { useIsAdmin } from '@/features/safety/hooks/useIsAdmin';
@@ -70,6 +71,7 @@ export function SettingsScreen() {
         <SettingsSection title={t('notifications.title')}>
           <SettingsRow icon="notifications-outline" label={t('settings.notificationPrefs')} color={colors.primary} noBorder onPress={() => go('/profile/notification-settings')} />
         </SettingsSection>
+        <AppIconSettings />
         <LanguageSettings />
         <SettingsSection title={t('settings.contentSection')}>
           <View style={styles.matureRow}>
