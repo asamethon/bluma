@@ -16,6 +16,8 @@ async function profileImage(userId: string) {
   }
 }
 
+export const storyLikeNotificationId = (storyId: string, likerId: string) => `storyLike_${storyId}_${likerId}`;
+
 export async function createLikeNotification(
   likerId: string,
   storyOwnerId: string,
@@ -42,7 +44,9 @@ export async function createLikeNotification(
         i18n: { titleKey: 'notifications.newLikeTitle', messageKey, params },
       },
       isRead: false,
-    });
+    // Beğen → geri al → tekrar beğen ikinci bildirim göndermesin: kimlik beğenen
+    // başına sabit; kural var olan bildirimin üstüne yazmayı reddeder.
+    }, storyLikeNotificationId(storyId, likerId));
   } catch (error) {
     logger.error('Create like notification error:', error);
   }

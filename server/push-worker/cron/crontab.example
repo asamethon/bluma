@@ -21,6 +21,11 @@ CRON_TZ=Europe/Istanbul
 # increment() ile yazıldığı için haftalık sapma pratikte sıfır.
 30 4 1 * *  /opt/bluma-push-worker/cron/bluma-cron.sh reconcile-counters.js
 
+# Paragraf yorum sayaçları: her gece. Yalnız paragraf yorumu olan hikâyeleri ve
+# yalnız paragraphKey taşıyan yorumları okur (tam koşunun küçük bir parçası).
+# Ayın 1'inde tam koşu aynısını zaten yapar; o gece de çalışması zararsız.
+45 4 * * *  /opt/bluma-push-worker/cron/bluma-cron.sh reconcile-counters.js --paragraph-only
+
 # ---------------------------------------------------------------------------
 # AKIŞ SERVİSİ — server/feed kurulunca aç (bkz. server/feed/README.md §5-6).
 # Kurulmadan açılırsa her biri arıza e-postası üretir.

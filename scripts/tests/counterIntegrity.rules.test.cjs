@@ -95,6 +95,31 @@ test('yorum beğenisi bildirimi deterministik kimlikle bir kez yazılır', async
   await expectStatus(path, notification, stranger, 403, 'geri alıp tekrar beğenince ikinci yazım reddedilir');
 });
 
+test('3.0.1 istemcisi: paragraf yorumunu silerken yalnız commentsCount -1 yazar ve kabul edilir', async () => {
+  const path = await freshStory({ paragraphCommentsCount: 2 });
+  await expectStatus(path, { commentsCount: 7 }, stranger, 200, 'mağaza sürümünün tek sayaçlı silmesi');
+  await expectStatus(path, { commentsCount: 8 }, stranger, 200, 'mağaza sürümünün tek sayaçlı yorum ekleme');
+});
+
+test('paragraphCommentsCount 0\'ın altına inmez; o zaman yalnız commentsCount düşer', async () => {
+  const zero = await freshStory({ paragraphCommentsCount: 0 });
+  await expectStatus(zero, { commentsCount: 7, paragraphCommentsCount: -1 }, stranger, 403, '0 → -1');
+  await expectStatus(zero, { commentsCount: 7 }, stranger, 200, 'istemcinin geri düşüşü: yalnız commentsCount');
+  const missing = await freshStory();
+  await expectStatus(missing, { commentsCount: 7, paragraphCommentsCount: -1 }, stranger, 403, 'alan yok → -1');
+  await expectStatus(missing, { commentsCount: 7 }, stranger, 200, 'sayaçtan önceki yorum silinir');
+});
+
+test('hikâye beğenisi bildirimi: deterministik kimlik bir kez; 3.0.1\'in rastgele kimliği kabul', async () => {
+  const notification = { userId: owner, senderId: stranger, type: 'like', title: 'Yeni Beğeni', message: 'm', isRead: false };
+  const fixed = `notifications/storyLike_${runId}_${stranger}`;
+  const random = `notifications/${runId}-rastgele`;
+  paths.push(fixed, random);
+  await expectStatus(fixed, notification, stranger, 200, 'ilk beğeni bildirimi');
+  await expectStatus(fixed, notification, stranger, 403, 'tekrar beğeni ikinci bildirim yazamaz');
+  await expectStatus(random, notification, stranger, 200, 'mağaza sürümünün addDoc yazımı');
+});
+
 test('görüntülenme sayacı keyfi düşürülemez', async () => {
   const path = await freshStory();
   await expectStatus(path, { viewsCount: 0 }, stranger, 403);

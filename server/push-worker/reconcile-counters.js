@@ -1,21 +1,25 @@
-// Sayaç düzeltme cron'u (bkz. YAPILACAKLAR 3.1) — atomik increment() her zaman
-// doğru kullanılsa bile ağ kopması / yarım kalan işlem gibi durumlarda sayaçlar
-// zamanla gerçek veriden kayabilir. Bu script haftada bir çalışır, gerçek alt
-// koleksiyon sayılarını hesaplayıp sapan sayaçları düzeltir.
+// Sayaç düzeltme cron'u (bkz. YAPILACAKLAR 3.1) — atomik increment() doğru kullanılsa
+// bile ağ kopması / yarım kalan işlemle sayaçlar kayabilir. Ayda bir çalışır, gerçek
+// alt koleksiyon sayılarını hesaplayıp sapan sayaçları düzeltir.
 //
 // Ayrıca silinmiş kullanıcılara ait "hayalet" beğeni/yorum dokümanlarını budar:
 // hesap silme akışı düzeltilmeden önce oluşan bu dokümanlar sayaçları şişik
 // tutuyordu (arayüzde kimse görünmüyor ama sayı düşmüyor).
 //
-// Kullanım: GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json node reconcile-counters.js [--dry-run]
+// Paragraf yorumları: stories.paragraphCommentsCount ve chapterStats.paragraphCounts
+// da gerçek yorumlardan yeniden hesaplanır (paragraphCounters.js). `--paragraph-only`
+// yalnız bunu yapan ucuz kiptir: gece cron'u onunla çalışır, tam koşu ayda bir.
+//
+// Kullanım: GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json node reconcile-counters.js [--dry-run] [--paragraph-only]
 
-// firebase-admin v14+ eski admin.credential.X() / admin.firestore() namespace
-// API'sini kaldırdı — modüler alt-yol importları gerekiyor.
+// firebase-admin v14+: modüler alt-yol importları (eski namespace API'si yok).
 import { initializeApp, applicationDefault } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
+import { reconcileParagraphsOnly, reconcileStoryParagraphs } from './paragraphCounters.js';
 
 const DRY_RUN = process.argv.includes('--dry-run');
+const PARAGRAPH_ONLY = process.argv.includes('--paragraph-only');
 
 const app = initializeApp({ credential: applicationDefault() });
 const db = getFirestore(app);
@@ -76,7 +80,7 @@ async function liveLikes(likesRef) {
 }
 
 /**
- * Hikâye yorumlarını budar, canlı yorum sayısını döner. Silinmiş kullanıcının
+ * Hikâye yorumlarını budar, canlı yorumların verisini döner. Silinmiş kullanıcının
  * yorumuna gelen yanıtlar da gider — istemcideki deleteComment ile aynı
  * davranış (yetim yanıt arayüzde görünmez ama sayaçta durur).
  */
@@ -86,12 +90,12 @@ async function liveComments(commentsRef) {
   for (const d of snap.docs) {
     if (!(await isLive(d.data()?.userId))) dead.add(d.id);
   }
-  let live = 0;
+  const live = [];
   for (const d of snap.docs) {
     if (dead.has(d.id)) { await prune(d.ref, 'silinmiş kullanıcı'); continue; }
     if (dead.has(d.data()?.parentId)) { await prune(d.ref, 'silinmiş yoruma yanıt'); continue; }
     await fixIfDrifted(d.ref, 'likesCount', await liveLikes(d.ref.collection('likes')), 'yorum');
-    live++;
+    live.push(d.data());
   }
   return live;
 }
@@ -116,7 +120,9 @@ async function reconcileStories() {
   for (const storyDoc of stories.docs) {
     const ref = storyDoc.ref;
     fixed += await fixIfDrifted(ref, 'likesCount', await liveLikes(ref.collection('likes')), 'hikaye');
-    fixed += await fixIfDrifted(ref, 'commentsCount', await liveComments(ref.collection('comments')), 'hikaye');
+    const comments = await liveComments(ref.collection('comments'));
+    fixed += await fixIfDrifted(ref, 'commentsCount', comments.length, 'hikaye');
+    fixed += await reconcileStoryParagraphs({ storyRef: ref, storyData: storyDoc.data(), comments, dryRun: DRY_RUN });
 
     // viewsCount toplam görüntülenmedir (benzersiz kullanıcı değil) —
     // views/{userId} dokümanlarındaki count alanlarının toplamı.
@@ -175,6 +181,7 @@ async function reconcileUsers(userDocs) {
 
 async function main() {
   console.log(DRY_RUN ? 'DRY RUN — hiçbir şey yazılmayacak.' : 'Sayaç düzeltme başlıyor...');
+  if (PARAGRAPH_ONLY) return void await reconcileParagraphsOnly(db, { dryRun: DRY_RUN });
   // Hayalet ayıklama bu kümeye dayandığı için ilk iş kullanıcıları okumak.
   const users = await db.collection('users').get();
   existingUsers = new Set(users.docs.map((d) => d.id));

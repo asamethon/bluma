@@ -120,6 +120,23 @@ async function deleteCommentDocument(storyId: string, snapshot: Snapshot) {
   }
 }
 
+/**
+ * Yorum silinince hikâye sayaçları -1. Paragraf yorumunda iki sayaç birlikte düşer;
+ * paragraphCommentsCount sayaçtan önce yazılmış yorumda 0 (ya da yok) olabilir ve
+ * kural 0'ın altını reddeder: o zaman yalnız commentsCount düşer, sayaç eksiye inmez.
+ */
+async function decrementStoryCounts(story: Snapshot['ref'], paragraph: boolean) {
+  if (paragraph) {
+    try {
+      await updateDoc(story, { commentsCount: increment(-1), paragraphCommentsCount: increment(-1) });
+      return;
+    } catch (error) {
+      if ((error as { code?: string })?.code !== 'firestore/permission-denied') throw error;
+    }
+  }
+  await updateDoc(story, { commentsCount: increment(-1) });
+}
+
 export async function deleteComment(storyId: string, commentId: string) {
   try {
     const db = getFirestore();
@@ -140,8 +157,7 @@ export async function deleteComment(storyId: string, commentId: string) {
     // içindeki reconcile-counters işi farkı toparlar.
     const story = doc(db, 'stories', storyId);
     for (const { count, paragraph } of deleted) {
-      if (!count) continue;
-      await updateDoc(story, { commentsCount: increment(-1), ...(paragraph ? { paragraphCommentsCount: increment(-1) } : {}) });
+      if (count) await decrementStoryCounts(story, Boolean(paragraph));
     }
     for (const { paragraph } of deleted) {
       if (paragraph) await bumpParagraphCount(storyId, paragraph.chapterId, paragraph.key, -1);

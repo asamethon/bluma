@@ -497,8 +497,9 @@ service cloud.firestore {
         // v4 Faz 3: paragraf yorum sayaçları (çapa → sayı) ve bölüm yorum sayısı. Okur bir
         // yazımda yalnız TEK paragraf anahtarını ve/veya commentsCount'u ±1 oynatabilir.
         // Yorum dokümanının aynı yazımda oluştuğu kuralda ispatlanamıyor (kimliği bilinmiyor;
-        // stories.commentsCount ile aynı güven düzeyi): reconcile-counters.js her gece ikisini
-        // gerçek yorumlardan yeniden hesaplar.
+        // stories.commentsCount ile aynı güven düzeyi). reconcile-counters.js --paragraph-only
+        // her gece paragraphCounts'u (ve stories.paragraphCommentsCount'u) gerçek yorumlardan
+        // yeniden hesaplar; buradaki bölüm commentsCount'u mutabakata girmez.
         // React Native Firebase `increment(n)`'i double gönderir (4 → 5.0): sayaç int ya da
         // tam sayı değerli float olabilir; kesirli değer reddedilir.
         function wholeCount(value) {
