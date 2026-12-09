@@ -406,6 +406,11 @@
       "more": "Yorum seçenekleri",
       "report": "Şikâyet et",
       "like": "{{count}} beğeni"
+    },
+    "selection": {
+      "shareFeed": "Akış’ta paylaş",
+      "comment": "Yorum yaz",
+      "copy": "Kopyala"
     }
   },
   "commentsScreen": {
@@ -1519,7 +1524,8 @@
         "empty": "Bağlanacak bölüm yok. Bir hikâye okumaya başladığında burada görünür."
       },
       "tagPosts_one": "{{count}} gönderi",
-      "tagPosts_other": "{{count}} gönderi"
+      "tagPosts_other": "{{count}} gönderi",
+      "removeQuote": "Alıntıyı kaldır"
     },
     "repostedMany_one": "{{name}} ve {{count}} kişi daha yeniden paylaştı",
     "repostedMany_other": "{{name}} ve {{count}} kişi daha yeniden paylaştı",

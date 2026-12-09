@@ -116,6 +116,7 @@ export function useComposer(options: { replyTo?: string; initial?: Partial<Draft
     setStory: (story: FeedStory | null) => patch({ story }),
     setAlt: (localUri: string, alt: string) => updateItem(localUri, { alt }),
     setChapterLink: (chapterLink: DraftChapterLink | null) => patch({ chapterLink }),
+    removeQuote: () => patch({ quote: null }),
     setSpoiler: (spoiler: boolean) =>
       setDraft(current => (current.chapterLink ? { ...current, chapterLink: { ...current.chapterLink, spoiler } } : current)),
     setTheory: (theory: boolean) =>

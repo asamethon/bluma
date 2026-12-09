@@ -62,3 +62,8 @@ export function trackParagraphCommentsOpen(storyId: string, chapterId: string, c
 export function trackParagraphCommentCreate(source: 'sheet' | 'selection') {
   log('paragraph_comment_create', { src: source });
 }
+
+/** `selection_action`: okuyucu seçim menüsünde bir madde seçildi. */
+export function trackSelectionAction(action: 'share_feed' | 'comment' | 'copy') {
+  log('selection_action', { action });
+}

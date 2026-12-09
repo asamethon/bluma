@@ -17,6 +17,7 @@ import { readerStyles as styles } from '../../styles/readerStyles';
 import { ReaderBottomBar } from './ReaderBottomBar';
 import { ReaderCanvas } from './ReaderCanvas';
 import { useReaderGuard } from './ReaderGuard';
+import { ReaderSelectionMenu } from './ReaderSelectionMenu';
 import { ReaderSheets } from './ReaderSheets';
 import { ReaderTopBar } from './ReaderTopBar';
 
@@ -126,6 +127,14 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
         track="transparent"
         height={2}
         style={styles.progressRail}
+      />
+      <ReaderSelectionMenu
+        storyId={story.id}
+        storyTitle={story.title}
+        chapterId={reader.chapterId ?? null}
+        chapterIndex={reader.chapterIndex}
+        colors={reading}
+        onComment={ui.openParagraph}
       />
       <ReaderSheets
         story={story}

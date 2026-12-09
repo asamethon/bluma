@@ -3,7 +3,8 @@
  * (server/feed/lib/validate.js, docs/AKIS-API.md):
  * - görsel/GIF, şarkı, anket birbirini dışlar;
  * - hikâye eki yalnız görselle birleşir (GIF, şarkı, anketle değil);
- * - bölüm bağı her şeyle birleşir; teori yalnız bağlı gönderide.
+ * - bölüm bağı her şeyle birleşir; teori yalnız bağlı gönderide;
+ * - hikâyeden alıntı görsel, şarkı, anket ve hikâye ekini dışlar (bölüm bağıyla birleşir).
  */
 import type { FeedSong, FeedStory, NewPostInput, ReplyPolicy } from '../types';
 
@@ -38,12 +39,14 @@ export type Draft = {
   /** İliştirilen hikâye (kartı çizmek için tamamı; sunucuya yalnız id gider). */
   story: FeedStory | null;
   chapterLink: DraftChapterLink | null;
+  /** Okuyucudaki seçimden gelen alıntı (v4 3.11, "Akış'ta paylaş"). */
+  quote: { text: string; storyId: string } | null;
   replyPolicy: ReplyPolicy;
 };
 export type Tool = 'image' | 'gif' | 'story' | 'song' | 'poll' | 'chapter';
 
 export const emptyDraft = (): Draft => ({
-  body: '', media: null, poll: null, song: null, story: null, chapterLink: null, replyPolicy: 'everyone',
+  body: '', media: null, poll: null, song: null, story: null, chapterLink: null, quote: null, replyPolicy: 'everyone',
 });
 
 /** Sunucu gibi kod noktası sayar (emoji tek karakter). */
@@ -51,13 +54,13 @@ export const bodyLength = (body: string) => [...body].length;
 
 /** Araç çubuğundaki düğme şu an kullanılabilir mi. */
 export function toolEnabled(draft: Draft, tool: Tool): boolean {
-  const { media, poll, song } = draft;
+  const { media, poll, song, quote } = draft;
   switch (tool) {
-    case 'image': return !poll && !song && media?.kind !== 'gif' && (media?.items.length ?? 0) < MAX_IMAGES;
-    case 'gif': return !poll && !song && !media && !draft.story;
-    case 'song': return !poll && !media && !draft.story;
-    case 'poll': return !media && !song && !draft.story && !poll;
-    case 'story': return !poll && !song && media?.kind !== 'gif';
+    case 'image': return !quote && !poll && !song && media?.kind !== 'gif' && (media?.items.length ?? 0) < MAX_IMAGES;
+    case 'gif': return !quote && !poll && !song && !media && !draft.story;
+    case 'song': return !quote && !poll && !media && !draft.story;
+    case 'poll': return !quote && !media && !song && !draft.story && !poll;
+    case 'story': return !quote && !poll && !song && media?.kind !== 'gif';
     case 'chapter': return true;
   }
 }
@@ -68,7 +71,7 @@ const pollReady = (poll: Draft['poll']) =>
 /** Paylaş düğmesi: metin ya da ek var, sınır aşılmamış, yüklemeler bitmiş, anket en az iki seçenekli. */
 export function canSubmit(draft: Draft): boolean {
   const length = bodyLength(draft.body.trim());
-  const hasAttachment = !!(draft.media?.items.length || draft.song || draft.story);
+  const hasAttachment = !!(draft.media?.items.length || draft.song || draft.story || draft.quote);
   if (length > MAX_BODY) return false;
   if (draft.poll && !length) return false; // anketin sorusu metindir
   if (!length && !hasAttachment) return false;
@@ -97,6 +100,7 @@ export function toInput(draft: Draft, replyTo?: string): NewPostInput {
     input.song = song;
   }
   if (draft.story) input.storyId = draft.story.id;
+  if (draft.quote && !replyTo) input.quote = draft.quote;
   if (draft.chapterLink && !replyTo) {
     const { storyId, chapterId, spoiler, theory } = draft.chapterLink;
     input.chapterLink = { storyId, chapterId, spoiler, theory };
@@ -114,16 +118,23 @@ export type ComposeParams = {
   storyTitle?: string;
   chapterId?: string;
   chapterNumber?: string;
+  /** "Akış'ta paylaş" (okuyucu seçimi): alıntı + hikâyesi; bölüm bilgisi varsa bölüm bağı da. */
+  quoteText?: string;
+  quoteStory?: string;
 };
 
 export function initialDraft(params: ComposeParams): Partial<Draft> {
   const draft: Partial<Draft> = {};
   if (params.tag) draft.body = `#${params.tag} `;
   const number = Number(params.chapterNumber);
-  if (params.theoryStory && params.chapterId && number > 0) {
+  const quote = params.quoteText?.trim();
+  if (quote && params.quoteStory) draft.quote = { text: quote, storyId: params.quoteStory };
+  const linkStory = params.theoryStory ?? (draft.quote ? params.quoteStory : undefined);
+  if (linkStory && params.chapterId && number > 0) {
+    // Bölümden alıntı da bölümün içeriğini açar: spoiler varsayılan açık, kullanıcı kapatabilir.
     draft.chapterLink = {
-      storyId: params.theoryStory, storyTitle: params.storyTitle ?? '', chapterId: params.chapterId,
-      chapterNumber: number, spoiler: true, theory: true,
+      storyId: linkStory, storyTitle: params.storyTitle ?? '', chapterId: params.chapterId,
+      chapterNumber: number, spoiler: true, theory: !!params.theoryStory,
     };
   }
   return draft;

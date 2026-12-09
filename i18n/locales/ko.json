@@ -384,6 +384,11 @@
       "more": "댓글 옵션",
       "report": "신고",
       "like": "좋아요 {{count}}개"
+    },
+    "selection": {
+      "shareFeed": "피드에 공유",
+      "comment": "댓글 쓰기",
+      "copy": "복사"
     }
   },
   "commentsScreen": {
@@ -1519,7 +1524,8 @@
         "empty": "No chapters to link. Stories you start reading will show up here."
       },
       "tagPosts_one": "{{count}} post",
-      "tagPosts_other": "{{count}} posts"
+      "tagPosts_other": "{{count}} posts",
+      "removeQuote": "인용 삭제"
     },
     "repostedMany_one": "{{name}} and {{count}} other reposted",
     "repostedMany_other": "{{name}} and {{count}} others reposted",

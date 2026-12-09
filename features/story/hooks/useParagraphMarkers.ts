@@ -1,8 +1,7 @@
-import { isInternalBuild } from '@/features/devtools/utils/internalBuild';
-import { useAppSelector } from '@/store/hooks';
 import type { ChapterCommentStats } from '@/types';
 import { useMemo } from 'react';
 import { chapterLines, matchAnchors, type AnchorMatch } from '../utils/paragraphAnchors';
+import { useParagraphCommentsEnabled } from './useReaderFeatureGates';
 
 /** Satırdaki işaret: çapa, yorum sayısı ve satırın bölümdeki düz sırası. */
 export type LineMarker = AnchorMatch & { order: number };
@@ -18,10 +17,7 @@ export function useParagraphMarkers(
   paragraphs: readonly string[],
   stats: ChapterCommentStats | null,
 ): ParagraphMarkers | null {
-  const demo = useAppSelector(state => state.readerExtras.demo) && isInternalBuild;
-  const flag = useAppSelector(state => state.flags.values.paragraphComments);
-  const wanted = useAppSelector(state => state.preferences.paragraphComments);
-  const enabled = (flag || demo) && wanted;
+  const enabled = useParagraphCommentsEnabled();
   const counts = stats?.paragraphCounts;
   const anchors = stats?.paragraphAnchors;
 
