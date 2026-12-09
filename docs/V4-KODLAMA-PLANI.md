@@ -79,7 +79,7 @@ gelen bir yedekle çalışır; yedek her maddede yazılı.
 |---|---|---|---|---|
 | 1 | `modules/bluma-music-kit`: `resume()` (`ApplicationMusicPlayer.shared.play()`, kuyruğu değiştirmeden) | Duraklatılan Apple Music şarkısını kaldığı yerden sürdürmek | MusicBar'da ▶, `play(id)` ile şarkıyı **baştan** başlatır | Faz 3 PR 3.7 |
 | 2 | **SDK 57 / RN 0.86.2+ (Hermes V1 bellek gerilemesi)** kararı | expo-doctor uyarısı: SDK 56'daki Hermes sürümünde bilinen bellek sorunu; çözüm sürüm yükseltmesi | SDK 56 ile sürüyor; cihaz testlerinde bellek sorunu görülmedi | Faz 3 PR 3.2 raporu |
-| 3 | **Alternatif uygulama ikonu sistemi (kış ikonları)** — **Kodlandı, build bekliyor:** kod `v4/app-icon` dalında, v4/native'e native build zamanı birleşir. `modules/bluma-app-icon`, `plugins/withAppIcons.js`, `assets/app-icons/` (liste: `icons.json`; kis-gecesi, karli-cicek, kislik-bluma), `features/appIcon` (seçici, Ayarlar → Görünüm satırı, Ana Sayfa şeridi, sezon sonu dönüşü, analitik), `fingerprint.config.js`. Sezon "kış": varsayılan 15 Aralık – 28 Şubat, `config/seasonalIcon` ile değişir (`season: "kis-2026"`). Misafire şerit gösterilmez. Dal native girdileri değiştirdiği için preview runtime'ını (705b15b) kaydırır: **v4/native'e yalnız native build zamanı birleşir**, o zamana kadar OTA'lar 705b15b'de kalır. Android yapısı kesilemez (aşağıda). Build numarası ≥32 (iOS) / ≥25 (Android). | 3.0.2 iptal edildi (9 Ara); ikonlar ilk kez v4 binary'siyle kullanıcıya gider. Sezon ikonları uzaktan yönetilir. | Build'e kadar ikon arayüzü görünmez (modül yok → `supportsAlternateIcons()` false). | `docs/3.0.2-PLANI.md` (`release/3.0.2`), `v4/app-icon` |
+| 3 | **Alternatif uygulama ikonu sistemi (kış ikonları)** — **Kodlandı, build bekliyor:** kod `v4/app-icon` dalında (taslak PR #26), v4/native'e native build zamanı birleşir. `modules/bluma-app-icon`, `plugins/withAppIcons.js`, `assets/app-icons/` (liste: `icons.json`; kis-gecesi, karli-cicek, kislik-bluma), `features/appIcon` (seçici, Ayarlar → Görünüm satırı, Ana Sayfa şeridi, sezon sonu dönüşü, analitik), `fingerprint.config.js`. Sezon "kış": varsayılan 15 Aralık – 28 Şubat, `config/seasonalIcon` ile değişir (`season: "kis-2026"`). Misafire şerit gösterilmez. Dal native girdileri değiştirdiği için preview runtime'ını (705b15b) kaydırır: **v4/native'e yalnız native build zamanı birleşir**, o zamana kadar OTA'lar 705b15b'de kalır. Android yapısı kesilemez (aşağıda). Build numarası ≥32 (iOS) / ≥25 (Android). | 3.0.2 iptal edildi (9 Ara); ikonlar ilk kez v4 binary'siyle kullanıcıya gider. Sezon ikonları uzaktan yönetilir. | Build'e kadar ikon arayüzü görünmez (modül yok → `supportsAlternateIcons()` false). | `docs/3.0.2-PLANI.md` (`release/3.0.2`), `v4/app-icon` |
 
 **Önerilen sıradaki native (preview) build: Faz 3 sonu, 3.11 birleşince (hedef 28-29 Aralık).** Gerekçe:
 3.11 seçim menüsü A1 yoluna düşerse zaten native ister; satır 1 ve 3 aynı build'e biner; Faz 4 (yazar tarafı,
@@ -109,8 +109,8 @@ değişiminde dock öğesi aynı kalıyor. iOS tarafında `AppIcon-<id>` adları
 
 Canlı kurallar 6 Aralık'ta `wrapped-2026`'dan deploy edildi ve `match /config/{configId}` (herkese okuma, yazma
 yok) içeriyor. `v4/native`'in `firestore.rules`'unda bu blok **yoktu**; v4 dallarından (ör. 3.9/3.10) kural deploy'u
-yapılırsa 3.0.1'deki Wrapped penceresi/`testers` ve ikon sezonu uzaktan yönetilemez. Blok `v4/app-icon` ve 3.10
-dalına eklendi; v4'ten deploy'dan önce birinin `v4/native`'de olduğu doğrulanmalı.
+yapılırsa 3.0.1'deki Wrapped penceresi/`testers` ve ikon sezonu uzaktan yönetilemez. Blok 3.9 dalında (PR #24)
+var ve 3.10 onun üstünde; v4'ten kural deploy'u yalnız #24 `v4/native`'e girdikten sonra yapılmalı.
 
 ## Teknik riskler (önce spike)
 
