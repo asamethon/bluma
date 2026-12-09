@@ -82,12 +82,42 @@ export function liveAnchors(paragraphs: readonly string[], stats: ChapterComment
 }
 
 /**
- * Bölüm yorumlarında görünmeyecek paragraf yorumu: paragrafı yerinde duruyor
- * (yorum, okuyucudaki işaretinde). `live` null ise eşleşme henüz bilinmiyor:
- * paragraf yorumları gizli kalır, sonradan beliren satır kaymasın.
+ * Bölüm kimliği → o bölümde satırı yerinde duran çapalar. `lost`: bölüm artık
+ * hikâyede yok (yorumlarının hepsi düşmüş); `unknown`: metin okunamadı.
  */
-export function hiddenInChapterComments(comment: Comment, live: ReadonlySet<string> | null | 'unknown'): boolean {
+export type LiveChapter = { index: number; anchors: ReadonlySet<string> };
+export type ChapterLiveness = ReadonlyMap<string, LiveChapter | 'lost' | 'unknown'>;
+
+/**
+ * Genel yorum listelerinde (Tümü ve Bu Bölüm) görünmeyecek paragraf yorumu
+ * (karar §10-9): satırı yerinde duran, okuyucudaki işaretinde. Hangi yoldan
+ * gelinirse gelinsin bölüm metnine bakılarak karar verilir; metin henüz
+ * yüklenmediyse ya da okunamadıysa GİZLİ (yanlışlıkla göstermektense gizlemek).
+ * Yalnız satırı kaybolmuş olanlar alıntısıyla listede kalır.
+ */
+export function hiddenParagraphComment(comment: Comment, live: ChapterLiveness | null): boolean {
   if (!comment.paragraphKey) return false;
-  if (live === 'unknown') return false;
-  return live === null || live.has(comment.paragraphKey);
+  const chapter = comment.chapterId ? live?.get(comment.chapterId) : undefined;
+  if (chapter === 'lost') return false;
+  if (!chapter || chapter === 'unknown') return true;
+  return chapter.anchors.has(comment.paragraphKey);
+}
+
+/** Satırı yerinde duran paragraf yorumunun okuyucudaki yeri; değilse null. */
+export function liveParagraphLink(comment: Comment, live: ChapterLiveness | null): { index: number; anchor: string } | null {
+  const chapter = comment.chapterId ? live?.get(comment.chapterId) : undefined;
+  if (!comment.paragraphKey || !chapter || typeof chapter === 'string') return null;
+  return chapter.anchors.has(comment.paragraphKey) ? { index: chapter.index, anchor: comment.paragraphKey } : null;
+}
+
+/** Listede paragraf yorumu olan bölümler (sıralı, tekil): bunların metni okunur. */
+export function paragraphChapterIds(list: readonly Comment[]): string[] {
+  const ids = new Set<string>();
+  for (const comment of list) if (comment.paragraphKey && comment.chapterId) ids.add(comment.chapterId);
+  return [...ids].sort();
+}
+
+/** Listede görünen yorum sayısı: üst yorumlar ve altlarındaki yanıtlar. */
+export function countWithReplies(list: readonly Comment[]): number {
+  return list.reduce((total, comment) => total + 1 + countWithReplies(comment.replies ?? []), 0);
 }

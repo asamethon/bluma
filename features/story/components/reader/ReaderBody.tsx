@@ -4,7 +4,7 @@ import { StoryMedia } from '@/features/story/components/StoryMedia';
 import { parseMediaToken } from '@/features/story/utils/mediaToken';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { View, type LayoutChangeEvent } from 'react-native';
 import type { ChapterCommentStats } from '@/types';
 import { useParagraphMarkers } from '../../hooks/useParagraphMarkers';
 import { useSelectionMenuEnabled } from '../../hooks/useReaderFeatureGates';
@@ -32,6 +32,9 @@ type Props = {
   /** Paragraf yorum sayaçları (`chapterStats`); işaretler bunlardan. */
   stats: ChapterCommentStats | null;
   onOpenParagraph: (target: ParagraphTarget) => void;
+  /** Bildirimden gelişte kayılacak paragraf; yeri ölçülünce `onFocusLayout`. */
+  focusParagraph: number | null;
+  onFocusLayout: (event: LayoutChangeEvent) => void;
 };
 
 export function ReaderBody(props: Props) {
@@ -92,11 +95,16 @@ export function ReaderBody(props: Props) {
       {props.paragraphs.map((paragraph, index) => {
         const media = parseMediaToken(paragraph);
         if (media) return <StoryMedia key={`media-${index}`} media={media} />;
+        // Hedef paragraf yeni anahtarla yeniden bağlanır: onLayout ölçümü kesin gelir.
+        const focused = index === props.focusParagraph;
+        const key = focused ? `focus-${index}` : index;
+        const onLayout = focused ? props.onFocusLayout : undefined;
         if (slots) {
           const first = index === props.firstTextIndex;
           return (
             <SelectableParagraph
-              key={index}
+              key={key}
+              onLayout={onLayout}
               shared={shared}
               text={paragraph}
               paragraph={index}
@@ -109,7 +117,7 @@ export function ReaderBody(props: Props) {
         }
         if (index === props.firstTextIndex) {
           return (
-            <View key={index} style={styles.dropCapRow}>
+            <View key={key} style={styles.dropCapRow} onLayout={onLayout}>
               <Text style={[styles.dropCap, { color: props.accentColor, fontFamily: fonts.serif }]}>
                 {paragraph.charAt(0)}
               </Text>
@@ -120,7 +128,7 @@ export function ReaderBody(props: Props) {
           );
         }
         return (
-          <Text key={index} style={[styles.bodyText, textStyle, { marginTop: props.fontSize }]}>
+          <Text key={key} onLayout={onLayout} style={[styles.bodyText, textStyle, { marginTop: props.fontSize }]}>
             {content(paragraph, index)}
           </Text>
         );

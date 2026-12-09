@@ -12,6 +12,7 @@ import { useReaderAudioLifecycle } from '../../hooks/useReaderAudioLifecycle';
 import { useReaderExtras } from '../../hooks/useReaderExtras';
 import { useReaderStory } from '../../hooks/useReaderStory';
 import { useReaderUi } from '../../hooks/useReaderUi';
+import { useParagraphDeepLink } from '../../hooks/useParagraphDeepLink';
 import { trackSoundPanelOpen } from '../../services/readerEvents';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { ReaderBottomBar } from './ReaderBottomBar';
@@ -21,9 +22,10 @@ import { ReaderSelectionMenu } from './ReaderSelectionMenu';
 import { ReaderSheets } from './ReaderSheets';
 import { ReaderTopBar } from './ReaderTopBar';
 
-type Props = { storyId: string; requestedChapter?: string };
+/** `paragraph` + `commentId`: paragraf yorumu bildiriminden geliş (satıra kay, sayfayı aç). */
+type Props = { storyId: string; requestedChapter?: string; paragraph?: string; commentId?: string };
 
-export function ReaderScreen({ storyId, requestedChapter }: Props) {
+export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }: Props) {
   const router = useRouter();
   const { colors, scheme } = useTheme();
   const { t } = useTranslation();
@@ -50,6 +52,18 @@ export function ReaderScreen({ storyId, requestedChapter }: Props) {
     paragraphs: reader.readerContent.paragraphs,
   });
 
+  useParagraphDeepLink({
+    storyId,
+    link: { anchor: paragraph, chapter: requestedChapter, commentId },
+    chapterIndex: reader.chapterIndex,
+    chapterId: reader.chapterId,
+    chapterIdKnown: reader.chapterIdKnown,
+    loading: reader.isChapterLoading,
+    paragraphs: reader.readerContent.paragraphs,
+    stats: extras.stats,
+    openParagraph: ui.openParagraph,
+    focusOn: ui.focusOn,
+  });
   useReaderAudioLifecycle(storyId);
   useAppleMusicSession();
 

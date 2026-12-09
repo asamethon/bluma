@@ -2,7 +2,9 @@ import type { Comment } from '@/types';
 import {
   EXCERPT_LIMIT,
   findParagraphTarget,
-  hiddenInChapterComments,
+  countWithReplies,
+  hiddenParagraphComment,
+  paragraphChapterIds,
   paragraphExcerpt,
   threadComments,
 } from '@/features/story/utils/paragraphComments';
@@ -59,17 +61,35 @@ describe('threadComments', () => {
   });
 });
 
-describe('hiddenInChapterComments', () => {
-  const paragraph = comment('p', { paragraphKey: 'k1' });
+describe('hiddenParagraphComment', () => {
+  const paragraph = comment('p', { paragraphKey: 'k1', chapterId: 'c1' });
   it('düz bölüm yorumu her zaman görünür', () => {
-    expect(hiddenInChapterComments(comment('x'), null)).toBe(false);
+    expect(hiddenParagraphComment(comment('x'), null)).toBe(false);
   });
-  it('paragrafı yerinde duran gizli, düşen görünür', () => {
-    expect(hiddenInChapterComments(paragraph, new Set(['k1']))).toBe(true);
-    expect(hiddenInChapterComments(paragraph, new Set(['k2']))).toBe(false);
+  it('satırı yerinde duran gizli, kaybolan görünür', () => {
+    expect(hiddenParagraphComment(paragraph, new Map([['c1', { index: 0, anchors: new Set(['k1']) }]]))).toBe(true);
+    expect(hiddenParagraphComment(paragraph, new Map([['c1', { index: 0, anchors: new Set(['k2']) }]]))).toBe(false);
   });
-  it('yüklenirken gizli, bilinmiyorsa görünür', () => {
-    expect(hiddenInChapterComments(paragraph, null)).toBe(true);
-    expect(hiddenInChapterComments(paragraph, 'unknown')).toBe(false);
+  it('bölüm hikâyeden kalkmışsa görünür', () => {
+    expect(hiddenParagraphComment(paragraph, new Map([['c1', 'lost']]))).toBe(false);
+  });
+  it('metin yüklenmediyse ya da okunamadıysa gizli (hangi yoldan gelinirse)', () => {
+    expect(hiddenParagraphComment(paragraph, null)).toBe(true);
+    expect(hiddenParagraphComment(paragraph, new Map())).toBe(true);
+    expect(hiddenParagraphComment(paragraph, new Map([['c1', 'unknown']]))).toBe(true);
+  });
+});
+
+describe('paragraphChapterIds / countWithReplies', () => {
+  it('yalnız paragraf yorumlarının bölümleri, tekil ve sıralı', () => {
+    expect(paragraphChapterIds([
+      comment('a', { paragraphKey: 'k', chapterId: 'c2' }),
+      comment('b', { chapterId: 'c3' }),
+      comment('c', { paragraphKey: 'k', chapterId: 'c1' }),
+      comment('d', { paragraphKey: 'k', chapterId: 'c2' }),
+    ])).toEqual(['c1', 'c2']);
+  });
+  it('yanıtlar sayıya girer', () => {
+    expect(countWithReplies([comment('a', { replies: [comment('r1'), comment('r2')] }), comment('b')])).toBe(4);
   });
 });

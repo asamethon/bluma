@@ -16,24 +16,18 @@ import { CommentsHeader } from './CommentsHeader';
 import { CommentMentionList } from './CommentMentionList';
 import { searchUsers } from '@/features/search/services/userSearch';
 import type { Comment, User } from '@/types';
+import { findAuthorName } from '../../utils/commentAuthor';
 
-type Props = { storyId: string; chapter?: string; chapterId?: string; commentId?: string };
+type Props = { storyId: string; chapter?: string; chapterId?: string; commentId?: string; paragraphFallback?: boolean };
 
-const findAuthorName = (comments: Comment[], id: string | null): string | undefined => {
-  if (!id) return undefined;
-  return comments.reduce<string | undefined>((found, comment) => (
-    found || (comment.id === id ? comment.user.displayName : findAuthorName(comment.replies || [], id))
-  ), undefined);
-};
-
-export function CommentsScreen({ storyId, chapter, chapterId, commentId }: Props) {
+export function CommentsScreen({ storyId, chapter, chapterId, commentId, paragraphFallback }: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const { top } = useSafeAreaInsets();
   const router = useRouter();
   const listRef = useRef<any>(null);
   const chapterIndex = chapter === undefined ? undefined : Number.parseInt(chapter, 10) || 0;
-  const comments = useComments(storyId, chapterIndex, chapterId || undefined);
+  const comments = useComments(storyId, chapterIndex, chapterId || undefined, { commentId, skip: !!paragraphFallback });
   const { report: reportComment } = comments;
   const styles = useMemo(() => createCommentsStyles(colors), [colors]);
   const [autoHighlighted, setAutoHighlighted] = useState<string | null>(null);
@@ -110,7 +104,7 @@ export function CommentsScreen({ storyId, chapter, chapterId, commentId }: Props
     // Alt güvenli alan boşluğunu yazma alanı verir (bkz. useKeyboardLift).
     <Screen edges={[]} style={styles.container}>
       <CommentsHeader
-        count={comments.visible.length}
+        count={comments.visibleCount}
         safeTop={top}
         chapterIndex={chapterIndex}
         filterChapter={comments.filterChapter}
@@ -119,6 +113,7 @@ export function CommentsScreen({ storyId, chapter, chapterId, commentId }: Props
         onFilter={comments.setFilterChapter}
       />
       <FlashList
+        key={comments.settled ? 'settled' : 'pending'}
         ref={listRef}
         data={comments.visible}
         keyExtractor={item => item.id}

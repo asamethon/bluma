@@ -132,6 +132,8 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
   return {
     chapterBody: content,
     chapterId: chapterId ?? null,
+    /** Kimlik çözüldü mü (hikâye ve bölüm metni geldi); null kimlik de bir sonuçtur. */
+    chapterIdKnown: !!story && chapterId !== undefined,
     chapterIndex,
     chapterLike,
     chapterStats,

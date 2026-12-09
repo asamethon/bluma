@@ -3,6 +3,9 @@ import { logger } from '@/utils/logger';
 import { doc, getDoc, getFirestore } from '@react-native-firebase/firestore';
 import { createNotification } from './notificationRepository';
 
+/** Paragraf yorumunun bildirimi okuyucuda o satıra götürür (notificationTarget). */
+export type ParagraphLink = { chapterId: string; paragraphKey: string };
+
 async function profileImage(userId: string) {
   try {
     const snapshot = await getDoc(doc(getFirestore(), 'users', userId));
@@ -55,6 +58,7 @@ export async function createCommentNotification(
   commentId: string,
   parentId?: string,
   chapterIndex?: number,
+  paragraph?: ParagraphLink,
 ) {
   try {
     const titleKey = parentId ? 'notifications.commentReplyTitle' : 'notifications.newCommentTitle';
@@ -73,6 +77,7 @@ export async function createCommentNotification(
         commentId,
         ...(parentId ? { parentId } : {}),
         ...(chapterIndex !== undefined ? { chapterIndex: String(chapterIndex) } : {}),
+        ...(paragraph ?? {}),
         commenterProfileImage: await profileImage(commenterId),
         i18n: { titleKey, messageKey, params },
       },
@@ -92,6 +97,7 @@ export async function createMentionNotification(
   commentText: string,
   commentId: string,
   chapterIndex?: number,
+  paragraph?: ParagraphLink,
 ) {
   try {
     const titleKey = 'notifications.mentionTitle';
@@ -109,6 +115,7 @@ export async function createMentionNotification(
         commentText,
         commentId,
         ...(chapterIndex !== undefined ? { chapterIndex: String(chapterIndex) } : {}),
+        ...(paragraph ?? {}),
         commenterProfileImage: await profileImage(mentionerId),
         i18n: { titleKey, messageKey, params },
       },
