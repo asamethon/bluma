@@ -3,9 +3,8 @@ import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 
 /**
- * Bölüm yorumlarını açar (misafire giriş kapısı). Alt çubuğun yorum düğmesi ve
- * paragraf işaretleri kullanır; paragraf yorumları sayfası (PR 3.10) gelene
- * kadar işaret de bölüm yorumlarına gider.
+ * Bölüm yorumlarını açar (misafire giriş kapısı): alt çubuğun yorum düğmesi.
+ * Paragraf işaretleri okuyucu içindeki paragraf yorumları sayfasını açar (PR 3.10).
  */
 export function useOpenChapterComments(storyId: string, chapterIndex: number, chapterId: string | null) {
   const router = useRouter();

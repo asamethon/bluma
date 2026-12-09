@@ -4,8 +4,10 @@ import type { ChapterCommentStats } from '@/types';
 import { useMemo } from 'react';
 import { chapterLines, matchAnchors, type AnchorMatch } from '../utils/paragraphAnchors';
 
-/** `markers[p]`: p. görsel paragrafın satır sırası → çapa ve yorum sayısı. */
-export type ParagraphMarkers = ReadonlyMap<number, AnchorMatch>[];
+/** Satırdaki işaret: çapa, yorum sayısı ve satırın bölümdeki düz sırası. */
+export type LineMarker = AnchorMatch & { order: number };
+/** `markers[p]`: p. görsel paragrafın satır sırası → işaret. */
+export type ParagraphMarkers = ReadonlyMap<number, LineMarker>[];
 
 /**
  * Paragraf yorum işaretleri (PR 3.9): `chapterStats.paragraphCounts` çapaları
@@ -29,10 +31,10 @@ export function useParagraphMarkers(
     const matches = matchAnchors(counts, anchors ?? {}, lines.flat());
     let offset = 0;
     return lines.map(paragraph => {
-      const markers = new Map<number, AnchorMatch>();
+      const markers = new Map<number, LineMarker>();
       paragraph.forEach((_line, index) => {
         const match = matches.get(offset + index);
-        if (match) markers.set(index, match);
+        if (match) markers.set(index, { ...match, order: offset + index });
       });
       offset += paragraph.length;
       return markers;

@@ -1,0 +1,75 @@
+import type { Comment } from '@/types';
+import {
+  EXCERPT_LIMIT,
+  findParagraphTarget,
+  hiddenInChapterComments,
+  paragraphExcerpt,
+  threadComments,
+} from '@/features/story/utils/paragraphComments';
+
+const comment = (id: string, extra: Partial<Comment> = {}): Comment => ({
+  id,
+  storyId: 's',
+  userId: `u-${id}`,
+  user: { id: `u-${id}`, email: '', displayName: id, authProvider: 'email' },
+  content: id,
+  likesCount: 0,
+  createdAt: new Date(2026, 11, 1),
+  ...extra,
+});
+
+describe('paragraphExcerpt', () => {
+  it('biçim işaretlerini siler, boşluğu sıkıştırır', () => {
+    expect(paragraphExcerpt('  _Nil_ biletini   *avucunda* sıktı. ')).toBe('Nil biletini avucunda sıktı.');
+  });
+  it('160 karakterde keser', () => {
+    const excerpt = paragraphExcerpt('a'.repeat(400));
+    expect(excerpt.length).toBe(EXCERPT_LIMIT);
+    expect(excerpt.endsWith('…')).toBe(true);
+  });
+});
+
+describe('findParagraphTarget', () => {
+  it('çapanın satırını ve görsel paragraf numarasını bulur', () => {
+    const paragraphs = ['Birinci satır burada.\nİkinci _satır_ burada.', 'Üçüncü paragraf.'];
+    const markers = [new Map([[1, { anchor: 'abc', order: 1, count: 3 }]]), new Map()];
+    expect(findParagraphTarget(paragraphs, markers, 'abc')).toEqual({
+      anchor: 'abc', order: 1, excerpt: 'İkinci satır burada.', paragraph: 1, count: 3,
+    });
+    expect(findParagraphTarget(paragraphs, markers, 'yok')).toBeNull();
+  });
+});
+
+describe('threadComments', () => {
+  const list = [
+    comment('a', { likesCount: 2, createdAt: new Date(2026, 11, 1) }),
+    comment('b', { likesCount: 9, createdAt: new Date(2026, 11, 2) }),
+    comment('r2', { parentId: 'a', createdAt: new Date(2026, 11, 5) }),
+    comment('r1', { parentId: 'a', createdAt: new Date(2026, 11, 4) }),
+    comment('orphan', { parentId: 'gone', createdAt: new Date(2026, 11, 3) }),
+  ];
+  it('Popüler: beğeniye göre; yanıtlar ebeveynin altında eskiden yeniye', () => {
+    const thread = threadComments(list, 'popular');
+    expect(thread.map(item => item.id)).toEqual(['b', 'a', 'orphan']);
+    expect(thread[1].replies?.map(item => item.id)).toEqual(['r1', 'r2']);
+  });
+  it('Yeni: tarihe göre; henüz sunucu saati olmayan en üstte', () => {
+    const thread = threadComments([...list, comment('pending', { createdAt: null as unknown as Date })], 'recent');
+    expect(thread.map(item => item.id)).toEqual(['pending', 'orphan', 'b', 'a']);
+  });
+});
+
+describe('hiddenInChapterComments', () => {
+  const paragraph = comment('p', { paragraphKey: 'k1' });
+  it('düz bölüm yorumu her zaman görünür', () => {
+    expect(hiddenInChapterComments(comment('x'), null)).toBe(false);
+  });
+  it('paragrafı yerinde duran gizli, düşen görünür', () => {
+    expect(hiddenInChapterComments(paragraph, new Set(['k1']))).toBe(true);
+    expect(hiddenInChapterComments(paragraph, new Set(['k2']))).toBe(false);
+  });
+  it('yüklenirken gizli, bilinmiyorsa görünür', () => {
+    expect(hiddenInChapterComments(paragraph, null)).toBe(true);
+    expect(hiddenInChapterComments(paragraph, 'unknown')).toBe(false);
+  });
+});

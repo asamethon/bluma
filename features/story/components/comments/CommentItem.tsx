@@ -45,6 +45,9 @@ function CommentItemComponent({ comment, currentUserId, level = 0, styles, highl
         </View>
         <Text style={styles.commentTime}>{formatRelativeTime(comment.createdAt)}</Text>
       </View>
+      {comment.paragraphExcerpt && level === 0 ? (
+        <Text style={styles.paragraphQuote} numberOfLines={3}>“{comment.paragraphExcerpt}”</Text>
+      ) : null}
       <Text style={styles.commentContent}>
         {renderMentionText(comment.content, colors.primary, (username: string) => {
           void getUserByUsername(username).then((user) => {

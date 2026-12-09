@@ -388,6 +388,24 @@
       "unplayable": "This video can’t be played in Bluma.",
       "retry": "Try again",
       "dismiss": "Close the YouTube area"
+    },
+    "paragraphSheet": {
+      "title": "Paragraph comments · {{count}}",
+      "where": "Paragraph {{paragraph}} · Chapter {{chapter}}",
+      "popular": "Popular",
+      "recent": "New",
+      "empty": "Be the first to comment",
+      "emptyBody": "What do you think about this line?",
+      "failed": "Couldn't load comments.",
+      "placeholder": "Comment on this paragraph…",
+      "replyPlaceholder": "Write your reply…",
+      "replyingTo": "Replying to {{name}}",
+      "reply": "Reply",
+      "author": "Author",
+      "send": "Send",
+      "more": "Comment options",
+      "report": "Report",
+      "like": "{{count}} likes"
     }
   },
   "commentsScreen": {

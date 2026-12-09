@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 import type { Comment } from '@/types';
 import { belongsToChapter } from '../utils/chapterIdentity';
+import { hiddenInChapterComments } from '../utils/paragraphComments';
+import { useLiveParagraphAnchors } from './useLiveParagraphAnchors';
 
 const EMPTY_COMMENTS: Comment[] = [];
 
@@ -50,9 +52,12 @@ export function useComments(storyId: string, chapterIndex?: number, chapterId?: 
     return storyActions.cleanupCommentsListener;
   }, [storyId]);
 
+  // Paragrafı yerinde duran paragraf yorumları bölüm görünümünde gizli (okuyucudaki işaretinde);
+  // paragrafı kaybolanlar alıntısıyla burada kalır. Bütün hikâye görünümünde hepsi alıntılı görünür.
+  const live = useLiveParagraphAnchors(storyId, chapterIndex, chapterId);
   const visible = useMemo(() => state.filterChapter && chapterIndex !== undefined
-    ? comments.filter(comment => belongsToChapter(comment, chapterIndex, chapterId))
-    : comments, [chapterId, chapterIndex, comments, state.filterChapter]);
+    ? comments.filter(comment => belongsToChapter(comment, chapterIndex, chapterId) && !hiddenInChapterComments(comment, live))
+    : comments, [chapterId, chapterIndex, comments, live, state.filterChapter]);
 
   const requireUser = useCallback((messageKey: string) => {
     if (currentUser?.id) return true;

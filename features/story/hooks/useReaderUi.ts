@@ -1,19 +1,25 @@
 import { useCallback, useReducer, useRef } from 'react';
 import { Animated, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView } from 'react-native';
+import type { ParagraphTarget } from '../utils/paragraphComments';
 
 export type ReaderOverlay = 'settings' | 'sound' | 'songPath' | 'songPathPlay' | 'appleConnect' | 'chapters' | 'report' | 'list' | 'share' | null;
 
-/** `youtubeOffscreen`: metinle kayan YouTube oynatıcısı ekrandan çıktı (MusicBar onun yerine görünür). */
-type State = { chromeVisible: boolean; overlay: ReaderOverlay; youtubeOffscreen: boolean };
+/**
+ * `youtubeOffscreen`: metinle kayan YouTube oynatıcısı ekrandan çıktı (MusicBar onun yerine görünür).
+ * `paragraph`: açık paragraf yorumları sayfasının satırı (PR 3.10).
+ */
+type State = { chromeVisible: boolean; overlay: ReaderOverlay; youtubeOffscreen: boolean; paragraph: ParagraphTarget | null };
 type Action =
   | { type: 'chrome'; value: boolean }
   | { type: 'overlay'; value: ReaderOverlay }
+  | { type: 'paragraph'; value: ParagraphTarget | null }
   | { type: 'youtube'; value: boolean };
 
-const initialState: State = { chromeVisible: true, overlay: null, youtubeOffscreen: false };
+const initialState: State = { chromeVisible: true, overlay: null, youtubeOffscreen: false, paragraph: null };
 const reducer = (state: State, action: Action): State => {
   if (action.type === 'chrome') return { ...state, chromeVisible: action.value };
   if (action.type === 'overlay') return { ...state, overlay: action.value };
+  if (action.type === 'paragraph') return { ...state, paragraph: action.value };
   return state.youtubeOffscreen === action.value ? state : { ...state, youtubeOffscreen: action.value };
 };
 
@@ -108,6 +114,8 @@ export function useReaderUi(safeTop: number) {
     scrollRef,
     closeOverlay: useCallback(() => dispatch({ type: 'overlay', value: null }), []),
     openOverlay: useCallback((value: Exclude<ReaderOverlay, null>) => dispatch({ type: 'overlay', value }), []),
+    openParagraph: useCallback((value: ParagraphTarget) => dispatch({ type: 'paragraph', value }), []),
+    closeParagraph: useCallback(() => dispatch({ type: 'paragraph', value: null }), []),
     scrollToPlayer,
     scrollToTop,
     setPlayerFrame,

@@ -366,6 +366,24 @@
       "unplayable": "이 동영상은 Bluma에서 재생할 수 없습니다.",
       "retry": "다시 시도",
       "dismiss": "YouTube 영역 닫기"
+    },
+    "paragraphSheet": {
+      "title": "문단 댓글 · {{count}}",
+      "where": "{{chapter}}화 · {{paragraph}}번째 문단",
+      "popular": "인기",
+      "recent": "최신",
+      "empty": "첫 댓글을 남겨 보세요",
+      "emptyBody": "이 문장에 대해 어떻게 생각해요?",
+      "failed": "댓글을 불러오지 못했어요.",
+      "placeholder": "이 문단에 댓글 쓰기…",
+      "replyPlaceholder": "답글 쓰기…",
+      "replyingTo": "{{name}}님에게 답글",
+      "reply": "답글",
+      "author": "작가",
+      "send": "보내기",
+      "more": "댓글 옵션",
+      "report": "신고",
+      "like": "좋아요 {{count}}개"
     }
   },
   "commentsScreen": {
