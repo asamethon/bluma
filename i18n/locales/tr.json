@@ -329,7 +329,7 @@
     "songPathIntro": "Bir kez seç; Okuma Ayarları’ndan istediğin zaman değiştirebilirsin.",
     "songPathDescription": {
       "appleMusic": "Aboneysen şarkı Bluma’da baştan sona çalar, okurken arka planda sürer.",
-      "youtube": "Herkes için. Okuyucunun üstünde küçük bir video alanında çalar; uygulamadan çıkınca durur.",
+      "youtube": "Herkes için. Bölümün başında, metinle birlikte kayan küçük bir video alanında çalar; uygulamadan çıkınca durur.",
       "spotify": "Şarkı Spotify uygulamasında açılır, Bluma’da çalmaz."
     },
     "youtubeTerms": "YouTube Hizmet Şartları geçerlidir",
@@ -357,7 +357,7 @@
     "appleConnectYouTube": "YouTube ile devam et",
     "songPathAction": {
       "appleMusic": "Apple Music’te çalar",
-      "youtube": "YouTube’da, okuyucunun üstünde çalar",
+      "youtube": "YouTube’da, bölümün başında çalar",
       "spotify": "Spotify’da açılır, Bluma’da çalmaz"
     },
     "songPlayingOn": {
@@ -375,6 +375,7 @@
       "shrink": "Küçült",
       "close": "Kapat",
       "closeHint": "Kapatınca şarkı durur.",
+      "showPlayer": "Oynatıcıya gider",
       "play": "Çal",
       "stopped": "Uygulamadan çıkınca durdu.",
       "resume": "Devam et",

@@ -1,0 +1,5 @@
+# Firebase Hosting deploy önbelleği: her deploy değişir, takip edilmez.
+# Kök .gitignore yerine burada — kök .gitignore iOS fingerprint kaynağı, OTA runtime değişirdi.
+# Sonraki native build ile kök .gitignore'a ".firebase/" eklenip bu dosya silinebilir.
+*
+!.gitignore

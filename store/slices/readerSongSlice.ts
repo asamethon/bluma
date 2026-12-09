@@ -3,7 +3,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 /**
  * Bluma içinde çalan bölüm şarkısı (v4 Faz 3). Apple Music MusicBar'da,
- * YouTube üst çubuğun altındaki kendi alanında. Spotify burada hiç yer almaz:
+ * YouTube bölüm başında metinle kayan kendi alanında (ekrandan çıkınca MusicBar). Spotify burada hiç yer almaz:
  * yalnız bağlantıdır.
  */
 export type NowPlaying = Pick<ChapterSong, 'trackId' | 'title' | 'artist' | 'artworkUrl' | 'durationMs'> & {
