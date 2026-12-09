@@ -593,6 +593,8 @@
     "anAuthorYouFollow": "Ein Autor, dem du folgst",
     "chapterLikedTitle": "Kapitel gefällt jemandem",
     "chapterLikedMessage": "{{name}} gefällt Kapitel {{chapter}} von \"{{story}}\"",
+    "commentLikedTitle": "Kommentar gefällt",
+    "commentLikedMessage": "{{name}} gefällt dein Kommentar zu „{{story}}“",
     "title": "Benachrichtigungen",
     "emptyTitle": "Noch keine Benachrichtigungen",
     "emptySub": "Neue Aktivitäten erscheinen hier",

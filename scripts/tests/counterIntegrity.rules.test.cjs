@@ -77,6 +77,24 @@ test('yorum sayacını yabancı toplu azaltamaz; yazar dal silerken azaltabilir'
   await expectStatus(path, { commentsCount: 50 }, owner, 403, 'yazar şişiremez');
 });
 
+test('paragraf yorumu iki sayacı birlikte, aynı yönde tek adım oynatır', async () => {
+  const path = await freshStory({ paragraphCommentsCount: 2 });
+  await expectStatus(path, { commentsCount: 9, paragraphCommentsCount: 3 }, stranger, 200, 'paragraf yorumu +1/+1');
+  await expectStatus(path, { commentsCount: 8, paragraphCommentsCount: 2 }, stranger, 200, 'silme -1/-1');
+  await expectStatus(path, { commentsCount: 9, paragraphCommentsCount: 1 }, stranger, 403, 'ters yön');
+  await expectStatus(path, { paragraphCommentsCount: 0 }, stranger, 403, 'tek başına oynatma');
+  await expectStatus(path, { commentsCount: 10, paragraphCommentsCount: 4 }, stranger, 403, 'iki adım');
+  await expectStatus(path, { paragraphCommentsCount: 50, title: 'Yeni' }, owner, 403, 'yazar elle yazamaz');
+});
+
+test('yorum beğenisi bildirimi deterministik kimlikle bir kez yazılır', async () => {
+  const path = `notifications/commentLike_${runId}_${stranger}`;
+  paths.push(path);
+  const notification = { userId: owner, senderId: stranger, type: 'like', title: 'Yorumun Beğenildi', message: 'm', isRead: false };
+  await expectStatus(path, notification, stranger, 200, 'ilk beğeni bildirimi');
+  await expectStatus(path, notification, stranger, 403, 'geri alıp tekrar beğenince ikinci yazım reddedilir');
+});
+
 test('görüntülenme sayacı keyfi düşürülemez', async () => {
   const path = await freshStory();
   await expectStatus(path, { viewsCount: 0 }, stranger, 403);

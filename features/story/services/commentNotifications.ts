@@ -3,7 +3,9 @@ import { store } from '@/store';
 import { notificationActions } from '@/store/notificationStore';
 import { createMentionNotification, type ParagraphLink } from '@/features/notifications/services/storyNotifications';
 import { getUserByUsername } from '@/features/auth/services/userByUsername';
+import { doc, getDoc, getFirestore } from '@react-native-firebase/firestore';
 import { getCommentById } from './commentRecords';
+import { getStoryForShelf } from './storyReads';
 import { getStoryById } from './storyApi';
 
 // Yorum bildirimleri (yanıt / yazar ve @etiket). Asla await edilmez: çağıran `void` ile ateşler.
@@ -70,4 +72,43 @@ export async function notifyMentions(storyId: string, commentId: string, content
   } catch {
     // ignore
   }
+}
+
+/**
+ * Yorum beğenisi bildirimi: yalnız gerçek false→true geçişinde (toggleLikeState
+ * `onLiked`), kendi yorumuna değil. Kimlik `commentLike_<yorum>_<beğenen>`: geri alıp
+ * tekrar beğenmek ikinci bildirim üretmez. Paragraf yorumuysa bildirim satırı taşır
+ * (notificationTarget okuyucuda o satırın sayfasını açar). Asla await edilmez.
+ */
+export async function notifyCommentLike(storyId: string, commentId: string) {
+  const user = store.getState().auth.user;
+  if (!user?.id) return;
+  const [snapshot, story] = await Promise.all([
+    getDoc(doc(getFirestore(), 'stories', storyId, 'comments', commentId)),
+    getStoryForShelf(storyId),
+  ]);
+  const comment = snapshot.data();
+  if (!comment?.userId || comment.userId === user.id) return;
+  const params = {
+    name: user.displayName || user.username || i18n.t('notifications.someone'),
+    story: story?.title || i18n.t('common.story'),
+  };
+  const paragraph = typeof comment.paragraphKey === 'string' && typeof comment.chapterId === 'string'
+    ? { chapterId: comment.chapterId, paragraphKey: comment.paragraphKey } : {};
+  void notificationActions.createNotification({
+    userId: comment.userId,
+    senderId: user.id,
+    type: 'like',
+    title: i18n.t('notifications.commentLikedTitle'),
+    message: i18n.t('notifications.commentLikedMessage', params),
+    data: {
+      storyId,
+      storyTitle: params.story,
+      commentId,
+      ...(typeof comment.chapterIndex === 'number' ? { chapterIndex: String(comment.chapterIndex) } : {}),
+      ...paragraph,
+      i18n: { titleKey: 'notifications.commentLikedTitle', messageKey: 'notifications.commentLikedMessage', params },
+    },
+    isRead: false,
+  }, `commentLike_${commentId}_${user.id}`);
 }

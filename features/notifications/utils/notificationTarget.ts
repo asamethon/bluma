@@ -37,7 +37,8 @@ export function notificationTarget(input: {
   if (conversation && ['like', 'comment', 'mention', 'conversation_announcement', 'board_post'].includes(type || '')) {
     return route(`/conversation/${conversation}`);
   }
-  if (story && (type === 'comment' || type === 'mention')) {
+  // Yorum yanıtı, @etiket ve yorum beğenisi aynı yoldan: paragraf yorumuysa okuyucu.
+  if (story && (type === 'comment' || type === 'mention' || (type === 'like' && (data as any)?.commentId))) {
     const commentId = segment((data as any)?.commentId);
     const paragraph = segment((data as any)?.paragraphKey);
     // Paragraf yorumu: okuyucu bölümü açar, satıra kayar, o satırın sayfasını açar

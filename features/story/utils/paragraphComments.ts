@@ -1,5 +1,5 @@
-import type { ChapterCommentStats, Comment } from '@/types';
-import { chapterLines, matchAnchors } from './paragraphAnchors';
+import type { Comment } from '@/types';
+import { matchAnchors, type ChapterLine } from './paragraphAnchors';
 
 /** Paragraf yorumları sayfasının açıldığı satır (PR 3.10). */
 export type ParagraphTarget = {
@@ -74,18 +74,41 @@ export function threadComments(list: readonly Comment[], sort: ParagraphSort): C
   }));
 }
 
-/** Bölümün bugünkü metninde yerini bulan çapalar (düşmeyen paragraf yorumları). */
-export function liveAnchors(paragraphs: readonly string[], stats: ChapterCommentStats): Set<string> {
-  const lines = chapterLines(paragraphs).flat();
-  const matches = matchAnchors(stats.paragraphCounts, stats.paragraphAnchors, lines);
-  return new Set([...matches.values()].map(match => match.anchor));
-}
 
 /**
  * Bölüm kimliği → o bölümde satırı yerinde duran çapalar. `lost`: bölüm artık
  * hikâyede yok (yorumlarının hepsi düşmüş); `unknown`: metin okunamadı.
  */
 export type LiveChapter = { index: number; anchors: ReadonlySet<string> };
+/** Bölümün düz satırları, yeniden çapalama haritası ve okunduğu andaki sayaçlar. */
+export type ChapterText = { index: number; lines: ChapterLine[]; anchors: Record<string, string>; counts: Record<string, number> } | 'lost' | 'unknown';
+
+/**
+ * Önbellekteki bölüm satırları + listedeki yorumlar → satırı yerinde duran çapalar.
+ * Sayaç, okunduğu anki `chapterStats` ile listedeki yorumların büyüğü: önbellek
+ * eskiyse de yeni satıra yazılan yorum yerinde sayılır (okuyucudaki 1:1 eşleşmeyle aynı).
+ */
+export function livenessFrom(texts: ReadonlyMap<string, ChapterText>, comments: readonly Comment[]): ChapterLiveness {
+  const loaded = new Map<string, Record<string, number>>();
+  const visit = (list: readonly Comment[]) => list.forEach(comment => {
+    if (comment.paragraphKey && comment.chapterId) {
+      const counts = loaded.get(comment.chapterId) ?? {};
+      counts[comment.paragraphKey] = (counts[comment.paragraphKey] ?? 0) + 1;
+      loaded.set(comment.chapterId, counts);
+    }
+    visit(comment.replies ?? []);
+  });
+  visit(comments);
+  const result = new Map<string, LiveChapter | 'lost' | 'unknown'>();
+  texts.forEach((text, id) => {
+    if (typeof text === 'string') { result.set(id, text); return; }
+    const counts = { ...text.counts };
+    Object.entries(loaded.get(id) ?? {}).forEach(([key, count]) => { counts[key] = Math.max(counts[key] ?? 0, count); });
+    const matches = matchAnchors(counts, text.anchors, text.lines);
+    result.set(id, { index: text.index, anchors: new Set([...matches.values()].map(match => match.anchor)) });
+  });
+  return result;
+}
 export type ChapterLiveness = ReadonlyMap<string, LiveChapter | 'lost' | 'unknown'>;
 
 /**
@@ -120,4 +143,25 @@ export function paragraphChapterIds(list: readonly Comment[]): string[] {
 /** Listede görünen yorum sayısı: üst yorumlar ve altlarındaki yanıtlar. */
 export function countWithReplies(list: readonly Comment[]): number {
   return list.reduce((total, comment) => total + 1 + countWithReplies(comment.replies ?? []), 0);
+}
+
+/**
+ * Okuyucu alt çubuğundaki yorum sayısı = genel listede (Tümü) görünecek sayı, yalnız
+ * sayaçlardan: hikâyenin bütün yorumları − paragraf yorumları + bu bölümde satırı
+ * kaybolmuş paragraf yorumları (işareti olmayan çapaların sayacı). Öteki bölümlerin
+ * kayıp satırları bilinmez (yaklaşık: o kadar eksik sayar).
+ */
+export function readerCommentCount(
+  total: number,
+  paragraphTotal: number | undefined,
+  paragraphCounts: Readonly<Record<string, number>> | undefined,
+  markers: readonly ReadonlyMap<number, { count: number }>[] | null,
+): number {
+  const counted = Object.values(paragraphCounts ?? {}).reduce((sum, count) => sum + Math.max(0, count), 0);
+  const shown = (markers ?? []).reduce((sum, paragraph) => {
+    let lines = 0;
+    paragraph.forEach(marker => { lines += marker.count; });
+    return sum + lines;
+  }, 0);
+  return Math.max(0, total - (paragraphTotal ?? 0) + Math.max(0, counted - shown));
 }

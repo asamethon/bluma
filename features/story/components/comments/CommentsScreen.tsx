@@ -16,7 +16,7 @@ import { CommentsHeader } from './CommentsHeader';
 import { CommentMentionList } from './CommentMentionList';
 import { searchUsers } from '@/features/search/services/userSearch';
 import type { Comment, User } from '@/types';
-import { findAuthorName } from '../../utils/commentAuthor';
+import { findAuthorName, scrollListTo } from '../../utils/commentAuthor';
 
 type Props = { storyId: string; chapter?: string; chapterId?: string; commentId?: string; paragraphFallback?: boolean };
 
@@ -69,14 +69,11 @@ export function CommentsScreen({ storyId, chapter, chapterId, commentId, paragra
 
   useEffect(() => {
     const targetId = commentId || autoHighlighted;
-    if (!targetId || comments.visible.length === 0) return;
-    const index = comments.visible.findIndex((item: any) => item.id === targetId);
-    if (index >= 0 && listRef.current) {
-      try {
-        listRef.current.scrollToIndex({ index, animated: true, viewPosition: 0.4 });
-      } catch {}
-    }
-  }, [commentId, autoHighlighted, comments.visible]);
+    // Liste süzme bitince yeniden kurulur (key): kaydırma o kurulumdan sonra yapılır.
+    if (!targetId || !comments.settled || comments.visible.length === 0) return;
+    const index = comments.visible.findIndex(item => item.id === targetId || item.replies?.some(reply => reply.id === targetId));
+    if (index >= 0) requestAnimationFrame(() => scrollListTo(listRef.current, index));
+  }, [commentId, autoHighlighted, comments.settled, comments.visible]);
 
   useEffect(() => {
     if (commentId || autoHighlighted) return;

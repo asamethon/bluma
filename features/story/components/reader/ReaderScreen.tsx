@@ -13,6 +13,7 @@ import { useReaderExtras } from '../../hooks/useReaderExtras';
 import { useReaderStory } from '../../hooks/useReaderStory';
 import { useReaderUi } from '../../hooks/useReaderUi';
 import { useParagraphDeepLink } from '../../hooks/useParagraphDeepLink';
+import { useReaderCommentCount } from '../../hooks/useReaderCommentCount';
 import { trackSoundPanelOpen } from '../../services/readerEvents';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { ReaderBottomBar } from './ReaderBottomBar';
@@ -64,6 +65,7 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
     openParagraph: ui.openParagraph,
     focusOn: ui.focusOn,
   });
+  const commentCount = useReaderCommentCount(reader.story, reader.readerContent.paragraphs, extras.stats);
   useReaderAudioLifecycle(storyId);
   useAppleMusicSession();
 
@@ -118,6 +120,7 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
       />
       <ReaderBottomBar
         story={story}
+        commentCount={commentCount}
         colors={reading}
         animation={ui.chromeAnimation}
         visible={ui.chromeVisible}

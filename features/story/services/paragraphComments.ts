@@ -16,9 +16,7 @@ import {
   where,
 } from '@react-native-firebase/firestore';
 import { parseCommentStats } from '../utils/chapterExtras';
-import { getStoryById } from './storyReads';
-import { liveAnchors, type ChapterLiveness, type LiveChapter, type ParagraphSort } from '../utils/paragraphComments';
-import { buildReaderParagraphs } from '../utils/readerContent';
+import { type ParagraphSort } from '../utils/paragraphComments';
 
 /** Paragraf yorumunun dokümana eklenen alanları (docs/V4-FAZ3-PLANI.md §2). */
 export type ParagraphFields = { paragraphKey: string; paragraphOrder: number; paragraphExcerpt: string };
@@ -98,46 +96,6 @@ export async function loadLikedComments(storyId: string, commentIds: readonly st
     }
   }));
   return results.filter((id): id is string => !!id);
-}
-
-/**
- * Bölüm yorumları için: bölümün bugünkü metninde yerini bulan çapalar. Metin ve
- * `chapterStats` birer kez okunur; okunamazsa null (çağıran paragraf yorumlarını
- * alıntıyla gösterir, gizlemez).
- */
-export async function loadLiveAnchors(storyId: string, chapterIndex: number, chapterId: string) {
-  try {
-    const db = getFirestore();
-    const [chapter, stats] = await Promise.all([
-      getDoc(doc(db, 'stories', storyId, 'chapters', String(chapterIndex))),
-      getDoc(doc(db, 'stories', storyId, 'chapterStats', chapterId)),
-    ]);
-    const content = chapter.data()?.content;
-    if (typeof content !== 'string') return null;
-    const { paragraphs } = buildReaderParagraphs(content, false);
-    return liveAnchors(paragraphs, parseCommentStats(stats.data()));
-  } catch (error) {
-    logger.warn('Live anchors skipped:', error);
-    return null;
-  }
-}
-
-/**
- * Listedeki paragraf yorumlarının bölümleri için satır durumu. Bölümün sırası
- * hikâyenin `chapterIds` listesinden bulunur (rota bölüm kimliği taşımasa da,
- * örneğin bildirimden gelişte); hikâye okunamazsa hepsi `unknown` (gizli).
- */
-export async function loadChaptersLiveness(storyId: string, chapterIds: readonly string[]): Promise<ChapterLiveness> {
-  const story = await getStoryById(storyId);
-  type Entry = [string, LiveChapter | 'lost' | 'unknown'];
-  const entries = await Promise.all(chapterIds.map(async (id): Promise<Entry> => {
-    if (!story) return [id, 'unknown'];
-    const index = story.chapterIds?.indexOf(id) ?? -1;
-    if (index < 0) return [id, 'lost'];
-    const anchors = await loadLiveAnchors(storyId, index, id);
-    return [id, anchors ? { index, anchors } : 'unknown'];
-  }));
-  return new Map(entries);
 }
 
 /**

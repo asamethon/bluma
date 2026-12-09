@@ -35,4 +35,12 @@ describe('notification copy', () => {
       data: { conversationId: 'c1', conversationTitle: 'Sohbet' },
     }).message).toBe('notifications.conversationCommentMessage');
   });
+
+  it('bölüm indeksi taşıyan yorum beğenisini bölüm beğenisi sanmaz', () => {
+    expect(localizeNotification({
+      type: 'like',
+      senderName: 'Ayşe',
+      data: { storyTitle: 'Kitap', chapterIndex: '0', commentId: 'c1' },
+    }).title).toBe('notifications.commentLikedTitle');
+  });
 });

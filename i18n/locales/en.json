@@ -615,6 +615,8 @@
     "anAuthorYouFollow": "An author you follow",
     "chapterLikedTitle": "Chapter Liked",
     "chapterLikedMessage": "{{name}} liked chapter {{chapter}} of \"{{story}}\"",
+    "commentLikedTitle": "Comment Liked",
+    "commentLikedMessage": "{{name}} liked your comment on \"{{story}}\"",
     "title": "Notifications",
     "emptyTitle": "No notifications yet",
     "emptySub": "New activity will show up here",

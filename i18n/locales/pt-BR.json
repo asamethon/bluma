@@ -593,6 +593,8 @@
     "anAuthorYouFollow": "Um autor que você segue",
     "chapterLikedTitle": "Curtida no capítulo",
     "chapterLikedMessage": "{{name}} curtiu o capítulo {{chapter}} de \"{{story}}\"",
+    "commentLikedTitle": "Comentário curtido",
+    "commentLikedMessage": "{{name}} curtiu seu comentário em \"{{story}}\"",
     "title": "Notificações",
     "emptyTitle": "Ainda não há notificações",
     "emptySub": "A nova atividade vai aparecer aqui",

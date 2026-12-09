@@ -18,7 +18,7 @@ import {
   where,
 } from '@react-native-firebase/firestore';
 import { toggleLikeState } from '@/lib/likeToggle';
-import { notifyComment, notifyMentions } from './commentNotifications';
+import { notifyComment, notifyCommentLike, notifyMentions } from './commentNotifications';
 import { bumpParagraphCount, type ParagraphFields } from './paragraphComments';
 import { getStoryById } from './storyApi';
 
@@ -51,7 +51,12 @@ export async function addComment(
       ...(chapterId && paragraph ? paragraph : {}),
     });
     if (chapterId && paragraph) void bumpParagraphCount(storyId, chapterId, paragraph.paragraphKey, 1);
-    await updateDoc(doc(db, 'stories', storyId), { commentsCount: increment(1) });
+    // Paragraf yorumu hikâye sayacında ayrıca sayılır: genel listede görünen yorum
+    // sayısı sayaçlardan türetilir (readerCommentCount), koleksiyon okunmaz.
+    await updateDoc(doc(db, 'stories', storyId), {
+      commentsCount: increment(1),
+      ...(chapterId && paragraph ? { paragraphCommentsCount: increment(1) } : {}),
+    });
     const link = chapterId && paragraph ? { chapterId, paragraphKey: paragraph.paragraphKey } : undefined;
     void notifyComment(storyId, reference.id, parentId, content, chapterIndex, link)
       .catch(error => logger.error('Comment notification error:', error));
@@ -128,14 +133,15 @@ export async function deleteComment(storyId: string, commentId: string) {
       ...replies.docs.map(reply => deleteCommentDocument(storyId, reply)),
       deleteCommentDocument(storyId, { ref: reference, data: () => parent.data() }),
     ]);
-    const count = deleted.reduce<number>((total, value) => total + value.count, 0);
+
     // Kural sayacı tek adım oynatmaya izin veriyor (firestore.rules
     // `isCounterBump`); toplu azaltma herkesin sayacı sıfırlamasına açıktı.
     // Silinen her belge için ayrı bir -1 yazılır; yarıda kalırsa push-worker
     // içindeki reconcile-counters işi farkı toparlar.
     const story = doc(db, 'stories', storyId);
-    for (let index = 0; index < count; index += 1) {
-      await updateDoc(story, { commentsCount: increment(-1) });
+    for (const { count, paragraph } of deleted) {
+      if (!count) continue;
+      await updateDoc(story, { commentsCount: increment(-1), ...(paragraph ? { paragraphCommentsCount: increment(-1) } : {}) });
     }
     for (const { paragraph } of deleted) {
       if (paragraph) await bumpParagraphCount(storyId, paragraph.chapterId, paragraph.key, -1);
@@ -162,6 +168,9 @@ export async function likeComment(storyId: string, commentId: string) {
     targets: {
       counter: doc(db, 'stories', storyId, 'comments', commentId),
       like: doc(db, 'stories', storyId, 'comments', commentId, 'likes', userId),
+    },
+    onLiked: () => {
+      void notifyCommentLike(storyId, commentId).catch(error => logger.error('Comment like notification error:', error));
     },
   });
   return ok ? { success: true } : { success: false, error: i18n.t('comments.likeFailed') };

@@ -593,6 +593,8 @@
     "anAuthorYouFollow": "Seorang penulis yang kamu ikuti",
     "chapterLikedTitle": "Suka pada bab",
     "chapterLikedMessage": "{{name}} menyukai bab {{chapter}} dari \"{{story}}\"",
+    "commentLikedTitle": "Komentar Disukai",
+    "commentLikedMessage": "{{name}} menyukai komentarmu di \"{{story}}\"",
     "title": "Notifikasi",
     "emptyTitle": "Belum ada notifikasi",
     "emptySub": "Aktivitas baru akan muncul di sini",
