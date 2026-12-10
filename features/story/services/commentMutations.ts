@@ -19,7 +19,7 @@ import {
 } from '@react-native-firebase/firestore';
 import { toggleLikeState } from '@/lib/likeToggle';
 import { notifyComment, notifyCommentLike, notifyMentions } from './commentNotifications';
-import { bumpParagraphCount, type ParagraphFields } from './paragraphComments';
+import { bumpChapterCounts, type ParagraphFields } from './paragraphComments';
 import { getStoryById } from './storyApi';
 
 export async function addComment(
@@ -50,7 +50,8 @@ export async function addComment(
       // Paragraf yorumu yalnız kalıcı bölüm kimliğiyle (kural: paragraphKey → chapterId).
       ...(chapterId && paragraph ? paragraph : {}),
     });
-    if (chapterId && paragraph) void bumpParagraphCount(storyId, chapterId, paragraph.paragraphKey, 1);
+    // Bölüm sayaçları (bölüm sonu yorum sayısı, paragraf işareti) arka planda.
+    if (chapterId) void bumpChapterCounts(storyId, chapterId, 1, paragraph?.paragraphKey);
     // Paragraf yorumu hikâye sayacında ayrıca sayılır: genel listede görünen yorum
     // sayısı sayaçlardan türetilir (readerCommentCount), koleksiyon okunmaz.
     await updateDoc(doc(db, 'stories', storyId), {
@@ -62,35 +63,7 @@ export async function addComment(
       .catch(error => logger.error('Comment notification error:', error));
     void notifyMentions(storyId, reference.id, content, chapterIndex, link)
       .catch(error => logger.error('Mention notification error:', error));
-    if (!parentId) {
-      try {
-        const userComments = await getDocs(
-          query(
-            collection(getFirestore(), 'stories', storyId, 'comments'),
-            where('userId', '==', user.id),
-          ),
-        );
-        const hasOtherComment = userComments.docs.some((docSnap) => {
-          const data = docSnap.data() as { parentId?: string };
-          return docSnap.id !== reference.id && !data.parentId;
-        });
-        if (!hasOtherComment) {
-          const story = await getStoryById(storyId);
-          if (story?.authorId && story.authorId !== user.id) {
-            void challengeActions.trackAction(user.id, 'commentsPosted');
-          } else if (!story?.authorId) {
-            void challengeActions.trackAction(user.id, 'commentsPosted');
-          }
-        }
-      } catch {
-        const story = await getStoryById(storyId);
-        if (story?.authorId && story.authorId !== user.id) {
-          void challengeActions.trackAction(user.id, 'commentsPosted');
-        } else {
-          void challengeActions.trackAction(user.id, 'commentsPosted');
-        }
-      }
-    }
+    if (!parentId) await trackFirstComment(storyId, user.id, reference.id);
     return { success: true, commentId: reference.id };
   } catch (error) {
     logger.error('Add comment error:', error);
@@ -98,25 +71,45 @@ export async function addComment(
   }
 }
 
+/**
+ * Görev ilerlemesi: okurun bu hikâyedeki ilk ana yorumu sayılır (kendi hikâyesi
+ * hariç). Yorumlar okunamazsa yine sayılır (eski davranış).
+ */
+async function trackFirstComment(storyId: string, userId: string, commentId: string) {
+  try {
+    const mine = await getDocs(query(collection(getFirestore(), 'stories', storyId, 'comments'), where('userId', '==', userId)));
+    const hasOther = mine.docs.some(item => item.id !== commentId && !(item.data() as { parentId?: string }).parentId);
+    if (hasOther) return;
+    const story = await getStoryById(storyId);
+    if (story?.authorId === userId) return;
+  } catch {
+    // okunamadı: sayılır
+  }
+  void challengeActions.trackAction(userId, 'commentsPosted');
+}
+
 type Snapshot = { ref: any; data: () => Record<string, unknown> | undefined };
 
-/** Silinen paragraf yorumunun sayacı: kural tek adıma izin verdiği için yorum başına -1. */
-const paragraphOf = (data: Record<string, unknown> | undefined) => (
-  typeof data?.paragraphKey === 'string' && typeof data.chapterId === 'string'
-    ? { chapterId: data.chapterId, key: data.paragraphKey }
+/**
+ * Silinen yorumun bölüm sayaçları (`chapterStats`): kural tek adıma izin verdiği için
+ * yorum başına -1. Kalıcı bölüm kimliği yoksa (eski yorum) bölüm sayacı yok.
+ */
+const chapterOf = (data: Record<string, unknown> | undefined) => (
+  typeof data?.chapterId === 'string' && data.chapterId
+    ? { chapterId: data.chapterId, key: typeof data.paragraphKey === 'string' && data.paragraphKey ? data.paragraphKey : null }
     : null
 );
 
 async function deleteCommentDocument(storyId: string, snapshot: Snapshot) {
   try {
-    const paragraph = paragraphOf(snapshot.data());
+    const chapter = chapterOf(snapshot.data());
     const likes = await getDocs(collection(getFirestore(), 'stories', storyId, 'comments', snapshot.ref.id, 'likes'));
     await Promise.all(likes.docs.map(item => deleteDoc(item.ref)));
     await deleteDoc(snapshot.ref);
-    return { count: 1, paragraph };
+    return { count: 1, chapter };
   } catch (error) {
     logger.warn('Comment cleanup skipped:', snapshot.ref.id, error);
-    return { count: 0, paragraph: null };
+    return { count: 0, chapter: null };
   }
 }
 
@@ -158,11 +151,11 @@ export async function deleteComment(storyId: string, commentId: string) {
 
     // Kural sayacı tek adım oynatır (`isCounterBump`); silinen her belge için ayrı -1.
     const story = doc(db, 'stories', storyId);
-    for (const { count, paragraph } of deleted) {
-      if (count) await decrementStoryCounts(story, Boolean(paragraph));
+    for (const { count, chapter } of deleted) {
+      if (count) await decrementStoryCounts(story, Boolean(chapter?.key));
     }
-    for (const { paragraph } of deleted) {
-      if (paragraph) await bumpParagraphCount(storyId, paragraph.chapterId, paragraph.key, -1);
+    for (const { chapter } of deleted) {
+      if (chapter) await bumpChapterCounts(storyId, chapter.chapterId, -1, chapter.key ?? undefined);
     }
     const ok = repliesOk && deleted[deleted.length - 1]?.count === 1;
     return ok ? { success: true } : { success: false, error: i18n.t('comments.deleteFailed') };

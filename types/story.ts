@@ -98,6 +98,19 @@ export interface ChapterCommentStats {
   commentsCount: number;
 }
 
+/**
+ * Bölüm anketi (`GET /v1/chapters/:id/poll`). Oy vermeden ve anket açıkken
+ * seçeneklerin oy sayıları gelmez (`votes` yok).
+ */
+export interface ChapterPoll {
+  question: string;
+  options: { label: string; votes?: number }[];
+  totalVotes: number;
+  closed: boolean;
+  myVote: number | null;
+  notify: boolean;
+}
+
 export interface Comment {
   id: string;
   storyId: string;

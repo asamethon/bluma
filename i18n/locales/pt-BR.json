@@ -389,6 +389,23 @@
       "shareFeed": "Compartilhar no feed",
       "comment": "Comentar",
       "copy": "Copiar"
+    },
+    "end": {
+      "pollTitle": "A pergunta do autor",
+      "pollOpenUntil": "Aberta até sair o capítulo {{number}}",
+      "pollClosed": "Enquete encerrada",
+      "pollReveal": "{{name}} vai revelar o resultado no capítulo {{number}}.",
+      "pollNotify": "Me avisar",
+      "pollNotifyOn": "Vamos te avisar",
+      "previous": "Anterior: {{chapter}}",
+      "liked": "Você curtiu",
+      "comments_one": "{{count}} comentário do capítulo",
+      "comments_other": "{{count}} comentários do capítulo",
+      "share": "Compartilhar capítulo",
+      "authorStories_one": "{{count}} história",
+      "authorStories_other": "{{count}} histórias",
+      "authorFollowers_one": "{{formatted}} seguidor",
+      "authorFollowers_other": "{{formatted}} seguidores"
     }
   },
   "commentsScreen": {

@@ -389,6 +389,23 @@
       "shareFeed": "分享到动态",
       "comment": "写评论",
       "copy": "复制"
+    },
+    "end": {
+      "pollTitle": "作者的提问",
+      "pollOpenUntil": "第 {{number}} 章发布前开放",
+      "pollClosed": "投票已结束",
+      "pollReveal": "{{name}} 将在第 {{number}} 章揭晓结果。",
+      "pollNotify": "通知我",
+      "pollNotifyOn": "我们会通知你",
+      "previous": "上一章：{{chapter}}",
+      "liked": "已点赞",
+      "comments_one": "{{count}} 条章节评论",
+      "comments_other": "{{count}} 条章节评论",
+      "share": "分享章节",
+      "authorStories_one": "{{count}} 部作品",
+      "authorStories_other": "{{count}} 部作品",
+      "authorFollowers_one": "{{formatted}} 位关注者",
+      "authorFollowers_other": "{{formatted}} 位关注者"
     }
   },
   "commentsScreen": {

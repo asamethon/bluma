@@ -14,7 +14,7 @@ import { useReaderStory } from '../../hooks/useReaderStory';
 import { useReaderUi } from '../../hooks/useReaderUi';
 import { useParagraphDeepLink } from '../../hooks/useParagraphDeepLink';
 import { useReaderCommentCount } from '../../hooks/useReaderCommentCount';
-import { trackSoundPanelOpen } from '../../services/readerEvents';
+import { trackChapterEndNext, trackSoundPanelOpen } from '../../services/readerEvents';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { ReaderBottomBar } from './ReaderBottomBar';
 import { ReaderCanvas } from './ReaderCanvas';
@@ -129,7 +129,10 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
         chapterIndex={reader.chapterIndex}
         chapterId={reader.chapterId}
         hasNext={chapters.hasNext}
-        onNext={() => chapters.goTo(reader.chapterIndex + 1)}
+        onNext={() => {
+          trackChapterEndNext('bottom_bar');
+          chapters.goTo(reader.chapterIndex + 1);
+        }}
         onShare={() => ui.openOverlay('share')}
         onOpenSound={() => ui.openOverlay('sound')}
         youtubeOffscreen={ui.youtubeOffscreen}

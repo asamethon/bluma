@@ -411,6 +411,23 @@
       "shareFeed": "Share to Feed",
       "comment": "Comment",
       "copy": "Copy"
+    },
+    "end": {
+      "pollTitle": "Author's question",
+      "pollOpenUntil": "Open until chapter {{number}} is out",
+      "pollClosed": "Poll closed",
+      "pollReveal": "{{name}} will reveal the result in chapter {{number}}.",
+      "pollNotify": "Notify me",
+      "pollNotifyOn": "We'll let you know",
+      "previous": "Previous: {{chapter}}",
+      "liked": "You liked this",
+      "comments_one": "{{count}} chapter comment",
+      "comments_other": "{{count}} chapter comments",
+      "share": "Share chapter",
+      "authorStories_one": "{{count}} story",
+      "authorStories_other": "{{count}} stories",
+      "authorFollowers_one": "{{formatted}} follower",
+      "authorFollowers_other": "{{formatted}} followers"
     }
   },
   "commentsScreen": {

@@ -140,26 +140,35 @@ GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-28
   node /opt/bluma-push-worker/reconcile-counters.js >> /var/log/bluma-reconcile.log 2>&1
 ```
 
-### Paragraf yorum sayaçları (`--paragraph-only`, her gece)
+### Bölüm yorum sayaçları (`--paragraph-only`, her gece)
 
-`stories.paragraphCommentsCount` ve `chapterStats/{bölüm}.paragraphCounts` gerçek
-yorumlardan (chapterId + paragraphKey taşıyan her yorum, yanıtlar dahil) yeniden
-hesaplanır. Tam koşu bunu da yapar; gece kipi yalnız sayacı pozitif hikâyeleri ve
-paragraphCounts'u dolu bölümleri tarar. Yalnız `paragraphCounts` alanı yazılır,
-`paragraphAnchors` ve beğeniler kalır.
+`stories.paragraphCommentsCount`, `chapterStats/{bölüm}.paragraphCounts` ve
+`chapterStats/{bölüm}.commentsCount` (bölüm sonundaki yorum sayısı, PR 3.12) gerçek
+yorumlardan yeniden hesaplanır. Paragraf yorumu: chapterId + paragraphKey taşıyan her
+yorum, yanıtlar dahil. Bölüm yorumu: chapterId taşıyan her yorum (paragraf yorumları,
+yanıtlar ve eski sürümün kimlikle yazdıkları dahil). Tam koşu bunu da yapar; gece kipi
+yorumu olan hikâyeleri (`commentsCount > 0`, paragraf sayacı pozitif ya da sayaçlı
+chapterStats'ı olan) tarar ve yalnız chapterId taşıyan yorumları okur. Yalnız
+`paragraphCounts` ve `commentsCount` alanları yazılır; `paragraphAnchors` ve beğeniler kalır.
 
 `--dry-run` çıktısı:
 
 - `[paragraf] stories/X.paragraphCommentsCount: 5 → 4`: kayıtlı 5, gerçek 4.
 - `[paragraf] stories/X/chapterStats/Y.paragraphCounts: {"a":3} → {"a":2}`: satır
   bazında kayıtlı → gerçek (0 değerli anahtarlar gösterilmez).
-- `(yok) → {...}`: yorumu olan ama istatistik dokümanı hiç oluşmamış bölüm.
-- Son satır: `Paragraf sayaçları: N hikâye tarandı, M sayaç düzeltildi.`
+- `[bölüm] stories/X/chapterStats/Y.commentsCount: 0 → 7`: bölümün yorum sayısı.
+- `[bölüm] stories/X/chapterStats/Y: (yok) → commentsCount 3, paragraphCounts {...}`:
+  yorumu olan ama istatistik dokümanı hiç oluşmamış bölüm.
+- Son satır: `Bölüm yorum sayaçları: N hikâye tarandı, M sayaç düzeltildi.`
 
 Beklenen ilk koşu: sayaç alanı olmayan eski hikâyelerde `0 → n` satırları
-(paragraf yorumu yalnız v4 istemcisinden geldiği için az olmalı) ve 3.0.1'in
-sildiği paragraf yorumlarından kalan `n → n-1` satırları. Binlerce satır ya da
-sıfıra inen büyük sayılar görürsen yazma koşusunu çalıştırma, bana getir.
+(paragraf yorumu yalnız v4 istemcisinden geldiği için az olmalı), 3.0.1'in
+sildiği paragraf yorumlarından kalan `n → n-1` satırları ve **çok sayıda**
+`[bölüm] … commentsCount: 0 → n` / `(yok) → commentsCount n` satırı: bölüm sayacı
+3.12'den önce hiç yazılmadığı için kimlikli bütün eski bölüm yorumları ilk koşuda
+sayılır. Azalan bölüm sayısı (`n → daha küçük`) yalnız düşmüş bir silme yazımından
+gelir ve tek tük olmalı; çok sayıda azalan ya da sıfıra inen büyük bölüm sayısı
+görürsen yazma koşusunu çalıştırma, bana getir.
 
 ## Cihaz banı (moderasyon)
 

@@ -139,6 +139,19 @@ test('chapterStats: okur tek paragrafı ±1 oynatır, toplu şişiremez', async 
   await expectWrite(stats, { paragraphAnchors: { a1: 'ffff' } }, author, 200, 'yazar çapa taşır');
 });
 
+test('chapterStats: düz bölüm yorumu yalnız commentsCount ±1 oynatır (PR 3.12)', async () => {
+  const story = await freshStory();
+  const stats = `${story}/chapterStats/ch2`;
+  await expectWrite(stats, { commentsCount: 1 }, reader, 200, 'ilk bölüm yorumu: oluşturma');
+  await expectWrite(stats, { commentsCount: 2 }, reader, 200, 'bölüm yorumu +1');
+  await expectWrite(stats, { commentsCount: 4 }, reader, 403, 'iki adım');
+  await db.doc(stats).set({ likesCount: 3, commentsCount: 0 });
+  await expectWrite(stats, { likesCount: 3, commentsCount: 1 }, reader, 200, 'beğenili dokümanda +1');
+  await expectWrite(stats, { likesCount: 3, commentsCount: 0 }, reader, 200, '-1');
+  await expectWrite(stats, { likesCount: 3, commentsCount: -1 }, reader, 403, 'sıfırın altı');
+  await expectWrite(stats, { likesCount: 4, commentsCount: 1 }, reader, 403, 'beğeni sayacına dokunmadan');
+});
+
 test('chapterStats: beğeni yolu bozulmadı', async () => {
   const story = await freshStory();
   const stats = `${story}/chapterStats/ch1`;

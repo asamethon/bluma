@@ -35,16 +35,31 @@ const compact = (value: unknown): unknown => {
  * ve bu beklenen sonuçtur (ör. beğen → geri al → tekrar beğen).
  */
 export async function createNotification(notification: NotificationInput, id?: string) {
+  const notifications = collection(getFirestore(), 'notifications');
+  const reference = id ? doc(notifications, id) : doc(notifications);
   try {
-    const notifications = collection(getFirestore(), 'notifications');
-    const reference = id ? doc(notifications, id) : doc(notifications);
     await setDoc(reference, compact({ ...notification, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
   } catch (error) {
-    if (id && (error as { code?: string })?.code === 'firestore/permission-denied') {
+    const denied = (error as { code?: string })?.code === 'firestore/permission-denied';
+    if (id && denied) {
       logger.debug('Notification already sent:', id);
       return;
     }
+    if (denied && (await alreadyWritten(reference))) {
+      // Bağlantı onaydan önce koptu, SDK aynı yazımı yeniden gönderdi: ilki yazılmıştı.
+      logger.warn('Notification write retried after it landed:', reference.id);
+      return;
+    }
     logger.error('Create notification error:', error);
+  }
+}
+
+/** Reddedilen yazımın dokümanı zaten var mı (gönderen kendi bildirimini okuyabilir). */
+async function alreadyWritten(reference: ReturnType<typeof doc>) {
+  try {
+    return (await getDoc(reference)).exists();
+  } catch {
+    return false;
   }
 }
 

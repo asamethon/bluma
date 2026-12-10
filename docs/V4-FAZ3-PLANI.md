@@ -456,6 +456,18 @@ sonra, 3.10.2'nin VPS tarafı:
    önce `reconcile-counters.js --dry-run`, `[budama] … (yetim yanıt (ana yorum yok))` satırları okunup
    onaylanınca yazan koşu. Bu yetimler 3.0.1'in paralel silmesinden kalır (ana yorum önce silinince
    başkasının beğendiği yanıtın silinmesi kuralda reddedilir); v4 onları listede zaten göstermez.
+5. Bölüm yorum sayısı (PR 3.12): `chapterStats.commentsCount` gece koşusuna girdi. Rsync'e
+   `paragraphCounters.js` ve `reconcile-counters.js` (ikisi de 3.12'de değişti) girer; başka dosya yok.
+   İlk koşu `reconcile-counters.js --paragraph-only --dry-run`: 3.12'den önceki bütün kimlikli bölüm
+   yorumları ilk kez sayıldığı için çok sayıda `[bölüm] … commentsCount: 0 → n` ve `(yok) →
+   commentsCount n` satırı beklenir (okuma rehberi: `server/push-worker/README.md`, "Bölüm yorum
+   sayaçları"). Onaydan sonra yazan koşu. Cron satırı 3. maddedekinin aynısı, ayrı satır gerekmez:
+   `45 4 * * *  /opt/bluma-push-worker/cron/bluma-cron.sh reconcile-counters.js --paragraph-only`
+   (`cron/crontab.example`'da zaten var; `cron/install.sh` ile kurulur). Gece kipi artık
+   `commentsCount > 0` olan hikâyelerin bölüm kimlikli bütün yorumlarını okur (önceden yalnız paragraf
+   yorumlarını); okuma sayısı bölüm yorumu sayısı kadardır. Firestore indeksi gerekmez (tek alanlı
+   sorgular). O zamana kadar `chapterStats.commentsCount` yalnız 3.12 istemcisinin yazdığı yorumları
+   sayar; `chapterEnd` bayrağı açılmadan önce bu koşunun yapılmış olması gerekir.
 
 O zamana kadar paragraf sayaçlarındaki kaymalar (yarıda kalan yazım, 3.0.1'in tek sayaçlı silmesi) düzeltilmez;
 istemci sıfırın altına düşmez ve ilk yorumda eksik `chapterStats`'ı kendisi oluşturur (efdd2ea).

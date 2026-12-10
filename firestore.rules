@@ -498,8 +498,8 @@ service cloud.firestore {
         // yazımda yalnız TEK paragraf anahtarını ve/veya commentsCount'u ±1 oynatabilir.
         // Yorum dokümanının aynı yazımda oluştuğu kuralda ispatlanamıyor (kimliği bilinmiyor;
         // stories.commentsCount ile aynı güven düzeyi). reconcile-counters.js --paragraph-only
-        // her gece paragraphCounts'u (ve stories.paragraphCommentsCount'u) gerçek yorumlardan
-        // yeniden hesaplar; buradaki bölüm commentsCount'u mutabakata girmez.
+        // her gece paragraphCounts'u, bölüm commentsCount'unu (PR 3.12) ve
+        // stories.paragraphCommentsCount'u gerçek yorumlardan yeniden hesaplar.
         // React Native Firebase `increment(n)`'i double gönderir (4 → 5.0): sayaç int ya da
         // tam sayı değerli float olabilir; kesirli değer reddedilir.
         function wholeCount(value) {
@@ -697,6 +697,10 @@ service cloud.firestore {
         && request.resource.data.get('title', '').size() <= 150
         && request.resource.data.get('message', '').size() <= 500;
       allow read, update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      // Gönderen kendi yazdığı TEK bildirimi okuyabilir (liste sorgusu yok): bağlantı
+      // kopup SDK aynı yazımı yeniden gönderince ikinci deneme "update" sayılıp
+      // reddedilir; istemci dokümanın zaten yazıldığını bununla anlar (PR 3.12).
+      allow get: if isSignedIn() && resource.data.senderId == request.auth.uid;
     }
 
     // Per-user notification preferences (doc id == user id) — yalnızca

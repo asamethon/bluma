@@ -18,3 +18,10 @@ export function useSelectionMenuEnabled(): boolean {
   const flag = useAppSelector(state => state.flags.values.selectionMenu);
   return (flag || demo) && isSelectionMenuAvailable;
 }
+
+/** Bölüm sonu (3.12): bayrak (ya da demo). Kapalıyken eski kapanış (beğeni + gezinme) kalır. */
+export function useChapterEndEnabled(): boolean {
+  const demo = useDemo();
+  const flag = useAppSelector(state => state.flags.values.chapterEnd);
+  return flag || demo;
+}
