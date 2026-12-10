@@ -31,6 +31,9 @@ const PAGE = 100;
  * Alan yoluyla `updateDoc`: `setDoc(merge)` ile `{ paragraphCounts: { [k]: increment } }`
  * yazmak haritayı boş harita olarak maskeye koyar ve öteki çapaları SİLER (kural da
  * bu yüzden reddeder). Doküman yoksa ilk yorumda sayı doğrudan 1 yazılır.
+ * Kural varlıktan önce değerlendirildiği için olmayan dokümanı güncellemek
+ * `not-found` değil `permission-denied` döner (hiç beğeni almamış bölüm): bu
+ * durumda yokluk tek okumayla doğrulanır, varsa sayıya dokunulmaz.
  * Yazma arka planda: hata yorumun kendisini geri almaz (gece işi toparlar).
  */
 export async function bumpParagraphCount(storyId: string, chapterId: string, key: string, delta: 1 | -1) {
@@ -38,8 +41,9 @@ export async function bumpParagraphCount(storyId: string, chapterId: string, key
   try {
     await updateDoc(reference, new FieldPath('paragraphCounts', key), increment(delta), 'lastParagraphKey', key);
   } catch (error) {
-    const missing = (error as { code?: string })?.code === 'firestore/not-found';
-    if (!missing || delta < 0) {
+    const code = (error as { code?: string })?.code;
+    const maybeMissing = code === 'firestore/not-found' || code === 'firestore/permission-denied';
+    if (!maybeMissing || delta < 0 || (code !== 'firestore/not-found' && (await statsExist(reference)))) {
       logger.warn('Paragraph counter skipped:', key, error);
       return;
     }
@@ -48,6 +52,15 @@ export async function bumpParagraphCount(storyId: string, chapterId: string, key
     } catch (retry) {
       logger.warn('Paragraph counter skipped:', key, retry);
     }
+  }
+}
+
+/** Okunamazsa "var" sayılır: yanlışlıkla üzerine yazmaktansa sayaç atlanır. */
+async function statsExist(reference: ReturnType<typeof doc>): Promise<boolean> {
+  try {
+    return (await getDoc(reference)).exists();
+  } catch {
+    return true;
   }
 }
 

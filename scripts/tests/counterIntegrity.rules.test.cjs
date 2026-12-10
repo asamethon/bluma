@@ -120,6 +120,25 @@ test('hikâye beğenisi bildirimi: deterministik kimlik bir kez; 3.0.1\'in rastg
   await expectStatus(random, notification, stranger, 200, 'mağaza sürümünün addDoc yazımı');
 });
 
+// İstemci sözleşmesi (paragraphComments.ts bumpParagraphCount): hiç beğeni almamış bölümde
+// chapterStats yok; güncelleme not-found değil 403 döner, istemci yokluğu okuyup oluşturur.
+test('chapterStats yokken paragraf sayacı: güncelleme 403, ilk anahtarla oluşturma kabul', async () => {
+  const stats = `${await freshStory()}/chapterStats/ilk-bolum`;
+  const key = 'a1b2c3d4e5f60718';
+  const update = await fetch(`${base}:commit`, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token(stranger)}` },
+    body: JSON.stringify({ writes: [{ update: { name: `${prefix}/${stats}`, fields: { lastParagraphKey: value(key) } },
+      updateMask: { fieldPaths: ['lastParagraphKey'] }, currentDocument: { exists: true },
+      updateTransforms: [{ fieldPath: `paragraphCounts.${key}`, increment: value(1) }] }] }) });
+  assert.equal(update.status, 403);
+  const create = await fetch(`${base}:commit`, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token(stranger)}` },
+    body: JSON.stringify({ writes: [{ update: { name: `${prefix}/${stats}`, fields: {
+      paragraphCounts: { mapValue: { fields: { [key]: value(1) } } }, lastParagraphKey: value(key) } },
+    updateMask: { fieldPaths: [`paragraphCounts.${key}`, 'lastParagraphKey'] } }] }) });
+  assert.equal(create.status, 200);
+});
+
 test('görüntülenme sayacı keyfi düşürülemez', async () => {
   const path = await freshStory();
   await expectStatus(path, { viewsCount: 0 }, stranger, 403);
