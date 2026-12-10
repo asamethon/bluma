@@ -406,6 +406,35 @@
       "authorStories_other": "{{count}} cerita",
       "authorFollowers_one": "{{formatted}} pengikut",
       "authorFollowers_other": "{{formatted}} pengikut"
+    },
+    "countdown": {
+      "upNext": "Berikutnya",
+      "premiereAt": "Premiere · {{when}}",
+      "today": "Hari ini {{time}}",
+      "tomorrow": "Besok {{time}}",
+      "onDay": "{{day}} {{time}}",
+      "unit": {
+        "day": "hr",
+        "hour": "j",
+        "minute": "mnt",
+        "second": "dtk"
+      },
+      "waiting_one": "{{count}} orang menunggu",
+      "waiting_other": "{{count}} orang menunggu",
+      "beFirst": "Jadilah yang pertama tahu",
+      "remind": "Ingatkan saya",
+      "reminded": "Pengingat aktif",
+      "remindedShort": "Diingatkan",
+      "arriving": "Babnya sebentar lagi hadir"
+    },
+    "premiere": {
+      "open": "Obrolan premiere dibuka",
+      "title": "Kamu sudah menyelesaikan bab ini, ayo ikut mengobrol",
+      "minutesLeft_one": "{{count}} mnt lagi",
+      "minutesLeft_other": "{{count}} mnt lagi",
+      "join": "Ikut mengobrol",
+      "soonTitle": "Obrolan premiere segera hadir",
+      "soonMessage": "Ruang untuk mengobrol dengan pembaca lain akan segera ada di sini."
     }
   },
   "commentsScreen": {
@@ -651,7 +680,11 @@
     "reportRemovedTitle": "Your report was resolved",
     "reportRemovedMessage": "The post you reported broke our community rules and was removed. Thank you.",
     "reportDismissedTitle": "Your report was reviewed",
-    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person."
+    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person.",
+    "chapterReminderTitle": "Bab yang kamu tunggu sudah terbit",
+    "chapterReminderMessage": "{{story}}: Bab {{chapter}} sudah terbit. Lanjutkan membaca.",
+    "pollResultTitle": "Hasil polling sudah keluar",
+    "pollResultMessage": "Lihat hasil polling {{story}}."
   },
   "comments": {
     "writeOrAttach": "Silakan tulis komentar atau lampirkan gambar.",

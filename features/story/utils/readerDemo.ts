@@ -41,10 +41,14 @@ export type ReaderDemo = {
   stats: ChapterCommentStats;
 };
 
+const MINUTE_MS = 60_000;
+
 export function buildReaderDemo(params: {
   paragraphs: readonly string[];
   chapterNumber: number;
   now: number;
+  /** Native testler › Kısa geri sayım: plan 2 gün yerine 2 dakika sonra (süre dolunca dönüş). */
+  quickCountdown?: boolean;
 }): ReaderDemo {
   // Birim satır (§4): demo sayaçları da satır anahtarlarına yazılır.
   const keys = chapterLines(params.paragraphs).flat().map(line => line.key).filter((key): key is string => !!key);
@@ -55,14 +59,19 @@ export function buildReaderDemo(params: {
     if (key) paragraphCounts[key] = DEMO_COUNTS[index];
   });
   const total = Object.values(paragraphCounts).reduce((sum, count) => sum + count, 0);
+  // Prömiyer sohbeti girişi (1 saatlik süre): bölüm 14 dk önce prömiyerle açılmış gibi.
+  const premiereStartsAt = Math.floor(params.now / MINUTE_MS) * MINUTE_MS - 14 * MINUTE_MS;
+  const publishAt = params.quickCountdown
+    ? Math.ceil(params.now / 1000) * 1000 + 2 * MINUTE_MS
+    // Saate yuvarlanır: her render'da değişen zaman, bileşenleri boşuna yenilerdi.
+    : Math.ceil((params.now + 2 * DAY_MS) / 3_600_000) * 3_600_000;
   return {
-    extras: DEMO_EXTRAS,
+    extras: { ...DEMO_EXTRAS, premiereStartsAt },
     nextChapter: {
       chapterId: 'demo-next',
       number: params.chapterNumber + 1,
       title: 'Yağmurdan sonra',
-      // Saate yuvarlanır: her render'da değişen zaman, bileşenleri boşuna yenilerdi.
-      publishAt: Math.ceil((params.now + 2 * DAY_MS) / 3_600_000) * 3_600_000,
+      publishAt,
       premiere: true,
     },
     stats: { paragraphCounts, paragraphAnchors: {}, commentsCount: total + 5 },

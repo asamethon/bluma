@@ -36,6 +36,7 @@ export type ReaderExtras = {
  */
 export function useReaderExtras({ story, chapterId, chapterIndex, stats, paragraphs }: Params): ReaderExtras {
   const demoEnabled = useAppSelector(state => state.readerExtras.demo) && isInternalBuild;
+  const quickCountdown = useAppSelector(state => state.readerExtras.demoQuickCountdown);
   const needsExtras = useAppSelector(state => {
     const flags = state.flags.values;
     return flags.chapterSong || flags.ambience || flags.chapterEnd || flags.premiere;
@@ -50,8 +51,8 @@ export function useReaderExtras({ story, chapterId, chapterIndex, stats, paragra
   }, [chapterId, shouldLoad, storyId]);
 
   const demo = useMemo(() => (
-    demoEnabled ? buildReaderDemo({ paragraphs, chapterNumber: chapterIndex + 1, now: Date.now() }) : null
-  ), [chapterIndex, demoEnabled, paragraphs]);
+    demoEnabled ? buildReaderDemo({ paragraphs, chapterNumber: chapterIndex + 1, now: Date.now(), quickCountdown }) : null
+  ), [chapterIndex, demoEnabled, paragraphs, quickCountdown]);
   const rawNext = story?.nextChapter;
   const nextChapter = useMemo(() => readNextChapter(rawNext), [rawNext]);
 

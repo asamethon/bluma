@@ -40,6 +40,8 @@ async function waitingView(db, story, viewer) {
     waiting: visible ? waiting : null,
     waitingAvatars: avatars,
     reminded: mine.length > 0,
+    // Geri sayım sunucu saatiyle karşılaştırılır (cihaz saati yanlış olabilir).
+    now: new Date().toISOString(),
   };
 }
 

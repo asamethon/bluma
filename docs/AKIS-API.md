@@ -190,7 +190,7 @@ varsa uçlar `404` döner.
 | `POST` / `DELETE /v1/chapters/:chapterId/poll/notify` | giriş | `{ "notify": true\|false }` ("Haber ver"). Kapalı ankette `409 poll_closed`. |
 | `PUT /v1/chapters/:chapterId/poll` `{ "storyId", "question" (≤200), "options": 2-4 (≤80, benzersiz) }` | yazar | Anket görünümü. Oy geldiyse `409 poll_has_votes`; başkasının hikâyesi `403 not_owner`. (Faz 4 editörü) |
 | `DELETE /v1/chapters/:chapterId/poll` | yazar | `204` |
-| `GET /v1/stories/:storyId/next-chapter` | misafir | `{ "chapterId", "publishAt", "premiere", "waiting", "waitingAvatars": [User ≤3], "reminded" }`. `waiting < 3` ise `waiting: null` ve avatar yok; avatarlar yalnız çağıranın takip ettiklerinden. Plan yoksa `404 no_next_chapter`. |
+| `GET /v1/stories/:storyId/next-chapter` | misafir | `{ "chapterId", "publishAt", "premiere", "waiting", "waitingAvatars": [User ≤3], "reminded", "now" }`. `now`: sunucu saati (ISO); istemci geri sayımı bununla karşılaştırır (3.13). `waiting < 3` ise `waiting: null` ve avatar yok; avatarlar yalnız çağıranın takip ettiklerinden. Plan yoksa `404 no_next_chapter`. |
 | `POST` / `DELETE /v1/stories/:storyId/next-chapter/remind` | giriş | Aynı görünüm. Kendi hikâyene `409 own_story`. |
 | `POST /v1/presence/:storyId` | giriş | `204`. Okuyucu odakta ve uygulama ön plandayken 60 sn'de bir (ilki 15 sn sonra). Yazar sayılmaz. |
 | `DELETE /v1/presence/:storyId` | giriş | `204` (okuyucudan çıkış, en iyi çaba) |
@@ -198,9 +198,12 @@ varsa uçlar `404` döner.
 
 Anket kapanışı: hikâyenin sonraki bölümü yayınlanınca (sync, `new_chapter`) ya da en geç 30 gün sonra
 (saatlik iş). Yayında hatırlatma ve "Haber ver" izleyicilerine **kişi başına tek** Firestore bildirimi gider:
-`chapter_reminder` (`data: { storyId, chapterId: yeni bölüm }`) ya da `poll_result` (`chapterId`: anketin
-bölümü); `data.i18n` anahtarları `notifications.chapterReminderTitle/Message`, `pollResultTitle/Message`,
-parametreler `{ story, chapter }`. Yazarla engelli olan izleyiciye gitmez.
+`chapter_reminder` (`data: { storyId, chapterId: yeni bölüm, chapterNumber }`) ya da `poll_result`
+(`chapterId`: anketin bölümü, `chapterNumber` biliniyorsa); `data.i18n` anahtarları
+`notifications.chapterReminderTitle/Message`, `pollResultTitle/Message`, parametreler `{ story, chapter }`.
+Yazarla engelli olan izleyiciye gitmez. Doküman kimliği deterministik (3.13): `chapterReminder_<bölüm>_<alıcı>`,
+`pollResult_<bölüm>_<alıcı>`; olay ikinci kez işlense de var olan doküman atlanır (ikinci bildirim yok).
+İstemcinin bu önekle bildirim oluşturması `firestore.rules`'ta reddedilir.
 
 ### Değişmeyenler
 

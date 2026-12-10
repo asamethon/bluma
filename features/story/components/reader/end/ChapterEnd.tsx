@@ -1,6 +1,7 @@
 import { Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { NextReadsSection } from '@/features/story/components/NextReadsSection';
+import { useAppSelector } from '@/store/hooks';
 import type { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -8,13 +9,14 @@ import { View } from 'react-native';
 import type { ReaderExtras } from '../../../hooks/useReaderExtras';
 import { useChapterPoll } from '../../../hooks/useChapterPoll';
 import { useOpenChapterComments } from '../../../hooks/useOpenChapterComments';
-import { trackChapterEndNext, trackChapterShare } from '../../../services/readerEvents';
+import { trackChapterShare } from '../../../services/readerEvents';
 import { readerStyles } from '../../../styles/readerStyles';
 import type { ReaderChaptersState, ReaderColors, ReaderStoryState, ReaderUiState } from '../types';
 import { ChapterEndActions } from './ChapterEndActions';
 import { ChapterEndAuthor } from './ChapterEndAuthor';
-import { ChapterEndNav } from './ChapterEndNav';
+import { ChapterEndNext } from './ChapterEndNext';
 import { ChapterPollCard } from './ChapterPollCard';
+import { PremiereChatEntry } from './PremiereChatEntry';
 import { endStyles as styles } from './endStyles';
 
 type Props = {
@@ -27,9 +29,10 @@ type Props = {
 };
 
 /**
- * Bölüm sonu (PR 3.12, `chapterEnd` bayrağı): anket → sonraki bölüm kartı →
- * beğen / yorum / paylaş (bölüm sayıları) → yazar ve takip. Önceki bölüm
- * sessiz bir satırda. Hikâye bittiyse en altta sıradaki okumalar.
+ * Bölüm sonu (PR 3.12, `chapterEnd` bayrağı): anket → sonraki bölüm kartı ya da
+ * geri sayım (3.13) → beğen / yorum / paylaş (bölüm sayıları) → yazar ve takip →
+ * prömiyerse sohbet girişi (`premiere` bayrağı). Önceki bölüm sessiz bir satırda.
+ * Hikâye bittiyse en altta sıradaki okumalar.
  */
 export function ChapterEnd({ story, colors, reader, chapters, ui, extras }: Props) {
   const { t } = useTranslation();
@@ -44,7 +47,8 @@ export function ChapterEnd({ story, colors, reader, chapters, ui, extras }: Prop
     demo: extras.demo,
   });
   const openComments = useOpenChapterComments(story.id, index, chapterId);
-  const link = (at: number) => ({ number: at + 1, title: chapters.chapters[at]?.title ?? '' });
+  const premiere = useAppSelector(state => state.flags.values.premiere);
+  const premiereStartsAt = extras.extras?.premiereStartsAt ?? null;
   const finished = !chapters.hasNext && story.isCompleted === true;
 
   return (
@@ -65,16 +69,7 @@ export function ChapterEnd({ story, colors, reader, chapters, ui, extras }: Prop
             onToggleNotify={poll.toggleNotify}
           />
         )}
-        <ChapterEndNav
-          colors={colors}
-          next={chapters.hasNext ? link(index + 1) : null}
-          previous={chapters.hasPrevious ? link(index - 1) : null}
-          onNext={() => {
-            trackChapterEndNext('card');
-            chapters.goTo(index + 1);
-          }}
-          onPrevious={() => chapters.goTo(index - 1)}
-        />
+        <ChapterEndNext story={story} colors={colors} chapters={chapters} index={index} extras={extras} />
         <ChapterEndActions
           colors={colors}
           like={reader.chapterLike}
@@ -87,6 +82,7 @@ export function ChapterEnd({ story, colors, reader, chapters, ui, extras }: Prop
           }}
         />
         <ChapterEndAuthor story={story} colors={colors} />
+        {premiere && premiereStartsAt !== null && <PremiereChatEntry colors={colors} startsAt={premiereStartsAt} />}
       </View>
       {finished && (
         <>

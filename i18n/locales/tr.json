@@ -428,6 +428,35 @@
       "authorStories_other": "{{count}} hikâye",
       "authorFollowers_one": "{{formatted}} takipçi",
       "authorFollowers_other": "{{formatted}} takipçi"
+    },
+    "countdown": {
+      "upNext": "Sıradaki bölüm",
+      "premiereAt": "Prömiyer · {{when}}",
+      "today": "Bugün {{time}}",
+      "tomorrow": "Yarın {{time}}",
+      "onDay": "{{day}} {{time}}",
+      "unit": {
+        "day": "gün",
+        "hour": "sa",
+        "minute": "dk",
+        "second": "sn"
+      },
+      "waiting_one": "{{count}} kişi bekliyor",
+      "waiting_other": "{{count}} kişi bekliyor",
+      "beFirst": "İlk haberdar olanlardan ol",
+      "remind": "Hatırlat",
+      "reminded": "Hatırlatma kuruldu",
+      "remindedShort": "Hatırlatıldı",
+      "arriving": "Bölüm birazdan burada"
+    },
+    "premiere": {
+      "open": "Prömiyer sohbeti açık",
+      "title": "Bölümü bitirdin, sohbete katıl",
+      "minutesLeft_one": "{{count}} dk kaldı",
+      "minutesLeft_other": "{{count}} dk kaldı",
+      "join": "Sohbete katıl",
+      "soonTitle": "Prömiyer sohbeti yakında",
+      "soonMessage": "Okurlarla birlikte konuşacağın oda çok yakında burada."
     }
   },
   "commentsScreen": {
@@ -673,7 +702,11 @@
     "reportRemovedTitle": "Şikâyetin sonuçlandı",
     "reportRemovedMessage": "Bildirdiğin gönderi topluluk kurallarına aykırı bulundu ve kaldırıldı. Teşekkürler.",
     "reportDismissedTitle": "Şikâyetin incelendi",
-    "reportDismissedMessage": "Bildirdiğin gönderide kural ihlali bulmadık. Görmek istemiyorsan kişiyi sessize alabilir ya da engelleyebilirsin."
+    "reportDismissedMessage": "Bildirdiğin gönderide kural ihlali bulmadık. Görmek istemiyorsan kişiyi sessize alabilir ya da engelleyebilirsin.",
+    "chapterReminderTitle": "Beklediğin bölüm yayında",
+    "chapterReminderMessage": "{{story}}: Bölüm {{chapter}} yayında. Okumaya devam et.",
+    "pollResultTitle": "Anketin sonucu belli oldu",
+    "pollResultMessage": "{{story}} anketinin sonucunu gör."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",

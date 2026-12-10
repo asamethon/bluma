@@ -73,6 +73,12 @@ describe('buildReaderDemo', () => {
     expect(demo.nextChapter.publishAt).toBe(2 * 24 * 3_600_000);
     expect(demo.extras.song?.trackId).toBe(847718927);
     expect(demo.stats.commentsCount).toBe(3 + 24 + 120 + 5);
+    expect(demo.extras.premiereStartsAt).toBe(-14 * 60_000);
+  });
+
+  it('kısa geri sayım: plan 2 dakika sonra (saniyeye yuvarlı)', () => {
+    const demo = buildReaderDemo({ paragraphs: ['Bir'], chapterNumber: 1, now: 1_500, quickCountdown: true });
+    expect(demo.nextChapter.publishAt).toBe(2_000 + 2 * 60_000);
   });
 
   it('kısa bölümde sayaçları baştan dağıtır; tek \\n ile yazılan bölüm tek paragraftır', () => {

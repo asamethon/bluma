@@ -26,6 +26,15 @@ describe('notificationTarget', () => {
     expect(notificationTarget(notification)).toEqual({ kind: 'route', value: expected });
   });
 
+  it('okuyucu bildirimleri: hatırlatılan bölüm ya da anketin bölümü; sırası yoksa hikâye', () => {
+    expect(notificationTarget({ type: 'chapter_reminder', data: { storyId: 's1', chapterId: 'c3', chapterNumber: 3 } }))
+      .toEqual({ kind: 'route', value: '/story/s1?chapter=2' });
+    expect(notificationTarget({ type: 'poll_result', data: { storyId: 's1', chapterId: 'c2', chapterNumber: 2 } }))
+      .toEqual({ kind: 'route', value: '/story/s1?chapter=1' });
+    expect(notificationTarget({ type: 'poll_result', data: { storyId: 's1', chapterId: 'c2' } }))
+      .toEqual({ kind: 'route', value: '/story/s1/preview' });
+  });
+
   it('bozuk bölüm numarasını güvenli varsayılanla açar', () => {
     expect(notificationTarget({ type: 'new_chapter', data: { storyId: 's1', chapterNumber: 'x' } }))
       .toEqual({ kind: 'route', value: '/story/s1?chapter=0' });

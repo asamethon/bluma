@@ -91,6 +91,25 @@ export interface NextChapterInfo {
   premiere: boolean;
 }
 
+/** Akış servisindeki kişi künyesi ("N kişi bekliyor" avatarları). */
+export interface ReaderUserRef {
+  id: string;
+  username: string | null;
+  displayName: string;
+  profileImage: string | null;
+}
+
+/**
+ * Planlı bölümün hatırlatma durumu (`GET /v1/stories/:id/next-chapter`). Bekleyen
+ * 3'ten azsa `waiting` null; avatarlar yalnız izleyicinin takip ettiklerinden.
+ */
+export interface NextChapterStatus {
+  chapterId: string;
+  waiting: number | null;
+  waitingAvatars: ReaderUserRef[];
+  reminded: boolean;
+}
+
 /** `chapterStats/{chapterId}` içindeki paragraf ve bölüm yorum sayaçları. */
 export interface ChapterCommentStats {
   paragraphCounts: Record<string, number>;

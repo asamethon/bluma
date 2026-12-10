@@ -406,6 +406,35 @@
       "authorStories_other": "{{count}} 部作品",
       "authorFollowers_one": "{{formatted}} 位关注者",
       "authorFollowers_other": "{{formatted}} 位关注者"
+    },
+    "countdown": {
+      "upNext": "下一章",
+      "premiereAt": "首映 · {{when}}",
+      "today": "今天 {{time}}",
+      "tomorrow": "明天 {{time}}",
+      "onDay": "{{day}} {{time}}",
+      "unit": {
+        "day": "天",
+        "hour": "小时",
+        "minute": "分",
+        "second": "秒"
+      },
+      "waiting_one": "{{count}} 人在等待",
+      "waiting_other": "{{count}} 人在等待",
+      "beFirst": "抢先获得通知",
+      "remind": "提醒我",
+      "reminded": "已设置提醒",
+      "remindedShort": "已提醒",
+      "arriving": "本章即将发布"
+    },
+    "premiere": {
+      "open": "首映聊天进行中",
+      "title": "你已读完本章，加入聊天吧",
+      "minutesLeft_one": "还剩 {{count}} 分钟",
+      "minutesLeft_other": "还剩 {{count}} 分钟",
+      "join": "加入聊天",
+      "soonTitle": "首映聊天即将上线",
+      "soonMessage": "和其他读者交流的聊天室很快就会出现在这里。"
     }
   },
   "commentsScreen": {
@@ -651,7 +680,11 @@
     "reportRemovedTitle": "Your report was resolved",
     "reportRemovedMessage": "The post you reported broke our community rules and was removed. Thank you.",
     "reportDismissedTitle": "Your report was reviewed",
-    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person."
+    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person.",
+    "chapterReminderTitle": "你在等的章节已发布",
+    "chapterReminderMessage": "{{story}}：第 {{chapter}} 章已发布，继续阅读吧。",
+    "pollResultTitle": "投票结果出炉了",
+    "pollResultMessage": "查看《{{story}}》的投票结果。"
   },
   "comments": {
     "writeOrAttach": "请写下评论或附加图片。",

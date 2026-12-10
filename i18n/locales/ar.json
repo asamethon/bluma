@@ -406,6 +406,35 @@
       "authorStories_other": "{{count}} قصص",
       "authorFollowers_one": "{{formatted}} متابع",
       "authorFollowers_other": "{{formatted}} متابعين"
+    },
+    "countdown": {
+      "upNext": "الفصل القادم",
+      "premiereAt": "عرض أول · {{when}}",
+      "today": "اليوم {{time}}",
+      "tomorrow": "غدًا {{time}}",
+      "onDay": "{{day}} {{time}}",
+      "unit": {
+        "day": "يوم",
+        "hour": "س",
+        "minute": "د",
+        "second": "ث"
+      },
+      "waiting_one": "{{count}} شخص ينتظر",
+      "waiting_other": "{{count}} أشخاص ينتظرون",
+      "beFirst": "كن من أوائل من يعلم",
+      "remind": "ذكّرني",
+      "reminded": "تم ضبط التذكير",
+      "remindedShort": "تم التذكير",
+      "arriving": "الفصل على وشك الوصول"
+    },
+    "premiere": {
+      "open": "دردشة العرض الأول مفتوحة",
+      "title": "أنهيت الفصل، انضم إلى الدردشة",
+      "minutesLeft_one": "بقيت {{count}} دقيقة",
+      "minutesLeft_other": "بقيت {{count}} دقائق",
+      "join": "انضم إلى الدردشة",
+      "soonTitle": "دردشة العرض الأول قريبًا",
+      "soonMessage": "الغرفة التي تتحدث فيها مع القرّاء الآخرين ستكون هنا قريبًا جدًا."
     }
   },
   "commentsScreen": {
@@ -651,7 +680,11 @@
     "reportRemovedTitle": "Your report was resolved",
     "reportRemovedMessage": "The post you reported broke our community rules and was removed. Thank you.",
     "reportDismissedTitle": "Your report was reviewed",
-    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person."
+    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person.",
+    "chapterReminderTitle": "الفصل الذي كنت تنتظره متاح الآن",
+    "chapterReminderMessage": "{{story}}: الفصل {{chapter}} متاح الآن. تابع القراءة.",
+    "pollResultTitle": "ظهرت نتيجة الاستطلاع",
+    "pollResultMessage": "اطّلع على نتيجة استطلاع {{story}}."
   },
   "comments": {
     "writeOrAttach": "يرجى كتابة تعليق أو إرفاق صورة.",

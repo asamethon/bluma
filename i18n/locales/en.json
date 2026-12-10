@@ -428,6 +428,35 @@
       "authorStories_other": "{{count}} stories",
       "authorFollowers_one": "{{formatted}} follower",
       "authorFollowers_other": "{{formatted}} followers"
+    },
+    "countdown": {
+      "upNext": "Up next",
+      "premiereAt": "Premiere · {{when}}",
+      "today": "Today {{time}}",
+      "tomorrow": "Tomorrow {{time}}",
+      "onDay": "{{day}} {{time}}",
+      "unit": {
+        "day": "d",
+        "hour": "h",
+        "minute": "min",
+        "second": "s"
+      },
+      "waiting_one": "{{count}} person waiting",
+      "waiting_other": "{{count}} people waiting",
+      "beFirst": "Be among the first to know",
+      "remind": "Remind me",
+      "reminded": "Reminder set",
+      "remindedShort": "Reminded",
+      "arriving": "The chapter is almost here"
+    },
+    "premiere": {
+      "open": "Premiere chat is open",
+      "title": "You finished the chapter, join the chat",
+      "minutesLeft_one": "{{count}} min left",
+      "minutesLeft_other": "{{count}} min left",
+      "join": "Join the chat",
+      "soonTitle": "Premiere chat is coming soon",
+      "soonMessage": "The room where you can talk with other readers will be here very soon."
     }
   },
   "commentsScreen": {
@@ -673,7 +702,11 @@
     "reportRemovedTitle": "Your report was resolved",
     "reportRemovedMessage": "The post you reported broke our community rules and was removed. Thank you.",
     "reportDismissedTitle": "Your report was reviewed",
-    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person."
+    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person.",
+    "chapterReminderTitle": "The chapter you were waiting for is out",
+    "chapterReminderMessage": "{{story}}: Chapter {{chapter}} is out. Keep reading.",
+    "pollResultTitle": "The poll results are in",
+    "pollResultMessage": "See the results of the {{story}} poll."
   },
   "comments": {
     "writeOrAttach": "Please write a comment or attach an image.",

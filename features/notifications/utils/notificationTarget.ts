@@ -51,6 +51,10 @@ export function notificationTarget(input: {
     return route(`/story/${story}/comments${suffix}`);
   }
   if (story && type === 'new_chapter') return route(`/story/${story}?chapter=${newChapterIndex}`);
+  // Okuyucu bildirimleri (Akış servisi, PR 3.13): hatırlatılan yeni bölüm ya da anketin bölümü.
+  if (story && (type === 'chapter_reminder' || type === 'poll_result')) {
+    return route(data?.chapterNumber !== undefined ? `/story/${story}?chapter=${newChapterIndex}` : `/story/${story}/preview`);
+  }
   if (story && type === 'like' && chapterIndex !== undefined) return route(`/story/${story}?chapter=${chapterIndex}`);
   if (story && ['like', 'story_published'].includes(type || '')) {
     return route(`/story/${story}/preview`);
