@@ -78,9 +78,10 @@ gelen bir yedekle çalışır; yedek her maddede yazılı.
 | # | Değişiklik | Neden | Şimdilik (yedek) | Kaynak |
 |---|---|---|---|---|
 | 1 | `modules/bluma-music-kit`: `resume()` (`ApplicationMusicPlayer.shared.play()`, kuyruğu değiştirmeden) | Duraklatılan Apple Music şarkısını kaldığı yerden sürdürmek | MusicBar'da ▶, `play(id)` ile şarkıyı **baştan** başlatır | Faz 3 PR 3.7 |
-| 2 | **SDK 57 / RN 0.86.2+ (Hermes V1 bellek gerilemesi)** kararı | expo-doctor uyarısı: SDK 56'daki Hermes sürümünde bilinen bellek sorunu; çözüm sürüm yükseltmesi | SDK 56 ile sürüyor; cihaz testlerinde bellek sorunu görülmedi | Faz 3 PR 3.2 raporu |
+| 2 | **SDK 57 (expo 57.0.34, RN 0.86.3)**: karar verildi 10 Ara 2026 (Samet), dal `v4/sdk57`, 28 Aralık'ta birleşir | Hermes V1 bellek gerilemesi 57.0.9'da düzeldi; expo-notifications kilit yaması 57.0.26'da gereksiz (kilit pakette) | SDK 56 ile sürüyor | Faz 3 PR 3.2 raporu, SDK raporu 10 Ara 2026 |
 | 3 | `@react-native-community/datetimepicker` (PublishSheet › Planla › "Başka") | sistem tarih/saat seçicisi, iki platform | "Başka" çipi gizli, yalnız hazır gün/saat çipleri | Faz 4 PR 4.0n |
 | 4 | `expo-media-library` + ekleme izni metni 11 dil (paylaşım kartı "Kaydet") | kartı galeriye kaydetmek (Android'de paylaşım sayfasında yok) | paylaşım sayfasına düşer | Faz 4 PR 4.0n |
+| 5 | **SDK 58: v4 sonrası, Mart'tan önce** (iOS 27 sahne yaşam döngüsü, Router, R8, RNFirebase 27) | v4'ten sonra ayrı iş; sahne yaşam döngüsü iOS 27 SDK'sıyla zorunlu hâle geliyor | SDK 57 | SDK raporu 10 Ara 2026 |
 
 ## Teknik riskler (önce spike)
 

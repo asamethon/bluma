@@ -11,7 +11,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { patchController, patchState, SCREENS_VERSION } = require('../plugins/withIosDetachedWriteTab');
-const { patchExpoNotifications } = require('./nativePatches/expoNotifications.cjs');
 const { patchUITextView } = require('./nativePatches/uitextview.cjs');
 
 function patchReactNativeScreens() {
@@ -46,5 +45,6 @@ function patchReactNativeScreens() {
 }
 
 patchReactNativeScreens();
-patchExpoNotifications(path.join(__dirname, '..'));
+// expo-notifications delegate kilidi yaması SDK 57'de kalktı: 57.0.26 aynı kilidi
+// (NotificationDelegateRegistry, expo/expo#49554) kendisi içeriyor.
 patchUITextView(path.join(__dirname, '..'));
