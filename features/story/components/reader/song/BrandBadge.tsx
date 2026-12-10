@@ -9,15 +9,20 @@ type Props = { colors: ReaderColors; path: SongPath; label: string; size: 'lg' |
 
 /**
  * Marka rozeti (karar §10-17): `brandBadges.ts`'te görseli olan yol resmî
- * rozetiyle, olmayan kesik çizgili yer tutucuyla (adıyla) çizilir.
+ * rozetiyle, olmayan kesik çizgili yer tutucuyla (adıyla) çizilir. Ekran
+ * okuyucudan gizli: yolun adı yanındaki metinde zaten okunuyor.
  */
 export function BrandBadge({ colors, path, label, size }: Props) {
   const image = BRAND_BADGE_IMAGES[path];
   if (image) {
-    return <Image source={image} style={styles[size]} contentFit="contain" accessibilityLabel={label} />;
+    return <Image source={image} style={styles[size]} contentFit="contain" accessible={false} />;
   }
   return (
-    <View style={[styles[size], styles.placeholder, { borderColor: colors.border }]} accessibilityLabel={label}>
+    <View
+      style={[styles[size], styles.placeholder, { borderColor: colors.border }]}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
       <Text variant="labelSm" color={colors.textSecondary} style={styles.text}>
         {label}
       </Text>

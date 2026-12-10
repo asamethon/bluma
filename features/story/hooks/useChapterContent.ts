@@ -11,11 +11,19 @@ type Params = {
 };
 
 const UNAVAILABLE: ChapterLoad = { status: 'unavailable' };
+/** Ulaşılamayan bölüm sessizce bu aralıkla yeniden istenir (NetInfo değişmese de: sunucu geri gelebilir). */
+const SILENT_RETRY_MS = 15_000;
+
+const toLoaded = (index: number, result: ChapterLoad) => ({
+  index,
+  text: result.status === 'ok' ? result.chapter.content || '' : '',
+  unavailable: result.status === 'unavailable',
+});
 
 /**
  * Bölüm metnini getirir ve komşu bölümleri ön belleğe alır. İnternetsiz ve
- * hiç açılmamış bölüm `unavailable` döner; bağlantı gelince (ya da "Tekrar
- * dene" ile) kendiliğinden yeniden istenir.
+ * hiç açılmamış bölüm `unavailable` döner. Bağlantı gelince (NetInfo), 15 sn'de
+ * bir sessiz denemeyle ya da "Tekrar dene" ile yeniden istenir.
  */
 export function useChapterContent({ storyId, chapterIndex, enabled }: Params) {
   // Metin hangi bölüme ait olduğuyla tutulur: bölüm değişirken eski metin
@@ -47,12 +55,7 @@ export function useChapterContent({ storyId, chapterIndex, enabled }: Params) {
     const lifecycle = { active: true };
     if (!cache.current.has(chapterIndex)) setLoaded(null);
     void fetchChapter(chapterIndex).then(result => {
-      if (!lifecycle.active) return;
-      setLoaded({
-        index: chapterIndex,
-        text: result.status === 'ok' ? result.chapter.content || '' : '',
-        unavailable: result.status === 'unavailable',
-      });
+      if (lifecycle.active) setLoaded(toLoaded(chapterIndex, result));
     });
     // Komşu bölümler önden çekilir ki ileri/geri geçiş anlık olsun.
     [chapterIndex - 1, chapterIndex + 1]
@@ -61,12 +64,28 @@ export function useChapterContent({ storyId, chapterIndex, enabled }: Params) {
     return () => { lifecycle.active = false; };
   }, [attempt, chapterIndex, enabled, fetchChapter, isOffline]);
 
+  const unavailable = !!loaded?.unavailable && loaded.index === chapterIndex;
+  // Durum ekranı açıkken iskelete dönmeden arka planda yeniden dener; gelince metin belirir.
+  useEffect(() => {
+    if (!enabled || !unavailable) return;
+    const lifecycle = { active: true };
+    const timer = setInterval(() => {
+      void fetchChapter(chapterIndex).then(result => {
+        if (lifecycle.active && result.status !== 'unavailable') setLoaded(toLoaded(chapterIndex, result));
+      });
+    }, SILENT_RETRY_MS);
+    return () => {
+      lifecycle.active = false;
+      clearInterval(timer);
+    };
+  }, [chapterIndex, enabled, fetchChapter, unavailable]);
+
   // Önbellekteki bölüme geçerken önceki metin bir an görünür (titreme olmasın);
   // kimlik yalnızca `bodyIndex` güncel bölümse çözülür.
   return {
     body: loaded?.unavailable ? null : loaded?.text ?? null,
     bodyIndex: loaded?.index ?? null,
-    unavailable: !!loaded?.unavailable && loaded.index === chapterIndex,
+    unavailable,
     resetCache,
     retry,
   };
