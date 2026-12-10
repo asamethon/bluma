@@ -22,7 +22,9 @@ export type {
   ChapterSong,
   Comment,
   NextChapterInfo,
+  NextChapterStatus,
   ReaderMood,
+  ReaderUserRef,
   Story,
   StoryCategory,
 } from './story';

@@ -1,16 +1,17 @@
-import { Button, Text } from '@/components/ui';
+import { Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
 import { formatCompactCount } from '@/features/story/utils/readerContent';
 import { useAppSelector } from '@/store/hooks';
 import { storyActions } from '@/store/storyStore';
-import type { Story } from '@/types';
+import type { NextChapterInfo, Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { Animated as AnimatedType } from 'react-native';
 import { Animated, Pressable, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { useOpenChapterComments } from '../../hooks/useOpenChapterComments';
+import { ReaderPrimaryAction } from './ReaderPrimaryAction';
 import { MusicBar } from './song/MusicBar';
 import type { ReaderColors } from './types';
 
@@ -27,6 +28,9 @@ type Props = {
   /** Bölümün kalıcı kimliği; bilinmiyorsa null (yorumlar sıra numarasıyla süzülür). */
   chapterId: string | null;
   hasNext: boolean;
+  /** Planlı sonraki bölüm: geri sayım sürerken birincil aksiyon "Hatırlat". */
+  nextChapter: NextChapterInfo | null;
+  demo: boolean;
   onNext: () => void;
   onShare: () => void;
   /** MusicBar'daki ambiyans sayacı Ses panelini açar. */
@@ -114,11 +118,15 @@ export function ReaderBottomBar(props: Props) {
       )}
       {stat('share-social-outline', null, false, colors.primary, props.onShare, t('reader.shareStory'))}
       <View style={styles.flexSpacer} />
-      {props.guest ? (
-        <Button label={t('reader.readMore')} variant="primary" size="sm" icon="lock-closed-outline" onPress={() => requireAuth('read')} />
-      ) : props.hasNext ? (
-        <Button label={t('reader.nextChapter')} variant="primary" size="sm" iconRight="arrow-forward" onPress={props.onNext} />
-      ) : null}
+      <ReaderPrimaryAction
+        storyId={props.story.id}
+        chapterIndex={props.chapterIndex}
+        hasNext={props.hasNext}
+        guest={props.guest}
+        nextChapter={props.nextChapter}
+        demo={props.demo}
+        onNext={props.onNext}
+      />
       </View>
     </Animated.View>
   );

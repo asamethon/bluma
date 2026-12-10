@@ -15,7 +15,14 @@ const POLL = { storyId: 's1', question: 'Mira kapıyı açmalı mı?', options: 
 
 /** Gönderilen bildirimleri toplayan sahte bildirimci. */
 const sent = [];
-const notifier = { reportResolved: async () => {}, readerNotices: async notices => { sent.push(...notices); } };
+const sentIds = [];
+const notifier = {
+  reportResolved: async () => {},
+  readerNotices: async notices => {
+    sentIds.push(...notices.map(notice => notice.id));
+    sent.push(...notices.map(notice => notice.doc));
+  },
+};
 
 before(async () => {
   pool = await setupDb();
@@ -28,7 +35,7 @@ before(async () => {
   await seed.block(pool, 'yazar', 'engelli');
 });
 after(async () => { await api.close(); await pool.end(); });
-beforeEach(() => { sent.length = 0; });
+beforeEach(() => { sent.length = 0; sentIds.length = 0; });
 
 describe('bölüm anketi', () => {
   it('yalnız yazar kurar; oy vermeden sayılar dönmez, oy tek ve değişmez', async () => {
@@ -83,6 +90,7 @@ describe('sonraki bölüm ve hatırlatma', () => {
     assert.equal(view.premiere, true);
     assert.deepEqual(view.waitingAvatars.map(user => user.id).sort(), ['ece', 'mert']);
     assert.equal(view.reminded, false);
+    assert.ok(Math.abs(Date.parse(view.now) - Date.now()) < 5000, 'sunucu saati döner (geri sayım karşılaştırması)');
     const guest = (await api.call('GET', '/v1/stories/s1/next-chapter')).body;
     assert.deepEqual([guest.waiting, guest.waitingAvatars], [3, []]);
 
@@ -108,9 +116,18 @@ describe('sonraki bölüm ve hatırlatma', () => {
     assert.equal(byUser.ece.type, 'chapter_reminder');
     assert.deepEqual(byUser.ece.data.i18n.params, { story: 'Hikâye s1', chapter: 3 });
     assert.equal(byUser.ece.data.chapterId, 'c3');
+    assert.equal(byUser.ece.data.chapterNumber, 3, 'dokununca yeni bölüm açılır');
     assert.equal(byUser.baran.type, 'poll_result');
     assert.equal(byUser.baran.data.chapterId, 'c2');
+    assert.equal(byUser.baran.data.chapterNumber, 2, 'anketin bölümü');
     assert.equal(byUser.mert.senderId, 'yazar');
+    assert.deepEqual(sentIds.sort(), ['chapterReminder_c3_ece', 'chapterReminder_c3_mert', 'chapterReminder_c3_su',
+      'pollResult_c2_baran'], 'deterministik kimlik: tür + bölüm + alıcı');
+
+    // Aynı olay ikinci kez işlenir (sync yeniden denemesi): izleyici satırı kalmadığı için bildirim yok.
+    sent.length = 0;
+    await hooks.upsert(storyRow(doc));
+    assert.equal(sent.length, 0, 'ikinci yayın olayında bildirim yok');
 
     assert.equal((await api.call('GET', '/v1/chapters/c2/poll', { as: 'ece' })).body.closed, true);
     const { rows } = await pool.query("SELECT count(*) AS left FROM chapter_watchers WHERE story_id = 's1'");
@@ -128,6 +145,8 @@ describe('sonraki bölüm ve hatırlatma', () => {
     await pool.query("UPDATE chapter_polls SET created_at = now() - interval '31 days' WHERE chapter_id = 'd1'");
     assert.equal(await closeExpiredPolls(pool, notifier), 1);
     assert.deepEqual(sent.map(notice => [notice.userId, notice.type, notice.data.chapterId]), [['mert', 'poll_result', 'd1']]);
+    assert.deepEqual(sentIds, ['pollResult_d1_mert']);
+    assert.equal(sent[0].data.chapterNumber, 1);
     assert.equal(await closeExpiredPolls(pool, notifier), 0, 'ikinci kez gitmez');
   });
 });

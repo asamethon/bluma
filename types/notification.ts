@@ -15,6 +15,8 @@ type NotificationType =
   | 'mention'
   | 'story_published'
   | 'new_chapter'
+  | 'chapter_reminder'
+  | 'poll_result'
   | 'welcome'
   | 'conversation_announcement'
   | 'board_post'
@@ -43,7 +45,10 @@ export interface Notification {
     likerProfileImage?: string;
     commenterProfileImage?: string;
     chapterIndex?: string;
-    chapterNumber?: string;
+    /** İstemci bildirimlerinde metin; Akış servisinin okuyucu bildirimlerinde sayı (3.13). */
+    chapterNumber?: string | number;
+    /** Kalıcı bölüm kimliği (okuyucu bildirimleri). */
+    chapterId?: string;
     authorId?: string;
     authorName?: string;
     boardOwnerId?: string;

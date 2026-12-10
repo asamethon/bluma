@@ -469,6 +469,13 @@ sonra, 3.10.2'nin VPS tarafı:
    sorgular). O zamana kadar `chapterStats.commentsCount` yalnız 3.12 istemcisinin yazdığı yorumları
    sayar; `chapterEnd` bayrağı açılmadan önce bu koşunun yapılmış olması gerekir.
 
+6. Okuyucu bildirimleri (PR 3.13): push-worker kodu 3.13'te değişmedi. `pushRepository.js`'teki
+   `chapter_reminder` / `poll_result` → `storyNotifications` eşlemesi (3.3'te yazıldı) 1. maddedeki rsync ile
+   canlıya çıkar; o zamana kadar bu iki tür "Hikâye bildirimleri" ayarı kapalı olana da push olarak gider
+   (tür eşlemesi yoksa süzgeç uygulanmaz). Push metni sunucunun Türkçe başlığıdır; uygulama içi liste
+   okuyanın dilinde (`data.i18n`). `pushRepository.js` servis başlarken yüklendiği için bu rsync'ten sonra
+   `systemctl restart bluma-push-worker` gerekir (yalnız cron betikleri değişseydi gerekmezdi).
+
 O zamana kadar paragraf sayaçlarındaki kaymalar (yarıda kalan yazım, 3.0.1'in tek sayaçlı silmesi) düzeltilmez;
 istemci sıfırın altına düşmez ve ilk yorumda eksik `chapterStats`'ı kendisi oluşturur (efdd2ea).
 

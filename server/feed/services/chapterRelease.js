@@ -3,7 +3,8 @@
 //                      hatırlatmalar ve kapanan anketlerin "Haber ver"leri bildirilir.
 //   closeExpiredPolls  saatlik iş: 30 günü dolan anketler kapanır, "Haber ver"ler bildirilir.
 // Satırlar aynı transaction'da silinir; bildirim commit'ten sonra yazılır (yazılamazsa
-// günlüğe düşer, tekrar denenmez: aynı kişiye iki kez gitmesin).
+// günlüğe düşer, tekrar denenmez). Bildirim kimlikleri deterministik: olay ikinci kez
+// işlense bile aynı kişiye ikinci bildirim yazılmaz (readerNotices.js).
 import { withTransaction } from '../db.js';
 import { chapterPosition } from '../lib/serialize.js';
 import { POLL_LIFETIME } from './chapterPolls.js';
@@ -51,6 +52,7 @@ export async function releaseChapter(pool, notifier, event, story) {
       story: story.title,
       publishedChapterId: event.chapterId,
       chapterNumber: chapterPosition(story.chapter_ids, story.chapters_count, event.chapterId) ?? story.chapters_count,
+      positionOf: id => chapterPosition(story.chapter_ids, story.chapters_count, id),
     });
   });
   return send(notifier, notices);
@@ -67,10 +69,12 @@ export async function closeExpiredPolls(pool, notifier) {
       const { rows: watchers } = await tx.query(
         `DELETE FROM chapter_watchers WHERE chapter_id = $1 AND reason = 'poll_result'
          RETURNING user_id, reason, chapter_id`, [poll.chapter_id]);
-      const { rows: [story] } = await tx.query('SELECT author_id, title FROM stories WHERE id = $1', [poll.story_id]);
+      const { rows: [story] } = await tx.query(
+        'SELECT author_id, title, chapter_ids, chapters_count FROM stories WHERE id = $1', [poll.story_id]);
       if (!story || !watchers.length) continue;
       result.push(...collapseWatchers(await withoutBlocked(tx, story.author_id, watchers), {
         storyId: poll.story_id, authorId: story.author_id, story: story.title, publishedChapterId: null,
+        positionOf: id => chapterPosition(story.chapter_ids, story.chapters_count, id),
       }));
     }
     return result;

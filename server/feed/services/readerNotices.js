@@ -5,6 +5,10 @@
 // Eski istemciler bu türleri tanımaz: genel zil ikonu ve dokümandaki yazılı
 // başlık/metin görünür; push da yazılı metinle gider. v4 istemcisi metni
 // `data.i18n` tarifinden okuyanın dilinde üretir (anahtarlar PR 3.13'te).
+//
+// Doküman kimliği deterministik (PR 3.13): aynı yayın olayı iki kez işlense de
+// (sync yeniden denemesi) kişiye ikinci bildirim gitmez. İstemcinin bu önekli
+// kimlikle bildirim oluşturması kurallarda reddedilir (firestore.rules).
 
 const COPY = {
   chapter_reminder: {
@@ -21,31 +25,37 @@ const COPY = {
   },
 };
 
+const ID_PREFIX = { chapter_reminder: 'chapterReminder', poll_result: 'pollResult' };
+
+/** Bildirim dokümanının kimliği: tür + bölüm + alıcı başına tek. */
+export function readerNoticeId(type, chapterId, userId) {
+  return `${ID_PREFIX[type]}_${chapterId}_${userId}`;
+}
+
 /**
- * Bir izleyiciye gidecek bildirimin alanları (zaman damgaları hariç).
- * `chapterId`: dokununca açılacak bölüm (hatırlatmada yeni bölüm, ankette anketin bölümü).
+ * Bir izleyiciye gidecek bildirim: `id` doküman kimliği, `doc` alanları (zaman
+ * damgaları hariç). `chapterId`: dokununca açılacak bölüm (hatırlatmada yeni
+ * bölüm, ankette anketin bölümü); `chapterNumber` biliniyorsa okuyucu o sıraya açılır.
  */
-export function readerNotice({ userId, authorId, type, storyId, chapterId, story, chapter }) {
+export function readerNotice({ userId, authorId, type, storyId, chapterId, story, chapter, chapterNumber }) {
   const copy = COPY[type];
   if (!copy) throw new Error(`bilinmeyen tür: ${type}`);
   const params = { story, chapter: chapter ?? '' };
+  const data = { storyId, chapterId, i18n: { titleKey: copy.titleKey, messageKey: copy.messageKey, params } };
+  if (Number.isInteger(chapterNumber) && chapterNumber > 0) data.chapterNumber = chapterNumber;
   return {
-    userId,
-    senderId: authorId,
-    type,
-    title: copy.title,
-    message: copy.message(params),
-    data: { storyId, chapterId, i18n: { titleKey: copy.titleKey, messageKey: copy.messageKey, params } },
-    isRead: false,
+    id: readerNoticeId(type, chapterId, userId),
+    doc: { userId, senderId: authorId, type, title: copy.title, message: copy.message(params), data, isRead: false },
   };
 }
 
 /**
  * İzleyici satırları → kişi başına tek bildirim. Aynı kişi hem hatırlatma hem
  * anket bekliyorsa hatırlatma kazanır (yeni bölüm açılınca anket sonucu da orada).
- * rows: { user_id, reason, chapter_id }; context: hikâye ve yayınlanan bölüm.
+ * rows: { user_id, reason, chapter_id }; context: hikâye ve yayınlanan bölüm;
+ * `positionOf(chapterId)`: anket bölümünün sırası (bilinmiyorsa null).
  */
-export function collapseWatchers(rows, { storyId, authorId, story, publishedChapterId, chapterNumber }) {
+export function collapseWatchers(rows, { storyId, authorId, story, publishedChapterId, chapterNumber, positionOf }) {
   const byUser = new Map();
   for (const row of rows) {
     if (row.user_id === authorId) continue;
@@ -62,6 +72,7 @@ export function collapseWatchers(rows, { storyId, authorId, story, publishedChap
       chapterId: reminder ? publishedChapterId : row.chapter_id,
       story,
       chapter: reminder ? chapterNumber : null,
+      chapterNumber: reminder ? chapterNumber : positionOf?.(row.chapter_id) ?? null,
     });
   });
 }

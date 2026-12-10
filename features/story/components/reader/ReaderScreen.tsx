@@ -129,6 +129,8 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
         chapterIndex={reader.chapterIndex}
         chapterId={reader.chapterId}
         hasNext={chapters.hasNext}
+        nextChapter={extras.nextChapter}
+        demo={extras.demo}
         onNext={() => {
           trackChapterEndNext('bottom_bar');
           chapters.goTo(reader.chapterIndex + 1);

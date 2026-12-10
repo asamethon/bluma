@@ -406,6 +406,35 @@
       "authorStories_other": "{{count}} histórias",
       "authorFollowers_one": "{{formatted}} seguidor",
       "authorFollowers_other": "{{formatted}} seguidores"
+    },
+    "countdown": {
+      "upNext": "A seguir",
+      "premiereAt": "Estreia · {{when}}",
+      "today": "Hoje {{time}}",
+      "tomorrow": "Amanhã {{time}}",
+      "onDay": "{{day}} {{time}}",
+      "unit": {
+        "day": "d",
+        "hour": "h",
+        "minute": "min",
+        "second": "s"
+      },
+      "waiting_one": "{{count}} pessoa esperando",
+      "waiting_other": "{{count}} pessoas esperando",
+      "beFirst": "Seja um dos primeiros a saber",
+      "remind": "Me lembrar",
+      "reminded": "Lembrete ativado",
+      "remindedShort": "Lembrado",
+      "arriving": "O capítulo está quase chegando"
+    },
+    "premiere": {
+      "open": "O chat da estreia está aberto",
+      "title": "Você terminou o capítulo, entre no chat",
+      "minutesLeft_one": "Falta {{count}} min",
+      "minutesLeft_other": "Faltam {{count}} min",
+      "join": "Entrar no chat",
+      "soonTitle": "O chat da estreia vem aí",
+      "soonMessage": "A sala para conversar com outros leitores vai estar aqui muito em breve."
     }
   },
   "commentsScreen": {
@@ -651,7 +680,11 @@
     "reportRemovedTitle": "Your report was resolved",
     "reportRemovedMessage": "The post you reported broke our community rules and was removed. Thank you.",
     "reportDismissedTitle": "Your report was reviewed",
-    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person."
+    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person.",
+    "chapterReminderTitle": "Saiu o capítulo que você esperava",
+    "chapterReminderMessage": "{{story}}: o capítulo {{chapter}} saiu. Continue lendo.",
+    "pollResultTitle": "Saiu o resultado da enquete",
+    "pollResultMessage": "Veja o resultado da enquete de {{story}}."
   },
   "comments": {
     "writeOrAttach": "Escreva um comentário ou anexe uma imagem.",

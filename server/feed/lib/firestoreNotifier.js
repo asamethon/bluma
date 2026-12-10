@@ -6,6 +6,7 @@
 import { applicationDefault, initializeApp } from 'firebase-admin/app';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { reportNotice } from '../services/reportNotices.js';
+import { createOnce } from './createOnce.js';
 
 let firestore = null;
 function db() {
@@ -32,18 +33,17 @@ export const firestoreNotifier = {
     }
     await batch.commit();
   },
-  /** Okuyucu bildirimleri (services/readerNotices.js): 500'lük batch'ler. */
+  /**
+   * Okuyucu bildirimleri (services/readerNotices.js): deterministik kimlikle, kişi
+   * başına bir kez. Var olan doküman atlanır (aynı yayın olayı ikinci kez geldi).
+   */
   async readerNotices(notices) {
-    for (let start = 0; start < notices.length; start += 500) {
-      const batch = db().batch();
-      for (const notice of notices.slice(start, start + 500)) {
-        batch.create(db().collection('notifications').doc(), {
-          ...notice,
-          createdAt: FieldValue.serverTimestamp(),
-          updatedAt: FieldValue.serverTimestamp(),
-        });
-      }
-      await batch.commit();
-    }
+    const result = await createOnce(db().collection('notifications'), notices, doc => ({
+      ...doc,
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    }));
+    if (result.skipped) console.log(`[reader] ${result.skipped} bildirim zaten vardı, atlandı`);
+    return result;
   },
 };

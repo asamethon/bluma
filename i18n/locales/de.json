@@ -406,6 +406,35 @@
       "authorStories_other": "{{count}} Geschichten",
       "authorFollowers_one": "{{formatted}} Follower",
       "authorFollowers_other": "{{formatted}} Follower"
+    },
+    "countdown": {
+      "upNext": "Als Nächstes",
+      "premiereAt": "Premiere · {{when}}",
+      "today": "Heute {{time}}",
+      "tomorrow": "Morgen {{time}}",
+      "onDay": "{{day}} {{time}}",
+      "unit": {
+        "day": "T",
+        "hour": "Std",
+        "minute": "Min",
+        "second": "Sek"
+      },
+      "waiting_one": "{{count}} Person wartet",
+      "waiting_other": "{{count}} Personen warten",
+      "beFirst": "Erfahre es als Erste:r",
+      "remind": "Erinnern",
+      "reminded": "Erinnerung aktiv",
+      "remindedShort": "Erinnert",
+      "arriving": "Das Kapitel ist gleich da"
+    },
+    "premiere": {
+      "open": "Premieren-Chat ist offen",
+      "title": "Du hast das Kapitel beendet, komm in den Chat",
+      "minutesLeft_one": "Noch {{count}} Min",
+      "minutesLeft_other": "Noch {{count}} Min",
+      "join": "Zum Chat",
+      "soonTitle": "Premieren-Chat kommt bald",
+      "soonMessage": "Der Raum, in dem du mit anderen Leser:innen sprichst, ist bald da."
     }
   },
   "commentsScreen": {
@@ -651,7 +680,11 @@
     "reportRemovedTitle": "Your report was resolved",
     "reportRemovedMessage": "The post you reported broke our community rules and was removed. Thank you.",
     "reportDismissedTitle": "Your report was reviewed",
-    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person."
+    "reportDismissedMessage": "We didn’t find a rule violation in the post you reported. If you’d rather not see it, you can mute or block the person.",
+    "chapterReminderTitle": "Dein erwartetes Kapitel ist da",
+    "chapterReminderMessage": "{{story}}: Kapitel {{chapter}} ist erschienen. Lies weiter.",
+    "pollResultTitle": "Das Umfrageergebnis steht fest",
+    "pollResultMessage": "Sieh dir das Ergebnis der Umfrage zu {{story}} an."
   },
   "comments": {
     "writeOrAttach": "Bitte schreibe einen Kommentar oder füge ein Bild an.",

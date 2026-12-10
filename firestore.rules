@@ -685,7 +685,11 @@ service cloud.firestore {
     // `type`/field set are constrained so a signed-in user can't smuggle
     // arbitrary content into another user's notification feed.
     match /notifications/{notificationId} {
+      // Okuyucu bildirimleri (chapterReminder_…, pollResult_…) yalnız Akış servisi
+      // (Admin SDK) yazar; kimlik tahmin edilebilir olduğu için istemci önceden
+      // oluşturup asıl bildirimi engelleyemesin (PR 3.13).
       allow create: if isSignedIn()
+        && !notificationId.matches('^(chapterReminder|pollResult)_.*')
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.type in
           ['follow', 'follow_request', 'follow_accepted', 'like', 'comment', 'mention', 'story_published', 'new_chapter', 'welcome', 'conversation_announcement', 'board_post']

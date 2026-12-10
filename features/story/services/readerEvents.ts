@@ -82,3 +82,13 @@ export function trackChapterEndNext(source: 'card' | 'bottom_bar') {
 export function trackChapterShare() {
   log('chapter_share', { src: 'chapter_end' });
 }
+
+/** `reminder_set`: planlı bölüm için hatırlatma kuruldu (kaldırma sayılmaz). */
+export function trackReminderSet(source: 'chapter_end' | 'bottom_bar') {
+  log('reminder_set', { src: source });
+}
+
+/** `premiere_join`: bölüm sonundaki prömiyer sohbeti girişine dokunuldu (oda Faz 4'te). */
+export function trackPremiereJoin() {
+  log('premiere_join', { src: 'chapter_end' });
+}
