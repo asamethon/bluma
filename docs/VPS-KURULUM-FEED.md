@@ -437,7 +437,7 @@ Tırnaksız (`Environment=FEATURE_FLAGS={"feed":true}`) yazılırsa systemd çif
 siler, JSON bozulur ve sunucu **bütün bayrakları kapalı** sayar (10 Aralık 2026'da oldu).
 Değiştirdikten sonra `systemctl daemon-reload && systemctl restart bluma-feed`; kontrol:
 `curl -s https://blumaapi.d4tecompany.com/config` bayrakları göstermeli.
-10 Aralık 2026 canlı değeri: `{"feed":true,"paragraphComments":true}`.
+11 Aralık 2026 canlı değeri: `{"feed":true,"paragraphComments":true,"selectionMenu":true,"chapterEnd":true}`.
 
 ### 8d. Geri alma
 
