@@ -1702,5 +1702,29 @@
       "empty": "Bekleyen şikâyet yok.",
       "error": "Kuyruk yüklenemedi."
     }
+  },
+  "appIcon": {
+    "prompt": {
+      "title": "Kış ikonunu seç",
+      "body": "Bluma da ana ekranında kışa bürünsün. Üç ikondan birini seç; istediğin zaman Ayarlar'dan normale dönebilirsin.",
+      "accept": "Seç",
+      "dismiss": "Şimdi değil"
+    },
+    "settings": {
+      "section": "Görünüm",
+      "title": "Uygulama ikonu"
+    },
+    "picker": {
+      "sub": "Ana ekranındaki Bluma ikonunu seç. Kış ikonları sezon bitince normale döner."
+    },
+    "option": {
+      "default": "Normal",
+      "kis-gecesi": "Kış Gecesi",
+      "karli-cicek": "Karlı Çiçek",
+      "kislik-bluma": "Kışlık Bluma"
+    },
+    "androidPending": "İkon, uygulamadan çıkınca değişecek.",
+    "seasonEnd": "Kış bitti, ikonun normale dönüyor.",
+    "error": "İkon değiştirilemedi. Biraz sonra yeniden dene."
   }
 }

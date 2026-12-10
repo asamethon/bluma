@@ -8,7 +8,8 @@
     "targets/*/expo-target.config.js",
     "modules/*/index.ts",
     "features/flags/hooks/useFlag.ts",
-    "modules/*/src/*.ios.tsx"
+    "modules/*/src/*.ios.tsx",
+    "fingerprint.config.js"
   ],
   "project": [
     "**/*.{ts,tsx,js,cjs}",
@@ -20,7 +21,8 @@
     "scripts/nativePatches/**/*.ts"
   ],
   "ignoreDependencies": [
-    "expo-modules-jsi"
+    "expo-modules-jsi",
+    "@expo/image-utils"
   ],
   "ignoreBinaries": [
     "firebase"

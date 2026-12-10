@@ -17,6 +17,7 @@ import { useHomeSections } from '../hooks/useHomeSections';
 import type { HomeSection } from '../services/homeSections';
 import { createHomeStyles } from '../styles/homeStyles';
 import { HomeEmptyState } from './HomeEmptyState';
+import { SeasonalIconCard } from '@/features/appIcon/components/SeasonalIconCard';
 import { PushPermissionBanner } from '@/features/notifications/components/PushPermissionBanner';
 import { HomeHeader } from './HomeHeader';
 import { HomeSectionView } from './HomeSectionView';
@@ -119,6 +120,7 @@ export function HomeScreen() {
               onSelectCategory={category.select}
             />
             {!category.category && <PushPermissionBanner snoozable />}
+            {!category.category && <SeasonalIconCard />}
             {category.category ? (
               <View style={styles.section}>
                 <SectionHeader title={selectedTitle || ''} />

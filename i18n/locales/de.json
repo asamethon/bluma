@@ -1703,5 +1703,29 @@
       "empty": "No pending reports.",
       "error": "Couldn’t load the queue."
     }
+  },
+  "appIcon": {
+    "prompt": {
+      "title": "Winter-Icon wählen",
+      "body": "Gib Bluma auf deinem Home-Bildschirm einen winterlichen Look. Wähle eines von drei Icons; du kannst jederzeit in den Einstellungen zurückwechseln.",
+      "accept": "Auswählen",
+      "dismiss": "Nicht jetzt"
+    },
+    "settings": {
+      "section": "Darstellung",
+      "title": "App-Icon"
+    },
+    "picker": {
+      "sub": "Wähle das Bluma-Icon auf deinem Home-Bildschirm. Winter-Icons werden nach der Saison zurückgesetzt."
+    },
+    "option": {
+      "default": "Standard",
+      "kis-gecesi": "Winternacht",
+      "karli-cicek": "Schneeblüte",
+      "kislik-bluma": "Winter-Bluma"
+    },
+    "androidPending": "Das Icon ändert sich, wenn du die App verlässt.",
+    "seasonEnd": "Der Winter ist vorbei, dein Icon wird zurückgesetzt.",
+    "error": "Das Icon konnte nicht geändert werden. Versuch es später noch einmal."
   }
 }

@@ -1702,5 +1702,29 @@
       "empty": "No pending reports.",
       "error": "Couldn’t load the queue."
     }
+  },
+  "appIcon": {
+    "prompt": {
+      "title": "Pilih ikon musim dingin",
+      "body": "Bikin Bluma bernuansa musim dingin di layar utamamu. Pilih salah satu dari tiga ikon; kamu bisa kembali ke ikon biasa kapan saja di Pengaturan.",
+      "accept": "Pilih",
+      "dismiss": "Nanti saja"
+    },
+    "settings": {
+      "section": "Tampilan",
+      "title": "Ikon aplikasi"
+    },
+    "picker": {
+      "sub": "Pilih ikon Bluma di layar utamamu. Ikon musim dingin kembali seperti biasa saat musimnya berakhir."
+    },
+    "option": {
+      "default": "Biasa",
+      "kis-gecesi": "Malam Musim Dingin",
+      "karli-cicek": "Bunga Bersalju",
+      "kislik-bluma": "Bluma Musim Dingin"
+    },
+    "androidPending": "Ikon akan berganti saat kamu keluar dari aplikasi.",
+    "seasonEnd": "Musim dingin sudah usai, ikonmu kembali seperti biasa.",
+    "error": "Ikon tidak bisa diganti. Coba lagi nanti."
   }
 }
