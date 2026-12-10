@@ -45,21 +45,15 @@ export async function createNotification(notification: NotificationInput, id?: s
       logger.debug('Notification already sent:', id);
       return;
     }
-    if (denied && (await alreadyWritten(reference))) {
-      // Bağlantı onaydan önce koptu, SDK aynı yazımı yeniden gönderdi: ilki yazılmıştı.
-      logger.warn('Notification write retried after it landed:', reference.id);
+    if (denied) {
+      // Kural yalnız oluşturmaya izin verir; bağlantı onaydan önce kopup SDK aynı
+      // yazımı yeniden gönderince ikinci deneme "update" sayılıp reddedilir. İlki
+      // büyük olasılıkla yazıldı; gönderen dokümanı okuyamaz (alıcının isRead'i
+      // gizli kalsın diye), bu yüzden doğrulamadan warn (PR 3.12.1).
+      logger.warn('Notification write denied (likely a retried write):', reference.id);
       return;
     }
     logger.error('Create notification error:', error);
-  }
-}
-
-/** Reddedilen yazımın dokümanı zaten var mı (gönderen kendi bildirimini okuyabilir). */
-async function alreadyWritten(reference: ReturnType<typeof doc>) {
-  try {
-    return (await getDoc(reference)).exists();
-  } catch {
-    return false;
   }
 }
 

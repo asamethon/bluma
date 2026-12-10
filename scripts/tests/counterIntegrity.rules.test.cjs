@@ -123,7 +123,9 @@ test('hikâye beğenisi bildirimi: deterministik kimlik bir kez; 3.0.1\'in rastg
 // İstemci sözleşmesi (notificationRepository.createNotification): bağlantı onaydan önce
 // koparsa SDK aynı yazımı yeniden gönderir, ikincisi 403 olur; gönderen tek dokümanı okuyup
 // yazıldığını anlar. Liste sorgusu ve başkasının bildirimi kapalı kalır (PR 3.12).
-test('bildirim yeniden gönderimi: ikinci yazım 403, gönderen tek dokümanı okur, başkası okuyamaz', async () => {
+// Gönderen kendi bildirimini OKUYAMAZ: okusaydı alıcının isRead'ini görürdü. Bu yüzden
+// istemci yeniden gönderim reddini doğrulamadan warn loglar (PR 3.12.1).
+test('bildirim yeniden gönderimi: ikinci yazım 403, gönderen okuyamaz, yalnız alıcı okur', async () => {
   const notification = { userId: owner, senderId: stranger, type: 'like', title: 'Bölüm Beğenildi', message: 'm', isRead: false };
   const path = `notifications/${runId}-yeniden`;
   paths.push(path);
@@ -131,10 +133,9 @@ test('bildirim yeniden gönderimi: ikinci yazım 403, gönderen tek dokümanı o
   await expectStatus(path, notification, stranger, 403, 'aynı yazımın tekrarı');
   const get = (uid, target = path) => fetch(`${base}/${target}`, { headers: { Authorization: `Bearer ${token(uid)}` } })
     .then(response => response.status);
-  assert.equal(await get(stranger), 200, 'gönderen okur');
+  assert.equal(await get(stranger), 403, 'gönderen okuyamaz (alıcının isRead durumu gizli)');
   assert.equal(await get(owner), 200, 'alıcı okur');
   assert.equal(await get(`${runId}-third`), 403, 'üçüncü kişi okuyamaz');
-  assert.equal(await get(stranger, `notifications/${runId}-yok`), 403, 'olmayan doküman: ret (istemci error loglar)');
   const list = await fetch(`${base}:runQuery`, { method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token(stranger)}` },
     body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'notifications' }],
