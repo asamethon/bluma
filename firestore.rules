@@ -697,6 +697,10 @@ service cloud.firestore {
         && request.resource.data.get('title', '').size() <= 150
         && request.resource.data.get('message', '').size() <= 500;
       allow read, update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      // Gönderen kendi yazdığı TEK bildirimi okuyabilir (liste sorgusu yok): bağlantı
+      // kopup SDK aynı yazımı yeniden gönderince ikinci deneme "update" sayılıp
+      // reddedilir; istemci dokümanın zaten yazıldığını bununla anlar (PR 3.12).
+      allow get: if isSignedIn() && resource.data.senderId == request.auth.uid;
     }
 
     // Per-user notification preferences (doc id == user id) — yalnızca

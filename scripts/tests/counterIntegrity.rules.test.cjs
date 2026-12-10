@@ -120,6 +120,28 @@ test('hikâye beğenisi bildirimi: deterministik kimlik bir kez; 3.0.1\'in rastg
   await expectStatus(random, notification, stranger, 200, 'mağaza sürümünün addDoc yazımı');
 });
 
+// İstemci sözleşmesi (notificationRepository.createNotification): bağlantı onaydan önce
+// koparsa SDK aynı yazımı yeniden gönderir, ikincisi 403 olur; gönderen tek dokümanı okuyup
+// yazıldığını anlar. Liste sorgusu ve başkasının bildirimi kapalı kalır (PR 3.12).
+test('bildirim yeniden gönderimi: ikinci yazım 403, gönderen tek dokümanı okur, başkası okuyamaz', async () => {
+  const notification = { userId: owner, senderId: stranger, type: 'like', title: 'Bölüm Beğenildi', message: 'm', isRead: false };
+  const path = `notifications/${runId}-yeniden`;
+  paths.push(path);
+  await expectStatus(path, notification, stranger, 200, 'ilk yazım');
+  await expectStatus(path, notification, stranger, 403, 'aynı yazımın tekrarı');
+  const get = (uid, target = path) => fetch(`${base}/${target}`, { headers: { Authorization: `Bearer ${token(uid)}` } })
+    .then(response => response.status);
+  assert.equal(await get(stranger), 200, 'gönderen okur');
+  assert.equal(await get(owner), 200, 'alıcı okur');
+  assert.equal(await get(`${runId}-third`), 403, 'üçüncü kişi okuyamaz');
+  assert.equal(await get(stranger, `notifications/${runId}-yok`), 403, 'olmayan doküman: ret (istemci error loglar)');
+  const list = await fetch(`${base}:runQuery`, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token(stranger)}` },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'notifications' }],
+      where: { fieldFilter: { field: { fieldPath: 'senderId' }, op: 'EQUAL', value: value(stranger) } } } }) });
+  assert.equal(list.status, 403, 'gönderen kendi bildirimlerini listeleyemez');
+});
+
 // İstemci sözleşmesi (paragraphComments.ts bumpParagraphCount): hiç beğeni almamış bölümde
 // chapterStats yok; güncelleme not-found değil 403 döner, istemci yokluğu okuyup oluşturur.
 test('chapterStats yokken paragraf sayacı: güncelleme 403, ilk anahtarla oluşturma kabul', async () => {
