@@ -1,6 +1,8 @@
 import { Button, PageHeader, Screen } from '@/components/ui';
 import { CategoryMeta, ContentMaxWidth, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
+import { useLiveReaderCounts } from '@/features/presence/hooks/useLiveReaderCounts';
+import { liveReaderIdsKey } from '@/features/presence/utils/liveReaders';
 import { useProfileAccess } from '@/features/privacy/hooks/useProfileAccess';
 import { useResponsive } from '@/hooks/useResponsive';
 import { challengeActions } from '@/store/challengeStore';
@@ -34,6 +36,7 @@ export function StoryPreviewScreen({ storyId }: { storyId: string }) {
   const preview = useStoryPreview(storyId);
   const access = useProfileAccess(preview.current?.author);
   const styles = useMemo(() => createStoryPreviewStyles(colors), [colors]);
+  useLiveReaderCounts(liveReaderIdsKey(preview.stories.map(story => story.id)));
 
   const current = preview.current;
   const blocked = access.locked || access.checking;

@@ -1,6 +1,6 @@
 import { Motion, Radius, Spacing } from '@/constants/theme';
 import type { Story } from '@/types';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../Avatar';
@@ -10,10 +10,15 @@ import { storyCardStyles as styles } from './styles';
 import { StoryCover } from './StoryCover';
 import { StoryMetrics } from './StoryMeta';
 
-type Props = { story: Story; onPress?: () => void };
+type Props = {
+  story: Story;
+  onPress?: () => void;
+  /** Yazar satırının altında ek satır (ör. "şu an okuyor" rozeti). */
+  footer?: ReactNode;
+};
 
 /** Öne çıkan hikâye: ortak kitap kapağının geniş vitrin varyantı. */
-function StoryCardFeatureView({ story, onPress }: Props) {
+function StoryCardFeatureView({ story, onPress, footer }: Props) {
   const { t } = useTranslation();
 
   return (
@@ -41,6 +46,7 @@ function StoryCardFeatureView({ story, onPress }: Props) {
           </Text>
           <View style={styles.featureStats}><StoryMetrics story={story} /></View>
         </View>
+        {footer}
       </View>
     </Pressable>
   );

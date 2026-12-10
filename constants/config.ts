@@ -7,8 +7,13 @@ export const API_SERVER_URL = isLocalFirebase ? '' : 'https://bluma-api.d4tecomp
 /**
  * Akış servisi (server/feed). Uzak bayraklar `GET /config`'ten okunur. Adres
  * EAS ortam değişkeninden gelir; tanımsızsa bayraklar varsayılanda (kapalı) kalır.
+ * Emülatör kipinde canlı servise hiç gidilmez (emülatör token'ını reddeder);
+ * yalnız `EXPO_PUBLIC_LOCAL_FEED_API_URL` ile verilen yerel sunucu kullanılır
+ * (sunucu `FIREBASE_AUTH_EMULATOR_HOST` + `demo-` projeyle başlatılır, bkz. server/feed/auth.js).
  */
-export const FEED_API_URL = isLocalFirebase ? '' : process.env.EXPO_PUBLIC_FEED_API_URL?.trim().replace(/\/$/, '') || '';
+export const FEED_API_URL = (isLocalFirebase
+  ? process.env.EXPO_PUBLIC_LOCAL_FEED_API_URL
+  : process.env.EXPO_PUBLIC_FEED_API_URL)?.trim().replace(/\/$/, '') || '';
 
 export const SUPPORT_EMAIL = 'asamethon@gmail.com';
 

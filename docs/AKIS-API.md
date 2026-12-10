@@ -192,9 +192,9 @@ varsa uçlar `404` döner.
 | `DELETE /v1/chapters/:chapterId/poll` | yazar | `204` |
 | `GET /v1/stories/:storyId/next-chapter` | misafir | `{ "chapterId", "publishAt", "premiere", "waiting", "waitingAvatars": [User ≤3], "reminded", "now" }`. `now`: sunucu saati (ISO); istemci geri sayımı bununla karşılaştırır (3.13). `waiting < 3` ise `waiting: null` ve avatar yok; avatarlar yalnız çağıranın takip ettiklerinden. Plan yoksa `404 no_next_chapter`. |
 | `POST` / `DELETE /v1/stories/:storyId/next-chapter/remind` | giriş | Aynı görünüm. Kendi hikâyene `409 own_story`. |
-| `POST /v1/presence/:storyId` | giriş | `204`. Okuyucu odakta ve uygulama ön plandayken 60 sn'de bir (ilki 15 sn sonra). Yazar sayılmaz. |
-| `DELETE /v1/presence/:storyId` | giriş | `204` (okuyucudan çıkış, en iyi çaba) |
-| `GET /v1/presence?storyIds=a,b` (≤50) | misafir | `{ "counts": { "a": 8 } }` — son 2 dakika; **3'ün altındaki hikâye yer almaz**. Sunucuda 15 sn önbellek. Kimin okuduğu hiçbir uçtan dönmez. |
+| `POST /v1/presence/:storyId` | giriş | `204`. Okuyucu odakta ve uygulama ön plandayken 60 sn'de bir (ilki 15 sn sonra). Yazar ve yazarla arasında engel olan okur sayılmaz (engelliye `404`). Satır 20 sn'den sık güncellenmez. Hız sınırı kullanıcı başına dakikada 10 (POST + DELETE), fazlası `429`. |
+| `DELETE /v1/presence/:storyId` | giriş | `204` (okuyucudan çıkış ya da arka plana geçiş, en iyi çaba) |
+| `GET /v1/presence?storyIds=a,b` (≤50) | misafir | `{ "counts": { "a": 8 } }` — son 90 sn (sinyali kesilen okur önbellekle en geç ~105 sn'de düşer); **3'ün altındaki hikâye yer almaz** (`WAITING_THRESHOLD` ile aynı eşik). Sunucuda 15 sn önbellek, izleyiciye göre süzülmez. Kimin okuduğu hiçbir uçtan dönmez. `read` hız sınırı. |
 
 Anket kapanışı: hikâyenin sonraki bölümü yayınlanınca (sync, `new_chapter`) ya da en geç 30 gün sonra
 (saatlik iş). Yayında hatırlatma ve "Haber ver" izleyicilerine **kişi başına tek** Firestore bildirimi gider:

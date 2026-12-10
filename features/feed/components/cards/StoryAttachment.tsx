@@ -1,4 +1,5 @@
 import { Button, Text } from '@/components/ui';
+import { LiveReadersBadge } from '@/features/presence/components/LiveReadersBadge';
 import { alpha, categoryColor, Motion, Radius, Spacing, useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -55,6 +56,7 @@ export function StoryAttachment({ story, chapter, withRead, onRemove }: Props) {
               : t('feed.chapterNumber', { number: chapter.number })}
           </Text>
           <Text variant="caption" tone="textSecondary">{t('feed.readingMinutes', { count: chapterMinutes(story) })}</Text>
+          {withRead ? <LiveReadersBadge storyId={story.id} /> : null}
           <View style={styles.flex} />
           <Button label={t('feed.read')} size="sm" onPress={open} style={styles.chapterRead} />
         </View>
@@ -74,6 +76,7 @@ export function StoryAttachment({ story, chapter, withRead, onRemove }: Props) {
               {story.author.username ? `@${story.author.username}` : story.author.displayName}
             </Text>
             <Text variant="caption" tone="textSecondary" numberOfLines={1} style={styles.meta}>{meta}</Text>
+            {withRead ? <LiveReadersBadge storyId={story.id} /> : null}
           </View>
           {withRead ? <Button label={t('feed.read')} size="sm" onPress={open} /> : null}
           {onRemove ? (

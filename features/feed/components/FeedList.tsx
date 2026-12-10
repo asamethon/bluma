@@ -4,6 +4,7 @@ import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { useCallback, useRef } from 'react';
 import { ActivityIndicator, RefreshControl, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useFeedList } from '../hooks/useFeedList';
+import { useEventLiveReaders } from '../hooks/useEventLiveReaders';
 import { useFeedSuggestions } from '../hooks/useFeedSuggestions';
 import { useNewPostsPoll } from '../hooks/useNewPostsPoll';
 import { feedActions, tabFetchers } from '../services/feedActions';
@@ -32,6 +33,7 @@ export function FeedList({ tab }: { tab: FeedTab }) {
   const guestFollowing = tab === 'following' && isGuest;
   const list = useFeedList(tabList(tab), tabFetchers[tab], !guestFollowing);
   useNewPostsPoll(tab);
+  useEventLiveReaders(list.keys);
   // Öneriler yalnız Senin İçin'de ve ilk sayfa geldikten sonra (iskelet/hata hâlinde değil).
   const settled = list.keys.length > 0 || list.exhausted;
   const suggestions = useFeedSuggestions(list.keys, tab === 'for_you' && settled);

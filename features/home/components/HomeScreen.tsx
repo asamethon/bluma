@@ -13,6 +13,7 @@ import { useCategoryFeed } from '../hooks/useCategoryFeed';
 import { useEndlessFeed } from '../hooks/useEndlessFeed';
 import { CATEGORY_SORTS } from '../services/categoryRanking';
 import { useHomeFeed } from '../hooks/useHomeFeed';
+import { useHomeLiveReaders } from '../hooks/useHomeLiveReaders';
 import { useHomeSections } from '../hooks/useHomeSections';
 import type { HomeSection } from '../services/homeSections';
 import { createHomeStyles } from '../styles/homeStyles';
@@ -51,6 +52,7 @@ export function HomeScreen() {
   const category = useCategoryFeed(feed.stories);
   const home = useHomeSections(feed.stories, feed.following, feed.isGuest);
   const endless = useEndlessFeed();
+  useHomeLiveReaders(category.stories ? [] : home.sections, category.stories ?? home.rest);
   const impressions = useSectionImpressions();
   const { numColumns } = useResponsiveGrid();
   const styles = useMemo(() => createHomeStyles(colors), [colors]);

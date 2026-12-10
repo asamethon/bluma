@@ -1,4 +1,5 @@
 import { SectionHeader, StoryCardFeature } from '@/components/ui';
+import { LiveReadersBadge } from '@/features/presence/components/LiveReadersBadge';
 import { useTheme } from '@/constants/theme';
 import type { Story } from '@/types';
 import { memo, useMemo } from 'react';
@@ -20,7 +21,11 @@ function HomeFeatureSectionView({ story }: { story: Story }) {
   return (
     <View style={styles.section}>
       <SectionHeader title={t('home.editorsPick')} />
-      <StoryCardFeature story={story} onPress={() => open(story, 'editors_pick', 0)} />
+      <StoryCardFeature
+        story={story}
+        footer={<LiveReadersBadge storyId={story.id} />}
+        onPress={() => open(story, 'editors_pick', 0)}
+      />
     </View>
   );
 }

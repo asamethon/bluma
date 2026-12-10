@@ -1,4 +1,5 @@
 import { StoryRow } from '@/components/ui';
+import { LiveReadersBadge } from '@/features/presence/components/LiveReadersBadge';
 import { useTheme } from '@/constants/theme';
 import type { FeedSource } from '@/features/discovery/constants';
 import type { Story } from '@/types';
@@ -18,7 +19,12 @@ function HomeStoryGridItemView({ story, position, grid, source }: Props) {
 
   return (
     <View style={grid ? styles.gridStory : styles.listStory}>
-      <StoryRow story={story} status={story.isCompleted ? 'completed' : 'ongoing'} onPress={onPress} />
+      <StoryRow
+        story={story}
+        status={story.isCompleted ? 'completed' : 'ongoing'}
+        footer={<LiveReadersBadge storyId={story.id} />}
+        onPress={onPress}
+      />
     </View>
   );
 }

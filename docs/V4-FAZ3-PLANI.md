@@ -243,6 +243,20 @@ ALTER TABLE stories ADD COLUMN next_chapter_id text,
   edilebilir kılmamak için. Satırlar en geç 24 saatte silinir, log'a kullanıcı kimliği yazılmaz. Gizlilik
   politikasına bir paragraf (§9).
 
+**Uygulamada (PR 3.14, 11 Ara 2026):**
+- **Pencere 90 sn** (2 dk değil): sinyali kesilen okur sunucuda 90 sn + 15 sn önbellekle en geç ~105 sn'de düşer.
+  Ekranda rozet bir sonraki 60 sn'lik yoklamada kalkar (simülatörde son sinyalden 118 sn sonra). Çıkışta ve
+  arka plana geçişte `DELETE` gittiği için düzgün çıkan okur ≤ 75 sn'de düşer.
+- **Engel:** yazarla arasında (iki yönde) engel olan okur sayılmaz; engelli zaten sinyal yollayamaz (404).
+  İzleyiciye göre süzme yok (sayı farkı engellenen kişiyi ele verirdi).
+- **Hız sınırı:** POST/DELETE kullanıcı başına dakikada 10 (`limits.presence`); satır 20 sn'den sık güncellenmez.
+  `GET` `read` sınırında.
+- **İstemci:** `features/presence` (sinyal `startReaderPresence`, yoklama `watchLiveReaders`, `LiveReadersBadge`,
+  `store/slices/presenceSlice`). Okuyucunun üstüne yorum listesi açılınca da sinyal durur (odak).
+  Önizleme künyesi sabit yükseklikte: rozet görünürken açıklama 3 yerine 2 satır.
+- **Analitik:** §11'de "şu an okuyor" olayı yok; yeni olay eklenmedi.
+- **Bayrak:** `presence` (varsayılan kapalı).
+
 ## 4. Paragraf yorumlarının kalıcı kimliği
 
 Sıra numarası kullanılmaz (başa paragraf eklenince bütün yorumlar kayar). Spike 2'deki anahtar kullanılır ve
