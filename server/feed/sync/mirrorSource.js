@@ -15,6 +15,7 @@ import { recordSync, removeRow, replaceAll, upsertRow } from './tables.js';
 // okunabilir. stories bunu olay kartı üretmek için kullanır (sync/events.js).
 //   full(rows)  → tam eşitlemede, replaceAll'dan önce
 //   upsert(row) → canlı değişiklikte, satır yazılmadan önce
+//   remove(key) → canlı silmede, satır silinmeden önce (users: hesap silme)
 export function mirrorSource(pool, { source, query, table, toRow, hooks = {} }) {
   const state = { attached: false, generation: 0, queue: Promise.resolve() };
 
@@ -35,7 +36,9 @@ export function mirrorSource(pool, { source, query, table, toRow, hooks = {} }) 
     }
     for (const change of snapshot.docChanges()) {
       if (change.type === 'removed') {
-        await removeRow(pool, table, keyOf[table](change.doc));
+        const key = keyOf[table](change.doc);
+        if (hooks.remove) await hooks.remove(key);
+        await removeRow(pool, table, key);
         continue;
       }
       const row = toRow(change.doc);

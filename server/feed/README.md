@@ -195,6 +195,27 @@ Görsel servisi de `server/shared/firebaseToken.js`'i kullanır: görsel
 servisinin rsync'i `server/` dizininin tamamını kopyaladığı için `shared/`
 oraya da gider.
 
+## Hesap silme
+
+Firestore'da `users/{uid}` silinince (push-worker `deleteAccount.js` ya da
+eski istemci) sync kullanıcının Akış'taki bütün izlerini temizler
+(`sync/userHooks.js` → `services/accountPurge.js`): ayna satırları, beğeni,
+yeniden paylaşım ve anket oyları (sayaçlar düşer), bölüm anketi oyları ve
+kendi anketleri, Haber ver/Hatırlat, şu an okuyor, sessize almalar,
+şikâyetler. Gönderileri silinir; yanıtı ya da alıntısı olan gönderi içeriği
+boşaltılmış iz olarak kalır (yanıt ağacı kopmasın).
+
+Sync kopukken silinenler yeniden bağlanmadaki tam eşitlemede yakalanır;
+bir seferde 20'den fazla kullanıcı kayıpsa güvenlik için hiçbiri silinmez,
+günlükte `SİLİNMEDİ` yazar. Elle:
+
+```bash
+cd /opt/bluma-feed/feed
+sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node purge-user.js --orphans        # say
+sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node purge-user.js --orphans --yes  # sil
+sudo -u bluma_feed env PGHOST=/var/run/postgresql PGDATABASE=bluma_feed node purge-user.js --uid <uid> --yes
+```
+
 ## Ölü kod kontrolü
 
 `yarn deadcode` bu dizini kapsamaz: kök `package.json` betikleri Expo

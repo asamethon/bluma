@@ -4,7 +4,7 @@
 // tablolara YAZMAZ; gerçek kaynak Firestore'dur (docs/V4-KODLAMA-PLANI.md §2).
 //
 // Kaynaklar:
-//   users                          → users
+//   users                          → users (silinince Akış izleri de: sync/userHooks.js)
 //   users/*/following  (grup)      → follows
 //   users/*/blocked    (grup)      → blocks
 //   conversations                  → conversations (profil panosu)
@@ -16,6 +16,7 @@ import { firestoreNotifier } from '../lib/firestoreNotifier.js';
 import { storyEventHooks } from './events.js';
 import { blockRow, conversationRow, followRow, storyRow, userRow } from './mappers.js';
 import { mirrorSource } from './mirrorSource.js';
+import { userPurgeHooks } from './userHooks.js';
 
 const HEARTBEAT_MS = 60_000;
 
@@ -32,7 +33,7 @@ pool.on('error', error => console.error('[pg] boşta bağlantı hatası:', error
 const publishedStories = firestore.collection('stories').where('isPublished', '==', true);
 
 const mirrors = [
-  mirrorSource(pool, { source: 'users', table: 'users', query: firestore.collection('users'), toRow: userRow }),
+  mirrorSource(pool, { source: 'users', table: 'users', query: firestore.collection('users'), toRow: userRow, hooks: userPurgeHooks(pool) }),
   mirrorSource(pool, { source: 'follows', table: 'follows', query: firestore.collectionGroup('following'), toRow: followRow }),
   mirrorSource(pool, { source: 'blocks', table: 'blocks', query: firestore.collectionGroup('blocked'), toRow: blockRow }),
   mirrorSource(pool, { source: 'conversations', table: 'conversations', query: firestore.collection('conversations'), toRow: conversationRow }),
