@@ -1,5 +1,6 @@
 import { ProgressBar } from '@/components/ui';
 import { alpha, useTheme } from '@/constants/theme';
+import { useReaderPresence } from '@/features/presence/hooks/useReaderPresence';
 import { useAppSelector } from '@/store/hooks';
 import { getReadingAccent, getReadingPalette } from '@/store/preferencesStore';
 import { useRouter } from 'expo-router';
@@ -67,6 +68,7 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
   });
   const commentCount = useReaderCommentCount(reader.story, reader.readerContent.paragraphs, extras.stats);
   useReaderAudioLifecycle(storyId);
+  useReaderPresence(storyId, reader.story?.authorId);
   useAppleMusicSession();
 
   const guard = useReaderGuard(reader.story, reader.isLoading, insets.top);

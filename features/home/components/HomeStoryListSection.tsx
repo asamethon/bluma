@@ -1,4 +1,5 @@
 import { SectionHeader, StoryRow } from '@/components/ui';
+import { LiveReadersBadge } from '@/features/presence/components/LiveReadersBadge';
 import { useTheme } from '@/constants/theme';
 import type { FeedSource } from '@/features/discovery/constants';
 import { useResponsiveGrid } from '@/hooks/useResponsive';
@@ -31,6 +32,7 @@ function HomeStoryListSectionView({ section, title, stories }: Props) {
               story={story}
               status={story.isCompleted ? 'completed' : 'ongoing'}
               style={styles.listRow}
+              footer={<LiveReadersBadge storyId={story.id} />}
               onPress={() => open(story, section, index)}
             />
           </View>

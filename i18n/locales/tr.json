@@ -1752,5 +1752,9 @@
       "empty": "Bekleyen şikâyet yok.",
       "error": "Kuyruk yüklenemedi."
     }
+  },
+  "liveReaders": {
+    "readingNow_one": "{{count}} kişi şu an okuyor",
+    "readingNow_other": "{{count}} kişi şu an okuyor"
   }
 }

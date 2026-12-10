@@ -3,6 +3,7 @@ import { EmptyState, IconButton, Screen } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { ShareStorySheet } from '@/features/messaging/components/ShareStorySheet';
 import { PrivateProfileNotice } from '@/features/privacy/components/PrivateProfileNotice';
+import { useLiveReaderCounts } from '@/features/presence/hooks/useLiveReaderCounts';
 import { useProfileAccess } from '@/features/privacy/hooks/useProfileAccess';
 import { useStoryInfo } from '@/features/story/hooks/useStoryInfo';
 import { createStoryInfoStyles } from '@/features/story/styles/storyInfoStyles';
@@ -32,6 +33,7 @@ export function StoryInfoScreen({ storyId }: { storyId: string }) {
   const userId = useAppSelector(state => state.auth.user?.id);
   const access = useProfileAccess(info.story?.author);
   const styles = useMemo(() => createStoryInfoStyles(colors), [colors]);
+  useLiveReaderCounts(storyId);
   const chapters = useMemo<StoryChapterItem[]>(() => {
     const count = Math.max(1, info.story?.chaptersCount || 1);
     const titles = info.story?.chapterTitles?.length

@@ -1,4 +1,5 @@
 import { Avatar, GenreTag, Text } from '@/components/ui';
+import { LiveReadersBadge, useLiveReaderCount } from '@/features/presence/components/LiveReadersBadge';
 import { Motion, Spacing, useTheme } from '@/constants/theme';
 import type { Story } from '@/types';
 import { formatCount } from '@/utils/format';
@@ -19,7 +20,8 @@ type Props = {
  *
  * Blok sabit yüksekliktedir (bkz. stiller): iki satırlık başlık ve üç satırlık
  * açıklama her hikâyede yer kaplar, böylece kapak kaydırılırken künye ve alt
- * aksiyon yerinden oynamaz. Açıklamanın tamamı hikâye sayfasındadır.
+ * aksiyon yerinden oynamaz. Açıklamanın tamamı hikâye sayfasındadır. "Şu an
+ * okuyor" satırı görünürken açıklama bir satır kısalır (blok yüksekliği aynı).
  */
 const WARNING_LABELS: Record<string, string> = {
   violence: 'studio.contentWarningViolence',
@@ -36,6 +38,7 @@ export function StoryPreviewDetails({ story, styles, onAuthorPress }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const author = story.author;
+  const live = useLiveReaderCount(story.id);
   const meta = [
     t('studio.chapterCount', { count: story.chaptersCount || 1 }),
     t('story.readingMinutesShort', { count: story.readingTime || 5 }),
@@ -70,9 +73,10 @@ export function StoryPreviewDetails({ story, styles, onAuthorPress }: Props) {
       </Pressable>
 
       <Text variant="caption" tone="textLight">{meta}</Text>
+      <LiveReadersBadge storyId={story.id} />
 
       {!!story.description && (
-        <Text variant="bodyLg" tone="textSecondary" numberOfLines={3} style={styles.desc}>
+        <Text variant="bodyLg" tone="textSecondary" numberOfLines={live ? 2 : 3} style={styles.desc}>
           {story.description}
         </Text>
       )}

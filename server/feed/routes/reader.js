@@ -63,12 +63,12 @@ export function readerRoutes(pool, { requireUser, optionalUser }, limits, { song
   router.delete('/stories/:storyId/next-chapter/remind', requireUser, limits.react,
     handle(req => setReminder(pool, req.uid, idParam(req.params.storyId), false)));
 
-  router.get('/presence', optionalUser, handle(req => presenceCounts(pool, parseStoryIds(req.query.storyIds))));
-  router.post('/presence/:storyId', requireUser, handle(async (req, res) => {
+  router.get('/presence', optionalUser, limits.read, handle(req => presenceCounts(pool, parseStoryIds(req.query.storyIds))));
+  router.post('/presence/:storyId', requireUser, limits.presence, handle(async (req, res) => {
     await beat(pool, req.uid, idParam(req.params.storyId));
     res.status(204).end();
   }));
-  router.delete('/presence/:storyId', requireUser, handle(async (req, res) => {
+  router.delete('/presence/:storyId', requireUser, limits.presence, handle(async (req, res) => {
     await leave(pool, req.uid, idParam(req.params.storyId));
     res.status(204).end();
   }));

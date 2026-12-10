@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type ReactNode } from "react";
 import { Pressable, View, type StyleProp, type ViewStyle } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
@@ -28,6 +28,7 @@ export const StoryRow = React.memo(function StoryRow({
   onMenu,
   onAuthorPress,
   action,
+  footer,
   style,
 }: {
   story: Story;
@@ -36,6 +37,8 @@ export const StoryRow = React.memo(function StoryRow({
   onMenu?: () => void;
   onAuthorPress?: () => void;
   action?: StoryRowAction;
+  /** Ölçü satırının altında ek satır (ör. "şu an okuyor" rozeti); kendini gizleyebilir. */
+  footer?: ReactNode;
   style?: StyleProp<ViewStyle>;
 }) {
   const { colors, borders } = useTheme();
@@ -108,6 +111,7 @@ export const StoryRow = React.memo(function StoryRow({
               </View>
             ) : null}
           </View>
+          {footer}
         </View>
       </Pressable>
     </View>

@@ -1,4 +1,5 @@
 import { GenreTag, Text } from '@/components/ui';
+import { LiveReadersBadge } from '@/features/presence/components/LiveReadersBadge';
 import { Motion, Spacing, useTheme } from '@/constants/theme';
 import type { StoryInfoStyles } from '@/features/story/styles/storyInfoStyles';
 import type { Story } from '@/types';
@@ -56,6 +57,7 @@ export const StoryInfoHero = memo(function StoryInfoHero({ story, styles, onAuth
             @{story.author?.username || t('common.anonymous')}
           </Text>
         </Pressable>
+        <LiveReadersBadge storyId={story.id} />
         {Array.isArray(story.contentWarnings) && story.contentWarnings.length > 0 && (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs, marginTop: Spacing.xs }}>
             {story.contentWarnings.slice(0, 3).map(w => (

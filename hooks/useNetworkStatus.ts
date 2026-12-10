@@ -68,5 +68,8 @@ function subscribe(onStoreChange: () => void) {
   return () => { listeners.delete(onStoreChange); };
 }
 
+/** Servisler için anlık okuma (hook dışı): çevrimdışıysa istek atılmaz. */
+export const isNetworkOffline = () => source.current.isOffline;
+
 export const useNetworkStatus = (): NetworkState =>
   useSyncExternalStore(subscribe, () => source.current);

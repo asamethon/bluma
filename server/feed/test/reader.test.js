@@ -189,6 +189,53 @@ describe('şu an okuyor', () => {
   });
 });
 
+describe('şu an okuyor: pencere, engel, hız sınırı (3.14)', () => {
+  it('90 sn içindeki sinyal sayılır, daha eskisi düşer; yazarla engelli okur sayılmaz', async () => {
+    const { createPresenceCounter } = await import('../services/presence.js');
+    const counts = createPresenceCounter(() => 0);
+    await seed.story(pool, 'p4', 'yazar');
+    for (const reader of ['ali', 'ece', 'mert', 'su']) await api.call('POST', '/v1/presence/p4', { as: reader });
+    // Sinyalden sonra yazar 'su'yu engelledi (sinyal anında engel yoktu).
+    await seed.block(pool, 'yazar', 'su');
+    await pool.query("UPDATE presence SET seen_at = now() - interval '80 seconds' WHERE story_id = 'p4' AND user_id = 'ali'");
+    assert.deepEqual(await counts(pool, ['p4']), { counts: { p4: 3 } }, 'ali (80 sn) sayılır, su sayılmaz');
+
+    const later = createPresenceCounter(() => 0);
+    await pool.query("UPDATE presence SET seen_at = now() - interval '100 seconds' WHERE story_id = 'p4' AND user_id = 'ali'");
+    assert.deepEqual(await later(pool, ['p4']), { counts: {} }, '100 sn sessiz kalan düşer: 2 kişi, eşik altı');
+    await pool.query("DELETE FROM blocks WHERE blocker_id = 'yazar' AND blocked_id = 'su'");
+  });
+
+  it('engelli okur sinyal yollayamaz (404); art arda sinyal satırı 20 sn\'den sık güncellemez', async () => {
+    await seed.story(pool, 'p5', 'yazar');
+    assert.equal((await api.call('POST', '/v1/presence/p5', { as: 'engelli' })).status, 404);
+    await api.call('POST', '/v1/presence/p5', { as: 'ali' });
+    await pool.query("UPDATE presence SET seen_at = now() - interval '10 seconds' WHERE story_id = 'p5'");
+    await api.call('POST', '/v1/presence/p5', { as: 'ali' });
+    const { rows: [fresh] } = await pool.query(
+      "SELECT seen_at < now() - interval '5 seconds' AS kept FROM presence WHERE story_id = 'p5' AND user_id = 'ali'");
+    assert.equal(fresh.kept, true, '10 sn önceki satır yerinde');
+    await pool.query("UPDATE presence SET seen_at = now() - interval '30 seconds' WHERE story_id = 'p5'");
+    await api.call('POST', '/v1/presence/p5', { as: 'ali' });
+    const { rows: [bumped] } = await pool.query(
+      "SELECT seen_at > now() - interval '5 seconds' AS fresh FROM presence WHERE story_id = 'p5' AND user_id = 'ali'");
+    assert.equal(bumped.fresh, true, '30 sn sonra güncellenir');
+  });
+
+  it('hız sınırı: kullanıcı başına dakikada 10 sinyal, fazlası 429', async () => {
+    const strict = await startApp(pool, { limitScale: 1 });
+    try {
+      const statuses = [];
+      for (let i = 0; i < 11; i += 1) statuses.push((await strict.call('POST', '/v1/presence/p5', { as: 'baran' })).status);
+      assert.deepEqual(statuses.slice(0, 10), Array(10).fill(204));
+      assert.equal(statuses[10], 429);
+      assert.equal((await strict.call('POST', '/v1/presence/p5', { as: 'mert' })).status, 204, 'başka kullanıcı etkilenmez');
+    } finally {
+      await strict.close();
+    }
+  });
+});
+
 describe('hikâye aynası: nextChapter', () => {
   const doc = data => ({ id: 'n1', createTime: null, ref: { parent: { parent: null } },
     data: () => ({ authorId: 'yazar', ...data }) });

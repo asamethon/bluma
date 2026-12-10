@@ -25,6 +25,9 @@ export function createLimits(scale = 1) {
     // Beğeni, yeniden paylaşım, oy: hızlı dokunuşlar meşru.
     react: limiter(MIN, 60, scale),
     mute: limiter(HOUR, 60, scale),
+    // "Şu an okuyor" sinyali: okuyucu dakikada 1 yollar (+ çıkışta silme). Hikâyeler
+    // arası hızlı geçişe pay; fazlası 429 ve istemci sessizce atlar.
+    presence: limiter(MIN, 10, scale),
     report: limiter(24 * HOUR, 30, scale),
   };
 }

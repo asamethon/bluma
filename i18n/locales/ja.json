@@ -1752,5 +1752,9 @@
       "empty": "No pending reports.",
       "error": "Couldn’t load the queue."
     }
+  },
+  "liveReaders": {
+    "readingNow_one": "{{count}}人が今読んでいます",
+    "readingNow_other": "{{count}}人が今読んでいます"
   }
 }
