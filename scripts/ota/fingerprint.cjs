@@ -55,7 +55,7 @@ function assertMatchesStore(platform) {
 }
 
 /**
- * Preview karşılığı: paket, preview profilindeki son build'in runtime'ını
+ * Preview karşılığı: paket, preview profilindeki hiçbir build'in runtime'ını
  * tutmuyorsa yüklenmez. `latestBuilds(platform)` EAS build listesini döndürür.
  */
 function assertMatchesPreview(platform, latestBuilds) {
@@ -64,7 +64,7 @@ function assertMatchesPreview(platform, latestBuilds) {
     const result = fingerprint(target);
     writeFileSync(join(root, '.ota', `fingerprint-${target}.json`), JSON.stringify(result, null, 2));
     const build = assertPreviewRuntime(target, result.hash, latestBuilds(target));
-    console.log(`${target} runtime son preview build'i ${build.id.slice(0, 8)} ile aynı (${result.hash.slice(0, 8)}).`);
+    console.log(`${target} runtime preview build'i ${build.id.slice(0, 8)} ile aynı (${result.hash.slice(0, 8)}).`);
   }
 }
 

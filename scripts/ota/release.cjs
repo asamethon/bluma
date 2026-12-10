@@ -75,7 +75,7 @@ function publish() {
   } else {
     assertMatchesPreview(platform, target => easJson(['build:list', '--channel', 'preview',
       '--build-profile', 'preview', '--status', 'finished', '--platform', target,
-      '--limit', '1', '--non-interactive']));
+      '--limit', '20', '--non-interactive']));
   }
   const environment = channel === 'preview' ? 'preview' : 'production';
   eas(['env:exec', environment, 'node scripts/ota/check-env.cjs', '--non-interactive']);

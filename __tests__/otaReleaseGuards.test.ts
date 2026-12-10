@@ -53,6 +53,11 @@ describe('preview runtime koruması', () => {
   it('telefondaki preview build\'iyle aynı runtime\'a yayına izin verir, simülatör build\'ini saymaz', () => {
     expect(assertPreviewRuntime('ios', '705b15b', [simulator, phone])).toBe(phone);
   });
+  it('daha yeni, başka runtime\'lı build (SDK denemesi) varken eski build\'in runtime\'ına yayına izin verir', () => {
+    const sdk57 = { ...phone, id: 'abcd1234-x', runtime: { version: '9057d94' }, completedAt: '2026-12-20T10:00:00Z' };
+    expect(assertPreviewRuntime('ios', '705b15b', [sdk57, phone])).toBe(phone);
+    expect(assertPreviewRuntime('ios', '9057d94', [sdk57, phone])).toBe(sdk57);
+  });
   it('runtime tutmazsa durur ve iki değeri yazar', () => {
     expect(() => assertPreviewRuntime('ios', 'bb924a3', [phone]))
       .toThrow(/bb924a3.*eca27669.*705b15b.*--new-runtime/s);
