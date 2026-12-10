@@ -54,7 +54,7 @@ export function AppleMusicConnectSheet({ visible, colors, song, storyId, chapter
             <Ionicons name="musical-notes-outline" size={24} color={colors.accent} />
           </View>
           <Ionicons name="link-outline" size={20} color={colors.textSecondary} />
-          <BrandBadge colors={colors} label={t('reader.brandBadge.appleMusic')} size="xl" />
+          <BrandBadge colors={colors} path="appleMusic" label={t('reader.brandBadge.appleMusic')} size="xl" />
         </View>
         <Text variant="titleSm" color={colors.text} style={styles.title}>{t('reader.appleConnectTitle')}</Text>
         <Text variant="body" color={colors.textSecondary} style={styles.center}>{t('reader.appleConnectBody')}</Text>

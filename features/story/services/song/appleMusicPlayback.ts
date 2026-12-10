@@ -8,6 +8,12 @@ import { appleMusicClient } from './appleMusicClient';
 export type AppleMusicStart = 'playing' | 'connect' | 'fallback';
 
 /**
+ * `apple_music_auth: authorized` oturum başına bir kez: yetkili okur her
+ * bölümde ▶'e bastıkça yeniden sayılırsa yetki/ret oranı şişer (PR 3.15).
+ */
+const authReport = { authorized: false };
+
+/**
  * Apple Music yolu (karar §10-8): yetki yoksa önce AppleMusicConnect açıklaması
  * (`connect`), reddedilirse / abonelik yoksa / bölgede yoksa kayıtlı yol
  * YouTube'a geçer ve kartın altında not çıkar (`fallback`).
@@ -32,7 +38,10 @@ async function playAuthorized(song: ChapterSong): Promise<AppleMusicStart> {
   const subscription = await client.subscriptionStatus();
   if (!subscription.canPlayCatalogContent) return fallback(song, 'no_subscription');
   if (!(await client.canPlay(String(song.trackId)))) return fallback(song, 'not_in_region');
-  trackAppleMusicAuth('authorized');
+  if (!authReport.authorized) {
+    authReport.authorized = true;
+    trackAppleMusicAuth('authorized');
+  }
   store.dispatch(setMusicNotice(null));
   store.dispatch(setNowPlaying({
     trackId: song.trackId, title: song.title, artist: song.artist, artworkUrl: song.artworkUrl,

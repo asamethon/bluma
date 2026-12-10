@@ -4,6 +4,7 @@ import { usePrivacySettings } from '@/features/privacy/hooks/usePrivacySettings'
 import { createPrivacyStyles as createStyles } from '@/features/privacy/styles/privacyStyles';
 import { PrivacyToggleKey } from '@/features/privacy/types';
 import { BoardPostPolicyRow } from './BoardPostPolicyRow';
+import { ReadingDataSection } from './ReadingDataSection';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
@@ -53,6 +54,8 @@ export default function PrivacyScreen() {
             onChange={value => void set('boardPosts', value)}
           />
         </SettingsGroup>
+
+        <ReadingDataSection />
 
         <View style={styles.notes}>
           {error ? <Callout tone="error">{error}</Callout> : null}

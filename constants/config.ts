@@ -19,6 +19,9 @@ export const SUPPORT_EMAIL = 'asamethon@gmail.com';
 
 export const PRIVACY_POLICY_URL = 'https://sites.google.com/view/bluma-privacy-policy';
 export const TERMS_URL = 'https://sites.google.com/view/bluma-terms-and-conditions';
+/** YouTube API Hizmetleri şartı: oynatıcıyı kullanan uygulama bu iki metne bağlantı verir. */
+export const YOUTUBE_TERMS_URL = 'https://www.youtube.com/t/terms';
+export const GOOGLE_PRIVACY_URL = 'https://policies.google.com/privacy';
 
 export const META_APP_ID = process.env.EXPO_PUBLIC_META_APP_ID?.trim() || '';
 

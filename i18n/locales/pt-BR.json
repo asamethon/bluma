@@ -435,6 +435,14 @@
       "join": "Entrar no chat",
       "soonTitle": "O chat da estreia vem aí",
       "soonMessage": "A sala para conversar com outros leitores vai estar aqui muito em breve."
+    },
+    "offline": {
+      "title": "Este capítulo não abre sem internet",
+      "body": "Ele ainda não foi aberto neste aparelho, então não está salvo. Vai carregar sozinho quando a conexão voltar.",
+      "retry": "Tentar de novo",
+      "tip": "Adicione a história à sua biblioteca offline para ler todos os capítulos sem internet. Baixe pela página da história enquanto estiver conectado.",
+      "tipDownloaded": "Este capítulo foi adicionado depois que você baixou a história. Baixe de novo com conexão para incluir os capítulos novos.",
+      "library": "Minha biblioteca offline"
     }
   },
   "commentsScreen": {
@@ -546,7 +554,9 @@
     "aboutSection": "Sobre",
     "version": "Versão",
     "rateUs": "Avaliar o Bluma",
-    "rateUsFailed": "Não foi possível abrir a página da loja."
+    "rateUsFailed": "Não foi possível abrir a página da loja.",
+    "youtubeCredit": "Player do YouTube:",
+    "trademarks": "Apple Music e iTunes são marcas da Apple Inc.; YouTube é marca da Google LLC; Spotify é marca da Spotify AB."
   },
   "notifSettings": {
     "channels": "Canais",
@@ -624,7 +634,36 @@
     "boardPostsSub": "Quem pode deixar uma publicação na aba Conversas do seu perfil",
     "boardPostsEveryone": "Todos",
     "boardPostsFollowing": "Pessoas que eu sigo",
-    "boardPostsNobody": "Ninguém"
+    "boardPostsNobody": "Ninguém",
+    "readingData": {
+      "title": "Dados durante a leitura",
+      "intro": "Um resumo de quais dados vão para onde quando você usa os recursos do leitor.",
+      "fullPolicy": "Ler a Política de Privacidade completa",
+      "liveReaders": {
+        "title": "Lendo agora",
+        "body": "Com o leitor aberto, a história que você está lendo é enviada ao nosso servidor com a sua conta uma vez por minuto para contar os leitores ao vivo. Ninguém vê quem está lendo, e nenhum número aparece com menos de 3 leitores. Esses registros são apagados em até 24 horas."
+      },
+      "paragraphComments": {
+        "title": "Comentários de parágrafo",
+        "body": "Um comentário que você escreve em um parágrafo é guardado como seus outros comentários, junto com o parágrafo a que pertence, e qualquer pessoa que lê a história pode vê-lo. Ao apagar, ele é removido."
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "Se você ouvir uma música pelo YouTube, o player é fornecido diretamente pelo YouTube; o YouTube e o Google podem coletar informações do seu aparelho (como endereço IP, cookies e dados de visualização). Para encontrar o vídeo certo, nosso servidor envia ao YouTube só o nome da música e o artista, nunca informações sobre você. Os IDs de vídeo encontrados ficam guardados por no máximo 30 dias. A Bluma não acessa sua conta do YouTube."
+      },
+      "music": {
+        "title": "Apple Music e Spotify",
+        "body": "Se você escolher o Apple Music, a Apple toca a música direto na sua conta do Apple Music; a Bluma não adiciona nada à sua biblioteca nem guarda seu histórico. As buscas de músicas vão do seu aparelho direto para o serviço iTunes da Apple. “Abrir no Spotify” só abre o Spotify com o nome da música; não enviamos dados ao Spotify."
+      },
+      "reminders": {
+        "title": "Lembretes e enquetes de capítulo",
+        "body": "Quando você toca em “Lembrar” ou “Avisar”, guardamos um registro no nosso servidor para avisar quando o capítulo sair; ele é apagado depois do aviso. Quem segue você pode ver sua foto de perfil entre quem está esperando o capítulo. Seu voto na enquete nunca é mostrado a ninguém; só entra no total."
+      },
+      "feed": {
+        "title": "Servidor do Feed",
+        "body": "Suas publicações no Feed, curtidas, votos, lembretes e o sinal de leitura também são processados no servidor próprio da Bluma, além do Firebase. Esses dados não são usados para anúncios nem vendidos."
+      }
+    }
   },
   "coverPicker": {
     "title": "Adicionar imagem de capa",
@@ -1103,7 +1142,8 @@
   },
   "legal": {
     "privacyPolicy": "Política de privacidade",
-    "terms": "Termos de serviço"
+    "terms": "Termos de serviço",
+    "googlePrivacy": "Política de Privacidade do Google"
   },
   "help": {
     "title": "Ajuda e suporte",

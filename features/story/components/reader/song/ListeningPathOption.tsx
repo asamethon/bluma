@@ -2,11 +2,10 @@ import { Text } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import type { SongPath } from '@/store/slices/preferencesSlice';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { openGooglePrivacy, openYouTubeTerms } from '@/utils/legal';
+import { Pressable, StyleSheet, View } from 'react-native';
 import type { ReaderColors } from '../types';
 import { BrandBadge } from './BrandBadge';
-
-const YOUTUBE_TERMS = 'https://www.youtube.com/t/terms';
 
 type Props = { colors: ReaderColors; path: SongPath; selected: boolean; onSelect: (path: SongPath) => void };
 
@@ -25,22 +24,21 @@ export function ListeningPathOption({ colors, path, selected, onSelect }: Props)
           : { borderColor: colors.border, borderWidth: StyleSheet.hairlineWidth, backgroundColor: colors.background },
       ]}
     >
-      <BrandBadge colors={colors} label={t(`reader.brandBadge.${path}`)} size="lg" />
+      <BrandBadge colors={colors} path={path} label={t(`reader.brandBadge.${path}`)} size="lg" />
       <View style={styles.copy}>
         <Text variant="bodyStrong" color={colors.text}>{t(`reader.songPaths.${path}`)}</Text>
         <Text variant="caption" color={colors.textSecondary} style={styles.description}>
           {t(`reader.songPathDescription.${path}`)}
         </Text>
         {path === 'youtube' ? (
-          <Text
-            variant="caption"
-            color={colors.onAccentSoft}
-            accessibilityRole="link"
-            suppressHighlighting
-            onPress={() => void Linking.openURL(YOUTUBE_TERMS)}
-            style={styles.description}
-          >
-            {t('reader.youtubeTerms')}
+          <Text variant="caption" color={colors.textSecondary} style={styles.description}>
+            <Text variant="caption" color={colors.onAccentSoft} accessibilityRole="link" suppressHighlighting onPress={openYouTubeTerms}>
+              {t('reader.youtubeTerms')}
+            </Text>
+            {' · '}
+            <Text variant="caption" color={colors.onAccentSoft} accessibilityRole="link" suppressHighlighting onPress={openGooglePrivacy}>
+              {t('legal.googlePrivacy')}
+            </Text>
           </Text>
         ) : null}
       </View>

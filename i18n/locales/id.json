@@ -435,6 +435,14 @@
       "join": "Ikut mengobrol",
       "soonTitle": "Obrolan premiere segera hadir",
       "soonMessage": "Ruang untuk mengobrol dengan pembaca lain akan segera ada di sini."
+    },
+    "offline": {
+      "title": "Bab ini tidak bisa dibuka tanpa internet",
+      "body": "Bab ini belum pernah dibuka di perangkat ini, jadi belum tersimpan. Bab akan dimuat otomatis saat koneksi kembali.",
+      "retry": "Coba lagi",
+      "tip": "Tambahkan cerita ke perpustakaan offline agar semua babnya bisa dibaca tanpa internet. Unduh dari halaman cerita saat kamu online.",
+      "tipDownloaded": "Bab ini ditambahkan setelah kamu mengunduh cerita. Unduh ulang cerita saat online untuk menambahkan bab baru.",
+      "library": "Perpustakaan offline-ku"
     }
   },
   "commentsScreen": {
@@ -546,7 +554,9 @@
     "aboutSection": "Tentang",
     "version": "Versi",
     "rateUs": "Beri nilai Bluma",
-    "rateUsFailed": "Halaman toko tidak dapat dibuka."
+    "rateUsFailed": "Halaman toko tidak dapat dibuka.",
+    "youtubeCredit": "Pemutar YouTube:",
+    "trademarks": "Apple Music dan iTunes adalah merek dagang Apple Inc.; YouTube adalah merek dagang Google LLC; Spotify adalah merek dagang Spotify AB."
   },
   "notifSettings": {
     "channels": "Saluran",
@@ -624,7 +634,36 @@
     "boardPostsSub": "Siapa yang bisa meninggalkan kiriman di tab Percakapan di profilmu",
     "boardPostsEveryone": "Semua orang",
     "boardPostsFollowing": "Orang yang saya ikuti",
-    "boardPostsNobody": "Tidak ada"
+    "boardPostsNobody": "Tidak ada",
+    "readingData": {
+      "title": "Data saat membaca",
+      "intro": "Ringkasan singkat data apa yang dikirim ke mana saat fitur pembaca digunakan.",
+      "fullPolicy": "Baca Kebijakan Privasi lengkap",
+      "liveReaders": {
+        "title": "Sedang membaca",
+        "body": "Saat pembaca terbuka, cerita yang kamu baca dikirim ke server kami bersama akunmu sekali per menit untuk menghitung pembaca langsung. Tidak ada yang diperlihatkan siapa yang membaca, dan angka tidak muncul jika pembaca kurang dari 3. Catatan ini dihapus paling lambat 24 jam."
+      },
+      "paragraphComments": {
+        "title": "Komentar paragraf",
+        "body": "Komentar yang kamu tulis pada sebuah paragraf disimpan seperti komentarmu yang lain, beserta paragraf tempatnya, dan bisa dilihat siapa pun yang membaca cerita. Jika dihapus, komentar itu hilang."
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "Jika kamu mendengarkan lagu lewat YouTube, pemutarnya disediakan langsung oleh YouTube; YouTube dan Google dapat mengumpulkan informasi dari perangkatmu (seperti alamat IP, cookie, dan informasi tontonan). Untuk mencocokkan lagu dengan video yang tepat, server kami hanya mengirim judul lagu dan nama artis ke YouTube, tidak pernah informasi tentangmu. ID video yang cocok disimpan paling lama 30 hari. Bluma tidak mengakses akun YouTube-mu."
+      },
+      "music": {
+        "title": "Apple Music dan Spotify",
+        "body": "Jika memilih Apple Music, Apple memutar lagu langsung dengan akun Apple Music-mu; Bluma tidak menambahkan apa pun ke perpustakaanmu dan tidak menyimpan riwayat dengar. Pencarian lagu dikirim dari perangkatmu langsung ke layanan iTunes milik Apple. “Buka di Spotify” hanya membuka Spotify dengan nama lagu; kami tidak mengirim data ke Spotify."
+      },
+      "reminders": {
+        "title": "Pengingat dan polling bab",
+        "body": "Saat kamu mengetuk “Ingatkan” atau “Kabari aku”, kami menyimpan catatan di server agar bisa memberi tahu saat bab terbit; catatan dihapus setelah notifikasi terkirim. Orang yang mengikutimu bisa melihat foto profilmu di antara yang menunggu bab. Suaramu di polling tidak pernah diperlihatkan ke siapa pun; hanya dihitung dalam total."
+      },
+      "feed": {
+        "title": "Server Feed",
+        "body": "Postingan Feed, suka, suara polling, pengingat, dan sinyal membaca juga diproses di server milik Bluma selain Firebase. Data ini tidak dipakai untuk iklan dan tidak dijual."
+      }
+    }
   },
   "coverPicker": {
     "title": "Tambahkan gambar sampul",
@@ -1102,7 +1141,8 @@
   },
   "legal": {
     "privacyPolicy": "Kebijakan privasi",
-    "terms": "Ketentuan layanan"
+    "terms": "Ketentuan layanan",
+    "googlePrivacy": "Kebijakan Privasi Google"
   },
   "help": {
     "title": "Bantuan & Dukungan",

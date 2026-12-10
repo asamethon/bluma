@@ -435,6 +435,14 @@
       "join": "Unirme al chat",
       "soonTitle": "El chat del estreno llega pronto",
       "soonMessage": "La sala para hablar con otros lectores estará aquí muy pronto."
+    },
+    "offline": {
+      "title": "Este capítulo no se puede abrir sin internet",
+      "body": "No se ha abierto antes en este dispositivo, así que no está guardado. Se cargará solo cuando vuelvas a tener conexión.",
+      "retry": "Reintentar",
+      "tip": "Añade la historia a tu biblioteca sin conexión para leer todos sus capítulos sin internet. Descárgala desde la página de la historia mientras tengas conexión.",
+      "tipDownloaded": "Este capítulo se añadió después de que descargaras la historia. Vuelve a descargarla con conexión para añadir los capítulos nuevos.",
+      "library": "Mi biblioteca sin conexión"
     }
   },
   "commentsScreen": {
@@ -546,7 +554,9 @@
     "aboutSection": "Acerca de",
     "version": "Versión",
     "rateUs": "Valorar Bluma",
-    "rateUsFailed": "No se pudo abrir la página de la tienda."
+    "rateUsFailed": "No se pudo abrir la página de la tienda.",
+    "youtubeCredit": "Reproductor de YouTube:",
+    "trademarks": "Apple Music e iTunes son marcas de Apple Inc.; YouTube es una marca de Google LLC; Spotify es una marca de Spotify AB."
   },
   "notifSettings": {
     "channels": "Canales",
@@ -624,7 +634,36 @@
     "boardPostsSub": "Quién puede dejar una publicación en la pestaña Conversaciones de tu perfil",
     "boardPostsEveryone": "Todos",
     "boardPostsFollowing": "Las personas que sigo",
-    "boardPostsNobody": "Nadie"
+    "boardPostsNobody": "Nadie",
+    "readingData": {
+      "title": "Datos al leer",
+      "intro": "Un breve resumen de qué datos van a dónde cuando usas las funciones del lector.",
+      "fullPolicy": "Leer la Política de Privacidad completa",
+      "liveReaders": {
+        "title": "Leyendo ahora",
+        "body": "Mientras el lector está abierto, la historia que lees se envía a nuestro servidor con tu cuenta una vez por minuto para contar los lectores en directo. A nadie se le muestra quién lee y no aparece ningún número si hay menos de 3 lectores. Estos registros se borran en un máximo de 24 horas."
+      },
+      "paragraphComments": {
+        "title": "Comentarios de párrafo",
+        "body": "Un comentario que escribes en un párrafo se guarda como tus otros comentarios, junto con el párrafo al que pertenece, y cualquiera que lea la historia puede verlo. Si lo borras, se elimina."
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "Si escuchas una canción a través de YouTube, el reproductor lo ofrece directamente YouTube; YouTube y Google pueden recopilar información de tu dispositivo (como la dirección IP, cookies e información de visualización). Para emparejar la canción con el vídeo adecuado, nuestro servidor envía a YouTube solo el título y el artista, nunca información sobre ti. Los ID de vídeo emparejados se guardan 30 días como máximo. Bluma no accede a tu cuenta de YouTube."
+      },
+      "music": {
+        "title": "Apple Music y Spotify",
+        "body": "Si eliges Apple Music, Apple reproduce la canción directamente con tu cuenta de Apple Music; Bluma no añade nada a tu biblioteca ni guarda tu historial de escucha. Las búsquedas de canciones van desde tu dispositivo directamente al servicio iTunes de Apple. «Abrir en Spotify» solo abre Spotify con el nombre de la canción; no enviamos datos a Spotify."
+      },
+      "reminders": {
+        "title": "Recordatorios y encuestas de capítulo",
+        "body": "Cuando tocas «Recordarme» o «Avisarme», guardamos un registro en nuestro servidor para avisarte cuando salga el capítulo; se borra una vez enviado el aviso. Quienes te siguen pueden ver tu foto de perfil entre quienes esperan el capítulo. Tu voto en una encuesta nunca se muestra a nadie; solo cuenta en los totales."
+      },
+      "feed": {
+        "title": "Servidor del Feed",
+        "body": "Tus publicaciones del Feed, me gusta, votos, recordatorios y la señal de lectura también se procesan en el propio servidor de Bluma, además de Firebase. Estos datos no se usan para publicidad ni se venden."
+      }
+    }
   },
   "coverPicker": {
     "title": "Añadir una imagen de portada",
@@ -1103,7 +1142,8 @@
   },
   "legal": {
     "privacyPolicy": "Política de privacidad",
-    "terms": "Términos de servicio"
+    "terms": "Términos de servicio",
+    "googlePrivacy": "Política de Privacidad de Google"
   },
   "help": {
     "title": "Ayuda y soporte",

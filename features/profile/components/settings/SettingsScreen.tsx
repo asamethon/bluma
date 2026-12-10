@@ -17,6 +17,7 @@ import { Alert, ScrollView, View } from 'react-native';
 import { LanguageSettings } from './LanguageSettings';
 import { SettingsRow } from './SettingsRow';
 import { useIsAdmin } from '@/features/safety/hooks/useIsAdmin';
+import { SettingsCredits } from './SettingsCredits';
 import { SettingsSection } from './SettingsSection';
 
 /** Destek yazışmasında sürüm sorabilmek için gerçek binary sürümü; Expo Go'da manifest'e düşer. */
@@ -87,6 +88,7 @@ export function SettingsScreen() {
           <SettingsRow icon="star-outline" label={t('settings.rateUs')} color={colors.primary} onPress={rateApp} />
           <SettingsRow icon="information-circle-outline" label={t('settings.version')} color={colors.primary} noBorder onPress={isInternalBuild ? versionTaps : undefined} right={<Text variant="label" tone="textLight">{VERSION_LABEL}</Text>} />
         </SettingsSection>
+        <SettingsCredits />
       </ScrollView>
     </Screen>
   );

@@ -435,6 +435,14 @@
       "join": "加入聊天",
       "soonTitle": "首映聊天即将上线",
       "soonMessage": "和其他读者交流的聊天室很快就会出现在这里。"
+    },
+    "offline": {
+      "title": "没有网络无法打开本章",
+      "body": "本章尚未在此设备上打开过，因此没有保存。网络恢复后会自动加载。",
+      "retry": "重试",
+      "tip": "把故事加入离线书库，就能在没有网络时阅读全部章节。请在联网时从故事页面下载。",
+      "tipDownloaded": "本章是在你下载故事之后新增的。联网时重新下载故事即可加入新章节。",
+      "library": "我的离线书库"
     }
   },
   "commentsScreen": {
@@ -546,7 +554,9 @@
     "aboutSection": "关于",
     "version": "版本",
     "rateUs": "为 Bluma 评分",
-    "rateUsFailed": "无法打开商店页面。"
+    "rateUsFailed": "无法打开商店页面。",
+    "youtubeCredit": "YouTube 播放器：",
+    "trademarks": "Apple Music 和 iTunes 是 Apple Inc. 的商标；YouTube 是 Google LLC 的商标；Spotify 是 Spotify AB 的商标。"
   },
   "notifSettings": {
     "channels": "渠道",
@@ -624,7 +634,36 @@
     "boardPostsSub": "谁可以在你个人资料的「对话」标签下留言",
     "boardPostsEveryone": "所有人",
     "boardPostsFollowing": "我关注的人",
-    "boardPostsNobody": "无人"
+    "boardPostsNobody": "无人",
+    "readingData": {
+      "title": "阅读时处理的数据",
+      "intro": "简要说明使用阅读器功能时，哪些数据会发送到哪里。",
+      "fullPolicy": "阅读完整隐私政策",
+      "liveReaders": {
+        "title": "正在阅读",
+        "body": "阅读器打开时，你正在阅读的故事会和你的账号一起每分钟发送到我们的服务器一次，用于统计实时读者人数。不会向任何人显示谁在阅读；读者少于 3 人时不显示人数。这些记录最迟 24 小时内删除。"
+      },
+      "paragraphComments": {
+        "title": "段落评论",
+        "body": "你在段落上写的评论会连同所属段落的信息，像其他评论一样保存，阅读该故事的任何人都能看到。删除后即被移除。"
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "通过 YouTube 收听歌曲时，播放器由 YouTube 直接提供；YouTube 和 Google 可能从你的设备收集信息（如 IP 地址、Cookie 和观看信息）。为匹配合适的视频，我们的服务器只向 YouTube 发送歌名和歌手，绝不发送关于你的信息。匹配到的视频 ID 最多保存 30 天。Bluma 不会访问你的 YouTube 账号。"
+      },
+      "music": {
+        "title": "Apple Music 与 Spotify",
+        "body": "选择 Apple Music 时，Apple 会用你的 Apple Music 账号直接播放歌曲；Bluma 不会向你的资料库添加任何内容，也不保存收听记录。歌曲搜索从你的设备直接发送到 Apple 的 iTunes 服务。“在 Spotify 中打开”只会用歌名打开 Spotify，我们不会向 Spotify 发送数据。"
+      },
+      "reminders": {
+        "title": "提醒与章节投票",
+        "body": "点击“提醒我”或“通知我”时，我们会在服务器上保存一条记录，以便章节发布时通知你；通知发出后即删除。关注你的人可能会在等待该章节的人中看到你的头像。你的投票不会向任何人显示，只计入总数。"
+      },
+      "feed": {
+        "title": "动态服务器",
+        "body": "你的动态帖子、点赞、投票、提醒和阅读信号除 Firebase 外，也会在 Bluma 自己的服务器上处理。这些数据不会用于广告，也不会出售。"
+      }
+    }
   },
   "coverPicker": {
     "title": "添加封面图片",
@@ -1102,7 +1141,8 @@
   },
   "legal": {
     "privacyPolicy": "隐私政策",
-    "terms": "服务条款"
+    "terms": "服务条款",
+    "googlePrivacy": "Google 隐私权政策"
   },
   "help": {
     "title": "帮助与支持",
