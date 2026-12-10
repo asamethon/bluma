@@ -513,6 +513,15 @@ Dal adları `v4/faz3-N-…`, hepsi `v4/native`'e. Her PR'da `npx tsc --noEmit`, 
 - Gerçek veri (isteğe bağlı): `@bluma_test` hikâyesine `chapterExtras` yazan Admin betiği; kuru çalıştırma
   varsayılan, **çalıştıran Samet** (canlı Firestore).
 
+**Faz 4'e devredilen cihaz testi (3.13, 11 Ara 2026):**
+- [ ] **Faz 4: yazar planlama ekranı gelince uçtan uca cihaz testi.** `stories.nextChapter`'ı yazan bir yazar
+  arayüzü Faz 3'te yok; 3.13'ün cihaz testi demo veriyle geçti. Gerçek yol cihazda henüz denenmedi: yazar
+  bölümü planlar (`nextChapter` yazılır) → okur geri sayımı görür, **Hatırlat**'a basar (sunucuda
+  `chapter_watchers`) → push-worker zamanı gelince yayınlar → sync `new_chapter` olayı → okura **tek**
+  `chapter_reminder` bildirimi (push + uygulama içi liste), "N kişi bekliyor" eşiği ve yazarın kendi
+  hikâyesinde Hatırlat'ın çıkmaması. Yazan ekran Faz 4 kapsamında: PublishSheet "Şimdi · Planla"
+  (`V4-BILESENLER.md` #47), ScheduledChapterRow (#48), "Planlı yayın sunucuda" (`V4-KODLAMA-PLANI.md` Faz 4).
+
 ## 9. Gizlilik politikası metin önerisi
 
 > **YouTube.** Bluma, bölüm şarkılarını çalmak için YouTube API Hizmetleri'ni kullanır. Bir şarkıyı YouTube
