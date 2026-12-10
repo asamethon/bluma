@@ -25,34 +25,50 @@ export type ParagraphFields = { paragraphKey: string; paragraphOrder: number; pa
 const PAGE = 100;
 
 /**
- * `chapterStats.paragraphCounts[çapa]` ±1. Kural bir yazımda tek anahtara ve
- * tek adıma izin verir; oynatılan anahtar `lastParagraphKey` ile bildirilir.
+ * Bölüm yorum sayaçları ±1 (`chapterStats`): her bölüm yorumunda `commentsCount`
+ * (bölüm sonundaki sayı), paragraf yorumunda ayrıca `paragraphCounts[çapa]`. Kural
+ * bir yazımda tek paragraf anahtarına ve tek adıma izin verir; oynatılan anahtar
+ * `lastParagraphKey` ile bildirilir. İkisi aynı yazımda gider (ilk yorum dokümanı kurar).
  *
  * Alan yoluyla `updateDoc`: `setDoc(merge)` ile `{ paragraphCounts: { [k]: increment } }`
  * yazmak haritayı boş harita olarak maskeye koyar ve öteki çapaları SİLER (kural da
- * bu yüzden reddeder). Doküman yoksa ilk yorumda sayı doğrudan 1 yazılır.
+ * bu yüzden reddeder). Doküman yoksa ilk yorumda sayılar doğrudan 1 yazılır.
  * Kural varlıktan önce değerlendirildiği için olmayan dokümanı güncellemek
  * `not-found` değil `permission-denied` döner (hiç beğeni almamış bölüm): bu
  * durumda yokluk tek okumayla doğrulanır, varsa sayıya dokunulmaz.
+ * Düşüşte sayaçlardan biri 0'daysa (sayaçtan önce yazılmış yorum) kural eksiyi
+ * reddeder: o zaman iki sayaç ayrı ayrı denenir, 0'daki olduğu yerde kalır.
  * Yazma arka planda: hata yorumun kendisini geri almaz (gece işi toparlar).
  */
-export async function bumpParagraphCount(storyId: string, chapterId: string, key: string, delta: 1 | -1) {
+export async function bumpChapterCounts(storyId: string, chapterId: string, delta: 1 | -1, key?: string) {
   const reference = doc(getFirestore(), 'stories', storyId, 'chapterStats', chapterId);
+  const paragraph = key ? [new FieldPath('paragraphCounts', key), increment(delta), 'lastParagraphKey', key] : [];
   try {
-    await updateDoc(reference, new FieldPath('paragraphCounts', key), increment(delta), 'lastParagraphKey', key);
+    await updateDoc(reference, 'commentsCount', increment(delta), ...paragraph);
   } catch (error) {
     const code = (error as { code?: string })?.code;
+    if (delta < 0 && key && code === 'firestore/permission-denied') return void bumpEach(reference, key);
     const maybeMissing = code === 'firestore/not-found' || code === 'firestore/permission-denied';
     if (!maybeMissing || delta < 0 || (code !== 'firestore/not-found' && (await statsExist(reference)))) {
-      logger.warn('Paragraph counter skipped:', key, error);
+      logger.warn('Chapter counters skipped:', key ?? chapterId, error);
       return;
     }
     try {
-      await setDoc(reference, { paragraphCounts: { [key]: 1 }, lastParagraphKey: key }, { merge: true });
+      await setDoc(reference, {
+        commentsCount: 1,
+        ...(key ? { paragraphCounts: { [key]: 1 }, lastParagraphKey: key } : {}),
+      }, { merge: true });
     } catch (retry) {
-      logger.warn('Paragraph counter skipped:', key, retry);
+      logger.warn('Chapter counters skipped:', key ?? chapterId, retry);
     }
   }
+}
+
+/** Düşüşün yedeği: sayaçlar tek tek; 0'daki (kuralın reddettiği) atlanır. */
+async function bumpEach(reference: ReturnType<typeof doc>, key: string) {
+  await updateDoc(reference, 'commentsCount', increment(-1)).catch(() => {});
+  await updateDoc(reference, new FieldPath('paragraphCounts', key), increment(-1), 'lastParagraphKey', key)
+    .catch(error => logger.warn('Paragraph counter skipped:', key, error));
 }
 
 /** Okunamazsa "var" sayılır: yanlışlıkla üzerine yazmaktansa sayaç atlanır. */

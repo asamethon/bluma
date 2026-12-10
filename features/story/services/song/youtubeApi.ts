@@ -1,14 +1,5 @@
-import { FEED_API_URL } from '@/constants/config';
-import { createFeedHttp, FeedApiError } from '@/features/feed/services/feedHttp';
-import { getAuth, getIdToken } from '@react-native-firebase/auth';
-
-const request = createFeedHttp({
-  baseUrl: FEED_API_URL,
-  getToken: async forceRefresh => {
-    const user = getAuth().currentUser;
-    return user ? getIdToken(user, forceRefresh) : null;
-  },
-});
+import { FeedApiError } from '@/features/feed/services/feedHttp';
+import { readerRequest as request } from '../readerApi';
 
 export type YouTubeMatch = { status: 'matched'; videoId: string } | { status: 'queued' | 'no_match' | 'error' };
 

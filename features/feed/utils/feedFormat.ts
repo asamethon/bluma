@@ -31,11 +31,14 @@ export function pollRemaining(poll: FeedPoll, now = Date.now()): PollRemaining {
   return hours < 24 ? { key: 'hoursLeft', count: hours } : { key: 'daysLeft', count: Math.floor(hours / 24) };
 }
 
-/** Tam sayı yüzdeler, toplamı 100 (en büyük artık yöntemiyle). Oy yoksa hepsi 0. */
-export function pollPercents(poll: FeedPoll): number[] {
-  const total = poll.totalVotes || poll.options.reduce((sum, option) => sum + option.votes, 0);
+/**
+ * Tam sayı yüzdeler, toplamı 100 (en büyük artık yöntemiyle). Oy yoksa hepsi 0.
+ * Okuyucunun bölüm anketi de kullanır (sayısı bilinmeyen seçenek 0 sayılır).
+ */
+export function pollPercents(poll: { totalVotes: number; options: readonly { votes?: number }[] }): number[] {
+  const total = poll.totalVotes || poll.options.reduce((sum, option) => sum + (option.votes ?? 0), 0);
   if (!total) return poll.options.map(() => 0);
-  const raw = poll.options.map(option => (option.votes / total) * 100);
+  const raw = poll.options.map(option => ((option.votes ?? 0) / total) * 100);
   const floors = raw.map(Math.floor);
   let left = 100 - floors.reduce((sum, value) => sum + value, 0);
   const order = raw.map((value, index) => ({ index, rest: value - floors[index] })).sort((a, b) => b.rest - a.rest);

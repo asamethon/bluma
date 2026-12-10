@@ -18,6 +18,7 @@ export type {
 export type {
   ChapterCommentStats,
   ChapterExtras,
+  ChapterPoll,
   ChapterSong,
   Comment,
   NextChapterInfo,

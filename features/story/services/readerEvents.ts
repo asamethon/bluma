@@ -67,3 +67,18 @@ export function trackParagraphCommentCreate(source: 'sheet' | 'selection') {
 export function trackSelectionAction(action: 'share_feed' | 'comment' | 'copy') {
   log('selection_action', { action });
 }
+
+/** `chapter_poll_vote` / `chapter_poll_notify`: bölüm sonu anketinde oy ya da "Haber ver". */
+export function trackChapterPoll(action: 'vote' | 'notify', storyId: string, chapterId: string) {
+  log(action === 'vote' ? 'chapter_poll_vote' : 'chapter_poll_notify', { story_id: storyId, chapter_id: chapterId });
+}
+
+/** `chapter_end_next`: sonraki bölüme bölüm sonu kartından ya da alt çubuktan geçildi. */
+export function trackChapterEndNext(source: 'card' | 'bottom_bar') {
+  log('chapter_end_next', { src: source });
+}
+
+/** `chapter_share`: bölüm sonu aksiyonlarından paylaşım açıldı. */
+export function trackChapterShare() {
+  log('chapter_share', { src: 'chapter_end' });
+}

@@ -7,12 +7,14 @@ import type { Story } from '@/types';
 import { Pressable, ScrollView, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import type { ReaderExtras } from '../../hooks/useReaderExtras';
+import { useChapterEndEnabled } from '../../hooks/useReaderFeatureGates';
 import { useReaderPageTap } from '../../hooks/useReaderPageTap';
 import { ReaderBody } from './ReaderBody';
 import { ReaderChapterHeader } from './ReaderChapterHeader';
 import { ReaderChapterTail } from './ReaderChapterTail';
 import { ReaderExtrasPreview } from './ReaderExtrasPreview';
 import { ReaderStoryHeader } from './ReaderStoryHeader';
+import { ChapterEnd } from './end/ChapterEnd';
 import { ChapterSongCard } from './song/ChapterSongCard';
 import { YouTubeMusicArea } from './song/youtube/YouTubeMusicArea';
 import { MoodSuggestion } from './sound/MoodSuggestion';
@@ -44,6 +46,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
   const dispatch = useAppDispatch();
   // Seçim varken sayfaya dokunmak çubukları değil seçimi kapatır (sistemdeki gibi).
   const pageTap = useReaderPageTap(ui.toggleChrome);
+  const chapterEnd = useChapterEndEnabled() && !isGuest;
 
   return (
     <ScrollView
@@ -108,19 +111,23 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           focusParagraph={ui.focusParagraph}
           onFocusLayout={ui.focusLayout}
         />
-        <ReaderChapterTail
-          story={story}
-          colors={reading}
-          guest={isGuest}
-          totalChapters={chapters.total}
-          isLast={!chapters.hasNext}
-          previousTitle={chapters.hasPrevious ? chapters.titleOf(index - 1) : null}
-          nextTitle={chapters.hasNext ? chapters.titleOf(index + 1) : null}
-          chapterLike={reader.chapterLike}
-          onToggleLike={reader.toggleChapterLike}
-          onPrevious={() => chapters.goTo(index - 1)}
-          onNext={() => chapters.goTo(index + 1)}
-        />
+        {chapterEnd ? (
+          <ChapterEnd story={story} colors={reading} reader={reader} chapters={chapters} ui={ui} extras={extras} />
+        ) : (
+          <ReaderChapterTail
+            story={story}
+            colors={reading}
+            guest={isGuest}
+            totalChapters={chapters.total}
+            isLast={!chapters.hasNext}
+            previousTitle={chapters.hasPrevious ? chapters.titleOf(index - 1) : null}
+            nextTitle={chapters.hasNext ? chapters.titleOf(index + 1) : null}
+            chapterLike={reader.chapterLike}
+            onToggleLike={reader.toggleChapterLike}
+            onPrevious={() => chapters.goTo(index - 1)}
+            onNext={() => chapters.goTo(index + 1)}
+          />
+        )}
       </Pressable>
       <View style={styles.canvasFooter} />
     </ScrollView>

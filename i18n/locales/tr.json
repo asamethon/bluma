@@ -411,6 +411,23 @@
       "shareFeed": "Akış’ta paylaş",
       "comment": "Yorum yaz",
       "copy": "Kopyala"
+    },
+    "end": {
+      "pollTitle": "Yazarın sorusu",
+      "pollOpenUntil": "{{number}}. bölüm çıkana kadar açık",
+      "pollClosed": "Anket kapandı",
+      "pollReveal": "{{name}} sonucu {{number}}. bölümde açıklayacak.",
+      "pollNotify": "Haber ver",
+      "pollNotifyOn": "Haber vereceğiz",
+      "previous": "Önceki: {{chapter}}",
+      "liked": "Beğendin",
+      "comments_one": "{{count}} bölüm yorumu",
+      "comments_other": "{{count}} bölüm yorumu",
+      "share": "Bölümü paylaş",
+      "authorStories_one": "{{count}} hikâye",
+      "authorStories_other": "{{count}} hikâye",
+      "authorFollowers_one": "{{formatted}} takipçi",
+      "authorFollowers_other": "{{formatted}} takipçi"
     }
   },
   "commentsScreen": {

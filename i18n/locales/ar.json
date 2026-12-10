@@ -389,6 +389,23 @@
       "shareFeed": "مشاركة في الخلاصة",
       "comment": "علّق",
       "copy": "نسخ"
+    },
+    "end": {
+      "pollTitle": "سؤال الكاتب",
+      "pollOpenUntil": "مفتوح حتى صدور الفصل {{number}}",
+      "pollClosed": "انتهى الاستطلاع",
+      "pollReveal": "سيكشف {{name}} النتيجة في الفصل {{number}}.",
+      "pollNotify": "أعلمني",
+      "pollNotifyOn": "سنُعلمك",
+      "previous": "السابق: {{chapter}}",
+      "liked": "أعجبك",
+      "comments_one": "{{count}} تعليق على الفصل",
+      "comments_other": "{{count}} تعليقات على الفصل",
+      "share": "مشاركة الفصل",
+      "authorStories_one": "{{count}} قصة",
+      "authorStories_other": "{{count}} قصص",
+      "authorFollowers_one": "{{formatted}} متابع",
+      "authorFollowers_other": "{{formatted}} متابعين"
     }
   },
   "commentsScreen": {

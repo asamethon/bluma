@@ -389,6 +389,23 @@
       "shareFeed": "Bagikan ke Feed",
       "comment": "Komentari",
       "copy": "Salin"
+    },
+    "end": {
+      "pollTitle": "Pertanyaan penulis",
+      "pollOpenUntil": "Dibuka sampai bab {{number}} terbit",
+      "pollClosed": "Polling ditutup",
+      "pollReveal": "{{name}} akan mengungkap hasilnya di bab {{number}}.",
+      "pollNotify": "Beri tahu saya",
+      "pollNotifyOn": "Kami akan memberi tahu",
+      "previous": "Sebelumnya: {{chapter}}",
+      "liked": "Kamu menyukai ini",
+      "comments_one": "{{count}} komentar bab",
+      "comments_other": "{{count}} komentar bab",
+      "share": "Bagikan bab",
+      "authorStories_one": "{{count}} cerita",
+      "authorStories_other": "{{count}} cerita",
+      "authorFollowers_one": "{{formatted}} pengikut",
+      "authorFollowers_other": "{{formatted}} pengikut"
     }
   },
   "commentsScreen": {

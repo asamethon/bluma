@@ -389,6 +389,23 @@
       "shareFeed": "피드에 공유",
       "comment": "댓글 쓰기",
       "copy": "복사"
+    },
+    "end": {
+      "pollTitle": "작가의 질문",
+      "pollOpenUntil": "{{number}}화 공개 전까지 진행",
+      "pollClosed": "투표 종료",
+      "pollReveal": "{{name}} 님이 {{number}}화에서 결과를 공개해요.",
+      "pollNotify": "알림 받기",
+      "pollNotifyOn": "알려 드릴게요",
+      "previous": "이전: {{chapter}}",
+      "liked": "좋아요 함",
+      "comments_one": "챕터 댓글 {{count}}개",
+      "comments_other": "챕터 댓글 {{count}}개",
+      "share": "챕터 공유",
+      "authorStories_one": "작품 {{count}}개",
+      "authorStories_other": "작품 {{count}}개",
+      "authorFollowers_one": "팔로워 {{formatted}}",
+      "authorFollowers_other": "팔로워 {{formatted}}"
     }
   },
   "commentsScreen": {

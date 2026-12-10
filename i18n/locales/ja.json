@@ -389,6 +389,23 @@
       "shareFeed": "フィードでシェア",
       "comment": "コメント",
       "copy": "コピー"
+    },
+    "end": {
+      "pollTitle": "作者からの質問",
+      "pollOpenUntil": "第{{number}}章の公開まで受付中",
+      "pollClosed": "投票は終了しました",
+      "pollReveal": "{{name}}さんが第{{number}}章で結果を明かします。",
+      "pollNotify": "通知を受け取る",
+      "pollNotifyOn": "お知らせします",
+      "previous": "前へ：{{chapter}}",
+      "liked": "いいね済み",
+      "comments_one": "章のコメント {{count}} 件",
+      "comments_other": "章のコメント {{count}} 件",
+      "share": "章を共有",
+      "authorStories_one": "作品 {{count}} 件",
+      "authorStories_other": "作品 {{count}} 件",
+      "authorFollowers_one": "フォロワー {{formatted}}",
+      "authorFollowers_other": "フォロワー {{formatted}}"
     }
   },
   "commentsScreen": {

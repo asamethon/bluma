@@ -6,9 +6,9 @@
 // hesap silme akışı düzeltilmeden önce oluşan bu dokümanlar sayaçları şişik
 // tutuyordu (arayüzde kimse görünmüyor ama sayı düşmüyor).
 //
-// Paragraf yorumları: stories.paragraphCommentsCount ve chapterStats.paragraphCounts
-// da gerçek yorumlardan yeniden hesaplanır (paragraphCounters.js). `--paragraph-only`
-// yalnız bunu yapan ucuz kiptir: gece cron'u onunla çalışır, tam koşu ayda bir.
+// Bölüm yorumları: stories.paragraphCommentsCount, chapterStats.paragraphCounts ve
+// chapterStats.commentsCount da gerçek yorumlardan yeniden hesaplanır (paragraphCounters.js).
+// `--paragraph-only` yalnız bunu yapan kiptir: gece cron'u onunla çalışır, tam koşu ayda bir.
 //
 // Kullanım: GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json node reconcile-counters.js [--dry-run] [--paragraph-only]
 
