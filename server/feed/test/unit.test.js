@@ -99,3 +99,24 @@ describe('olay kartı farkı', () => {
     assert.deepEqual(diffStory(row(), row({ views_count: 99 })), []);
   });
 });
+
+describe('emülatör token doğrulayıcı (yalnız yerel)', async () => {
+  const { createEmulatorClaimsVerifier } = await import('../auth.js');
+  const jwt = payload => `${Buffer.from('{"alg":"none"}').toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}.`;
+  const req = token => ({ headers: { authorization: `Bearer ${token}` } });
+  const now = 1_800_000_000_000;
+  const verify = createEmulatorClaimsVerifier('demo-bluma-local', () => now);
+  const good = { sub: 'u1', aud: 'demo-bluma-local', iss: 'https://securetoken.google.com/demo-bluma-local', exp: now / 1000 + 60 };
+
+  it('canlı proje kimliğiyle hiç kurulmaz', () => {
+    assert.throws(() => createEmulatorClaimsVerifier('bluma-dc10e'));
+  });
+  it('proje, yayıncı ve süre denetlenir', async () => {
+    assert.equal((await verify(req(jwt(good))))?.sub, 'u1');
+    assert.equal(await verify(req(jwt({ ...good, aud: 'bluma-dc10e' }))), null);
+    assert.equal(await verify(req(jwt({ ...good, iss: 'https://securetoken.google.com/bluma-dc10e' }))), null);
+    assert.equal(await verify(req(jwt({ ...good, exp: now / 1000 - 1 }))), null);
+    assert.equal(await verify(req('bozuk')), null);
+    assert.equal(await verify({ headers: {} }), null);
+  });
+});

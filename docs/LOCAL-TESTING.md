@@ -55,6 +55,22 @@ eşleşirse uygulama başlangıçta hata verir ve işlemleri başlatmaz.
 emülatör portlarını yalnızca bilgisayarda dinler; fiziksel telefon için
 ayrıca ağ adresi yapılandırması gerekir.
 
+## Yerel Akış sunucusuyla (server/feed)
+
+Emülatör kipinde uygulama canlı Akış servisine hiç gitmez. Yerel sunucuyu denemek için:
+
+1. `server/feed/scripts/dev-db.sh start`, ayrı bir veritabanı (`createdb … bluma_feed_dev_<ad>`) ve
+   `DATABASE_URL=… node migrate.js`.
+2. Sync: `FIRESTORE_EMULATOR_HOST=127.0.0.1:8787 GCLOUD_PROJECT=demo-bluma-local node sync/index.js`.
+3. Sunucu: `PORT=8797 FIREBASE_PROJECT_ID=demo-bluma-local FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099
+   FIRESTORE_EMULATOR_HOST=127.0.0.1:8787 GCLOUD_PROJECT=demo-bluma-local FEATURE_FLAGS='{…}' node index.js`.
+   Sunucu emülatör token'ını yalnız bu iki değişken birlikteyken (`demo-` proje) kabul eder.
+4. Metro: `EXPO_PUBLIC_USE_FIREBASE_EMULATORS=1 EXPO_PUBLIC_LOCAL_FEED_API_URL=http://127.0.0.1:8797
+   npx expo start --dev-client --port <port>`.
+
+Test hesabının token'ı (curl ile ikinci/üçüncü okur için): Auth emülatöründe
+`accounts:signInWithPassword?key=local` → `idToken`.
+
 ## Kapsam ve otomatik doğrulama
 
 `yarn local:test`, iki gerçek Auth emülatörü oturumuyla profil gizliliğini,
