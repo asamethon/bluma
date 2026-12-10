@@ -514,7 +514,7 @@ Dal adları `v4/faz3-N-…`, hepsi `v4/native`'e. Her PR'da `npx tsc --noEmit`, 
 | **3.12** bölüm sonu | sıra, PollCard (okuyucu, oy/haber ver/kapandı = Akış sonuç görünümü), sonraki bölüm kartı, ChapterEndActions (bölüm sayıları), yazar künyesi + takip, `chapterStats.commentsCount` + `reconcile-counters.js`'e gecelik `commentsCount`/`paragraphCounts` yeniden hesabı. | 3.3 | Demo anketine oy; ikinci hesapla yüzdeler; "Haber ver". |
 | **3.13** geri sayım + prömiyer | CountdownCard (okuyucu; Tur 1 bileşeni ortak), hatırlatma, alt çubuk birincil aksiyonu, PremiereChatEntry (`premiere` bayrağı; oda Faz 4). Yayında `chapter_reminder` / `poll_result` bildirimi. | 3.12 | Demo `nextChapter` ile; yerel sunucuda sahte yayın olayı → bildirim tek kez. |
 | **3.14** şu an okuyor | okuyucu sinyal hook'u, LiveReadersBadge, hikâye sayfası / StoryRow / StoryCardFeature / Akış olay kartları. | 3.3 | Üç hesapla aynı hikâyeyi aç → 3. kişide sayı görünür; biri çıkınca 2 dk içinde kaybolur. |
-| **3.15** metinler + kapanış | gizlilik metni, YouTube şartları satırı, iTunes atfı (ListeningPathSheet + Ayarlar › Hakkında), marka rozeti yer tutucuları, analitik listesinin son kontrolü, `docs/AKIS-API.md` güncel. | hepsi | — |
+| **3.15** metinler + kapanış (+ çevrimdışı bölüm durumu) | gizlilik metni, YouTube şartları satırı, iTunes atfı (ListeningPathSheet + Ayarlar › Hakkında), marka rozeti yer tutucuları, analitik listesinin son kontrolü, `docs/AKIS-API.md` güncel. | hepsi | — |
 
 **Editörsüz test yolu (okuyucu demo verisi):**
 - İstemci: gizli Native testler ekranına "Okuyucu demo verisi" anahtarı (yalnız `__DEV__` ve preview kanalı).
@@ -624,6 +624,11 @@ sayacı ispat edemediği için şişirmeye karşı).
 | `reminder_set` | `src` (chapter_end · bottom_bar) (kodlama planındaki olay) |
 | `premiere_join` | `src: chapter_end` (kodlama planındaki olay) |
 | `chapter_share`, `author_follow` | `src: chapter_end` |
+
+**Son kontrol (PR 3.15, 11 Ara 2026):** bütün olaylar kodda. `author_follow` ayrı olay değil, genel `follow`
+olayı `src: chapter_end` ile (çift sayım olmasın). `apple_music_auth: authorized` her ▶'de sayılıyordu, oturum başına
+bire indi. `song_play`'in `panel` / `music_bar` değerleri hiç gelmez (oralarda yalnız duraklat/sürdür var). Ayrıntı:
+`docs/V4-FAZ3-KAPANIS.md`.
 
 Başarı göstergeleri: şarkılı bölümlerde `song_play / bölüm açılışı`, yol dağılımı, ambiyanslı oturum oranı,
 paragraf yorumu yazan okur yüzdesi, bölüm sonundan sonraki bölüme geçiş oranı.

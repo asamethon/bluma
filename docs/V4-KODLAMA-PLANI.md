@@ -145,6 +145,10 @@ Tarihler hedeftir. Wrapped (20 Aralık) bu planın dışında ama aynı haftalar
   - **Android seçim menüsü cihazda doğrulanmadı** (Faz 3 PR 3.1; preview build `14892dd6` derlendi, Android cihaz
     yoktu). Tasarım kipi ve A1, tutamaç sürüklerken seçim güncellemesi, paragraf sonu işareti, ambiyans + YouTube
     karışımı. Ayrıntı: `V4-SPIKE-NOTLARI.md` §1.
+  - **Çevrimdışı bölüm** (PR 3.15): gerçek uçak kipinde hiç açılmamış bölüm → durum ekranı, bağlantı gelince
+    kendiliğinden yükleme; önceden okunmuş bölüm Firestore önbelleğinden açılıyor mu.
+  - **Okuyucuda ekran okuyucu** (PR 3.15'te fark edildi): sayfayı saran `Pressable` iç düğmeleri VoiceOver'dan
+    gizliyor ("Tekrar dene", bölüm sonu düğmeleri). Ayrıntı: `V4-FAZ3-KAPANIS.md` risk 4.
 - Toplulukla beta (TestFlight + Play dahili test).
 - Mağaza: v4 binary'si, "Yenilikler" metni, yeni ekran görüntüleri (`design-refs` altyapısı ve goldie).
 
