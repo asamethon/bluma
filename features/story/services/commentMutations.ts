@@ -137,6 +137,12 @@ async function decrementStoryCounts(story: Snapshot['ref'], paragraph: boolean) 
   await updateDoc(story, { commentsCount: increment(-1) });
 }
 
+/**
+ * Yorum ve yanıtları. Yanıtlar (ve beğeni kayıtları) ÖNCE, ana yorum EN SON silinir: kural
+ * yanıtı silme iznini ana yorumun sahibine bağlar (firestore.rules), ana yorum önce giderse
+ * yanıt sahipsiz kalır. Bir yanıt silinemezse ana yoruma dokunulmaz ve hata döner (yutulmaz);
+ * sayaçlar yalnız gerçekten silinen her belge için birer adım düşer.
+ */
 export async function deleteComment(storyId: string, commentId: string) {
   try {
     const db = getFirestore();
@@ -146,15 +152,11 @@ export async function deleteComment(storyId: string, commentId: string) {
       getDoc(reference),
       getDocs(query(comments, where('parentId', '==', commentId))),
     ]);
-    const deleted = await Promise.all([
-      ...replies.docs.map(reply => deleteCommentDocument(storyId, reply)),
-      deleteCommentDocument(storyId, { ref: reference, data: () => parent.data() }),
-    ]);
+    const deleted = await Promise.all(replies.docs.map(reply => deleteCommentDocument(storyId, reply)));
+    const repliesOk = deleted.every(item => item.count);
+    if (repliesOk) deleted.push(await deleteCommentDocument(storyId, { ref: reference, data: () => parent.data() }));
 
-    // Kural sayacı tek adım oynatmaya izin veriyor (firestore.rules
-    // `isCounterBump`); toplu azaltma herkesin sayacı sıfırlamasına açıktı.
-    // Silinen her belge için ayrı bir -1 yazılır; yarıda kalırsa push-worker
-    // içindeki reconcile-counters işi farkı toparlar.
+    // Kural sayacı tek adım oynatır (`isCounterBump`); silinen her belge için ayrı -1.
     const story = doc(db, 'stories', storyId);
     for (const { count, paragraph } of deleted) {
       if (count) await decrementStoryCounts(story, Boolean(paragraph));
@@ -162,10 +164,11 @@ export async function deleteComment(storyId: string, commentId: string) {
     for (const { paragraph } of deleted) {
       if (paragraph) await bumpParagraphCount(storyId, paragraph.chapterId, paragraph.key, -1);
     }
-    return { success: true };
+    const ok = repliesOk && deleted[deleted.length - 1]?.count === 1;
+    return ok ? { success: true } : { success: false, error: i18n.t('comments.deleteFailed') };
   } catch (error) {
     logger.error('Delete comment error:', error);
-    return { success: false, error: error instanceof Error ? error.message : i18n.t('comments.deleteFailed') };
+    return { success: false, error: i18n.t('comments.deleteFailed') };
   }
 }
 

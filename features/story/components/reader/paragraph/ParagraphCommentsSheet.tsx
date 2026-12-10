@@ -88,7 +88,7 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
     <Sheet
       visible={!!target}
       onClose={onClose}
-      title={t('reader.paragraphSheet.title', { count: data.total || target?.count || 0 })}
+      title={t('reader.paragraphSheet.title', { count: data.total ?? target?.count ?? 0 })}
       palette={palette}
       contentStyle={{ height: height * 0.7 }}
     >

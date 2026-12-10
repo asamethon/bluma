@@ -577,7 +577,21 @@ service cloud.firestore {
         }
         allow create: if canPublish() && request.resource.data.userId == request.auth.uid
           && validParagraphFields(request.resource.data);
-        allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isStoryAuthor();
+        // Ana yorumun sahibi, kendi yorumunu silerken altındaki yanıtları ve beğeni kayıtlarını da
+        // silebilir (mağazadaki 3.0.1 bu sırayla siler; önceden reddediliyordu ve yorum kalıyordu).
+        // Yalnız `parentId`'si ONUN yorumu olan yanıtlar: başkasının yorumuna ya da başka bir yorumun
+        // altındakilere dokunamaz.
+        function commentPath(id) {
+          return /databases/$(database)/documents/stories/$(storyId)/comments/$(id);
+        }
+        function ownsComment(id) {
+          return isSignedIn() && exists(commentPath(id)) && get(commentPath(id)).data.userId == request.auth.uid;
+        }
+        function ownsParentOf(data) {
+          return data.get('parentId', null) is string && ownsComment(data.parentId);
+        }
+        allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isStoryAuthor()
+          || ownsParentOf(resource.data);
         allow update: if isSignedIn() && (
           // Sahibi yalnızca kendi metnini düzenleyebilir; `userId` değişimi
           // yorumu başkasının üstüne yıkmak demekti.
@@ -590,7 +604,10 @@ service cloud.firestore {
         match /likes/{likeId} {
           allow read: if true;
           allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-          allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isStoryAuthor();
+          // Beğeniyi silen: kendisi, hikâye yazarı, yorumun sahibi ya da (yanıtsa) ana yorumun sahibi.
+          allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isStoryAuthor()
+            || ownsComment(commentId)
+            || (exists(commentPath(commentId)) && ownsParentOf(get(commentPath(commentId)).data));
         }
       }
 

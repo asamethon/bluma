@@ -7,7 +7,9 @@ import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 import type { Comment } from '@/types';
 import { belongsToChapter } from '../utils/chapterIdentity';
+import { withoutDeleting } from '../utils/deletingComments';
 import { countWithReplies } from '../utils/paragraphComments';
+import { useCommentDelete } from './useCommentDelete';
 import { useCommentParagraphRedirect } from './useCommentParagraphRedirect';
 import { useParagraphCommentVisibility } from './useParagraphCommentVisibility';
 
@@ -46,6 +48,8 @@ export function useComments(storyId: string, chapterIndex?: number, chapterId?: 
   const currentUser = useAppSelector(state => state.auth.user);
   const comments = useAppSelector(state => state.story.storyComments) || EMPTY_COMMENTS;
   const hasMore = useAppSelector(state => state.story.storyCommentsHasMore);
+  const deleting = useAppSelector(state => state.story.deletingComments);
+  const deleteComment = useCommentDelete(storyId);
   const [state, dispatch] = useReducer(reducer, {
     content: '', replyingTo: null, submitting: false, reportTarget: null,
     filterChapter: chapterIndex !== undefined,
@@ -59,9 +63,9 @@ export function useComments(storyId: string, chapterIndex?: number, chapterId?: 
   // Satırı yerinde duran paragraf yorumları iki sekmede de gizli (okuyucudaki işaretinde);
   // satırı kaybolanlar alıntısıyla kalır. Başlıktaki sayı listede görünenle aynı.
   const { hidden, linkOf, settled } = useParagraphCommentVisibility(storyId, comments);
-  const visible = useMemo(() => comments.filter(comment => !hidden(comment)
+  const visible = useMemo(() => withoutDeleting(comments, deleting).filter(comment => !hidden(comment)
     && (!state.filterChapter || chapterIndex === undefined || belongsToChapter(comment, chapterIndex, chapterId))),
-  [chapterId, chapterIndex, comments, hidden, state.filterChapter]);
+  [chapterId, chapterIndex, comments, deleting, hidden, state.filterChapter]);
   const visibleCount = useMemo(() => countWithReplies(visible), [visible]);
   useCommentParagraphRedirect(storyId, focus?.commentId, comments, linkOf, !!focus?.skip);
 
@@ -82,12 +86,10 @@ export function useComments(storyId: string, chapterIndex?: number, chapterId?: 
     [
       { text: t('common.cancel'), style: 'cancel' },
       {
-        text: t('common.delete'), style: 'destructive', onPress: () => {
-          void storyActions.deleteComment(storyId, commentId).catch(error => logger.error('Delete comment error:', error));
-        },
+        text: t('common.delete'), style: 'destructive', onPress: () => deleteComment(commentId),
       },
     ],
-  ), [storyId, t]);
+  ), [deleteComment, t]);
 
   const submit = useCallback(async () => {
     if (!state.content.trim() || !requireUser('commentsScreen.commentLoginRequired')) return;
