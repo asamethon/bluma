@@ -4,6 +4,8 @@
 **21 Aralık sonrası** (push-worker dondurması) · **native build** (`V4-KODLAMA-PLANI.md` §5 bekleyen liste) ·
 **Faz 6** (uçtan uca / cihaz) · **Samet** (deploy, dosya, karar).
 
+Yayın öncesi yapılacakların tek listesi: `V4-YAYIN-ONCESI.md`.
+
 Canlı bayraklar (11 Ara): `feed`, `paragraphComments`, `selectionMenu`, `chapterEnd`, `presence` açık;
 `chapterSong`, `appleMusic`, `ambience`, `premiere`, `widgets` kapalı.
 
@@ -66,16 +68,22 @@ Fazla olay yok. Çift sayım: yalnız `apple_music_auth` (düzeltildi).
    Plan §7 madde 5 "bayrak açılmadan önce koşu yapılmış olmalı" diyordu. 21 Aralık sonrası ilk iş.
 2. **push-worker tür eşlemesi 21 Aralık sonrası.** O zamana kadar `chapter_reminder` / `poll_result`, "Hikâye
    bildirimleri" kapalı olana da push olarak gider (madde 6).
-3. **Hesap silmede Akış verisi.** Firestore hesap silmesinin Postgres aynasındaki gönderi, oy, hatırlatma ve presence
-   satırlarını sildiğini kodda doğrulayamadım. Gizlilik metnine bu yüzden "silinir" yazılmadı. KVKK/GDPR açısından
-   Faz 4/6'da doğrulanmalı.
+3. **Hesap silmede Akış verisi — kapatıldı (PR 3.16, 11 Ara), deploy bekliyor.** Koddan bakıldı: sync yalnız
+   aynayı (users, follows, blocks, pano, hikâyeler) siliyordu; gönderiler, beğeni/yeniden paylaşım/anket oyları,
+   bölüm anketi oyları, Haber ver/Hatırlat, şu an okuyor, sessize almalar ve şikâyetler kalıyordu. Üstelik aynada
+   olmayan yazar "açık hesap" sayıldığı için silinmiş kullanıcının gönderileri herkese görünmeye devam ediyordu.
+   Artık `users/{uid}` silinince sync hepsini temizliyor (`server/feed/services/accountPurge.js`); bu özellikten
+   önce silinmiş hesaplar için deploy sonrası bir kez `purge-user.js --orphans`. Gizlilik metnine "silinir" ancak
+   deploy ve canlı doğrulamadan sonra yazılmalı (`V4-YAYIN-ONCESI.md`).
 4. **Okuyucuda erişilebilirlik.** Okuyucu sayfası tek bir `Pressable`'a sarılı (çubukları açıp kapamak için); ekran
    okuyucu içerideki düğmeleri ayrı öğe olarak görmüyor ("Tekrar dene", bölüm sonu düğmeleri). 3.15 simülatör
    testinde fark edildi, önceden de böyleydi. Faz 6 erişilebilirlik turuna.
 5. **Gizlilik metinleri yayında değil.** Google Sites ve App Privacy güncellemesi `chapterSong` / `appleMusic`
    açılmadan önce yapılmalı (YouTube API Hizmetleri şartı).
 6. **Android seçim menüsü** cihazda hiç denenmedi (Faz 6).
-7. **SDK 57 kararı** (Hermes bellek gerilemesi) native build öncesi (§5 #2).
+7. **SDK 57 — karar verildi.** Expo SDK 57 (RN 0.86.3) `v4/sdk57` dalında; 28 Aralık native build'e girecek
+   (§5 #2 kapandı). Kalan risk: SDK 57 denemesinde görülen açılışta beyaz ekran donması (Sentry + dyld);
+   28 Aralık build'inde cihazda soğuk açılış denenmeli. SDK 56'daki üst üste reload çökmesini SDK 57 düzeltiyor.
 8. **Çevrimdışı bölüm, önbellek yolu:** simülatörde sunucuya ulaşılamayan ve sonra kendiliğinden yüklenen bölüm
    denendi. "Önceden okunmuş bölüm önbellekten açılır" yolu birim testinde var, simülatörde ayrıca denenmedi.
    Gerçek uçak kipiyle cihazda Faz 6 listesine.
