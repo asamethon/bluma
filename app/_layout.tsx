@@ -91,6 +91,12 @@ function RootLayoutInner() {
                   <Stack.Screen name="milestone" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                   <Stack.Screen name="celebration" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                   <Stack.Screen name="post/compose" options={{ presentation: 'fullScreenModal' }} />
+                  {/* Okuyucuda ve üstünde açılan yorum listesinde iOS kenardan kaydırarak geri
+                      kapalı: metin seçerken ve tutamaç sürüklerken yanlışlıkla geri gidiliyordu.
+                      Geri düğmesi çalışır; Android'in sistem geri hareketi etkilenmez
+                      (gestureEnabled yalnız iOS). Paragraf yorumları okuyucunun içindeki sayfadır. */}
+                  <Stack.Screen name="story/[id]" options={{ gestureEnabled: false }} />
+                  <Stack.Screen name="story/[id]/comments" options={{ gestureEnabled: false }} />
                 </Stack>
                 <StatusBar style="auto" />
                 <AuthGateSheet />
