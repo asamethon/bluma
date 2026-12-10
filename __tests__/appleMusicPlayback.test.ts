@@ -48,6 +48,11 @@ describe('Apple Music yolu (sahte istemciyle)', () => {
     expect(await connectAppleMusic(SONG)).toBe('playing');
     expect(song().nowPlaying).toMatchObject({ trackId: 847718927, path: 'appleMusic' });
     expect(events()).toContainEqual(['apple_music_auth', { result: 'authorized' }]);
+    // Sonraki bölümün ▶'i yetkiyi yeniden saymaz (oturum başına bir kez, PR 3.15).
+    stopSong();
+    jest.clearAllMocks();
+    expect(await startAppleMusic(SONG)).toBe('playing');
+    expect(events().filter(([name]) => name === 'apple_music_auth')).toEqual([]);
   });
 
   it('izin reddedilirse YouTube yoluna geçer ve not bırakır', async () => {

@@ -36,7 +36,7 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
     chapterCount: story?.chapterTitles?.length || story?.chaptersCount || 1,
     enabled: !isGuest,
   });
-  const { body: chapterBody, bodyIndex, resetCache: resetChapterCache } = useChapterContent({
+  const { body: chapterBody, bodyIndex, unavailable: chapterUnavailable, resetCache: resetChapterCache, retry: retryChapter } = useChapterContent({
     storyId,
     chapterIndex,
     enabled: !!story?.chaptersInSubcollection,
@@ -95,7 +95,7 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
   ), [story]);
   // Bölüm alt koleksiyondan geliyorsa metin gelene kadar `null` durur; bu,
   // "içerik yok" ile "henüz yüklenmedi" ayrımını korur.
-  const isChapterLoading = !!story?.chaptersInSubcollection && chapterBody === null;
+  const isChapterLoading = !!story?.chaptersInSubcollection && chapterBody === null && !chapterUnavailable;
   const content = story?.chaptersInSubcollection
     ? chapterBody ?? ''
     : legacyChapters[chapterIndex] || story?.content || '';
@@ -138,6 +138,9 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
     chapterLike,
     chapterStats,
     isChapterLoading,
+    /** İnternetsiz, hiç açılmamış bölüm: boş sayfa yerine durum ekranı. */
+    chapterUnavailable,
+    retryChapter,
     isLoading,
     legacyChapters,
     pendingScrollRatio,

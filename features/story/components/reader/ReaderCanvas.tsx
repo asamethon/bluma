@@ -9,6 +9,7 @@ import { readerStyles as styles } from '../../styles/readerStyles';
 import type { ReaderExtras } from '../../hooks/useReaderExtras';
 import { useChapterEndEnabled } from '../../hooks/useReaderFeatureGates';
 import { useReaderPageTap } from '../../hooks/useReaderPageTap';
+import { ChapterOfflineState } from './ChapterOfflineState';
 import { ReaderBody } from './ReaderBody';
 import { ReaderChapterHeader } from './ReaderChapterHeader';
 import { ReaderChapterTail } from './ReaderChapterTail';
@@ -95,7 +96,9 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
         />
         <MoodSuggestion colors={reading} chapterKey={extras.chapterKey} mood={extras.extras?.mood ?? null} />
         <ReaderExtrasPreview data={extras} colors={reading} />
-        <ReaderBody
+        {reader.chapterUnavailable ? (
+          <ChapterOfflineState storyId={story.id} colors={reading} onRetry={reader.retryChapter} />
+        ) : <ReaderBody
           storyId={story.id}
           chapterIndex={index}
           paragraphs={reader.readerContent.paragraphs}
@@ -110,8 +113,8 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           onOpenParagraph={ui.openParagraph}
           focusParagraph={ui.focusParagraph}
           onFocusLayout={ui.focusLayout}
-        />
-        {chapterEnd ? (
+        />}
+        {reader.chapterUnavailable ? null : chapterEnd ? (
           <ChapterEnd story={story} colors={reading} reader={reader} chapters={chapters} ui={ui} extras={extras} />
         ) : (
           <ReaderChapterTail

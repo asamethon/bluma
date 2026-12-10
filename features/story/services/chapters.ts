@@ -3,6 +3,7 @@ import {
   collection,
   doc,
   getDoc,
+  getDocFromCache,
   getDocs,
 } from '@react-native-firebase/firestore';
 import { StudioChapter } from '../utils/chapterContent';
@@ -24,6 +25,12 @@ function chaptersRef(storyId: string) {
 export async function getChapter(storyId: string, index: number): Promise<ChapterDoc | null> {
   const snap = await getDoc(doc(chaptersRef(storyId), String(index)));
   return snap.exists() ? (snap.data() as ChapterDoc) : null;
+}
+
+/** Yalnız Firestore'un yerel önbelleği: daha önce açılmış bölüm internetsiz de açılır. */
+export async function getChapterFromCache(storyId: string, index: number): Promise<ChapterDoc | null> {
+  const snap = await getDocFromCache(doc(chaptersRef(storyId), String(index))).catch(() => null);
+  return snap?.exists() ? (snap.data() as ChapterDoc) : null;
 }
 
 /**

@@ -1,4 +1,6 @@
-# Akış API sözleşmesi (Faz 2)
+# Akış API sözleşmesi (Faz 2 + Faz 3 okuyucu)
+
+Son gözden geçirme: 11 Aralık 2026, PR 3.15 (`server/feed/routes/*.js` ile uç uca karşılaştırıldı).
 
 Sunucu: `server/feed` (Express + Postgres). Kurulum ve VPS adımları:
 [server/feed/README.md](../server/feed/README.md), [VPS-KURULUM-FEED.md](VPS-KURULUM-FEED.md) §8.
@@ -16,11 +18,16 @@ Kök adres `https://blumaapi.d4tecompany.com`; istemcide `EXPO_PUBLIC_FEED_API_U
   `already_voted` 409, `rate_limited` 429, doğrulama hataları 400 (`bad_input`, `bad_cursor`,
   `body_too_long`, `empty_post`, `attachments_exclusive`, `poll_needs_question`, `bad_poll`,
   `bad_media`, `bad_song`, `reply_attachment`, `bad_option`, `cannot_mute_self`, `cannot_report_self`).
+  Okuyucu uçlarında ayrıca: `bad_id` / `bad_track` 400, `story_not_found` / `poll_not_found` /
+  `no_next_chapter` / `no_match` 404, `own_story` / `poll_has_votes` / `chapter_conflict` 409,
+  `upstream` 502, `youtube_disabled` 503. Bilinmeyen yol `404 not_found`.
 - **Sayfalama:** `?limit=` (varsayılan 20, en fazla 50) ve `?cursor=`. Yanıtta
   `nextCursor` (opak metin; `null` = son sayfa). İmleç başka uca taşınmaz.
 - **Kimlikler** metindir (`"id": "123"`). Zamanlar ISO 8601.
-- **Hız sınırları** (kişi başına; misafirde IP): okuma 120/dk, gönderi+yanıt 5/dk ve 30/sa,
-  beğeni/paylaşım/oy 60/dk, sessize alma 60/sa, şikâyet 30/gün.
+- **Hız sınırları** (kişi başına; misafirde IP; `server/feed/limits.js`): okuma 120/dk (bütün `/v1`
+  ve `/config`), gönderi+yanıt 5/dk ve 30/sa (bölüm anketi yazma da `postBurst`), beğeni/paylaşım/oy
+  60/dk (bölüm anketi oyu, "Haber ver" ve "Hatırlat" da `react`), "şu an okuyor" sinyali 10/dk,
+  sessize alma 60/sa, şikâyet 30/gün.
 
 ## Görünürlük kuralları (sunucu uygular)
 
@@ -184,15 +191,15 @@ varsa uçlar `404` döner.
 
 | Uç | Kimlik | Yanıt |
 |---|---|---|
-| `GET /v1/songs/:trackId/youtube` | giriş | `200 { "videoId" }` · `202 { "status": "queued" }` (günlük arama kotası doldu; saatlik iş arar) · `404 no_match` · `503 youtube_disabled` (anahtar yok) · `502 upstream`. Ad ve sanatçı sunucunun iTunes lookup'ından; YouTube verisi 30 günden eski sunulmaz. |
-| `GET /v1/chapters/:chapterId/poll?storyId=` | misafir | `{ "question", "options": [{ "label", "votes"? }], "totalVotes", "closed", "myVote", "notify" }`. `votes` yalnız oy verdiysen, anket kapalıysa ya da yazarsan. `storyId` verilirse eşleşmeli. |
+| `GET /v1/songs/:trackId/youtube` | giriş | `trackId` iTunes parça kimliği (pozitif tam sayı, yoksa `400 bad_track`). `200 { "videoId" }` · `202 { "status": "queued" }` (günlük arama kotası doldu; saatlik iş arar) · `404 no_match` · `503 youtube_disabled` (anahtar yok) · `502 upstream`. Ad ve sanatçı sunucunun iTunes lookup'ından; YouTube verisi 30 günden eski sunulmaz. |
+| `GET /v1/chapters/:chapterId/poll?storyId=` | misafir | `{ "question", "options": [{ "label", "votes"? }], "totalVotes", "closed", "myVote", "notify" }`. `votes` yalnız oy verdiysen, anket kapalıysa ya da yazarsan. `storyId` verilirse eşleşmeli. Anket yoksa, hikâye okunamıyorsa ya da `storyId` tutmuyorsa `404 poll_not_found`. |
 | `POST /v1/chapters/:chapterId/poll/vote` `{ "option": 0-3 }` | giriş | Anket görünümü. `409 already_voted` (tek oy, değişmez) · `409 poll_closed` · `400 bad_option` |
 | `POST` / `DELETE /v1/chapters/:chapterId/poll/notify` | giriş | `{ "notify": true\|false }` ("Haber ver"). Kapalı ankette `409 poll_closed`. |
-| `PUT /v1/chapters/:chapterId/poll` `{ "storyId", "question" (≤200), "options": 2-4 (≤80, benzersiz) }` | yazar | Anket görünümü. Oy geldiyse `409 poll_has_votes`; başkasının hikâyesi `403 not_owner`. (Faz 4 editörü) |
-| `DELETE /v1/chapters/:chapterId/poll` | yazar | `204` |
+| `PUT /v1/chapters/:chapterId/poll` `{ "storyId", "question" (≤200), "options": 2-4 (≤80, benzersiz) }` | yazar | Anket görünümü. Oy geldiyse `409 poll_has_votes`; başkasının hikâyesi `403 not_owner`; hikâye aynada yoksa `404 story_not_found`; bölüm kimliği başka hikâyenin anketindeyse `409 chapter_conflict`. Faz 3 istemcisi çağırmaz (Faz 4 editörü). |
+| `DELETE /v1/chapters/:chapterId/poll` | yazar | `204`. Faz 3 istemcisi çağırmaz. |
 | `GET /v1/stories/:storyId/next-chapter` | misafir | `{ "chapterId", "publishAt", "premiere", "waiting", "waitingAvatars": [User ≤3], "reminded", "now" }`. `now`: sunucu saati (ISO); istemci geri sayımı bununla karşılaştırır (3.13). `waiting < 3` ise `waiting: null` ve avatar yok; avatarlar yalnız çağıranın takip ettiklerinden. Plan yoksa `404 no_next_chapter`. |
 | `POST` / `DELETE /v1/stories/:storyId/next-chapter/remind` | giriş | Aynı görünüm. Kendi hikâyene `409 own_story`. |
-| `POST /v1/presence/:storyId` | giriş | `204`. Okuyucu odakta ve uygulama ön plandayken 60 sn'de bir (ilki 15 sn sonra). Yazar ve yazarla arasında engel olan okur sayılmaz (engelliye `404`). Satır 20 sn'den sık güncellenmez. Hız sınırı kullanıcı başına dakikada 10 (POST + DELETE), fazlası `429`. |
+| `POST /v1/presence/:storyId` | giriş | `204` (hikâye aynada yoksa `404 story_not_found`). Okuyucu odakta ve uygulama ön plandayken 60 sn'de bir (ilki 15 sn sonra). Yazar ve yazarla arasında engel olan okur sayılmaz (engelliye `404`). Satır 20 sn'den sık güncellenmez. Hız sınırı kullanıcı başına dakikada 10 (POST + DELETE), fazlası `429`. |
 | `DELETE /v1/presence/:storyId` | giriş | `204` (okuyucudan çıkış ya da arka plana geçiş, en iyi çaba) |
 | `GET /v1/presence?storyIds=a,b` (≤50) | misafir | `{ "counts": { "a": 8 } }` — son 90 sn (sinyali kesilen okur önbellekle en geç ~105 sn'de düşer); **3'ün altındaki hikâye yer almaz** (`WAITING_THRESHOLD` ile aynı eşik). Sunucuda 15 sn önbellek, izleyiciye göre süzülmez. Kimin okuduğu hiçbir uçtan dönmez. `read` hız sınırı. |
 
@@ -207,4 +214,10 @@ Yazarla engelli olan izleyiciye gitmez. Doküman kimliği deterministik (3.13): 
 
 ### Değişmeyenler
 
-`GET /health`, `GET /config` (`{ "flags": { "feed": true } }`), `GET /v1/me`.
+`GET /health`, `GET /config`, `GET /v1/me`.
+
+`GET /config` → `{ "flags": { … } }`: sunucuda varsayılan yok, değer systemd birimindeki `FEATURE_FLAGS`
+JSON'unun aynısı (okunamazsa `{}` = hepsi kapalı). İstemci varsayılanları `features/flags/flags.ts`'te
+(hepsi kapalı). 11 Aralık 2026'da canlı değer:
+`{"feed":true,"paragraphComments":true,"selectionMenu":true,"chapterEnd":true,"presence":true}`.
+Faz 3'ün diğer bayrakları (`chapterSong`, `appleMusic`, `ambience`, `premiere`) kapalı.

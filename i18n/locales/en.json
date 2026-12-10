@@ -457,6 +457,14 @@
       "join": "Join the chat",
       "soonTitle": "Premiere chat is coming soon",
       "soonMessage": "The room where you can talk with other readers will be here very soon."
+    },
+    "offline": {
+      "title": "This chapter can’t open without internet",
+      "body": "It hasn’t been opened on this device before, so it isn’t saved. It will load by itself once you’re back online.",
+      "retry": "Try again",
+      "tip": "Add the story to your offline library to read all its chapters without internet. Download it from the story page while you’re online.",
+      "tipDownloaded": "This chapter was added after you downloaded the story. Download the story again while you’re online to add new chapters.",
+      "library": "My offline library"
     }
   },
   "commentsScreen": {
@@ -568,7 +576,9 @@
     "aboutSection": "About",
     "version": "Version",
     "rateUs": "Rate Bluma",
-    "rateUsFailed": "Could not open the store page."
+    "rateUsFailed": "Could not open the store page.",
+    "youtubeCredit": "YouTube player:",
+    "trademarks": "Apple Music and iTunes are trademarks of Apple Inc.; YouTube is a trademark of Google LLC; Spotify is a trademark of Spotify AB."
   },
   "notifSettings": {
     "channels": "Channels",
@@ -646,7 +656,36 @@
     "boardPostsSub": "Who can leave a post in the Conversations tab on your profile",
     "boardPostsEveryone": "Everyone",
     "boardPostsFollowing": "People I follow",
-    "boardPostsNobody": "No one"
+    "boardPostsNobody": "No one",
+    "readingData": {
+      "title": "Data used while reading",
+      "intro": "A short summary of what data goes where when the reader’s features are in use.",
+      "fullPolicy": "Read the full Privacy Policy",
+      "liveReaders": {
+        "title": "Reading now",
+        "body": "While the reader is open, the story you’re reading is sent to our server with your account once a minute to count live readers. Nobody is shown who is reading, and no number appears when there are fewer than 3 readers. These records are deleted within 24 hours."
+      },
+      "paragraphComments": {
+        "title": "Paragraph comments",
+        "body": "A comment you write on a paragraph is stored like your other comments, together with which paragraph it belongs to, and anyone reading the story can see it. Deleting the comment removes it."
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "If you listen to a song through YouTube, the player is provided directly by YouTube; YouTube and Google may collect information from your device (such as IP address, cookies and viewing information). To match a song with the right video, our server sends YouTube only the song’s title and artist, never information about you. Matched video IDs are kept for at most 30 days. Bluma doesn’t access your YouTube account."
+      },
+      "music": {
+        "title": "Apple Music and Spotify",
+        "body": "If you choose Apple Music, Apple plays the song directly with your Apple Music account; Bluma adds nothing to your library and doesn’t store your listening history. Song searches go from your device directly to Apple’s iTunes service. “Open in Spotify” only opens Spotify with the song’s name; we send no data to Spotify."
+      },
+      "reminders": {
+        "title": "Reminders and chapter polls",
+        "body": "When you tap “Remind me” or “Notify me”, we keep a record on our server so we can notify you when the chapter is out; it’s deleted once the notification is sent. People who follow you may see your profile photo among those waiting for the chapter. Your poll vote is never shown to anyone; it only counts toward the totals."
+      },
+      "feed": {
+        "title": "Feed server",
+        "body": "Your Feed posts, likes, poll votes, reminders and the reading signal are also processed on Bluma’s own server alongside Firebase. This data isn’t used for advertising and isn’t sold."
+      }
+    }
   },
   "coverPicker": {
     "title": "Add a cover image",
@@ -1125,7 +1164,8 @@
   },
   "legal": {
     "privacyPolicy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "terms": "Terms of Service",
+    "googlePrivacy": "Google Privacy Policy"
   },
   "help": {
     "title": "Help & Support",

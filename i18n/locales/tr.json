@@ -457,6 +457,14 @@
       "join": "Sohbete katıl",
       "soonTitle": "Prömiyer sohbeti yakında",
       "soonMessage": "Okurlarla birlikte konuşacağın oda çok yakında burada."
+    },
+    "offline": {
+      "title": "Bu bölüm internet olmadan açılamıyor",
+      "body": "Bölüm bu cihazda daha önce açılmadığı için kayıtlı değil. Bağlantı gelince kendiliğinden yüklenecek.",
+      "retry": "Tekrar dene",
+      "tip": "Hikâyeyi çevrimdışı kütüphanene eklersen bütün bölümlerini internet olmadan da okuyabilirsin. Bağlantın varken hikâye sayfasından indir.",
+      "tipDownloaded": "Bu bölüm hikâyeyi indirmenden sonra eklenmiş. Bağlantın varken hikâyeyi yeniden indirirsen yeni bölümler de eklenir.",
+      "library": "Çevrimdışı kütüphanem"
     }
   },
   "commentsScreen": {
@@ -568,7 +576,9 @@
     "aboutSection": "Hakkında",
     "version": "Sürüm",
     "rateUs": "Bluma’yı değerlendir",
-    "rateUsFailed": "Mağaza sayfası açılamadı."
+    "rateUsFailed": "Mağaza sayfası açılamadı.",
+    "youtubeCredit": "YouTube oynatıcısı:",
+    "trademarks": "Apple Music ve iTunes, Apple Inc.’in; YouTube, Google LLC’nin; Spotify, Spotify AB’nin ticari markalarıdır."
   },
   "notifSettings": {
     "channels": "Kanallar",
@@ -646,7 +656,36 @@
     "boardPostsSub": "Profilindeki Konuşmalar sekmesine kim gönderi bırakabilir",
     "boardPostsEveryone": "Herkes",
     "boardPostsFollowing": "Takip ettiklerim",
-    "boardPostsNobody": "Kimse"
+    "boardPostsNobody": "Kimse",
+    "readingData": {
+      "title": "Okurken işlenen veriler",
+      "intro": "Okuyucudaki özellikler çalışırken hangi verinin nereye gittiğinin kısa özeti.",
+      "fullPolicy": "Gizlilik Politikası’nın tamamını oku",
+      "liveReaders": {
+        "title": "Şu an okuyor",
+        "body": "Okuyucu açıkken hangi hikâyeyi okuduğun, anlık okur sayısını hesaplamak için hesabınla birlikte dakikada bir sunucumuza gönderilir. Kimin okuduğu kimseye gösterilmez; 3’ten az okur varken sayı görünmez. Bu kayıtlar en geç 24 saatte silinir."
+      },
+      "paragraphComments": {
+        "title": "Paragraf yorumları",
+        "body": "Bir paragrafa yazdığın yorum, hangi paragrafa ait olduğu bilgisiyle diğer yorumların gibi saklanır ve hikâyeyi okuyan herkes görebilir. Yorumu silince kaldırılır."
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "Şarkıyı YouTube yoluyla dinlersen oynatıcıyı doğrudan YouTube sunar; YouTube ve Google cihazından bilgi (IP adresi, çerezler, izleme bilgisi gibi) toplayabilir. Şarkıyı uygun videoyla eşleştirmek için sunucumuz YouTube’a yalnız şarkının adını ve sanatçısını gönderir, senin hakkında bilgi göndermez. Eşleşen video kimlikleri en fazla 30 gün saklanır. Bluma YouTube hesabına erişmez."
+      },
+      "music": {
+        "title": "Apple Music ve Spotify",
+        "body": "Apple Music yolunu seçersen şarkıyı Apple, Apple Music hesabınla doğrudan çalar; Bluma kitaplığına bir şey eklemez, dinleme geçmişini saklamaz. Şarkı aramaları cihazından doğrudan Apple’ın iTunes hizmetine gider. “Spotify’da aç” yalnız Spotify’ı şarkının adıyla açar; Spotify’a bizden veri gitmez."
+      },
+      "reminders": {
+        "title": "Hatırlatmalar ve bölüm anketleri",
+        "body": "“Hatırlat” ya da “Haber ver” dediğinde, bölüm çıkınca sana bildirim gönderebilmek için kaydın sunucumuzda tutulur; bildirim gidince silinir. Seni takip edenler, bölümü bekleyenler arasında profil fotoğrafını görebilir. Anketteki oyun kimseye gösterilmez, yalnız toplam sonuçlarda sayılır."
+      },
+      "feed": {
+        "title": "Akış sunucusu",
+        "body": "Akış gönderilerin, beğenilerin, anket oyların, hatırlatmaların ve okur sinyali Firebase’in yanında Bluma’nın kendi sunucusunda da işlenir. Bu veriler reklam için kullanılmaz ve satılmaz."
+      }
+    }
   },
   "coverPicker": {
     "title": "Kapak resmi ekle",
@@ -1128,7 +1167,8 @@
   },
   "legal": {
     "privacyPolicy": "Gizlilik Politikası",
-    "terms": "Kullanım Koşulları"
+    "terms": "Kullanım Koşulları",
+    "googlePrivacy": "Google Gizlilik Politikası"
   },
   "help": {
     "title": "Yardım & Destek",

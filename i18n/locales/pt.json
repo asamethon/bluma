@@ -435,6 +435,14 @@
       "join": "Entrar no chat",
       "soonTitle": "O chat da estreia está a chegar",
       "soonMessage": "A sala para conversares com outros leitores vai estar aqui muito em breve."
+    },
+    "offline": {
+      "title": "Este capítulo não abre sem internet",
+      "body": "Ainda não foi aberto neste dispositivo, por isso não está guardado. Vai carregar sozinho quando voltares a ter ligação.",
+      "retry": "Tentar novamente",
+      "tip": "Adiciona a história à tua biblioteca offline para leres todos os capítulos sem internet. Transfere-a na página da história enquanto tiveres ligação.",
+      "tipDownloaded": "Este capítulo foi adicionado depois de transferires a história. Volta a transferi-la com ligação para incluíres os capítulos novos.",
+      "library": "A minha biblioteca offline"
     }
   },
   "commentsScreen": {
@@ -546,7 +554,9 @@
     "aboutSection": "Acerca de",
     "version": "Versão",
     "rateUs": "Avaliar o Bluma",
-    "rateUsFailed": "Não foi possível abrir a página da loja."
+    "rateUsFailed": "Não foi possível abrir a página da loja.",
+    "youtubeCredit": "Leitor do YouTube:",
+    "trademarks": "Apple Music e iTunes são marcas da Apple Inc.; YouTube é marca da Google LLC; Spotify é marca da Spotify AB."
   },
   "notifSettings": {
     "channels": "Canais",
@@ -624,7 +634,36 @@
     "boardPostsSub": "Quem pode deixar uma publicação no separador Conversas do teu perfil",
     "boardPostsEveryone": "Todos",
     "boardPostsFollowing": "Pessoas que sigo",
-    "boardPostsNobody": "Ninguém"
+    "boardPostsNobody": "Ninguém",
+    "readingData": {
+      "title": "Dados durante a leitura",
+      "intro": "Um resumo de que dados vão para onde quando usas as funcionalidades do leitor.",
+      "fullPolicy": "Ler a Política de Privacidade completa",
+      "liveReaders": {
+        "title": "A ler agora",
+        "body": "Com o leitor aberto, a história que estás a ler é enviada ao nosso servidor com a tua conta uma vez por minuto para contar os leitores em direto. Ninguém vê quem está a ler e nenhum número aparece com menos de 3 leitores. Estes registos são apagados no prazo de 24 horas."
+      },
+      "paragraphComments": {
+        "title": "Comentários de parágrafo",
+        "body": "Um comentário que escreves num parágrafo é guardado como os teus outros comentários, juntamente com o parágrafo a que pertence, e qualquer pessoa que leia a história o pode ver. Ao apagá-lo, é removido."
+      },
+      "youtube": {
+        "title": "YouTube",
+        "body": "Se ouvires uma música através do YouTube, o leitor é fornecido diretamente pelo YouTube; o YouTube e a Google podem recolher informações do teu dispositivo (como endereço IP, cookies e dados de visualização). Para associar a música ao vídeo certo, o nosso servidor envia ao YouTube apenas o título e o artista, nunca informações sobre ti. Os IDs de vídeo associados são guardados no máximo 30 dias. A Bluma não acede à tua conta do YouTube."
+      },
+      "music": {
+        "title": "Apple Music e Spotify",
+        "body": "Se escolheres o Apple Music, a Apple reproduz a música diretamente com a tua conta Apple Music; a Bluma não adiciona nada à tua biblioteca nem guarda o teu histórico. As pesquisas de músicas vão do teu dispositivo diretamente para o serviço iTunes da Apple. “Abrir no Spotify” apenas abre o Spotify com o nome da música; não enviamos dados ao Spotify."
+      },
+      "reminders": {
+        "title": "Lembretes e sondagens de capítulo",
+        "body": "Quando tocas em “Lembrar” ou “Avisar”, guardamos um registo no nosso servidor para te avisar quando o capítulo sair; é apagado depois do aviso. Quem te segue pode ver a tua foto de perfil entre quem espera o capítulo. O teu voto numa sondagem nunca é mostrado a ninguém; conta apenas para os totais."
+      },
+      "feed": {
+        "title": "Servidor do Feed",
+        "body": "As tuas publicações no Feed, gostos, votos, lembretes e o sinal de leitura são também processados no servidor próprio da Bluma, além do Firebase. Estes dados não são usados para publicidade nem vendidos."
+      }
+    }
   },
   "coverPicker": {
     "title": "Adicionar imagem de capa",
@@ -1103,7 +1142,8 @@
   },
   "legal": {
     "privacyPolicy": "Política de privacidade",
-    "terms": "Termos de serviço"
+    "terms": "Termos de serviço",
+    "googlePrivacy": "Política de Privacidade da Google"
   },
   "help": {
     "title": "Ajuda e suporte",
