@@ -29,7 +29,9 @@ function buildTree(comments: Comment[]) {
   comments.forEach(comment => {
     const parent = comment.parentId ? byId.get(comment.parentId) : undefined;
     if (parent) parent.replies?.push(comment);
-    else roots.push(comment);
+    // Ebeveyni olmayan yanıt gizlenir (3.0.1 silme yarışının yetimi ya da ebeveyni sonraki
+    // sayfada): üst düzey yorum gibi görünmez; ebeveyn yüklenince altında belirir.
+    else if (!comment.parentId) roots.push(comment);
   });
   roots.forEach(comment => comment.replies?.sort((a, b) => toMillis(a.createdAt) - toMillis(b.createdAt)));
   return moderationActions.filterBlocked(roots).map(comment => ({

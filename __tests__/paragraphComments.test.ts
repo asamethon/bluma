@@ -54,14 +54,17 @@ describe('threadComments', () => {
     comment('r1', { parentId: 'a', createdAt: new Date(2026, 11, 4) }),
     comment('orphan', { parentId: 'gone', createdAt: new Date(2026, 11, 3) }),
   ];
+  it('ebeveyni olmayan yanıt (silme yarışının yetimi) gösterilmez', () => {
+    expect(threadComments(list, 'popular').some(item => item.id === 'orphan')).toBe(false);
+  });
   it('Popüler: beğeniye göre; yanıtlar ebeveynin altında eskiden yeniye', () => {
     const thread = threadComments(list, 'popular');
-    expect(thread.map(item => item.id)).toEqual(['b', 'a', 'orphan']);
+    expect(thread.map(item => item.id)).toEqual(['b', 'a']);
     expect(thread[1].replies?.map(item => item.id)).toEqual(['r1', 'r2']);
   });
   it('Yeni: tarihe göre; henüz sunucu saati olmayan en üstte', () => {
     const thread = threadComments([...list, comment('pending', { createdAt: null as unknown as Date })], 'recent');
-    expect(thread.map(item => item.id)).toEqual(['pending', 'orphan', 'b', 'a']);
+    expect(thread.map(item => item.id)).toEqual(['pending', 'b', 'a']);
   });
 });
 
