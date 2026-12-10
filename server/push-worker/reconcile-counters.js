@@ -17,6 +17,7 @@ import { initializeApp, applicationDefault } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import { reconcileParagraphsOnly, reconcileStoryParagraphs } from './paragraphCounters.js';
+import { commentPruneReason } from './commentPrune.js';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const PARAGRAPH_ONLY = process.argv.includes('--paragraph-only');
@@ -25,8 +26,7 @@ const app = initializeApp({ credential: applicationDefault() });
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-// Var olan kullanıcı ID kümesi.
-let existingUsers = new Set();
+let existingUsers = new Set(); // Var olan kullanıcı ID kümesi.
 // Auth'ta var olduğu doğrulanmış ama users dokümanı olmayan uid'ler.
 const rescued = new Set();
 
@@ -80,20 +80,20 @@ async function liveLikes(likesRef) {
 }
 
 /**
- * Hikâye yorumlarını budar, canlı yorumların verisini döner. Silinmiş kullanıcının
- * yorumuna gelen yanıtlar da gider — istemcideki deleteComment ile aynı
- * davranış (yetim yanıt arayüzde görünmez ama sayaçta durur).
+ * Hikâye yorumlarını budar (silinmiş kullanıcının yorumu, ona gelen yanıtlar ve ana
+ * yorumu olmayan yetim yanıtlar; bkz. commentPrune.js), canlı yorumların verisini döner.
  */
 async function liveComments(commentsRef) {
   const snap = await commentsRef.get();
+  const ids = new Set(snap.docs.map((d) => d.id));
   const dead = new Set();
   for (const d of snap.docs) {
     if (!(await isLive(d.data()?.userId))) dead.add(d.id);
   }
   const live = [];
   for (const d of snap.docs) {
-    if (dead.has(d.id)) { await prune(d.ref, 'silinmiş kullanıcı'); continue; }
-    if (dead.has(d.data()?.parentId)) { await prune(d.ref, 'silinmiş yoruma yanıt'); continue; }
+    const why = commentPruneReason(d.id, d.data(), { ids, dead });
+    if (why) { await prune(d.ref, why); continue; }
     await fixIfDrifted(d.ref, 'likesCount', await liveLikes(d.ref.collection('likes')), 'yorum');
     live.push(d.data());
   }

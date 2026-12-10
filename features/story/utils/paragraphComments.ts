@@ -55,16 +55,18 @@ const time = (value: unknown): number => {
 /**
  * Düz yorum listesini dizer: üst yorumlar seçilen sıraya göre (Popüler: beğeni,
  * eşitlikte yeni önce; Yeni: tarih), yanıtlar ebeveynin altında eskiden yeniye.
- * Ebeveyni listede olmayan yanıt üst seviyeye çıkar (kaybolmaz).
+ * Ebeveyni listede olmayan yanıt gösterilmez: 3.0.1'in paralel silmesinden kalan yetimler
+ * başkasının yorumu gibi üst düzeyde görünmesin (reconcile-counters onları temizler).
  */
 export function threadComments(list: readonly Comment[], sort: ParagraphSort): Comment[] {
   const ids = new Set(list.map(comment => comment.id));
   const replies = new Map<string, Comment[]>();
   const top: Comment[] = [];
   for (const comment of list) {
-    if (comment.parentId && ids.has(comment.parentId)) {
+    if (!comment.parentId) top.push(comment);
+    else if (ids.has(comment.parentId)) {
       replies.set(comment.parentId, [...(replies.get(comment.parentId) ?? []), comment]);
-    } else top.push(comment);
+    }
   }
   const byTime = (a: Comment, b: Comment) => time(b.createdAt) - time(a.createdAt);
   top.sort(sort === 'popular' ? (a, b) => (b.likesCount || 0) - (a.likesCount || 0) || byTime(a, b) : byTime);

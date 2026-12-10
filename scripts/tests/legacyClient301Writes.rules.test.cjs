@@ -116,12 +116,4 @@ test('yorum silme: sayaçsız eski paragraf yorumu silinir, belge başına comme
   assert.equal(data.paragraphCommentsCount, 0);
 });
 
-// ÖNCEDEN DE BÖYLEYDİ (main kuralları aynı): yorum sahibi başkasının yanıtını ya da beğeni kaydını
-// silemez; 3.0.1 ve v4 bu hatayı yutar, yorum yerinde kalır, sayaç düşmez. Kural değişirse bu test
-// bilerek güncellenmeli (ayrı iş: yorum sahibine alt beğenileri silme izni).
-test('yorum silme: başkasının yanıtı/beğenisi olan yorum — önceki kuralla aynı, sahibi silemez', async () => {
-  // c1'de fan'ın beğenisi üçüncü testten duruyor.
-  assert.equal(await commit(reader, [W.remove(`${comments}/c1-r1`)]), 403);
-  assert.equal(await commit(reader, [W.remove(`${comments}/c1/likes/${fan}`)]), 403);
-  assert.equal(await commit(author, [W.remove(`${comments}/c1/likes/${fan}`)]), 200, 'hikâye yazarı silebilir');
-});
+// Başkasının yanıtı/beğenisi olan yorumun silinmesi: commentDeleteCascade.rules.test.cjs (3.0.1 sırası birebir).

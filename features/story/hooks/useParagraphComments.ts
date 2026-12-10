@@ -9,8 +9,10 @@ import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 import { listenParagraphComments, loadLikedComments } from '../services/paragraphComments';
 import { trackParagraphCommentCreate, trackParagraphCommentsOpen } from '../services/readerEvents';
-import { threadComments, type ParagraphSort, type ParagraphTarget } from '../utils/paragraphComments';
+import { withoutDeleting } from '../utils/deletingComments';
+import { countWithReplies, threadComments, type ParagraphSort, type ParagraphTarget } from '../utils/paragraphComments';
 import { displayedLikes, initialParagraphComments, paragraphCommentsReducer } from './paragraphCommentsState';
+import { useCommentDelete } from './useCommentDelete';
 
 type Params = {
   storyId: string;
@@ -29,6 +31,7 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
   const { t } = useTranslation();
   const { requireAuth } = useGuestGate();
   const userId = useAppSelector(state => (state.auth.isGuest ? undefined : state.auth.user?.id));
+  const deleting = useAppSelector(state => state.story.deletingComments);
   const [state, dispatch] = useReducer(paragraphCommentsReducer, initialParagraphComments);
   const anchor = target?.anchor ?? null;
   const openedWith = target?.count ?? 0;
@@ -65,8 +68,8 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     if (unsaved) return [];
     if (!state.comments) return null;
     const withUsers = state.comments.map(comment => ({ ...comment, user: state.users[comment.userId] ?? comment.user }));
-    return threadComments(withUsers, state.sort);
-  }, [state.comments, state.sort, state.users, unsaved]);
+    return withoutDeleting(threadComments(withUsers, state.sort), deleting);
+  }, [deleting, state.comments, state.sort, state.users, unsaved]);
 
   const like = useCallback((comment: Comment) => {
     if (!requireAuth('comment')) return;
@@ -100,9 +103,8 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     }
   }, [chapterId, chapterIndex, requireAuth, state.draft, state.replyTo?.id, state.submitting, storyId, t, target]);
 
-  const remove = useCallback((comment: Comment) => {
-    void storyActions.deleteComment(storyId, comment.id).catch(error => logger.error('Delete comment error:', error));
-  }, [storyId]);
+  const deleteComment = useCommentDelete(storyId);
+  const remove = useCallback((comment: Comment) => deleteComment(comment.id), [deleteComment]);
   const confirmRemove = useCallback((comment: Comment) => Alert.alert(
     t('commentsScreen.deleteTitle'),
     t('commentsScreen.deleteConfirm'),
@@ -116,7 +118,7 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     sort: state.sort,
     thread,
     failed: state.failed,
-    total: state.comments?.length ?? 0,
+    total: thread ? countWithReplies(thread) : null,
     draft: state.draft,
     replyTo: state.replyTo,
     submitting: state.submitting,

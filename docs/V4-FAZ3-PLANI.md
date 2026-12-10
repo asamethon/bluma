@@ -450,6 +450,12 @@ sonra, 3.10.2'nin VPS tarafı:
 2. İlk koşu `reconcile-counters.js --paragraph-only --dry-run`; çıktı okunup onaylanınca yazan koşu
    (okuma rehberi: `server/push-worker/README.md`, "Paragraf yorum sayaçları").
 3. `cron/install.sh` ile gece 04:45 `--paragraph-only` satırı. Servis yeniden başlatması gerekmez.
+4. Yetim yanıt temizliği (PR #33): rsync'e `commentPrune.js` de girer. Tam koşu (`--paragraph-only`'siz)
+   artık ana yorumu olmayan yanıtları beğeni alt koleksiyonuyla birlikte budar, `commentsCount`,
+   `paragraphCommentsCount` ve `chapterStats.paragraphCounts`'u buna göre düşürür. Silme geri alınamaz:
+   önce `reconcile-counters.js --dry-run`, `[budama] … (yetim yanıt (ana yorum yok))` satırları okunup
+   onaylanınca yazan koşu. Bu yetimler 3.0.1'in paralel silmesinden kalır (ana yorum önce silinince
+   başkasının beğendiği yanıtın silinmesi kuralda reddedilir); v4 onları listede zaten göstermez.
 
 O zamana kadar paragraf sayaçlarındaki kaymalar (yarıda kalan yazım, 3.0.1'in tek sayaçlı silmesi) düzeltilmez;
 istemci sıfırın altına düşmez ve ilk yorumda eksik `chapterStats`'ı kendisi oluşturur (efdd2ea).

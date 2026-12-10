@@ -12,6 +12,8 @@ interface StoryState {
   currentStory: Story | null;
   storyComments: Comment[];
   storyCommentsHasMore: boolean;
+  /** Silinmekte olan yorumlar: listelerden iyimser olarak gizlenir, hata olursa geri gelir. */
+  deletingComments: Record<string, true>;
   isLoading: boolean;
   storiesLoaded: boolean;
   continueReading: { story: Story; chapterIndex: number }[];
@@ -31,6 +33,7 @@ const initialState: StoryState = {
   currentStory: null,
   storyComments: [],
   storyCommentsHasMore: false,
+  deletingComments: {},
   isLoading: false,
   storiesLoaded: false,
   continueReading: [],
@@ -52,9 +55,16 @@ const storySlice = createSlice({
     clearDownloadProgress(state, action: PayloadAction<string>) {
       delete state.isDownloading[action.payload];
     },
+    commentDeleteStarted(state, action: PayloadAction<string>) {
+      state.deletingComments[action.payload] = true;
+    },
+    commentDeleteSettled(state, action: PayloadAction<string>) {
+      delete state.deletingComments[action.payload];
+    },
   },
 });
 
-export const { patchStory, setDownloadProgress, clearDownloadProgress } =
-  storySlice.actions;
+export const {
+  patchStory, setDownloadProgress, clearDownloadProgress, commentDeleteStarted, commentDeleteSettled,
+} = storySlice.actions;
 export default storySlice.reducer;
