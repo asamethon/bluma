@@ -30,6 +30,8 @@ export interface Story {
   readingTime: number;
   likesCount: number;
   commentsCount: number;
+  /** v4: paragraf yorumları (yanıtlar dahil); `commentsCount`'un içinde. Eski kayıtlarda yok. */
+  paragraphCommentsCount?: number;
   viewsCount: number;
   createdAt: Date;
   updatedAt: Date;

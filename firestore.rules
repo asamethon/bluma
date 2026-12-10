@@ -398,6 +398,14 @@ service cloud.firestore {
           && (!('updatedAt' in data) || data.updatedAt is timestamp);
       }
 
+      function paragraphCommentBump() {
+        return onlyChanges(['commentsCount', 'paragraphCommentsCount'])
+          && ((bumpBy('commentsCount', 1) && bumpBy('paragraphCommentsCount', 1))
+              || (bumpBy('commentsCount', -1) && bumpBy('paragraphCommentsCount', -1)))
+          && request.resource.data.commentsCount >= 0
+          && request.resource.data.paragraphCommentsCount >= 0;
+      }
+
       // Public stories are readable by anyone; drafts only by their author.
       allow read: if resource.data.isPublished == true
         || (isSignedIn() && resource.data.authorId == request.auth.uid);
@@ -411,12 +419,15 @@ service cloud.firestore {
         // beğeni/görüntülenme sayısını şişirip ana sayfada öne çıkabilirdi.
         // Yorum silerken gereken -1 aşağıdaki bump yolundan geçer.
         (resource.data.authorId == request.auth.uid && !onBannedDevice() && preservesManagementFields()
-          && preserves(['likesCount', 'commentsCount', 'viewsCount'])
+          && preserves(['likesCount', 'commentsCount', 'paragraphCommentsCount', 'viewsCount'])
           && validNextChapter(request.resource.data.get('nextChapter', null)))
         || (isCounterBump('likesCount')
             && (counterProof(/databases/$(database)/documents/stories/$(storyId)/likes/$(request.auth.uid))
                 || request.resource.data.likesCount < resource.data.get('likesCount', 0)))
         || isCounterBump('commentsCount')
+        // v4 Faz 3: paragraf yorumu iki sayacı birlikte, aynı yönde tek adım oynatır
+        // (genel listede görünen = commentsCount - paragraphCommentsCount + kayıp satırlar).
+        || paragraphCommentBump()
         // Yazar bir yorum dalını silince sayaç birden fazla düşer. Yalnız
         // AZALTMA ve yalnız hikâyenin yazarı için serbest: kendi sayacını
         // küçültmek kimseye zarar vermez, şişirmek yine engelli. Eski mağaza
@@ -486,8 +497,9 @@ service cloud.firestore {
         // v4 Faz 3: paragraf yorum sayaçları (çapa → sayı) ve bölüm yorum sayısı. Okur bir
         // yazımda yalnız TEK paragraf anahtarını ve/veya commentsCount'u ±1 oynatabilir.
         // Yorum dokümanının aynı yazımda oluştuğu kuralda ispatlanamıyor (kimliği bilinmiyor;
-        // stories.commentsCount ile aynı güven düzeyi): reconcile-counters.js her gece ikisini
-        // gerçek yorumlardan yeniden hesaplar.
+        // stories.commentsCount ile aynı güven düzeyi). reconcile-counters.js --paragraph-only
+        // her gece paragraphCounts'u (ve stories.paragraphCommentsCount'u) gerçek yorumlardan
+        // yeniden hesaplar; buradaki bölüm commentsCount'u mutabakata girmez.
         // React Native Firebase `increment(n)`'i double gönderir (4 → 5.0): sayaç int ya da
         // tam sayı değerli float olabilir; kesirli değer reddedilir.
         function wholeCount(value) {

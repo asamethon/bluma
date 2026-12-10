@@ -77,6 +77,68 @@ test('yorum sayacını yabancı toplu azaltamaz; yazar dal silerken azaltabilir'
   await expectStatus(path, { commentsCount: 50 }, owner, 403, 'yazar şişiremez');
 });
 
+test('paragraf yorumu iki sayacı birlikte, aynı yönde tek adım oynatır', async () => {
+  const path = await freshStory({ paragraphCommentsCount: 2 });
+  await expectStatus(path, { commentsCount: 9, paragraphCommentsCount: 3 }, stranger, 200, 'paragraf yorumu +1/+1');
+  await expectStatus(path, { commentsCount: 8, paragraphCommentsCount: 2 }, stranger, 200, 'silme -1/-1');
+  await expectStatus(path, { commentsCount: 9, paragraphCommentsCount: 1 }, stranger, 403, 'ters yön');
+  await expectStatus(path, { paragraphCommentsCount: 0 }, stranger, 403, 'tek başına oynatma');
+  await expectStatus(path, { commentsCount: 10, paragraphCommentsCount: 4 }, stranger, 403, 'iki adım');
+  await expectStatus(path, { paragraphCommentsCount: 50, title: 'Yeni' }, owner, 403, 'yazar elle yazamaz');
+});
+
+test('yorum beğenisi bildirimi deterministik kimlikle bir kez yazılır', async () => {
+  const path = `notifications/commentLike_${runId}_${stranger}`;
+  paths.push(path);
+  const notification = { userId: owner, senderId: stranger, type: 'like', title: 'Yorumun Beğenildi', message: 'm', isRead: false };
+  await expectStatus(path, notification, stranger, 200, 'ilk beğeni bildirimi');
+  await expectStatus(path, notification, stranger, 403, 'geri alıp tekrar beğenince ikinci yazım reddedilir');
+});
+
+test('3.0.1 istemcisi: paragraf yorumunu silerken yalnız commentsCount -1 yazar ve kabul edilir', async () => {
+  const path = await freshStory({ paragraphCommentsCount: 2 });
+  await expectStatus(path, { commentsCount: 7 }, stranger, 200, 'mağaza sürümünün tek sayaçlı silmesi');
+  await expectStatus(path, { commentsCount: 8 }, stranger, 200, 'mağaza sürümünün tek sayaçlı yorum ekleme');
+});
+
+test('paragraphCommentsCount 0\'ın altına inmez; o zaman yalnız commentsCount düşer', async () => {
+  const zero = await freshStory({ paragraphCommentsCount: 0 });
+  await expectStatus(zero, { commentsCount: 7, paragraphCommentsCount: -1 }, stranger, 403, '0 → -1');
+  await expectStatus(zero, { commentsCount: 7 }, stranger, 200, 'istemcinin geri düşüşü: yalnız commentsCount');
+  const missing = await freshStory();
+  await expectStatus(missing, { commentsCount: 7, paragraphCommentsCount: -1 }, stranger, 403, 'alan yok → -1');
+  await expectStatus(missing, { commentsCount: 7 }, stranger, 200, 'sayaçtan önceki yorum silinir');
+});
+
+test('hikâye beğenisi bildirimi: deterministik kimlik bir kez; 3.0.1\'in rastgele kimliği kabul', async () => {
+  const notification = { userId: owner, senderId: stranger, type: 'like', title: 'Yeni Beğeni', message: 'm', isRead: false };
+  const fixed = `notifications/storyLike_${runId}_${stranger}`;
+  const random = `notifications/${runId}-rastgele`;
+  paths.push(fixed, random);
+  await expectStatus(fixed, notification, stranger, 200, 'ilk beğeni bildirimi');
+  await expectStatus(fixed, notification, stranger, 403, 'tekrar beğeni ikinci bildirim yazamaz');
+  await expectStatus(random, notification, stranger, 200, 'mağaza sürümünün addDoc yazımı');
+});
+
+// İstemci sözleşmesi (paragraphComments.ts bumpParagraphCount): hiç beğeni almamış bölümde
+// chapterStats yok; güncelleme not-found değil 403 döner, istemci yokluğu okuyup oluşturur.
+test('chapterStats yokken paragraf sayacı: güncelleme 403, ilk anahtarla oluşturma kabul', async () => {
+  const stats = `${await freshStory()}/chapterStats/ilk-bolum`;
+  const key = 'a1b2c3d4e5f60718';
+  const update = await fetch(`${base}:commit`, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token(stranger)}` },
+    body: JSON.stringify({ writes: [{ update: { name: `${prefix}/${stats}`, fields: { lastParagraphKey: value(key) } },
+      updateMask: { fieldPaths: ['lastParagraphKey'] }, currentDocument: { exists: true },
+      updateTransforms: [{ fieldPath: `paragraphCounts.${key}`, increment: value(1) }] }] }) });
+  assert.equal(update.status, 403);
+  const create = await fetch(`${base}:commit`, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token(stranger)}` },
+    body: JSON.stringify({ writes: [{ update: { name: `${prefix}/${stats}`, fields: {
+      paragraphCounts: { mapValue: { fields: { [key]: value(1) } } }, lastParagraphKey: value(key) } },
+    updateMask: { fieldPaths: [`paragraphCounts.${key}`, 'lastParagraphKey'] } }] }) });
+  assert.equal(create.status, 200);
+});
+
 test('görüntülenme sayacı keyfi düşürülemez', async () => {
   const path = await freshStory();
   await expectStatus(path, { viewsCount: 0 }, stranger, 403);

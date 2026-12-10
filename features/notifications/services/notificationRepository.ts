@@ -29,11 +29,21 @@ const compact = (value: unknown): unknown => {
   );
 };
 
-export async function createNotification(notification: NotificationInput) {
+/**
+ * `id` verilirse deterministik: aynı olay ikinci kez bildirim üretmez. Kural yalnız
+ * oluşturmaya izin verir (güncelleme alıcıya ait); doküman varsa yazım reddedilir
+ * ve bu beklenen sonuçtur (ör. beğen → geri al → tekrar beğen).
+ */
+export async function createNotification(notification: NotificationInput, id?: string) {
   try {
-    const reference = doc(collection(getFirestore(), 'notifications'));
+    const notifications = collection(getFirestore(), 'notifications');
+    const reference = id ? doc(notifications, id) : doc(notifications);
     await setDoc(reference, compact({ ...notification, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
   } catch (error) {
+    if (id && (error as { code?: string })?.code === 'firestore/permission-denied') {
+      logger.debug('Notification already sent:', id);
+      return;
+    }
     logger.error('Create notification error:', error);
   }
 }

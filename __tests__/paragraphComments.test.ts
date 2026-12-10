@@ -4,10 +4,14 @@ import {
   findParagraphTarget,
   countWithReplies,
   hiddenParagraphComment,
+  livenessFrom,
+  readerCommentCount,
+  type ChapterText,
   paragraphChapterIds,
   paragraphExcerpt,
   threadComments,
 } from '@/features/story/utils/paragraphComments';
+import { chapterLines } from '@/features/story/utils/paragraphAnchors';
 
 const comment = (id: string, extra: Partial<Comment> = {}): Comment => ({
   id,
@@ -91,5 +95,35 @@ describe('paragraphChapterIds / countWithReplies', () => {
   });
   it('yanıtlar sayıya girer', () => {
     expect(countWithReplies([comment('a', { replies: [comment('r1'), comment('r2')] }), comment('b')])).toBe(4);
+  });
+});
+
+describe('livenessFrom', () => {
+  const lines = chapterLines(['Uzun bir satır burada duruyor ve yerinden hiç oynamıyor.']).flat();
+  const key = lines[0].key!;
+  const text = { index: 3, lines, anchors: {}, counts: {} };
+  it('önbellekteki sayaçta olmayan yeni çapa listedeki yorumdan sayılır', () => {
+    const live = livenessFrom(new Map([['c1', text]]), [comment('p', { paragraphKey: key, chapterId: 'c1' })]);
+    expect(live.get('c1')).toEqual({ index: 3, anchors: new Set([key]) });
+  });
+  it('satırda karşılığı olmayan çapa yerinde sayılmaz; lost/unknown aynen geçer', () => {
+    const live = livenessFrom(new Map<string, ChapterText>([['c1', text], ['c2', 'lost'], ['c3', 'unknown']]),
+      [comment('p', { paragraphKey: 'ffffffffffffffff', chapterId: 'c1' })]);
+    expect(live.get('c1')).toEqual({ index: 3, anchors: new Set() });
+    expect(live.get('c2')).toBe('lost');
+    expect(live.get('c3')).toBe('unknown');
+  });
+});
+
+describe('readerCommentCount', () => {
+  it('bütün yorumlar − paragraf yorumları + bu bölümde satırı kaybolanlar', () => {
+    const markers = [new Map([[0, { count: 4 }]])];
+    expect(readerCommentCount(13, 7, { a: 4, gone: 1 }, markers)).toBe(7);
+  });
+  it('eski hikâyede paragraf sayacı yoksa düz sayaç', () => {
+    expect(readerCommentCount(8, undefined, undefined, null)).toBe(8);
+  });
+  it('sayaç kayması negatife düşürmez', () => {
+    expect(readerCommentCount(1, 5, {}, null)).toBe(0);
   });
 });

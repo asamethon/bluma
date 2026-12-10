@@ -441,6 +441,19 @@ raporlarında o PR'a gelene kadar deploy adımı önermez.
 7. Gizlilik politikası (Google Sites) güncellemesi (§9).
 8. Preview build (PR 3.1 sonrası) ve en sonda `FEATURE_FLAGS` ile bayrakların açılması.
 
+### 21 Aralık sonrası: push-worker (karar 10 Ara 2026, Samet)
+
+20 Aralık Wrapped push'u bitene kadar push-worker'a dokunulmaz (rsync, cron, reconcile yok). 21 Aralık'tan
+sonra, 3.10.2'nin VPS tarafı:
+
+1. `server/push-worker/` rsync (yeni `paragraphCounters.js`, genişletilmiş `reconcile-counters.js`).
+2. İlk koşu `reconcile-counters.js --paragraph-only --dry-run`; çıktı okunup onaylanınca yazan koşu
+   (okuma rehberi: `server/push-worker/README.md`, "Paragraf yorum sayaçları").
+3. `cron/install.sh` ile gece 04:45 `--paragraph-only` satırı. Servis yeniden başlatması gerekmez.
+
+O zamana kadar paragraf sayaçlarındaki kaymalar (yarıda kalan yazım, 3.0.1'in tek sayaçlı silmesi) düzeltilmez;
+istemci sıfırın altına düşmez ve ilk yorumda eksik `chapterStats`'ı kendisi oluşturur (efdd2ea).
+
 ## 8. PR listesi
 
 Dal adları `v4/faz3-N-…`, hepsi `v4/native`'e. Her PR'da `npx tsc --noEmit`, `yarn lint`, `yarn test`,

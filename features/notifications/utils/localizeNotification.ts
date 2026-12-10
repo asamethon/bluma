@@ -37,6 +37,8 @@ function legacyRecipe(item: Localizable): NotificationI18n | null {
       if (data.conversationId) return recipe('notifications.newLikeTitle', 'notifications.conversationLikedMessage', {
         name, conversation: data.conversationTitle || '',
       });
+      // Yorum beğenisi de bölüm indeksi taşıyabilir: önce yorum kimliğine bak.
+      if (data.commentId) return recipe('notifications.commentLikedTitle', 'notifications.commentLikedMessage', { name, story });
       // Bölüm beğenisinde bölüm indeksi taşınır.
       if (data.chapterIndex !== undefined) {
         return recipe('notifications.chapterLikedTitle', 'notifications.chapterLikedMessage', {

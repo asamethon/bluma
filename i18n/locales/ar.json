@@ -593,6 +593,8 @@
     "anAuthorYouFollow": "كاتب تتابعه",
     "chapterLikedTitle": "إعجاب بالفصل",
     "chapterLikedMessage": "أعجب {{name}} بالفصل {{chapter}} من \"{{story}}\"",
+    "commentLikedTitle": "إعجاب بتعليقك",
+    "commentLikedMessage": "أُعجب {{name}} بتعليقك على \"{{story}}\"",
     "title": "الإشعارات",
     "emptyTitle": "لا توجد إشعارات بعد",
     "emptySub": "سيظهر النشاط الجديد هنا",

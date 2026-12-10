@@ -593,6 +593,8 @@
     "anAuthorYouFollow": "팔로우한 작가",
     "chapterLikedTitle": "챕터 좋아요",
     "chapterLikedMessage": "{{name}}님이 \"{{story}}\"의 {{chapter}}화를 좋아합니다",
+    "commentLikedTitle": "댓글 좋아요",
+    "commentLikedMessage": "{{name}}님이 \"{{story}}\"에 남긴 내 댓글을 좋아합니다",
     "title": "알림",
     "emptyTitle": "아직 알림이 없습니다",
     "emptySub": "새로운 활동이 여기에 표시됩니다",

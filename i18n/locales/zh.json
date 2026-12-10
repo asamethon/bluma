@@ -593,6 +593,8 @@
     "anAuthorYouFollow": "你关注的作者",
     "chapterLikedTitle": "章节获赞",
     "chapterLikedMessage": "{{name}} 点赞了“{{story}}”的第 {{chapter}} 章",
+    "commentLikedTitle": "评论被点赞",
+    "commentLikedMessage": "{{name}} 赞了你在《{{story}}》中的评论",
     "title": "通知",
     "emptyTitle": "还没有通知",
     "emptySub": "新的动态会显示在这里",

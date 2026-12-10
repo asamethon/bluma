@@ -593,6 +593,8 @@
     "anAuthorYouFollow": "フォロー中の作者",
     "chapterLikedTitle": "章に「いいね」がつきました",
     "chapterLikedMessage": "{{name}}が「{{story}}」の第{{chapter}}章に「いいね」しました",
+    "commentLikedTitle": "コメントにいいね",
+    "commentLikedMessage": "{{name}}さんが「{{story}}」でのあなたのコメントにいいねしました",
     "title": "通知",
     "emptyTitle": "まだ通知がありません",
     "emptySub": "新しいアクティビティがここに表示されます",

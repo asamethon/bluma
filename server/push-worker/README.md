@@ -140,6 +140,27 @@ GOOGLE_APPLICATION_CREDENTIALS=/etc/bluma/bluma-dc10e-firebase-adminsdk-fbsvc-28
   node /opt/bluma-push-worker/reconcile-counters.js >> /var/log/bluma-reconcile.log 2>&1
 ```
 
+### Paragraf yorum sayaçları (`--paragraph-only`, her gece)
+
+`stories.paragraphCommentsCount` ve `chapterStats/{bölüm}.paragraphCounts` gerçek
+yorumlardan (chapterId + paragraphKey taşıyan her yorum, yanıtlar dahil) yeniden
+hesaplanır. Tam koşu bunu da yapar; gece kipi yalnız sayacı pozitif hikâyeleri ve
+paragraphCounts'u dolu bölümleri tarar. Yalnız `paragraphCounts` alanı yazılır,
+`paragraphAnchors` ve beğeniler kalır.
+
+`--dry-run` çıktısı:
+
+- `[paragraf] stories/X.paragraphCommentsCount: 5 → 4`: kayıtlı 5, gerçek 4.
+- `[paragraf] stories/X/chapterStats/Y.paragraphCounts: {"a":3} → {"a":2}`: satır
+  bazında kayıtlı → gerçek (0 değerli anahtarlar gösterilmez).
+- `(yok) → {...}`: yorumu olan ama istatistik dokümanı hiç oluşmamış bölüm.
+- Son satır: `Paragraf sayaçları: N hikâye tarandı, M sayaç düzeltildi.`
+
+Beklenen ilk koşu: sayaç alanı olmayan eski hikâyelerde `0 → n` satırları
+(paragraf yorumu yalnız v4 istemcisinden geldiği için az olmalı) ve 3.0.1'in
+sildiği paragraf yorumlarından kalan `n → n-1` satırları. Binlerce satır ya da
+sıfıra inen büyük sayılar görürsen yazma koşusunu çalıştırma, bana getir.
+
 ## Cihaz banı (moderasyon)
 
 Hesabı silinen tacizci yeni bir Apple/Google hesabıyla geri dönebiliyordu. Ban

@@ -615,6 +615,8 @@
     "anAuthorYouFollow": "Takip ettiğin bir yazar",
     "chapterLikedTitle": "Bölüm Beğenildi",
     "chapterLikedMessage": "{{name}} \"{{story}}\" hikâyenin {{chapter}}. bölümünü beğendi",
+    "commentLikedTitle": "Yorumun Beğenildi",
+    "commentLikedMessage": "{{name}}, \"{{story}}\" hikâyesindeki yorumunu beğendi",
     "title": "Bildirimler",
     "emptyTitle": "Henüz bildirimin yok",
     "emptySub": "Yeni aktiviteler burada görünecek",

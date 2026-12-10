@@ -16,6 +16,8 @@ import type { ReaderColors } from './types';
 
 type Props = {
   story: Story;
+  /** Genel listede görünecek yorum sayısı (useReaderCommentCount). */
+  commentCount: number;
   colors: ReaderColors;
   animation: AnimatedType.Value;
   visible: boolean;
@@ -105,7 +107,7 @@ export function ReaderBottomBar(props: Props) {
         ]}
       >
       {stat(liked ? 'heart' : 'heart-outline', formatCompactCount(props.story.likesCount), liked, colors.bloom, like, t('reader.likeStory'))}
-      {stat('chatbubble-outline', formatCompactCount(props.story.commentsCount), false, colors.bloom, openComments, t('notifSettings.comments'))}
+      {stat('chatbubble-outline', formatCompactCount(props.commentCount), false, colors.bloom, openComments, t('notifSettings.comments'))}
       {stat(
         saved ? 'bookmark' : 'bookmark-outline', null, saved, colors.secondary, save,
         t(saved ? 'storyScreen.inLibrary' : 'storyScreen.addToLibrary'),

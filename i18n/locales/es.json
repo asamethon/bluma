@@ -593,6 +593,8 @@
     "anAuthorYouFollow": "Un autor que sigues",
     "chapterLikedTitle": "Me gusta en el capítulo",
     "chapterLikedMessage": "A {{name}} le gustó el capítulo {{chapter}} de \"{{story}}\"",
+    "commentLikedTitle": "Comentario con me gusta",
+    "commentLikedMessage": "A {{name}} le gustó tu comentario en \"{{story}}\"",
     "title": "Notificaciones",
     "emptyTitle": "Aún no hay notificaciones",
     "emptySub": "La nueva actividad aparecerá aquí",
