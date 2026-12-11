@@ -16,6 +16,9 @@ export type MenuActionEvent = { key: string; start: number; end: number; text: s
 /** Son satırın sağ kenarı, üstü ve yüksekliği (metnin kendi koordinatında). */
 export type LastLine = { right: number; top: number; height: number };
 
+/** Görünen satır: gösterilen metindeki başlangıcı (UTF-16) ve metnin kendi koordinatında yeri. */
+export type TextRow = { start: number; top: number; right: number; height: number };
+
 export type SelectableTextProps = {
   spans: TextSpan[];
   style?: StyleProp<TextStyle>;
@@ -29,8 +32,27 @@ export type SelectableTextProps = {
   onMenuAction?: (event: MenuActionEvent) => void;
   onSelectionChange?: (event: SelectionChange) => void;
   onLastLine?: (line: LastLine) => void;
+  /** 3.11.2: bütün görünen satırlar (işaretlerin ve odak paragrafının yeri). */
+  onRows?: (rows: TextRow[]) => void;
+  /**
+   * 3.11.2: dolu ise ekran okuyucu metni paragraf paragraf okur (başlangıçlar UTF-16);
+   * `commentActionLabel` her paragrafa özel eylem ekler, seçilince `onAccessibilityComment`.
+   */
+  paragraphStarts?: number[];
+  commentActionLabel?: string;
+  onAccessibilityComment?: (paragraph: number) => void;
   testID?: string;
 };
 
 export const toRect = (x: number, y: number, width: number, height: number): SelectionRect | null =>
   width > 0 && height > 0 ? { x, y, width, height } : null;
+
+/** RN Text satırları → görünen satırlar; başlangıç satır metinlerinin uzunluk toplamından. */
+export function rowsFromLines(lines: readonly { text: string; x: number; y: number; width: number; height: number }[]): TextRow[] {
+  let start = 0;
+  return lines.map(line => {
+    const row = { start, top: line.y, right: line.x + line.width, height: line.height };
+    start += line.text.length;
+    return row;
+  });
+}

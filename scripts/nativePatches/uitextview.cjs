@@ -1,7 +1,9 @@
 // react-native-uitextview 2.7.1 (iOS seçilebilir metin, Bluesky): okuyucunun seçim menüsü için
 // yamalı. Yamalı dosyalar bu klasörün altındaki uitextview/ içinde durur, kurulumda (postinstall)
 // orijinallerin yerine yazılır. Eklenenler: sistem menüsüne madde (onMenuAction), sistem menüsünü
-// gizleme (hideSystemMenu), seçimin pencere dikdörtgeni, son satır konumu, clearSelectionToken.
+// gizleme (hideSystemMenu), seçimin pencere dikdörtgeni, son satır konumu, clearSelectionToken;
+// 3.11.2: satır başlangıç/konumları (onTextLayout), paragraf başına VoiceOver öğeleri ve "Yorum yaz"
+// özel eylemi (accessibilityParagraphStarts, onAccessibilityComment).
 //
 // Paket kendi ürettiği codegen çıktısını da (ios/generated) taşıyor; uygulama codegen'i aynı
 // spesifikasyondan yeniden ürettiği için bu bayat kopya silinir (yoksa eski Props derlenirdi).

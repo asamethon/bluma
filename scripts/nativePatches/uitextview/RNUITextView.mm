@@ -1,6 +1,7 @@
 // Bluma yaması (scripts/nativePatches/uitextview.cjs) — react-native-uitextview 2.7.1 üstüne:
 // menü maddeleri (editMenuForTextInRange), sistem menüsünü gizleme, seçim dikdörtgeni,
-// son satır konumu, clearSelectionToken. Değişen yerler "Bluma:" yorumuyla işaretli.
+// son satır konumu, clearSelectionToken; 3.11.2: satır konumları, paragraf başına VoiceOver
+// öğeleri. Değişen yerler "Bluma:" yorumuyla işaretli.
 #import "RNUITextView.h"
 #import "RNUITextViewShadowNode.h"
 #import "RNUITextViewComponentDescriptor.h"
@@ -142,6 +143,10 @@ static NSLineBreakMode RCTNSLineBreakModeFromEllipsizeMode(RNUITextViewEllipsize
   NSArray<NSString *> * _menuKeys;
   NSArray<NSString *> * _menuTitles;
   BOOL _hideSystemMenu;
+  // Bluma 3.11.2: paragraf başına VoiceOver öğeleri
+  NSArray<NSNumber *> * _a11yParagraphStarts;
+  NSString * _a11yCommentTitle;
+  NSArray * _a11yElements;
 }
 
 // Bluma
@@ -234,6 +239,10 @@ static NSArray<NSString *> *RNUITextViewStringArray(const std::vector<std::strin
   // Reset the frame to zero so that when it properly lays out on the next use
   _textView.frame = CGRectZero;
   _textView.attributedText = nil;
+  // Bluma 3.11.2
+  _a11yParagraphStarts = nil;
+  _a11yCommentTitle = nil;
+  _a11yElements = nil;
 }
 
 - (void)layoutSubviews
@@ -293,6 +302,12 @@ static NSArray<NSString *> *RNUITextViewStringArray(const std::vector<std::strin
   // Bluma: son satırın kullanılan dikdörtgeni (paragraf sonu işareti için)
   __block CGRect lastLineRect = CGRectZero;
   __block CGRect lastLineUsedRect = CGRectZero;
+  // Bluma 3.11.2: her satırın başlangıcı ve dikdörtgeni
+  __block std::vector<int> lineStarts;
+  __block std::vector<double> lineTops;
+  __block std::vector<double> lineRights;
+  __block std::vector<double> lineHeights;
+  _a11yElements = nil;
   const int maxLines = props.numberOfLines;
   [_textView.layoutManager enumerateLineFragmentsForGlyphRange:NSMakeRange(0, _textView.layoutManager.numberOfGlyphs) usingBlock:^(CGRect rect,
                                                                                               CGRect usedRect,
@@ -304,6 +319,10 @@ static NSArray<NSString *> *RNUITextViewStringArray(const std::vector<std::strin
     lines.push_back(line.UTF8String);
     lastLineRect = rect;
     lastLineUsedRect = usedRect;
+    lineStarts.push_back(static_cast<int>(charRange.location));
+    lineTops.push_back(CGRectGetMinY(rect));
+    lineRights.push_back(CGRectGetMaxX(usedRect));
+    lineHeights.push_back(CGRectGetHeight(rect));
     // enumerateLineFragments overshoots maximumNumberOfLines by one on iOS
     // 18, so cap explicitly.
     if (maxLines > 0 && lines.size() >= (size_t)maxLines) {
@@ -320,6 +339,10 @@ static NSArray<NSString *> *RNUITextViewStringArray(const std::vector<std::strin
     event.lastLineRight = CGRectGetMaxX(lastLineUsedRect);
     event.lastLineTop = CGRectGetMinY(lastLineRect);
     event.lastLineHeight = CGRectGetHeight(lastLineRect);
+    event.lineStarts = lineStarts;
+    event.lineTops = lineTops;
+    event.lineRights = lineRights;
+    event.lineHeights = lineHeights;
     std::dynamic_pointer_cast<const facebook::react::RNUITextViewEventEmitter>(_eventEmitter)
     ->onTextLayout(event);
   };
@@ -345,6 +368,17 @@ static NSArray<NSString *> *RNUITextViewStringArray(const std::vector<std::strin
     _menuTitles = RNUITextViewStringArray(newViewProps.menuActionTitles);
   }
   _hideSystemMenu = newViewProps.hideSystemMenu;
+  // Bluma 3.11.2
+  if (oldViewProps.accessibilityParagraphStarts != newViewProps.accessibilityParagraphStarts ||
+      oldViewProps.accessibilityCommentTitle != newViewProps.accessibilityCommentTitle) {
+    NSMutableArray<NSNumber *> *starts = [NSMutableArray arrayWithCapacity:newViewProps.accessibilityParagraphStarts.size()];
+    for (const auto start : newViewProps.accessibilityParagraphStarts) {
+      [starts addObject:@(start)];
+    }
+    _a11yParagraphStarts = starts;
+    _a11yCommentTitle = [NSString stringWithUTF8String:newViewProps.accessibilityCommentTitle.c_str()] ?: @"";
+    _a11yElements = nil;
+  }
   if (oldViewProps.clearSelectionToken != newViewProps.clearSelectionToken) {
     [self clearSelection];
   }
@@ -824,6 +858,80 @@ static NSArray<NSString *> *RNUITextViewStringArray(const std::vector<std::strin
                                     effectiveRange:nullptr];
   const auto eventEmitter = RCTUnwrapEventEmitter(eventEmitterWrapper);
   return std::dynamic_pointer_cast<const RNUITextViewChildEventEmitter>(eventEmitter);
+}
+
+// MARK: - Bluma 3.11.2: paragraf başına VoiceOver öğeleri
+
+- (void)emitAccessibilityComment:(NSInteger)paragraph
+{
+  if (_eventEmitter == nullptr) {
+    return;
+  }
+  RNUITextViewEventEmitter::OnAccessibilityComment event{};
+  event.target = static_cast<int>(self.tag);
+  event.paragraph = static_cast<int>(paragraph);
+  std::dynamic_pointer_cast<const RNUITextViewEventEmitter>(_eventEmitter)->onAccessibilityComment(event);
+}
+
+/** Paragraf aralığının satır dikdörtgenlerinin birleşimi (bu görünümün koordinatında). */
+- (CGRect)rectForCharacterRange:(NSRange)range
+{
+  NSLayoutManager *layout = _textView.layoutManager;
+  const NSRange glyphs = [layout glyphRangeForCharacterRange:range actualCharacterRange:nil];
+  __block CGRect bounds = CGRectNull;
+  [layout enumerateLineFragmentsForGlyphRange:glyphs usingBlock:^(CGRect rect, CGRect usedRect, NSTextContainer *container,
+                                                                 NSRange glyphRange, BOOL *stop) {
+    bounds = CGRectUnion(bounds, usedRect);
+  }];
+  return CGRectIsNull(bounds) ? CGRectZero : [_textView convertRect:bounds toView:self];
+}
+
+- (NSArray *)accessibilityElements
+{
+  if (_a11yParagraphStarts.count == 0) {
+    return [super accessibilityElements];
+  }
+  if (_a11yElements != nil) {
+    return _a11yElements;
+  }
+  NSString *text = _textView.text ?: @"";
+  NSMutableArray *elements = [NSMutableArray arrayWithCapacity:_a11yParagraphStarts.count];
+  __weak RNUITextView *weakSelf = self;
+  [_a11yParagraphStarts enumerateObjectsUsingBlock:^(NSNumber *startValue, NSUInteger index, BOOL *stop) {
+    const NSUInteger start = MIN(startValue.unsignedIntegerValue, text.length);
+    const NSUInteger end = index + 1 < self->_a11yParagraphStarts.count
+      ? MIN(self->_a11yParagraphStarts[index + 1].unsignedIntegerValue, text.length) : text.length;
+    if (end <= start) {
+      return;
+    }
+    const NSRange range = NSMakeRange(start, end - start);
+    NSString *label = [[text substringWithRange:range]
+                       stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if (label.length == 0) {
+      return;
+    }
+    UIAccessibilityElement *element = [[UIAccessibilityElement alloc] initWithAccessibilityContainer:self];
+    element.accessibilityLabel = label;
+    element.accessibilityTraits = UIAccessibilityTraitStaticText;
+    element.accessibilityFrameInContainerSpace = [self rectForCharacterRange:range];
+    if (self->_a11yCommentTitle.length > 0) {
+      const NSInteger paragraph = (NSInteger)index;
+      element.accessibilityCustomActions = @[[[UIAccessibilityCustomAction alloc]
+        initWithName:self->_a11yCommentTitle
+        actionHandler:^BOOL(UIAccessibilityCustomAction *action) {
+          [weakSelf emitAccessibilityComment:paragraph];
+          return YES;
+        }]];
+    }
+    [elements addObject:element];
+  }];
+  _a11yElements = elements;
+  return elements;
+}
+
+- (BOOL)isAccessibilityElement
+{
+  return _a11yParagraphStarts.count > 0 ? NO : [super isAccessibilityElement];
 }
 
 // MARK: - Bluma: menü

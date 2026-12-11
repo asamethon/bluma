@@ -1,3 +1,4 @@
+import { requireOptionalNativeModule } from 'expo';
 import { StyleSheet, UIManager, Text, type TextStyle } from 'react-native';
 import RNUITextViewChild from 'react-native-uitextview/src/RNUITextViewChildNativeComponent';
 import RNUITextView from 'react-native-uitextview/src/RNUITextViewNativeComponent';
@@ -5,6 +6,10 @@ import { toRect, type SelectableTextProps } from './types';
 
 /** Yamalı react-native-uitextview binary'de mi? Yoksa düz RN Text'e düşülür. */
 export const isSelectionMenuAvailable = UIManager.hasViewManagerConfig('RNUITextView');
+
+/** 3.11.2 yaması (satır konumları, paragraf başına VoiceOver) binary'de mi? */
+export const isSingleTextAvailable = isSelectionMenuAvailable
+  && requireOptionalNativeModule<{ singleText?: boolean }>('BlumaSelectionMenu')?.singleText === true;
 
 type NativeWeight = 'normal' | 'bold' | 'ultraLight' | 'light' | 'medium' | 'semibold' | 'heavy';
 
@@ -41,7 +46,7 @@ export function SelectableText(props: SelectableTextProps) {
     );
   }
   const actions = props.menuActions ?? [];
-  const { onMenuAction, onSelectionChange, onLastLine } = props;
+  const { onMenuAction, onSelectionChange, onLastLine, onRows, onAccessibilityComment } = props;
   return (
     <RNUITextView
       testID={props.testID}
@@ -55,8 +60,15 @@ export function SelectableText(props: SelectableTextProps) {
       onMenuAction={onMenuAction && (({ nativeEvent: e }) => onMenuAction({ key: e.key, start: e.start, end: e.end, text: e.text }))}
       onSelectionChange={onSelectionChange && (({ nativeEvent: e }) =>
         onSelectionChange({ start: e.start, end: e.end, rect: toRect(e.x, e.y, e.width, e.height) }))}
-      onTextLayout={onLastLine && (({ nativeEvent: e }) =>
-        onLastLine({ right: e.lastLineRight, top: e.lastLineTop, height: e.lastLineHeight }))}
+      onTextLayout={(onLastLine || onRows) && (({ nativeEvent: e }) => {
+        onLastLine?.({ right: e.lastLineRight, top: e.lastLineTop, height: e.lastLineHeight });
+        onRows?.((e.lineStarts ?? []).map((start, index) => ({
+          start, top: e.lineTops[index] ?? 0, right: e.lineRights[index] ?? 0, height: e.lineHeights[index] ?? 0,
+        })));
+      })}
+      accessibilityParagraphStarts={props.paragraphStarts ?? []}
+      accessibilityCommentTitle={props.commentActionLabel ?? ''}
+      onAccessibilityComment={onAccessibilityComment && (({ nativeEvent: e }) => onAccessibilityComment(e.paragraph))}
     >
       {props.spans.map((span, index) => (
         <RNUITextViewChild

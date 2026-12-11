@@ -7,13 +7,14 @@ import { useTranslation } from 'react-i18next';
 import { View, type LayoutChangeEvent } from 'react-native';
 import type { ChapterCommentStats } from '@/types';
 import { useParagraphMarkers } from '../../hooks/useParagraphMarkers';
-import { useSelectionMenuEnabled } from '../../hooks/useReaderFeatureGates';
+import { useParagraphCommentsEnabled, useSelectionMenuEnabled, useSingleTextEnabled } from '../../hooks/useReaderFeatureGates';
 import { lineLayout } from '../../utils/readerSelection';
 import { findParagraphTarget, type ParagraphTarget } from '../../utils/paragraphComments';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { markedParagraph } from './body/MarkedParagraph';
 import { SelectableParagraph } from './body/SelectableParagraph';
 import type { LineShared } from './body/SelectableLine';
+import { SingleTextChapter } from './body/SingleTextChapter';
 import type { ReaderColors } from './types';
 
 const SKELETON_WIDTHS = ['96%', '99%', '92%', '97%', '88%', '99%', '94%', '61%'] as const;
@@ -64,6 +65,12 @@ export function ReaderBody(props: Props) {
     storyId, chapterIndex, italicStyle: italic, selectionColor: colors.accent, colors, onOpen: open,
     textStyle: { fontSize, lineHeight: fontSize * lineHeightMultiplier, color: colors.text, fontFamily: readingFontFamily },
   }), [chapterIndex, colors, fontSize, italic, lineHeightMultiplier, open, readingFontFamily, storyId]);
+  const singleText = useSingleTextEnabled();
+  const commentLabel = useParagraphCommentsEnabled() ? t('reader.selection.comment') : undefined;
+  const { focusParagraph, onFocusLayout } = props;
+  const chapter = useMemo(() => ({
+    ...shared, paragraphs, markers, commentLabel, onComment: onOpenParagraph, focusParagraph, onFocusLayout,
+  }), [commentLabel, focusParagraph, markers, onFocusLayout, onOpenParagraph, paragraphs, shared]);
 
   // Yüklenirken boş sayfa değil, metnin ritmini taşıyan yer tutucu satırlar:
   // bölüm değiştirince "içerik yok" yanılsaması oluşmaz.
@@ -87,6 +94,18 @@ export function ReaderBody(props: Props) {
       <Text style={[styles.bodyText, textStyle, { color: props.colors.textSecondary, fontStyle: 'italic' }]}>
         {t('reader.emptyChapter')}
       </Text>
+    );
+  }
+
+  if (slots && singleText) {
+    return (
+      <SingleTextChapter
+        chapter={chapter}
+        firstTextIndex={props.firstTextIndex}
+        slots={slots}
+        fontSize={fontSize}
+        dropCap={{ color: props.accentColor, fontFamily: fonts.serif }}
+      />
     );
   }
 

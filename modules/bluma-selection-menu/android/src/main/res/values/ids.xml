@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Okuyucu paragrafındaki "Yorum yaz" erişilebilirlik eylemi -->
+  <item name="bluma_a11y_comment" type="id" />
+</resources>

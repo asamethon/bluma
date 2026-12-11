@@ -15,6 +15,8 @@ export const FLAG_DEFAULTS = {
   premiere: false,
   presence: false,
   selectionMenu: false,
+  // 3.11.2: bölüm tek seçilebilir metin (seçim paragraflar arası); eski binary'de satır satır kalır.
+  readerSingleText: false,
   // v4 Faz 4 (yazar tarafı, docs/V4-FAZ4-PLANI.md §8); `premiere` yukarıda.
   chapterAttachments: false,
   publishSheet: false,

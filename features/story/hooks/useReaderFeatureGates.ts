@@ -1,5 +1,5 @@
 import { isInternalBuild } from '@/features/devtools/utils/internalBuild';
-import { isSelectionMenuAvailable } from '@/modules/bluma-selection-menu';
+import { isSelectionMenuAvailable, isSingleTextAvailable } from '@/modules/bluma-selection-menu';
 import { useAppSelector } from '@/store/hooks';
 
 const useDemo = () => useAppSelector(state => state.readerExtras.demo) && isInternalBuild;
@@ -17,6 +17,17 @@ export function useSelectionMenuEnabled(): boolean {
   const demo = useDemo();
   const flag = useAppSelector(state => state.flags.values.selectionMenu);
   return (flag || demo) && isSelectionMenuAvailable;
+}
+
+/**
+ * Tek metin bölümü (3.11.2): seçim menüsü açık, bayrak (ya da demo) ve binary yaması var.
+ * Eski binary'de (satır konumları ve paragraf başına ekran okuyucu yok) satır satır kip kalır.
+ */
+export function useSingleTextEnabled(): boolean {
+  const demo = useDemo();
+  const selection = useSelectionMenuEnabled();
+  const flag = useAppSelector(state => state.flags.values.readerSingleText);
+  return selection && (flag || demo) && isSingleTextAvailable;
 }
 
 /** Bölüm sonu (3.12): bayrak (ya da demo). Kapalıyken eski kapanış (beğeni + gezinme) kalır. */
