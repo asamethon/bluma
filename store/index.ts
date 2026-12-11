@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from './slices/authSlice';
+import authorScheduleReducer from './slices/authorScheduleSlice';
 import challengeReducer from './slices/challengeSlice';
 import chatReducer from './slices/chatSlice';
 import conversationReducer from './slices/conversationSlice';
@@ -29,6 +30,7 @@ export const store = configureStore({
     auth: authReducer,
     story: storyReducer,
     storyDraft: storyDraftReducer,
+    authorSchedule: authorScheduleReducer,
     preferences: preferencesReducer,
     presence: presenceReducer,
     readingList: readingListReducer,

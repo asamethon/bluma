@@ -25,6 +25,7 @@ export type {
   NextChapterStatus,
   ReaderMood,
   ReaderUserRef,
+  ScheduledChapterInfo,
   Story,
   StoryCategory,
 } from './story';

@@ -5,7 +5,8 @@ export const documents = new Map<string, Data>();
 export const scenario = { failPublication: false, retryTransaction: false };
 export const testStore = {
   user: { id: 'writer', displayName: 'Yazar' } as { id: string; displayName: string } | null,
-  getState: () => ({ auth: { user: testStore.user } }),
+  getState: () => ({ auth: { user: testStore.user }, authorSchedule: { byStory: {}, demoSince: null, muted: {} },
+    readerExtras: { byChapter: {} } }),
   dispatch: jest.fn(),
 };
 
@@ -43,6 +44,10 @@ export const firestoreMock = {
   doc: reference,
   serverTimestamp: () => 'server-time',
   increment: (amount: number) => ({ __increment: amount }),
+  Timestamp: { fromMillis: (ms: number) => ({ toMillis: () => ms }) },
+  deleteField: () => undefined,
+  deleteDoc: jest.fn(async (ref: Ref) => { documents.delete(ref.path); }),
+  onSnapshot: jest.fn(() => () => {}),
   getDoc: jest.fn(async (ref: Ref) => snapshot(ref)),
   getDocs: jest.fn(async (ref: Ref) => ({ docs: [...documents.keys()]
     .filter(path => path.startsWith(ref.path + '/') && path.split('/').length === ref.path.split('/').length + 1)

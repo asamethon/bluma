@@ -1,6 +1,9 @@
 import i18n from '@/i18n';
 
-export type StudioChapter = { id: string; title: string; content: string };
+/** Planlı bölümün durumu (editörde listenin sonunda durur; bkz. utils/scheduledDraft). */
+export type ChapterSchedule = { publishAt: number; premiere: boolean };
+
+export type StudioChapter = { id: string; title: string; content: string; schedule?: ChapterSchedule };
 
 export const defaultChapterTitle = (number: number) => i18n.t('story.chapterN', { number });
 

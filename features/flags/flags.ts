@@ -15,6 +15,14 @@ export const FLAG_DEFAULTS = {
   premiere: false,
   presence: false,
   selectionMenu: false,
+  // v4 Faz 4 (yazar tarafı, docs/V4-FAZ4-PLANI.md §8); `premiere` yukarıda.
+  chapterAttachments: false,
+  publishSheet: false,
+  scheduledPublish: false,
+  questions: false,
+  loyalReaders: false,
+  milestones: false,
+  shareCards: false,
 } as const;
 
 export type FlagName = keyof typeof FLAG_DEFAULTS;

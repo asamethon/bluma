@@ -89,8 +89,8 @@ test('chapterExtras: yazar geçerli eki yazar, okur yazamaz, şekil zorlanır', 
   await expectWrite(extras, { song: SONG, mood: 'rain', hasPoll: true, updatedAt: new Date() }, author, 200, 'yazar');
   await expectWrite(extras, { mood: 'cafe' }, reader, 403, 'okur yazamaz');
   await expectWrite(extras, { mood: 'storm' }, author, 403, 'bilinmeyen ruh hali');
-  await expectWrite(extras, { premiere: { startsAt: new Date() } }, author, 200, 'prömiyer');
-  await expectWrite(extras, { premiere: { startsAt: 'yarın' } }, author, 403, 'prömiyer zamanı timestamp');
+  // Faz 4: premiere'i yalnız sunucu yazar (scheduledChapters.rules.test.cjs).
+  await expectWrite(extras, { premiere: { startsAt: new Date() } }, author, 403, 'prömiyeri yazar yazamaz');
   await expectWrite(extras, { song: { ...SONG, provider: 'spotify' } }, author, 403, 'sağlayıcı');
   await expectWrite(extras, { song: { ...SONG, extra: 'x' } }, author, 403, 'şarkıda fazla alan');
   await expectWrite(extras, { secret: true }, author, 403, 'bilinmeyen alan');
@@ -109,6 +109,9 @@ test('chapterExtras okuma bölümle aynı: yayında herkes, taslakta yalnız yaz
 test('nextChapter: yazar geçerli planı yazar ya da siler, bozuk şekil reddedilir', async () => {
   const story = await freshStory();
   const plan = { chapterId: 'ch9', number: 9, title: 'Son', publishAt: new Date(Date.now() + 86400000), premiere: true };
+  // Faz 4: plan yalnız eşleşen planlı bölüm dokümanı varken yazılır.
+  await db.doc(`${story}/scheduledChapters/ch9`).set({ sourceId: 'ch9', title: 'Son', content: 'x', wordCount: 1,
+    publishAt: plan.publishAt, premiere: true });
   await expectWrite(story, { nextChapter: plan }, author, 200, 'geçerli plan');
   await expectWrite(story, { nextChapter: null }, author, 200, 'plan kaldırma');
   await expectWrite(story, { nextChapter: { ...plan, number: 0 } }, author, 403, 'sıra ≥ 1');

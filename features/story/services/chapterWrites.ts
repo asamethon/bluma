@@ -3,12 +3,12 @@ import { collection, doc, getFirestore, serverTimestamp,
 import type { StudioChapter } from '../utils/chapterContent';
 import { wordCount } from '../utils/textStats';
 
-type Writer = {
+export type Writer = {
   set(ref: DocumentReference, data: DocumentData, options: SetOptions): unknown;
   delete(ref: DocumentReference): unknown;
 };
 
-export const chapterCollection = (storyId: string, group: 'chapters' | 'draftChapters') =>
+export const chapterCollection = (storyId: string, group: 'chapters' | 'draftChapters' | 'scheduledChapters') =>
   collection(getFirestore(), 'stories', storyId, group);
 
 /** Gövdeler, silmeler ve üstveri aynı atomik yayına eklenebilir. */

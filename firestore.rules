@@ -297,6 +297,14 @@ service cloud.firestore {
       match /readingProgress/{storyId} {
         allow read, write: if isOwner(userId);
       }
+      // v4 Faz 4: hikâye bildirimlerini kapatma (doküman varsa kapalı). Yalnız sahibi.
+      // Push süzgeci push-worker'da, sunucu aynası `story_mutes` (sync okur, Admin SDK).
+      match /storyMutes/{storyId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['createdAt'])
+          && request.resource.data.createdAt is timestamp;
+      }
 
       // Wrapped yıl özeti (users/{uid}/wrapped/2026). Yalnız sahibi okur;
       // yalnız Admin SDK yazar (server/push-worker/wrapped-2026.js).
@@ -364,7 +372,7 @@ service cloud.firestore {
           && request.resource.data.get('isEditorsPick', false) is bool;
       }
 
-      // v4 Faz 3: planlı sonraki bölüm (Faz 4 editörü yazar, yayında push-worker null yapar).
+      // v4 Faz 3: planlı sonraki bölüm (Faz 4 editörü yazar, yayında sunucu null yapar).
       function validNextChapter(value) {
         return value == null || (value is map
           && value.keys().hasOnly(['chapterId', 'number', 'title', 'publishAt', 'premiere'])
@@ -387,6 +395,21 @@ service cloud.firestore {
           && (song.get('appleMusicUrl', null) == null
               || (song.appleMusicUrl is string && song.appleMusicUrl.size() <= 1000))
           && song.storefront is string && song.storefront.size() <= 8;
+      }
+      // v4 Faz 4: nextChapter yalnız eşleşen planlı bölüm dokümanı varken (aynı batch dahil:
+      // existsAfter) ya da null'a yazılır. Alana dokunmayan güncellemeler (3.0.x editörü,
+      // sayaçlar) kontrol edilmez: eski istemcinin yayını planı bozmadan geçer.
+      function validNextChapterWrite() {
+        let value = request.resource.data.get('nextChapter', null);
+        return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['nextChapter'])
+          || value == null
+          || (validNextChapter(value) && existsAfter(
+            /databases/$(database)/documents/stories/$(storyId)/scheduledChapters/$(value.chapterId)));
+      }
+      // v4 Faz 4: chapterExtras.premiere'i yalnız sunucu (Admin SDK) yayın anında yazar.
+      function authorLeavesPremiere() {
+        return resource == null ? !('premiere' in request.resource.data)
+          : !request.resource.data.diff(resource.data).affectedKeys().hasAny(['premiere']);
       }
       function validChapterExtras(data) {
         return data.keys().hasOnly(['song', 'mood', 'hasPoll', 'premiere', 'updatedAt'])
@@ -412,7 +435,7 @@ service cloud.firestore {
       allow create: if canPublish() && request.resource.data.authorId == request.auth.uid
         && request.resource.data.get('isHidden', false) == false
         && request.resource.data.get('isEditorsPick', false) == false
-        && validNextChapter(request.resource.data.get('nextChapter', null));
+        && request.resource.data.get('nextChapter', null) == null;
       allow delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
       allow update: if isSignedIn() && (
         // Yazar sayaçları elle yazamaz: aksi hâlde kendi hikâyesinin
@@ -420,7 +443,7 @@ service cloud.firestore {
         // Yorum silerken gereken -1 aşağıdaki bump yolundan geçer.
         (resource.data.authorId == request.auth.uid && !onBannedDevice() && preservesManagementFields()
           && preserves(['likesCount', 'commentsCount', 'paragraphCommentsCount', 'viewsCount'])
-          && validNextChapter(request.resource.data.get('nextChapter', null)))
+          && validNextChapterWrite())
         || (isCounterBump('likesCount')
             && (counterProof(/databases/$(database)/documents/stories/$(storyId)/likes/$(request.auth.uid))
                 || request.resource.data.likesCount < resource.data.get('likesCount', 0)))
@@ -443,6 +466,44 @@ service cloud.firestore {
       // Otomatik kayıtlar yalnızca yazara açıktır; okuyucu /chapters kullanır.
       match /draftChapters/{chapterId} {
         allow read, write: if isStoryAuthor();
+      }
+
+      // v4 Faz 4: planlı bölüm (docs/V4-FAZ4-PLANI.md §2). Okur kuralı /chapters'ta olduğu
+      // için ayrı koleksiyon: okurlar ve taslağı olduğu gibi yayınlayan 3.0.x editörü görmez.
+      // Yalnız yazar; yayını sunucu (Admin SDK) yapar: chapters/{n} yazılır, bu doküman silinir.
+      // Oluşturma yalnız yayındaki hikâyeye (ilk bölüm planlanamaz) ve aynı yazımda
+      // nextChapter bu bölümü gösterirken: hikâye başına tek plan.
+      // Zaman: en geç 31 gün (istemci 30, saat payı); en erken 1 dk (istemci 15 dk; Native
+      // testler 5 dk). Metin düzeltmesi (otomatik kayıt) zamanı değiştirmeden her an yazılabilir.
+      match /scheduledChapters/{chapterId} {
+        function storyAfter() {
+          return getAfter(/databases/$(database)/documents/stories/$(storyId)).data;
+        }
+        function plannedHere() {
+          let next = storyAfter().get('nextChapter', null);
+          return next != null && next.chapterId == chapterId;
+        }
+        function validWindow(data) {
+          return data.publishAt > request.time + duration.value(1, 'm')
+            && data.publishAt < request.time + duration.value(31, 'd');
+        }
+        function validScheduled(data) {
+          return data.keys().hasOnly(['sourceId', 'title', 'content', 'wordCount', 'publishAt', 'premiere', 'updatedAt'])
+            && data.keys().hasAll(['sourceId', 'title', 'content', 'wordCount', 'publishAt', 'premiere'])
+            && data.sourceId == chapterId
+            && data.title is string && data.title.size() <= 500
+            && data.content is string && data.content.size() <= 200000
+            && data.wordCount is int && data.wordCount >= 0
+            && data.publishAt is timestamp && data.premiere is bool
+            && (!('updatedAt' in data) || data.updatedAt is timestamp);
+        }
+        allow read, delete: if isStoryAuthor();
+        allow create: if isStoryAuthor() && !onBannedDevice()
+          && validScheduled(request.resource.data) && validWindow(request.resource.data)
+          && storyAfter().isPublished == true && plannedHere();
+        allow update: if isStoryAuthor() && !onBannedDevice()
+          && validScheduled(request.resource.data)
+          && (request.resource.data.publishAt == resource.data.publishAt || validWindow(request.resource.data));
       }
 
       // Chapter bodies (bkz. YAPILACAKLAR 2.2) — okuma kuralı ebeveyn hikâye
@@ -480,7 +541,7 @@ service cloud.firestore {
         allow read: if get(/databases/$(database)/documents/stories/$(storyId)).data.isPublished == true
           || isStoryAuthor();
         allow create, update: if isStoryAuthor() && !onBannedDevice()
-          && validChapterExtras(request.resource.data);
+          && validChapterExtras(request.resource.data) && authorLeavesPremiere();
         allow delete: if isStoryAuthor();
       }
 
