@@ -5,11 +5,15 @@ import android.graphics.Rect
 import android.text.Selection
 import android.text.Spannable
 import android.view.ActionMode
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.View.OnLayoutChangeListener
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.ViewCompat
 import expo.modules.kotlin.AppContext
 import expo.modules.kotlin.viewevent.EventDispatcher
 import expo.modules.kotlin.views.ExpoView
@@ -23,11 +27,38 @@ import expo.modules.kotlin.views.ExpoView
 class BlumaSelectionMenuView(context: Context, appContext: AppContext) : ExpoView(context, appContext) {
   private val onMenuAction by EventDispatcher()
   private val onSelectionChange by EventDispatcher()
+  private val onAccessibilityComment by EventDispatcher()
 
   var actions: List<Pair<String, String>> = emptyList()
   var hideSystemMenu = false
   private var clearToken: Int? = null
   private var textView: TextView? = null
+  private val paragraphs = ParagraphAccessibility(this, { textView }) { onAccessibilityComment(mapOf("paragraph" to it)) }
+  private val relayout = OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> paragraphs.invalidateRoot() }
+
+  /** 3.11.2: boş değilse TalkBack metni paragraf paragraf okur (çocuk TextView gizlenir). */
+  val paragraphStarts get() = paragraphs.starts
+  val commentLabel get() = paragraphs.commentLabel
+
+  fun updateParagraphs(starts: List<Int>, commentLabel: String) {
+    paragraphs.starts = starts
+    paragraphs.commentLabel = commentLabel
+    applyParagraphMode()
+    paragraphs.invalidateRoot()
+  }
+
+  private fun applyParagraphMode() {
+    val active = paragraphs.starts.isNotEmpty()
+    ViewCompat.setAccessibilityDelegate(this, if (active) paragraphs else null)
+    textView?.importantForAccessibility =
+      if (active) IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS else IMPORTANT_FOR_ACCESSIBILITY_AUTO
+  }
+
+  override fun dispatchHoverEvent(event: MotionEvent): Boolean =
+    (paragraphs.starts.isNotEmpty() && paragraphs.dispatchHoverEvent(event)) || super.dispatchHoverEvent(event)
+
+  override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+    (paragraphs.starts.isNotEmpty() && paragraphs.dispatchKeyEvent(event)) || super.dispatchKeyEvent(event)
 
   fun updateClearToken(token: Int) {
     if (clearToken != null && clearToken != token) clearSelection()
@@ -49,8 +80,11 @@ class BlumaSelectionMenuView(context: Context, appContext: AppContext) : ExpoVie
 
   private fun attach(view: TextView) {
     if (textView === view) return
+    textView?.removeOnLayoutChangeListener(relayout)
     textView = view
     view.customSelectionActionModeCallback = callback
+    view.addOnLayoutChangeListener(relayout)
+    applyParagraphMode()
   }
 
   private fun clearSelection() {

@@ -13,3 +13,8 @@ android {
     versionName '0.1.0'
   }
 }
+
+dependencies {
+  // Paragraf başına TalkBack düğümleri (ExploreByTouchHelper)
+  implementation 'androidx.customview:customview:1.1.0'
+}

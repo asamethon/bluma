@@ -72,7 +72,9 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
         requestAnimationFrame(() => ui.scrollRef.current?.scrollTo({ y: height * ratio, animated: false }));
       }}
     >
-      <Pressable onTouchStart={pageTap.onTouchStart} onPress={pageTap.onPress} accessibilityLabel={story.title}>
+      {/* Sayfa dokunuşu yalnız görenler için (çubukları aç/kapa); erişilebilirlik öğesi olursa
+          VoiceOver/TalkBack içindeki metni ve düğmeleri (Tekrar dene, bölüm sonu) tek öğeye gömer. */}
+      <Pressable onTouchStart={pageTap.onTouchStart} onPress={pageTap.onPress} accessible={false} importantForAccessibility="no">
         {index === 0 && <ReaderStoryHeader story={story} colors={reading} />}
         <ReaderChapterHeader
           colors={reading}
