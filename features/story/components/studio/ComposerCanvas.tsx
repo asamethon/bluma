@@ -1,12 +1,17 @@
 import { Fonts, Radius, Spacing, useTheme } from '@/constants/theme';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
 import type { ComposerModel } from '../../hooks/useComposer';
 import { renderWithRanges } from '../../utils/richText';
+import { AttachmentStrip } from './attachments/AttachmentStrip';
+import { PollPreviewBlock } from './attachments/PollPreviewBlock';
 
 export function ComposerCanvas({ c }: { c: ComposerModel }) {
   const { colors, shadows } = useTheme();
   const { t } = useTranslation();
+  // Yazarken anket önizlemesi metnin yerini almasın: gövde odaktayken gizli.
+  const [writing, setWriting] = useState(false);
 
   return (
     <View style={[styles.paper, shadows.sm, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -18,10 +23,13 @@ export function ComposerCanvas({ c }: { c: ComposerModel }) {
         maxLength={80}
         style={[styles.title, { color: colors.text }]}
       />
+      <AttachmentStrip a={c.attachments} />
       <View style={[styles.divider, { backgroundColor: colors.divider }]} />
       <TextInput
         onChangeText={c.onChangeBody}
         onSelectionChange={e => c.onBodySelectionChange(e.nativeEvent.selection)}
+        onFocus={() => setWriting(true)}
+        onBlur={() => setWriting(false)}
         selection={c.forcedSel ?? undefined}
         placeholder={t('studio.bodyPlaceholder')}
         placeholderTextColor={colors.textLight}
@@ -31,6 +39,7 @@ export function ComposerCanvas({ c }: { c: ComposerModel }) {
       >
         {renderWithRanges(c.bodyDisplay, c.bodyRanges, { fontFamily: Fonts.serifItalic })}
       </TextInput>
+      {writing || c.focus ? null : <PollPreviewBlock a={c.attachments} />}
     </View>
   );
 }

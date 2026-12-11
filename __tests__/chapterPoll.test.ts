@@ -10,6 +10,7 @@ const open = {
   closed: false,
   myVote: null,
   notify: false,
+  revealNext: true,
 };
 
 describe('bölüm anketi', () => {
@@ -18,6 +19,8 @@ describe('bölüm anketi', () => {
     expect(parseChapterPoll({ ...open, options: [{ label: 'tek' }] })).toBeNull();
     expect(parseChapterPoll({ ...open, question: ' ' })).toBeNull();
     expect(parseChapterPoll(null)).toBeNull();
+    expect(parseChapterPoll({ ...open, revealNext: false })?.revealNext).toBe(false);
+    expect(parseChapterPoll({ ...open, revealNext: undefined })?.revealNext).toBe(true);
     expect(parseChapterPoll({ ...open, myVote: 5, totalVotes: -3 })).toMatchObject({ myVote: null, totalVotes: 0 });
     expect(parseChapterPoll({ ...open, options: [{ label: 'a', votes: 2 }, { label: 'b', votes: 1.7 }] })?.options)
       .toEqual([{ label: 'a', votes: 2 }, { label: 'b', votes: 1 }]);

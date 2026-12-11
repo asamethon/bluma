@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { searchSongs } from '../services/itunesSearch';
-import type { FeedSong } from '../types';
+import type { Song } from '@/types/song';
 
 const DEBOUNCE_MS = 350;
 const MIN_LENGTH = 2;
 
-type Result = { term: string; songs: FeedSong[]; failed: boolean };
+type Result = { term: string; songs: Song[]; failed: boolean };
 
 /**
  * Yazdıkça şarkı arar (gecikmeli, eski istek iptal edilir). Dış ağa abonelik

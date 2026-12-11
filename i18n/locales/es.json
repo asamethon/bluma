@@ -215,7 +215,58 @@
     "mediaGifSearch": "Buscar GIF",
     "mediaGif": "GIF de la galería",
     "mediaVideo": "Vídeo",
-    "mediaVideoHint": "Hasta {{seconds}} segundos"
+    "mediaVideoHint": "Hasta {{seconds}} segundos",
+    "attachments": {
+      "pill": "Extras",
+      "sheetTitle": "Extras del capítulo",
+      "add": "Añadir",
+      "change": "Cambiar",
+      "songAdd": "Añadir canción",
+      "songHint": "Canción · aparece al inicio del capítulo",
+      "pollAdd": "Añadir encuesta",
+      "pollHint": "Pregunta con 2-4 opciones al final del capítulo",
+      "pollFilledHint": "Encuesta · aparece al final del capítulo",
+      "pollUnavailable": "Cuando publiques tu historia podrás añadir encuestas a sus capítulos",
+      "pollLockedEmpty": "No se pueden añadir encuestas a un capítulo publicado",
+      "moodAdd": "Elegir ambiente",
+      "moodFilled": "Ambiente: {{mood}}",
+      "moodHint": "Sugiere un sonido ambiente al lector, nunca lo impone",
+      "footer": "Los extras pertenecen a este capítulo. Para quitar uno, tócalo y elige «Quitar».",
+      "song": {
+        "title": "Canción del capítulo",
+        "previewLabel": "Así lo verá el lector",
+        "previewNote": "El lector la ve al inicio del capítulo y la escucha con un toque.",
+        "select": "Elegir",
+        "remove": "Quitar canción",
+        "confirm": "Añadir al capítulo"
+      },
+      "poll": {
+        "title": "Encuesta de fin de capítulo",
+        "question": "Pregunta",
+        "questionPlaceholder": "¿Qué quieres preguntar a tus lectores?",
+        "options": "Opciones · {{min}}-{{max}}",
+        "addOption": "Añadir opción",
+        "reveal": "Revelar el resultado en el próximo capítulo",
+        "revealHint": "Quienes voten recibirán un aviso cuando salga el próximo capítulo",
+        "note": "La encuesta aparece al final del capítulo, tras el último párrafo. Las opciones no cambian después de publicar.",
+        "add": "Añadir encuesta",
+        "remove": "Quitar encuesta",
+        "locked": "El capítulo está publicado: la pregunta y las opciones ya no cambian, los votos se conservan.",
+        "invalid": "Escribe una pregunta y al menos dos opciones distintas.",
+        "failed": "No se pudo guardar la encuesta. Revisa tu conexión e inténtalo de nuevo."
+      },
+      "mood": {
+        "title": "Ambiente del capítulo",
+        "hint": "Se sugiere al lector al abrir el capítulo. Empieza con un toque, nunca solo.",
+        "none": "Ninguno",
+        "listen": "Escuchar",
+        "stop": "Detener"
+      },
+      "preview": {
+        "edit": "Editar",
+        "note": "No forma parte del texto; el lector ve la encuesta al final del capítulo."
+      }
+    }
   },
   "saved": {
     "title": "Historias guardadas",

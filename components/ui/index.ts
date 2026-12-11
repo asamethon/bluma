@@ -16,6 +16,7 @@ export { SettingsGroup } from "./SettingsGroup";
 export { EmptyState } from "./EmptyState";
 export { Callout } from "./Callout";
 export { Skeleton, SkeletonRow } from "./Skeleton";
+export { PollOptionInputs } from "./PollOptionInputs";
 export { SegmentedControl } from "./SegmentedControl";
 export { Sheet } from "./Sheet";
 export { useSheetAction } from "./useSheetAction";

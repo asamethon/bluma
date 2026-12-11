@@ -6,6 +6,7 @@ import { publishSideEffects } from '@/features/story/services/storyMutations';
 import { openStory } from '@/features/story/services/storyDraft';
 import { storyActions } from '@/store/storyStore';
 import { documents, resetChapterDatabase, scenario } from './support/chapterFirestore';
+import { readerRequest } from '@/features/story/services/readerApi';
 
 jest.mock('@react-native-firebase/firestore', () => jest.requireActual('./support/chapterFirestore').firestoreMock);
 jest.mock('@/store', () => ({ store: jest.requireActual('./support/chapterFirestore').testStore }));
@@ -15,6 +16,7 @@ jest.mock('@/features/story/services/storyMutations', () => ({ publishSideEffect
 jest.mock('@/store/storyStore', () => ({ storyActions: { getStoryById: jest.fn(), loadAllChapters: jest.fn() } }));
 jest.mock('@/features/story/services/storyCache', () => ({ forgetStory: jest.fn() }));
 jest.mock('@/features/story/services/listeners/storyFeedListeners', () => ({ applyStoryChange: jest.fn() }));
+jest.mock('@/features/story/services/readerApi', () => ({ readerRequest: jest.fn(async () => undefined) }));
 jest.mock('@/utils/logger', () => ({ logger: { error: jest.fn() } }));
 
 const first = { id: 'one', title: 'İlk bölüm', content: 'Yayındaki metin' };
@@ -65,6 +67,8 @@ it('silinen bölümü yeniden eklemek duyuruyu tekrarlamaz ve bölüm beğenisi 
   documents.set('stories/story/chapters/0', { ...documents.get('stories/story/chapters/0'), likesCount: 7 });
   await publishDraft('story', [first]);
   expect(await getChapter('story', 1)).toBeNull();
+  // Yayından düşen bölümün anketi de silinir (ekleri gibi).
+  expect(readerRequest).toHaveBeenCalledWith('DELETE', `/v1/chapters/${second.id}/poll`, { auth: 'required' });
   await publishDraft('story', [first, second]);
   expect((await getChapter('story', 0))?.likesCount).toBe(7);
   expect(notificationActions.announceStory).not.toHaveBeenCalled();

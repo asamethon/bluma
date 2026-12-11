@@ -1,11 +1,9 @@
-import { Text } from '@/components/ui';
-import { Fonts, Radius, Spacing, useTheme } from '@/constants/theme';
+import { PollOptionInputs, Text } from '@/components/ui';
+import { Radius, Spacing, useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { POLL_DURATIONS, type PollDuration } from '../../utils/composeDraft';
-
-const OPTION_MAX = 80;
 
 function DurationChip({ hours, active, onPress }: { hours: PollDuration; active: boolean; onPress: () => void }) {
   const { colors, borders } = useTheme();
@@ -48,19 +46,7 @@ export function PollEditor({ options, duration, onOption, onDuration, onRemove }
             <Text variant="bodyStrong" color={colors.error}>{t('feed.compose.poll.remove')}</Text>
           </Pressable>
         </View>
-        {options.map((option, index) => (
-          <TextInput
-            key={index}
-            value={option}
-            onChangeText={text => onOption(index, text)}
-            placeholder={t('feed.compose.poll.option', { number: index + 1 })}
-            placeholderTextColor={colors.textLight}
-            maxLength={OPTION_MAX}
-            returnKeyType="next"
-            style={[styles.option, { color: colors.text, borderColor: colors.border, borderWidth: borders.thin }]}
-            selectionColor={colors.primary}
-          />
-        ))}
+        <PollOptionInputs options={options} onOption={onOption} />
         <View style={styles.durations}>
           <Text variant="body" tone="textSecondary" style={styles.durationLabel}>{t('feed.compose.poll.durationLabel')}</Text>
           {POLL_DURATIONS.map(hours => (
@@ -81,10 +67,6 @@ const styles = StyleSheet.create({
   card: { borderRadius: Radius.lg, padding: Spacing.lg, gap: Spacing.sm },
   header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginBottom: Spacing.xs },
   title: { flex: 1 },
-  option: {
-    height: 44, borderRadius: Radius.lg, paddingHorizontal: 14,
-    fontFamily: Fonts.sansRegular, fontSize: 16,
-  },
   durations: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginTop: Spacing.sm },
   durationLabel: { flex: 1 },
   chip: { height: 28, paddingHorizontal: 12, borderRadius: Radius.md, justifyContent: 'center' },

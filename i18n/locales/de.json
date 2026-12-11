@@ -215,7 +215,58 @@
     "mediaGifSearch": "GIFs suchen",
     "mediaGif": "GIF aus der Galerie",
     "mediaVideo": "Video",
-    "mediaVideoHint": "Bis zu {{seconds}} Sekunden"
+    "mediaVideoHint": "Bis zu {{seconds}} Sekunden",
+    "attachments": {
+      "pill": "Extras",
+      "sheetTitle": "Kapitel-Extras",
+      "add": "Hinzufügen",
+      "change": "Ändern",
+      "songAdd": "Song hinzufügen",
+      "songHint": "Song · erscheint am Kapitelanfang",
+      "pollAdd": "Umfrage hinzufügen",
+      "pollHint": "Frage mit 2-4 Optionen am Kapitelende",
+      "pollFilledHint": "Umfrage · erscheint am Kapitelende",
+      "pollUnavailable": "Sobald deine Geschichte veröffentlicht ist, kannst du Umfragen hinzufügen",
+      "pollLockedEmpty": "Veröffentlichten Kapiteln kann keine Umfrage hinzugefügt werden",
+      "moodAdd": "Stimmung wählen",
+      "moodFilled": "Stimmung: {{mood}}",
+      "moodHint": "Schlägt Lesenden eine Klangkulisse vor, spielt sie nie automatisch",
+      "footer": "Extras gehören zu diesem Kapitel. Zum Entfernen tippe darauf und wähle „Entfernen“.",
+      "song": {
+        "title": "Kapitelsong",
+        "previewLabel": "So sehen es Lesende",
+        "previewNote": "Lesende sehen ihn am Kapitelanfang und hören ihn mit einem Tipp.",
+        "select": "Wählen",
+        "remove": "Song entfernen",
+        "confirm": "Zum Kapitel hinzufügen"
+      },
+      "poll": {
+        "title": "Umfrage am Kapitelende",
+        "question": "Frage",
+        "questionPlaceholder": "Was möchtest du deine Lesenden fragen?",
+        "options": "Optionen · {{min}}-{{max}}",
+        "addOption": "Option hinzufügen",
+        "reveal": "Ergebnis im nächsten Kapitel zeigen",
+        "revealHint": "Wer abstimmt, wird beim nächsten Kapitel benachrichtigt",
+        "note": "Die Umfrage erscheint am Kapitelende nach dem letzten Absatz. Nach der Veröffentlichung bleiben die Optionen fest.",
+        "add": "Umfrage hinzufügen",
+        "remove": "Umfrage entfernen",
+        "locked": "Das Kapitel ist veröffentlicht: Frage und Optionen ändern sich nicht mehr, Stimmen bleiben erhalten.",
+        "invalid": "Schreib eine Frage und mindestens zwei verschiedene Optionen.",
+        "failed": "Umfrage konnte nicht gespeichert werden. Prüfe deine Verbindung und versuch es erneut."
+      },
+      "mood": {
+        "title": "Stimmung des Kapitels",
+        "hint": "Wird Lesenden beim Öffnen vorgeschlagen. Startet mit einem Tipp, nie von selbst.",
+        "none": "Keine",
+        "listen": "Anhören",
+        "stop": "Stopp"
+      },
+      "preview": {
+        "edit": "Bearbeiten",
+        "note": "Nicht Teil des Textes; Lesende sehen die Umfrage am Kapitelende."
+      }
+    }
   },
   "saved": {
     "title": "Gespeicherte Geschichten",

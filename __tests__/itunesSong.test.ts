@@ -1,8 +1,8 @@
-import { formatDuration, toFeedSong } from '@/features/feed/utils/itunesSong';
+import { formatDuration, toSong } from '@/features/song/utils/itunesSong';
 
-describe('toFeedSong', () => {
+describe('toSong', () => {
   it('iTunes satırını FeedSong yapar ve kapağı büyütür', () => {
-    expect(toFeedSong({
+    expect(toSong({
       kind: 'song', trackId: 42, trackName: 'Gece Treni', artistName: 'Kuzey Sesi',
       artworkUrl100: 'https://is1.mzstatic.com/a/100x100bb.jpg', trackTimeMillis: 222000,
       trackViewUrl: 'https://music.apple.com/tr/album/x?i=42',
@@ -14,8 +14,8 @@ describe('toFeedSong', () => {
   });
 
   it('şarkı olmayan ya da eksik satırı eler', () => {
-    expect(toFeedSong({ kind: 'music-video', trackId: 1, trackName: 'a', artistName: 'b' })).toBeNull();
-    expect(toFeedSong({ kind: 'song', trackId: 1, artistName: 'b' })).toBeNull();
+    expect(toSong({ kind: 'music-video', trackId: 1, trackName: 'a', artistName: 'b' })).toBeNull();
+    expect(toSong({ kind: 'song', trackId: 1, artistName: 'b' })).toBeNull();
   });
 });
 

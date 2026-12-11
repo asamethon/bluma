@@ -215,7 +215,58 @@
     "mediaGifSearch": "Procurar GIF",
     "mediaGif": "GIF da galeria",
     "mediaVideo": "Vídeo",
-    "mediaVideoHint": "Até {{seconds}} segundos"
+    "mediaVideoHint": "Até {{seconds}} segundos",
+    "attachments": {
+      "pill": "Extras",
+      "sheetTitle": "Extras do capítulo",
+      "add": "Adicionar",
+      "change": "Alterar",
+      "songAdd": "Adicionar música",
+      "songHint": "Música · aparece no início do capítulo",
+      "pollAdd": "Adicionar sondagem",
+      "pollHint": "Pergunta com 2-4 opções no fim do capítulo",
+      "pollFilledHint": "Sondagem · aparece no fim do capítulo",
+      "pollUnavailable": "Quando publicares a tua história, podes adicionar sondagens aos capítulos",
+      "pollLockedEmpty": "Não é possível adicionar sondagens a um capítulo publicado",
+      "moodAdd": "Escolher ambiente",
+      "moodFilled": "Ambiente: {{mood}}",
+      "moodHint": "Sugere um som ambiente ao leitor, nunca o impõe",
+      "footer": "Os extras pertencem a este capítulo. Para remover, toca no extra e escolhe «Remover».",
+      "song": {
+        "title": "Música do capítulo",
+        "previewLabel": "Assim o leitor verá",
+        "previewNote": "O leitor vê-a no início do capítulo e ouve-a com um toque.",
+        "select": "Escolher",
+        "remove": "Remover música",
+        "confirm": "Adicionar ao capítulo"
+      },
+      "poll": {
+        "title": "Sondagem de fim de capítulo",
+        "question": "Pergunta",
+        "questionPlaceholder": "O que queres perguntar aos teus leitores?",
+        "options": "Opções · {{min}}-{{max}}",
+        "addOption": "Adicionar opção",
+        "reveal": "Revelar o resultado no próximo capítulo",
+        "revealHint": "Quem votar é avisado quando sair o próximo capítulo",
+        "note": "A sondagem aparece no fim do capítulo, depois do último parágrafo. As opções não mudam depois de publicar.",
+        "add": "Adicionar sondagem",
+        "remove": "Remover sondagem",
+        "locked": "O capítulo está publicado: a pergunta e as opções já não mudam, os votos mantêm-se.",
+        "invalid": "Escreve uma pergunta e pelo menos duas opções diferentes.",
+        "failed": "Não foi possível guardar a sondagem. Verifica a ligação e tenta de novo."
+      },
+      "mood": {
+        "title": "Ambiente do capítulo",
+        "hint": "Sugerido ao leitor ao abrir o capítulo. Começa com um toque, nunca sozinho.",
+        "none": "Nenhum",
+        "listen": "Ouvir",
+        "stop": "Parar"
+      },
+      "preview": {
+        "edit": "Editar",
+        "note": "Não faz parte do texto; o leitor vê a sondagem no fim do capítulo."
+      }
+    }
   },
   "saved": {
     "title": "Histórias guardadas",

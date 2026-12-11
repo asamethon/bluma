@@ -215,7 +215,58 @@
     "mediaGifSearch": "GIF 검색",
     "mediaGif": "갤러리에서 GIF",
     "mediaVideo": "동영상",
-    "mediaVideoHint": "최대 {{seconds}}초"
+    "mediaVideoHint": "최대 {{seconds}}초",
+    "attachments": {
+      "pill": "첨부",
+      "sheetTitle": "챕터 첨부",
+      "add": "추가",
+      "change": "변경",
+      "songAdd": "노래 추가",
+      "songHint": "노래 · 챕터 시작 부분에 표시",
+      "pollAdd": "투표 추가",
+      "pollHint": "챕터 끝에 2~4개 선택지 질문",
+      "pollFilledHint": "투표 · 챕터 끝에 표시",
+      "pollUnavailable": "이야기를 발행하면 챕터에 투표를 추가할 수 있어요",
+      "pollLockedEmpty": "발행된 챕터에는 투표를 추가할 수 없어요",
+      "moodAdd": "분위기 선택",
+      "moodFilled": "분위기: {{mood}}",
+      "moodHint": "독자에게 배경음을 제안하며 강제로 재생하지 않아요",
+      "footer": "첨부는 이 챕터에 속해요. 삭제하려면 첨부를 탭하고 “삭제”를 선택하세요.",
+      "song": {
+        "title": "챕터 노래",
+        "previewLabel": "독자에게 이렇게 보여요",
+        "previewNote": "독자는 챕터 시작 부분에서 보고 한 번 탭으로 들을 수 있어요.",
+        "select": "선택",
+        "remove": "노래 삭제",
+        "confirm": "챕터에 추가"
+      },
+      "poll": {
+        "title": "챕터 끝 투표",
+        "question": "질문",
+        "questionPlaceholder": "독자에게 무엇을 묻고 싶나요?",
+        "options": "선택지 · {{min}}~{{max}}",
+        "addOption": "선택지 추가",
+        "reveal": "다음 챕터에서 결과 공개",
+        "revealHint": "투표한 사람에게 다음 챕터가 나오면 알림이 가요",
+        "note": "투표는 챕터 끝, 마지막 문단 다음에 표시돼요. 발행 후에는 선택지를 바꿀 수 없어요.",
+        "add": "투표 추가",
+        "remove": "투표 삭제",
+        "locked": "발행된 챕터예요: 질문과 선택지는 더 이상 바꿀 수 없고 투표는 유지돼요.",
+        "invalid": "질문 하나와 서로 다른 선택지를 두 개 이상 입력하세요.",
+        "failed": "투표를 저장하지 못했어요. 연결을 확인하고 다시 시도하세요."
+      },
+      "mood": {
+        "title": "챕터 분위기",
+        "hint": "독자가 챕터를 열면 제안돼요. 한 번 탭으로 시작하며 저절로 재생되지 않아요.",
+        "none": "없음",
+        "listen": "듣기",
+        "stop": "정지"
+      },
+      "preview": {
+        "edit": "편집",
+        "note": "본문에 포함되지 않아요. 독자는 챕터 끝에서 투표를 봐요."
+      }
+    }
   },
   "saved": {
     "title": "저장한 스토리",

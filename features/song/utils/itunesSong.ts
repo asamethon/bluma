@@ -1,4 +1,4 @@
-import type { FeedSong } from '../types';
+import type { Song } from '@/types/song';
 
 /** iTunes Search API'nin bize gereken alanları. */
 export type ItunesTrack = {
@@ -11,8 +11,8 @@ export type ItunesTrack = {
   trackViewUrl?: string;
 };
 
-/** Sonuç satırını FeedSong'a çevirir; eksik ya da şarkı olmayan satır null döner. */
-export function toFeedSong(track: ItunesTrack): FeedSong | null {
+/** Sonuç satırını Song'a çevirir; eksik ya da şarkı olmayan satır null döner. */
+export function toSong(track: ItunesTrack): Song | null {
   if (track.kind !== 'song' || !track.trackId || !track.trackName || !track.artistName) return null;
   return {
     provider: 'itunes',

@@ -215,7 +215,58 @@
     "mediaGifSearch": "Cari GIF",
     "mediaGif": "GIF dari galeri",
     "mediaVideo": "Video",
-    "mediaVideoHint": "Maksimal {{seconds}} detik"
+    "mediaVideoHint": "Maksimal {{seconds}} detik",
+    "attachments": {
+      "pill": "Lampiran",
+      "sheetTitle": "Lampiran bab",
+      "add": "Tambah",
+      "change": "Ganti",
+      "songAdd": "Tambah lagu",
+      "songHint": "Lagu · tampil di awal bab",
+      "pollAdd": "Tambah polling",
+      "pollHint": "Pertanyaan 2-4 pilihan di akhir bab",
+      "pollFilledHint": "Polling · tampil di akhir bab",
+      "pollUnavailable": "Setelah ceritamu terbit, kamu bisa menambahkan polling ke bab-babnya",
+      "pollLockedEmpty": "Polling tidak bisa ditambahkan ke bab yang sudah terbit",
+      "moodAdd": "Pilih suasana",
+      "moodFilled": "Suasana: {{mood}}",
+      "moodHint": "Menyarankan suara latar ke pembaca, tidak pernah memaksa",
+      "footer": "Lampiran milik bab ini. Untuk menghapus, ketuk lampirannya lalu pilih “Hapus”.",
+      "song": {
+        "title": "Lagu bab",
+        "previewLabel": "Begini pembaca akan melihatnya",
+        "previewNote": "Pembaca melihatnya di awal bab dan memutarnya dengan sekali ketuk.",
+        "select": "Pilih",
+        "remove": "Hapus lagu",
+        "confirm": "Tambahkan ke bab"
+      },
+      "poll": {
+        "title": "Polling akhir bab",
+        "question": "Pertanyaan",
+        "questionPlaceholder": "Apa yang ingin kamu tanyakan ke pembaca?",
+        "options": "Pilihan · {{min}}-{{max}}",
+        "addOption": "Tambah pilihan",
+        "reveal": "Ungkap hasilnya di bab berikutnya",
+        "revealHint": "Pemberi suara diberi tahu saat bab berikutnya terbit",
+        "note": "Polling tampil di akhir bab, setelah paragraf terakhir. Pilihan tidak bisa diubah setelah terbit.",
+        "add": "Tambahkan polling",
+        "remove": "Hapus polling",
+        "locked": "Bab sudah terbit: pertanyaan dan pilihan tidak bisa diubah lagi, suara tetap tersimpan.",
+        "invalid": "Tulis satu pertanyaan dan minimal dua pilihan yang berbeda.",
+        "failed": "Polling gagal disimpan. Periksa koneksimu lalu coba lagi."
+      },
+      "mood": {
+        "title": "Suasana bab",
+        "hint": "Disarankan ke pembaca saat membuka bab. Mulai dengan sekali ketuk, tidak pernah otomatis.",
+        "none": "Tidak ada",
+        "listen": "Dengar",
+        "stop": "Hentikan"
+      },
+      "preview": {
+        "edit": "Edit",
+        "note": "Bukan bagian dari teks; pembaca melihat polling di akhir bab."
+      }
+    }
   },
   "saved": {
     "title": "Cerita tersimpan",
