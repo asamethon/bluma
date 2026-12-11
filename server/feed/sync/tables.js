@@ -12,6 +12,10 @@ const TABLES = {
   stories: { keys: ['id'], columns: ['id', 'author_id', 'title', 'cover_image', 'category', 'chapters_count',
     'views_count', 'reading_time', 'is_completed', 'is_adult', 'is_hidden', 'chapter_ids', 'chapter_titles',
     'next_chapter_id', 'next_chapter_at', 'next_chapter_premiere', 'created_at', 'updated_at'] },
+  // v4 Faz 4
+  chapter_extras_mirror: { keys: ['chapter_id'], columns: ['chapter_id', 'story_id', 'song', 'mood', 'has_poll',
+    'updated_at'] },
+  story_mutes: { keys: ['story_id', 'user_id'], columns: ['story_id', 'user_id', 'created_at'] },
 };
 
 function upsertSql(table) {

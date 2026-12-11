@@ -4,9 +4,14 @@
 //   - presence: 1 günden eski satırlar silinir
 //   - anket: 30 günü dolanlar kapanır, "Haber ver" bildirimi
 //   - YouTube: 25 günü geçen eşleşmeler yenilenir, kuyruktakiler kota ölçüsünde aranır
+// Dakikalık iş (v4 Faz 4): planlı yayın (services/scheduledPublish.js), yalnız
+// `scheduledPublish` bayrağı açıkken. Bayrak acil kapatma anahtarıdır: kapalıyken hiçbir
+// planlı bölüm yayınlanmaz, planlar bekler. Bir tur bitmeden yenisi başlamaz.
 import { closeExpiredPolls } from './services/chapterRelease.js';
+import { publishDueChapters } from './services/scheduledPublish.js';
 
 const HOUR = 60 * 60 * 1000;
+const MINUTE = 60 * 1000;
 
 export async function cleanupPresence(pool) {
   const { rowCount } = await pool.query("DELETE FROM presence WHERE seen_at < now() - interval '1 day'");
@@ -34,5 +39,35 @@ export function startJobs(context) {
   const first = setTimeout(tick, 60_000);
   const timer = setInterval(tick, HOUR);
   first.unref();
+  timer.unref();
+}
+
+/** Bir dakikalık tur. Bayrak kapalıysa (ya da Firestore yoksa) hiçbir şey yapmaz. */
+export async function runMinute({ pool, notifier, firestore, flags }) {
+  if (flags?.scheduledPublish !== true || !firestore) return null;
+  try {
+    const counts = await publishDueChapters({ pool, firestore: firestore(), notifier });
+    const busy = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `${k}:${n}`).join(' ');
+    if (busy) console.log(`[jobs] schedule: ${busy}`);
+    return counts;
+  } catch (error) {
+    console.error('[jobs] schedule başarısız:', error.message);
+    return null;
+  }
+}
+
+/** `firestore`: Admin Firestore'u döndüren fonksiyon (ilk kullanımda kurulur). */
+export function startMinuteJobs(context) {
+  let running = false;
+  const tick = async () => {
+    if (running) return;
+    running = true;
+    try {
+      await runMinute(context);
+    } finally {
+      running = false;
+    }
+  };
+  const timer = setInterval(() => void tick(), MINUTE);
   timer.unref();
 }

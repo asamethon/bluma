@@ -110,6 +110,48 @@ function nextChapterColumns(value) {
   return { next_chapter_id: chapterId.slice(0, 128), next_chapter_at: at, next_chapter_premiere: value.premiere === true };
 }
 
+const MOODS = new Set(['rain', 'fireplace', 'cafe', 'night', 'sea']);
+const textOrNull = (value, max) => (typeof value === 'string' && value.trim() ? value.slice(0, max) : null);
+
+/** chapterExtras.song (iTunes): okuyucunun parseSong'uyla aynı süzgeç; bozuksa null. */
+function chapterSong(raw) {
+  if (!raw || typeof raw !== 'object' || raw.provider !== 'itunes') return null;
+  const { trackId } = raw;
+  const title = textOrNull(raw.title, 300);
+  const artist = textOrNull(raw.artist, 300);
+  const artworkUrl = httpUrl(raw.artworkUrl);
+  if (!Number.isSafeInteger(trackId) || trackId <= 0 || !title || !artist || !artworkUrl) return null;
+  return {
+    trackId, title, artist, artworkUrl,
+    durationMs: Number.isSafeInteger(raw.durationMs) && raw.durationMs > 0 ? raw.durationMs : null,
+    appleMusicUrl: httpUrl(raw.appleMusicUrl),
+    storefront: textOrNull(raw.storefront, 8)?.toLowerCase() ?? 'tr',
+  };
+}
+
+/** stories/{storyId}/chapterExtras/{chapterId} (v4 Faz 4: soundtrack). */
+export function chapterExtrasRow(doc) {
+  const storyId = ownerOf(doc);
+  if (!storyId) return null;
+  const data = doc.data();
+  const song = chapterSong(data.song);
+  return {
+    chapter_id: doc.id,
+    story_id: storyId,
+    song: song ? JSON.stringify(song) : null,
+    mood: MOODS.has(data.mood) ? data.mood : null,
+    has_poll: data.hasPoll === true,
+    updated_at: toDate(data.updatedAt) ?? toDate(doc.updateTime) ?? new Date(),
+  };
+}
+
+/** users/{uid}/storyMutes/{storyId} (v4 Faz 4: hikâye bildirimlerini kapatma). */
+export function storyMuteRow(doc) {
+  const userId = ownerOf(doc);
+  if (!userId) return null;
+  return { user_id: userId, story_id: doc.id, created_at: toDate(doc.data().createdAt) ?? toDate(doc.createTime) ?? new Date() };
+}
+
 /** Dokümanın satır anahtarı: silme olayında `data()` boş olabilir, yoldan çıkarılır. */
 export const keyOf = {
   users: doc => [doc.id],
@@ -117,4 +159,6 @@ export const keyOf = {
   blocks: doc => [ownerOf(doc), doc.id],
   conversations: doc => [doc.id],
   stories: doc => [doc.id],
+  chapter_extras_mirror: doc => [doc.id],
+  story_mutes: doc => [doc.id, ownerOf(doc)],
 };

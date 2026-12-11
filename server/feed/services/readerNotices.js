@@ -1,6 +1,11 @@
 // Okuyucu bildirimleri (v4 Faz 3, karar §10-13: kişi başına TEK bildirim).
-//   chapter_reminder  "Hatırlat" dediğin bölüm yayında (varsa anket sonucu da içinde)
-//   poll_result       "Haber ver" dediğin anket kapandı (sonraki bölüm ya da 30 gün)
+//   chapter_reminder   "Hatırlat" dediğin bölüm yayında (varsa anket sonucu da içinde)
+//   poll_result        "Haber ver" dediğin anket kapandı (sonraki bölüm ya da 30 gün)
+// v4 Faz 4 (PR 4.2):
+//   new_chapter        planlı bölüm yayında (sunucu duyurusu; hemen yayında istemci duyurur
+//                      ve aynı i18n anahtarlarını kullanır)
+//   chapter_postponed  "Hatırlat" dediğin planlı bölüm ertelendi (yazar planı iptal etti)
+//   schedule_failed    yazara: planlı bölüm 3 denemede yayınlanamadı
 //
 // Eski istemciler bu türleri tanımaz: genel zil ikonu ve dokümandaki yazılı
 // başlık/metin görünür; push da yazılı metinle gider. v4 istemcisi metni
@@ -23,13 +28,39 @@ const COPY = {
     titleKey: 'notifications.pollResultTitle',
     messageKey: 'notifications.pollResultMessage',
   },
+  new_chapter: {
+    title: 'Yeni Bölüm',
+    message: ({ author, story, chapter }) => `${author}, "${story}" hikâyesine yeni bir bölüm ekledi (${chapter}. bölüm)`,
+    titleKey: 'notifications.newChapterTitle',
+    messageKey: 'notifications.newChapterMessageNumbered',
+  },
+  chapter_postponed: {
+    title: 'Beklediğin bölüm ertelendi',
+    message: ({ story }) => `${story}: Yazar bu bölümün planını iptal etti. Yeni zaman belli olunca hikâye sayfasında görünür.`,
+    titleKey: 'notifications.chapterPostponedTitle',
+    messageKey: 'notifications.chapterPostponedMessage',
+  },
+  schedule_failed: {
+    title: 'Planlı bölüm yayınlanamadı',
+    message: ({ story }) => `${story}: Planladığın bölüm zamanında yayınlanamadı. Stüdyo'dan şimdi yayınlayabilirsin.`,
+    titleKey: 'notifications.scheduleFailedTitle',
+    messageKey: 'notifications.scheduleFailedMessage',
+  },
 };
 
-const ID_PREFIX = { chapter_reminder: 'chapterReminder', poll_result: 'pollResult' };
+// Kimlik önekleri istemciye kapalı olmalı (firestore.rules notifications: PR 4.1).
+const ID_PREFIX = {
+  chapter_reminder: 'chapterReminder', poll_result: 'pollResult',
+  new_chapter: 'newChapter', chapter_postponed: 'chapterPostponed', schedule_failed: 'scheduleFailed',
+};
 
-/** Bildirim dokümanının kimliği: tür + bölüm + alıcı başına tek. */
-export function readerNoticeId(type, chapterId, userId) {
-  return `${ID_PREFIX[type]}_${chapterId}_${userId}`;
+/**
+ * Bildirim dokümanının kimliği: tür + anahtar + alıcı başına tek. Anahtar çoğunlukla
+ * bölüm kimliği; aynı bölüm yeniden planlanabildiği için ertelendi/başarısız türlerinde
+ * plan zamanı da anahtara girer (`c12-1765000000`).
+ */
+export function readerNoticeId(type, key, userId) {
+  return `${ID_PREFIX[type]}_${key}_${userId}`;
 }
 
 /**
@@ -37,14 +68,15 @@ export function readerNoticeId(type, chapterId, userId) {
  * damgaları hariç). `chapterId`: dokununca açılacak bölüm (hatırlatmada yeni
  * bölüm, ankette anketin bölümü); `chapterNumber` biliniyorsa okuyucu o sıraya açılır.
  */
-export function readerNotice({ userId, authorId, type, storyId, chapterId, story, chapter, chapterNumber }) {
+export function readerNotice({ userId, authorId, type, storyId, chapterId, story, chapter, chapterNumber, author, key }) {
   const copy = COPY[type];
   if (!copy) throw new Error(`bilinmeyen tür: ${type}`);
-  const params = { story, chapter: chapter ?? '' };
+  const params = { story, chapter: chapter ?? '', ...(author ? { author } : {}) };
   const data = { storyId, chapterId, i18n: { titleKey: copy.titleKey, messageKey: copy.messageKey, params } };
+  if (type === 'new_chapter') data.storyTitle = story;
   if (Number.isInteger(chapterNumber) && chapterNumber > 0) data.chapterNumber = chapterNumber;
   return {
-    id: readerNoticeId(type, chapterId, userId),
+    id: readerNoticeId(type, key ?? chapterId, userId),
     doc: { userId, senderId: authorId, type, title: copy.title, message: copy.message(params), data, isRead: false },
   };
 }
