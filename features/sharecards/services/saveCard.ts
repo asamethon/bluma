@@ -1,3 +1,4 @@
+import { hasMediaLibrary } from '@/lib/nativeCapabilities';
 import Share from 'react-native-share';
 import { fileUrl } from './shareCard';
 import { saveToGallery } from './saveToGallery';
@@ -12,8 +13,10 @@ export type SaveCardResult = 'saved' | 'sheet';
  * Dosyalar orada. Karar modülün çalışma anında var olup olmadığına göre verilir.
  */
 export async function saveCard(imageUri: string): Promise<SaveCardResult> {
-  const gallery = await saveToGallery(imageUri);
-  if (gallery.ok) return 'saved';
+  if (hasMediaLibrary()) {
+    const gallery = await saveToGallery(imageUri);
+    if (gallery.ok) return 'saved';
+  }
   await Share.open({
     url: fileUrl(imageUri),
     type: 'image/png',
