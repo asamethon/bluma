@@ -124,7 +124,7 @@ Tarihler hedeftir. Wrapped (20 Aralık) bu planın dışında ama aynı haftalar
 - Bölüm sonu: anket, sonraki bölüm ya da geri sayım, beğen/yorum/paylaş, yazar künyesi ve takip, prömiyer girişi.
 - Şu an okuyor.
 
-### Faz 4: Yazar tarafı (Tur 3, 11 - 27 Aralık; öne alındı, ayrıntı `docs/V4-FAZ4-PLANI.md`)
+### Faz 4: Yazar tarafı (Tur 3, 11 - 16 Aralık, üç paralel şerit; ayrıntı `docs/V4-FAZ4-PLANI.md`)
 - Editör ekleri (şarkı, anket, ruh hali), PublishSheet (iOS onay diyaloğunun yerine).
 - **Planlı yayın sunucuda:** bölüm planlanınca taslak olarak kalır, yayın zamanı gelince Akış servisi (`server/feed`, karar 11 Ara) yayınlar ve bildirimleri gönderir. İstemciye güvenilmez; eski sürümler planlı bölümü asla yayında görmemeli.
 - Prömiyer: bekleme, hatırlatma, 1 saatlik sohbet (yalnızca bölümü bitirenlere açılır), "İlk okurlardan" rozeti (ilk 50), yazar özeti.

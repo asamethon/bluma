@@ -8,7 +8,7 @@ kapanışıyla yazıldı (`V4-FAZ3-KAPANIS.md`); takvim `V4-KODLAMA-PLANI.md` "F
 *Claude Code* = kod, test, belge, komut hazırlığı.
 
 Sabit tarihler: **20 Ara** Wrapped push'u (o güne kadar push-worker'a dokunulmaz) · **28 Ara** son native build ·
-**11–27 Ara** Faz 4 (11 Ara'da öne alındı, `V4-FAZ4-PLANI.md` §8) · **6–12 Oca** Faz 5 · **13–31 Oca** Faz 6 (beta, mağaza).
+**11–16 Ara** Faz 4 (üç şerit, 16 Ara tampon + regresyon; `V4-FAZ4-PLANI.md` §8) · **6–12 Oca** Faz 5 · **13–31 Oca** Faz 6 (beta, mağaza).
 
 ## 1. Hemen (Aralık, 21'inden önce)
 
@@ -37,11 +37,11 @@ Sabit tarihler: **20 Ara** Wrapped push'u (o güne kadar push-worker'a dokunulma
 | 3.3 | MusicKit `resume()` (`V4-KODLAMA-PLANI.md` §5 #1) | Claude Code | 28 Ara'dan önce | — | |
 | 3.4 | §5 listesi boş mu kontrol; preview build: `LANG=en_US.UTF-8 npx eas-cli build ... --no-wait` (temiz ağaçtan) | Claude Code (komut), Samet (build) | 28 Ara | 3.1–3.3 | |
 
-## 4. Faz 4 (11–27 Ara)
+## 4. Faz 4 (11–16 Ara)
 
 | # | İş | Sahip | Zaman | Bağımlılık | Durum |
 |---|---|---|---|---|---|
-| 4.1 | **Hatırlat uçtan uca:** yazar planlama ekranından gerçek bir bölüm planla → okur "Hatırlat"a basar → yayın zamanı Akış servisi bölümü yayınlar (`V4-FAZ4-PLANI.md` §3) → okura TEK bildirim gider, izleyici satırı silinir; prömiyerli ve prömiyersiz iki tur | Claude Code (sim, demo), Samet (cihaz, canlı) | PR 4.7 (17–20 Ara) | PR 4.2 deploy'u + kural deploy'u; push ayarı süzgeci için 2.1 | |
+| 4.1 | **Hatırlat uçtan uca:** yazar planlama ekranından gerçek bir bölüm planla → okur "Hatırlat"a basar → yayın zamanı Akış servisi bölümü yayınlar (`V4-FAZ4-PLANI.md` §3) → okura TEK bildirim gider, izleyici satırı silinir; prömiyerli ve prömiyersiz iki tur | Claude Code (sim, demo), Samet (cihaz, canlı) | PR 4.7 (Paz 13 Ara akşamı, birleşmiş hâlden) | PR 4.2 deploy'u + kural deploy'u; push ayarı süzgeci için 2.1 | |
 | 4.2 | Planlı bölümün eski sürümlerde (3.0.x) yayında GÖRÜNMEDİĞİ doğrulanır | Samet (eski sürüm cihaz) | 4.1 ile | Faz 4 | |
 
 ## 5. Faz 6 (13–31 Oca): cihaz turu ve mağaza
