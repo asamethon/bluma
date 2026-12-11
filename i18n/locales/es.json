@@ -266,6 +266,33 @@
         "edit": "Editar",
         "note": "No forma parte del texto; el lector ve la encuesta al final del capítulo."
       }
+    },
+    "publishSheet": {
+      "title": "Publicar capítulo",
+      "titleFirst": "Publica tu historia",
+      "imprint": "Capítulo {{number}}: {{title}}",
+      "minutes": "{{minutes}} min",
+      "attachments_one": "{{count}} extra",
+      "attachments_other": "{{count}} extras",
+      "audience": {
+        "loading": "Calculando a quién se avisará…",
+        "both": "Se avisará a {{followers}} seguidores y {{readers}} lectores",
+        "followers": "Se avisará a {{followers}} seguidores",
+        "readers": "Se avisará a {{readers}} lectores",
+        "none": "Aún no tienes seguidores a quienes avisar"
+      },
+      "audienceHint": "Tus seguidores y quienes leen esta historia con frecuencia reciben una notificación",
+      "audienceHintFirst": "Tus seguidores se enteran de tu nueva historia",
+      "warningTitle": "Advertencia de contenido",
+      "warningNone": "Ninguna",
+      "note": "Puedes editar después de publicar; los lectores siempre ven la versión más reciente.",
+      "infoRequired": "Elige un título y un género para publicar.",
+      "infoLabel": "Antes de publicar",
+      "titlePlaceholder": "Título de la historia",
+      "coverAdd": "Añadir portada",
+      "coverChange": "Cambiar portada",
+      "coverHint": "Opcional; puedes añadirla después",
+      "publishNow": "Publicar ahora"
     }
   },
   "saved": {

@@ -288,6 +288,33 @@
         "edit": "Edit",
         "note": "Not part of the text; readers see the poll at the end of the chapter."
       }
+    },
+    "publishSheet": {
+      "title": "Publish chapter",
+      "titleFirst": "Publish your story",
+      "imprint": "Chapter {{number}}: {{title}}",
+      "minutes": "{{minutes}} min",
+      "attachments_one": "{{count}} extra",
+      "attachments_other": "{{count}} extras",
+      "audience": {
+        "loading": "Working out who will be notified…",
+        "both": "{{followers}} followers and {{readers}} readers will be notified",
+        "followers": "{{followers}} followers will be notified",
+        "readers": "{{readers}} readers will be notified",
+        "none": "No followers to notify yet"
+      },
+      "audienceHint": "Your followers and regular readers of this story get a notification",
+      "audienceHintFirst": "Your followers hear about your new story",
+      "warningTitle": "Content warning",
+      "warningNone": "None",
+      "note": "You can still edit after publishing; readers always see the latest version.",
+      "infoRequired": "Choose a title and a genre for your story to publish.",
+      "infoLabel": "Before publishing",
+      "titlePlaceholder": "Story title",
+      "coverAdd": "Add a cover",
+      "coverChange": "Change cover",
+      "coverHint": "Optional; you can add one later",
+      "publishNow": "Publish now"
     }
   },
   "saved": {

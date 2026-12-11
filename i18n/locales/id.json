@@ -266,6 +266,33 @@
         "edit": "Edit",
         "note": "Bukan bagian dari teks; pembaca melihat polling di akhir bab."
       }
+    },
+    "publishSheet": {
+      "title": "Terbitkan bab",
+      "titleFirst": "Terbitkan ceritamu",
+      "imprint": "Bab {{number}}: {{title}}",
+      "minutes": "{{minutes}} mnt",
+      "attachments_one": "{{count}} lampiran",
+      "attachments_other": "{{count}} lampiran",
+      "audience": {
+        "loading": "Menghitung siapa yang akan diberi tahu…",
+        "both": "{{followers}} pengikut dan {{readers}} pembaca akan diberi tahu",
+        "followers": "{{followers}} pengikut akan diberi tahu",
+        "readers": "{{readers}} pembaca akan diberi tahu",
+        "none": "Belum ada pengikut untuk diberi tahu"
+      },
+      "audienceHint": "Pengikutmu dan pembaca rutin cerita ini mendapat notifikasi",
+      "audienceHintFirst": "Pengikutmu mendapat kabar tentang cerita barumu",
+      "warningTitle": "Peringatan konten",
+      "warningNone": "Tidak ada",
+      "note": "Kamu masih bisa mengedit setelah terbit; pembaca selalu melihat versi terbaru.",
+      "infoRequired": "Pilih judul dan genre untuk menerbitkan.",
+      "infoLabel": "Sebelum terbit",
+      "titlePlaceholder": "Judul cerita",
+      "coverAdd": "Tambah sampul",
+      "coverChange": "Ganti sampul",
+      "coverHint": "Opsional; bisa ditambahkan nanti",
+      "publishNow": "Terbitkan sekarang"
     }
   },
   "saved": {

@@ -266,6 +266,33 @@
         "edit": "Bearbeiten",
         "note": "Nicht Teil des Textes; Lesende sehen die Umfrage am Kapitelende."
       }
+    },
+    "publishSheet": {
+      "title": "Kapitel veröffentlichen",
+      "titleFirst": "Geschichte veröffentlichen",
+      "imprint": "Kapitel {{number}}: {{title}}",
+      "minutes": "{{minutes}} Min.",
+      "attachments_one": "{{count}} Extra",
+      "attachments_other": "{{count}} Extras",
+      "audience": {
+        "loading": "Wird ermittelt, wer benachrichtigt wird …",
+        "both": "{{followers}} Follower und {{readers}} Lesende werden benachrichtigt",
+        "followers": "{{followers}} Follower werden benachrichtigt",
+        "readers": "{{readers}} Lesende werden benachrichtigt",
+        "none": "Noch keine Follower zum Benachrichtigen"
+      },
+      "audienceHint": "Deine Follower und regelmäßige Lesende dieser Geschichte bekommen eine Benachrichtigung",
+      "audienceHintFirst": "Deine Follower erfahren von deiner neuen Geschichte",
+      "warningTitle": "Inhaltswarnung",
+      "warningNone": "Keine",
+      "note": "Du kannst auch nach der Veröffentlichung bearbeiten; Lesende sehen immer die neueste Fassung.",
+      "infoRequired": "Wähle einen Titel und ein Genre, um zu veröffentlichen.",
+      "infoLabel": "Vor der Veröffentlichung",
+      "titlePlaceholder": "Titel der Geschichte",
+      "coverAdd": "Cover hinzufügen",
+      "coverChange": "Cover ändern",
+      "coverHint": "Optional; geht auch später",
+      "publishNow": "Jetzt veröffentlichen"
     }
   },
   "saved": {

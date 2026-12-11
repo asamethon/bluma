@@ -266,6 +266,33 @@
         "edit": "تعديل",
         "note": "ليس جزءًا من النص؛ يرى القارئ الاستطلاع في نهاية الفصل."
       }
+    },
+    "publishSheet": {
+      "title": "نشر الفصل",
+      "titleFirst": "انشر قصتك",
+      "imprint": "الفصل {{number}}: {{title}}",
+      "minutes": "{{minutes}} د",
+      "attachments_one": "{{count}} إضافة",
+      "attachments_other": "{{count}} إضافات",
+      "audience": {
+        "loading": "جارٍ حساب من سيصله الإشعار…",
+        "both": "سيصل الإشعار إلى {{followers}} متابعًا و{{readers}} قارئًا",
+        "followers": "سيصل الإشعار إلى {{followers}} متابعًا",
+        "readers": "سيصل الإشعار إلى {{readers}} قارئًا",
+        "none": "لا يوجد متابعون لإشعارهم بعد"
+      },
+      "audienceHint": "يصل إشعار إلى متابعيك وإلى من يقرأ هذه القصة باستمرار",
+      "audienceHintFirst": "سيعرف متابعوك بقصتك الجديدة",
+      "warningTitle": "تحذير المحتوى",
+      "warningNone": "لا يوجد",
+      "note": "يمكنك التعديل بعد النشر؛ يرى القراء دائمًا أحدث نسخة.",
+      "infoRequired": "اختر عنوانًا ونوعًا لقصتك لتنشرها.",
+      "infoLabel": "قبل النشر",
+      "titlePlaceholder": "عنوان القصة",
+      "coverAdd": "إضافة غلاف",
+      "coverChange": "تغيير الغلاف",
+      "coverHint": "اختياري؛ يمكنك إضافته لاحقًا",
+      "publishNow": "انشر الآن"
     }
   },
   "saved": {
