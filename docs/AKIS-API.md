@@ -219,7 +219,7 @@ bölüm" = hikâye aynasının `chapter_ids` listesinde.
 
 | Uç | Kimlik | Yanıt |
 |---|---|---|
-| `POST /v1/chapters/:chapterId/finish` `{ "storyId" }` | giriş | `{ "finishCount" }`. Okuyucu bölüm sonuna gelince (ChapterEnd görünür) bir kez, beklenmeden. Yalnız yayındaki bölüm (`404 chapter_not_found`). Yeniden okuma 6 saatte en çok +1 sayılır; yazarın kendi bölümü kaydedilmez (`finishCount: 0`). `react` hız sınırı. Prömiyerde `firstReaderRank` PR 4.8'de eklenir. |
+| `POST /v1/chapters/:chapterId/finish` `{ "storyId" }` | giriş | `{ "finishCount" }`. Okuyucu bölüm sonuna gelince (ChapterEnd görünür) bir kez, beklenmeden. Yalnız yayındaki bölüm (`404 chapter_not_found`). Yeniden okuma 6 saatte en çok +1 sayılır; yazarın kendi bölümü kaydedilmez (`finishCount: 0`). `react` hız sınırı. `premiere` bayrağı açıkken ve bölümün prömiyer penceresindeyse ilk 50'ye `"firstReaderRank": 1-50` (aynı kişi tekrar çağırırsa aynı sıra; 51. ve sonrası alanı almaz). |
 | `GET /v1/stories/:storyId/soundtrack` | misafir | `{ "songs": [{ "chapterId", "number", "song": { "trackId", "title", "artist", "artworkUrl", "durationMs", "appleMusicUrl", "storefront" } }] }` yalnız yayındaki bölümler, sırayla. Kaynak `chapterExtras` aynası (sync); bozuk şarkı yansımaz. |
 | `PUT /v1/chapters/:chapterId/poll` | yazar | Faz 3 ucu + `"revealNext": boolean` (varsayılan `true`, "Sonucu sonraki bölümde açıkla"). Açıkken oy veren otomatik "Haber ver" listesine girer. Anket görünümünde `"revealNext"`. Bölüm yayındaysa her değişiklik `409 poll_locked` (editör seçenekleri ve soruyu kilitli gösterir). `DELETE` serbest (bölüm silinirken editör siler). |
 
@@ -247,6 +247,51 @@ istemciye kapalı olmalı (`firestore.rules`, PR 4.1). İstemci metinleri PR 4.7
 `GET /health` (Faz 4): `"scheduled": { "enabled", "overdue", "failed" }`. `overdue`: zamanı 10 dakikadan fazla
 geçmiş ve hâlâ bekleyen plan; bayrak açıkken > 0 ise `503` (uyarı e-postası). `failed`: 3 denemede
 yayınlanamamış (sağlığı bozmaz). Sync kaynaklarına `chapterExtras` ve `storyMutes` eklendi.
+
+### Prömiyer (Faz 4, PR 4.8)
+
+Plan: `docs/V4-FAZ4-PLANI.md` §4. Bütün uçlar `premiere` bayrağının arkasında: kapalıyken `404
+premiere_disabled` (sunucu tarafı kapı). Hepsi giriş ister. Oda prömiyerli bölüm yayına girince açılır
+(sync: plan yayında ve `nextChapter.premiere` true idi; "Şimdi yayınla" da dahil) ve **1 saat** sürer. Oda yoksa,
+hikâye gizliyse ya da yazarla izleyici arasında engel varsa `404 premiere_not_found` (odanın varlığı da ele
+verilmez). Okurun o bölüm için bitiş kaydı yoksa oda **kilitli** (`403 locked`); yazar her zaman girer.
+
+| Uç | Kimlik | Yanıt |
+|---|---|---|
+| `GET /v1/premieres/:chapterId` | giriş | `{ "chapterId", "storyId", "state": "open"\|"locked"\|"closed", "closed", "startsAt", "endsAt", "inRoom", "messageCount", "isAuthor", "firstReaderRank", "moveNoticeKey", "moved", "now" }`. `locked` yalnız bitirmeyen okura (süre dolmuşsa `closed: true`). `inRoom`: son 2 dk'da odayı yoklayan kişi, 15 sn önbellekli, 3'ün altında `null`. `moveNoticeKey`: oda açıkken `"reader.premiere.moveNotice"` (giriş alanının üstündeki sabit uyarı: "Sohbet bitince mesajlar bölümün yorumlarına taşınır."), kapalıyken `null`. `moved`: mesajlar yorumlara taşındı. |
+| `GET /v1/premieres/:chapterId/messages?after=<id>` | bitirmiş / yazar | `{ "messages": [Mesaj], "removedIds": ["…"], "state", "inRoom", "messageCount" }`. `after` yoksa son 50 (eskiden yeniye), varsa ondan sonrakiler (en çok 100). Oda açıkken 4 sn'de bir yoklanır; kapalı odada da okunur (salt okunur). `removedIds`: `after` ve öncesinden son 5 dk'da silinenler (listeden çıkar). Okurlar arası engel süzülür. |
+| `POST /v1/premieres/:chapterId/messages` `{ "body", "quoteText"?, "paragraphKey"? }` | bitirmiş / yazar | `201 { "message": Mesaj }`. `body` 1-500, `quoteText` ≤ 300 karakter (kırpılır); `paragraphKey` `[A-Za-z0-9_-]{1,24}`. Hatalar: `400 empty_body` · `too_long` · `bad_paragraph`, `403 locked`, `409 room_closed`. Hız: kişi başına 3 sn'de 1, dakikada 15 (`429 rate_limited`). |
+| `DELETE /v1/premieres/:chapterId/messages/:id` | sahibi / yazar | `204`. Yalnız oda açıkken (`409 room_closed`); silinen mesaj yorumlara taşınmaz. Başkasının mesajı `403 not_allowed` (yazar hariç). |
+| `POST /v1/premieres/:chapterId/messages/:id/report` `{ "reason" }` | bitirmiş / yazar | `201 { "ok": true }` (tekrar `200`). `reason` gönderi şikâyetiyle aynı liste; kendi mesajı `400 cannot_report_self`. `premiere_reports` (admin listesi PR 4.12). |
+| `GET /v1/premieres/:chapterId/summary` | yazar | `{ "chapterId", "storyId", "state", "final", "startsAt", "endsAt", "finishedInWindow", "messages", "chatters", "reminded", "remindedCame", "topParagraph": { "paragraphKey", "messages" } \| null, "firstReaders": { "count", "users": [UserRef ×5] } }`. Oda açıkken canlı (`final: false`), kapanışta donar (`final: true`). Okur `403 not_author`. Bölüm yorum sayısı ve paragraf sayaçları Firestore'dan (`chapterStats`), anket mevcut uçtan istemcide. |
+
+**Mesaj:** `{ "id", "user": UserRef, "body", "quoteText", "paragraphKey", "createdAt", "isAuthor", "isLoyalReader", "mine" }`.
+
+**Kapanış (API'nin dakikalık işi, bayraktan bağımsız).** Süre dolunca oda kapanır (`closed_at`, özet donar),
+silinmemiş mesajlar Firestore'a taşınır (karar §12-4), **bildirimsiz**:
+
+- Kök yorum `stories/{id}/comments/premiereRoot_<bölüm>`: yazar adına, `content: "Prömiyer sohbeti · N mesaj"`,
+  `parentId: null`, `chapterId`, `chapterIndex` (0 tabanlı), `premiereRoot: <bölüm>`, `premiereMessages: N`.
+- Her mesaj `comments/premiere_<mesajId>`: `parentId: "premiereRoot_<bölüm>"`, mesaj sahibinin `userId`'si,
+  `content` = mesaj, `quoteText` (varsa), `premiereMessageId`, `chapterId`, `chapterIndex`, `createdAt` = mesaj
+  zamanı, `likesCount: 0`, `isEdited: false`. Paragraf yorumu değildir (`paragraphKey` yazılmaz).
+- `stories.commentsCount` ve `chapterStats/{bölüm}.commentsCount` aynı transaction'da gerçekten oluşan doküman
+  kadar `increment()`. Taşıma 100'lük parçalarla; yarıda kesilirse kaldığı mesajdan sürer, yeniden koşu sayacı
+  şişirmez. Kök kimliği başka bir yorumdaysa taşıma durur (`/health` `premieres.stuck`).
+
+**Bildirimler** (deterministik kimlik, `data.premiere: true`):
+
+| Tür | Kime | Kimlik | `data.i18n` anahtarları · parametreler |
+|---|---|---|---|
+| `premiere_started` | Planlı prömiyer yayında, `new_chapter` (sunucu) yerine aynı alıcılara; bayrak kapalıyken `new_chapter` gider. Hatırlat diyen yine `chapter_reminder` alır. | `premiereStarted_<bölüm>_<alıcı>` | `notifications.premiereStartedTitle`, `notifications.premiereStartedMessage` · `{ author, story, chapter }`; `data: { storyId, storyTitle, chapterId, chapterNumber }` |
+| `premiere_summary` | Yazara, oda kapanınca (bayrak açıkken) | `premiereSummary_<bölüm>_<yazar>` | `notifications.premiereSummaryTitle`, `notifications.premiereSummaryMessage` · `{ story, chapter }` |
+
+`premiereStarted_` ve `premiereSummary_` önekleri istemciye kapalı olmalı (`firestore.rules` notifications).
+Yorum kimlikleri `premiereRoot_` ve `premiere_` de istemcinin oluşturmasına kapatılmalı (aksi hâlde istemci
+kimliği önceden alıp taşımayı durdurabilir). İstemci metinleri ve i18n anahtarları PR 4.9'da.
+
+`GET /health` (PR 4.8): `"premieres": { "enabled", "open", "stuck" }`. `stuck`: süresi 15 dk'dan önce dolmuş ama
+yorumlara taşınmamış oda; bayrak açıkken > 0 ise `503`.
 
 ### Değişmeyenler
 

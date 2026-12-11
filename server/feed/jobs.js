@@ -7,7 +7,11 @@
 // Dakikalık iş (v4 Faz 4): planlı yayın (services/scheduledPublish.js), yalnız
 // `scheduledPublish` bayrağı açıkken. Bayrak acil kapatma anahtarıdır: kapalıyken hiçbir
 // planlı bölüm yayınlanmaz, planlar bekler. Bir tur bitmeden yenisi başlamaz.
+// Aynı turda prömiyer kapanışı ve taşıması (services/premiereClose.js, PR 4.8): bayraktan
+// bağımsız koşar (bayrak kapalıyken mesaj yazılamadığı için taşınacak bir şey de olmaz);
+// yazara özet bildirimi yalnız `premiere` bayrağı açıkken.
 import { closeExpiredPolls } from './services/chapterRelease.js';
+import { closeDuePremieres } from './services/premiereClose.js';
 import { publishDueChapters } from './services/scheduledPublish.js';
 
 const HOUR = 60 * 60 * 1000;
@@ -46,12 +50,25 @@ export function startJobs(context) {
 export async function runMinute({ pool, notifier, firestore, flags }) {
   if (flags?.scheduledPublish !== true || !firestore) return null;
   try {
-    const counts = await publishDueChapters({ pool, firestore: firestore(), notifier });
+    const counts = await publishDueChapters({ pool, firestore: firestore(), notifier, flags });
     const busy = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `${k}:${n}`).join(' ');
     if (busy) console.log(`[jobs] schedule: ${busy}`);
     return counts;
   } catch (error) {
     console.error('[jobs] schedule başarısız:', error.message);
+    return null;
+  }
+}
+
+/** Prömiyer odaları: süresi dolanı kapat, mesajlarını yorumlara taşı. */
+export async function runPremiereMinute(context) {
+  try {
+    const counts = await closeDuePremieres(context);
+    const busy = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `${k}:${n}`).join(' ');
+    if (busy) console.log(`[jobs] premiere: ${busy}`);
+    return counts;
+  } catch (error) {
+    console.error('[jobs] premiere başarısız:', error.message);
     return null;
   }
 }
@@ -64,6 +81,7 @@ export function startMinuteJobs(context) {
     running = true;
     try {
       await runMinute(context);
+      await runPremiereMinute(context);
     } finally {
       running = false;
     }

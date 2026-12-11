@@ -11,11 +11,11 @@ export const idParam = value => {
   return id;
 };
 
-export function authorRoutes(pool, { requireUser, optionalUser }, limits) {
+export function authorRoutes(pool, { requireUser, optionalUser }, limits, { flags = {} } = {}) {
   const router = Router();
 
   router.post('/chapters/:chapterId/finish', requireUser, limits.react, handle(req => recordFinish(
-    pool, req.uid, idParam(req.params.chapterId), idParam(req.body?.storyId))));
+    pool, req.uid, idParam(req.params.chapterId), idParam(req.body?.storyId), { premiere: flags.premiere === true })));
   router.get('/stories/:storyId/soundtrack', optionalUser,
     handle(req => soundtrack(pool, req.uid, idParam(req.params.storyId))));
 

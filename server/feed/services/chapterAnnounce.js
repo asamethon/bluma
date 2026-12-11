@@ -7,6 +7,8 @@
 // Hatırlat diyenler (onlara chapter_reminder gider, karar 3: ikisi birden gitmez),
 // hikâyeyi susturanlar (story_mutes, karar 11) ve yazarla arasında engel olanlar.
 // Kimlik deterministik (newChapter_<chapterId>_<uid>): iş yeniden koşsa ikinci bildirim yok.
+// Prömiyerli bölümde (ve `premiere` bayrağı açıkken) tür `premiere_started` (PR 4.8): aynı
+// alıcılar, "Prömiyer başladı" metni, kimlik premiereStarted_<chapterId>_<uid>.
 import { readerNotice } from './readerNotices.js';
 
 // features/notifications/utils/announcementRecipients.ts ile aynı.
@@ -50,10 +52,10 @@ async function excluded(pool, storyId, authorId) {
 
 /**
  * context: { pool, firestore, notifier }; chapter: { storyId, chapterId, authorId, storyTitle,
- * chapterNumber, exclude (Hatırlat diyenler) }. Dönen: yazılmak istenen bildirim sayısı.
+ * chapterNumber, exclude (Hatırlat diyenler), premiere }. Dönen: yazılmak istenen bildirim sayısı.
  */
 export async function announceScheduledChapter({ pool, firestore, notifier }, chapter) {
-  const { storyId, chapterId, authorId, storyTitle, chapterNumber, exclude = [] } = chapter;
+  const { storyId, chapterId, authorId, storyTitle, chapterNumber, exclude = [], premiere = false } = chapter;
   const [{ rows: followers }, readers, skip, { rows: [author] }] = await Promise.all([
     pool.query('SELECT follower_id FROM follows WHERE followee_id = $1', [authorId]),
     readerIds(firestore, storyId),
@@ -66,7 +68,7 @@ export async function announceScheduledChapter({ pool, firestore, notifier }, ch
   if (!recipients.length) return 0;
   const name = author?.display_name || author?.username || 'Takip ettiğin bir yazar';
   const notices = recipients.map(userId => readerNotice({
-    userId, authorId, type: 'new_chapter', storyId, chapterId, story: storyTitle,
+    userId, authorId, type: premiere ? 'premiere_started' : 'new_chapter', storyId, chapterId, story: storyTitle,
     chapter: chapterNumber, chapterNumber, author: name,
   }));
   await notifier.readerNotices(notices);

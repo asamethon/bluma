@@ -23,6 +23,9 @@ const traces = uid => count(
         + (SELECT count(*) FROM chapter_finishes WHERE user_id = $1) + (SELECT count(*) FROM story_mutes WHERE user_id = $1)
         + (SELECT count(*) FROM loyal_readers WHERE user_id = $1) + (SELECT count(*) FROM reader_badges WHERE user_id = $1)
         + (SELECT count(*) FROM chapter_extras_mirror WHERE story_id = 'gs')
+        + (SELECT count(*) FROM premiere_messages WHERE user_id = $1) + (SELECT count(*) FROM premiere_first_readers WHERE user_id = $1)
+        + (SELECT count(*) FROM premiere_reminded WHERE user_id = $1) + (SELECT count(*) FROM premiere_reports WHERE reporter_id = $1)
+        + (SELECT count(*) FROM premieres WHERE author_id = $1)
         + (SELECT count(*) FROM posts WHERE author_id = $1 AND (body <> '' OR media IS NOT NULL OR deleted_at IS NULL)) AS n`,
   [uid]);
 const postRow = async id => (await pool.query('SELECT * FROM posts WHERE id = $1', [Number(id)])).rows[0];
@@ -75,6 +78,15 @@ describe('hesap silme: Akış izleri', () => {
     await pool.query(`INSERT INTO loyal_readers (story_id, user_id, rank, chapters, rereads) VALUES ('s1', 'giden', 1, 2, 0)`);
     await pool.query(`INSERT INTO reader_badges (user_id, kind, story_id) VALUES ('giden', 'loyal_reader', 's1')`);
     await pool.query(`INSERT INTO chapter_extras_mirror (chapter_id, story_id, mood) VALUES ('g1', 'gs', 'rain'), ('c1', 's1', 'sea')`);
+    // Faz 4 (005_premiere.sql): yazarın odası (s1/c2) ve gidenin kendi odası (gs/g2).
+    await pool.query(`INSERT INTO premieres (chapter_id, story_id, author_id, starts_at, ends_at) VALUES
+      ('c2', 's1', 'yazar', now(), now() + interval '1 hour'), ('g2', 'gs', 'giden', now(), now() + interval '1 hour')`);
+    await pool.query(`INSERT INTO premiere_reminded (chapter_id, user_id) VALUES ('c2', 'giden'), ('c2', 'ece')`);
+    await pool.query(`INSERT INTO premiere_first_readers (chapter_id, user_id, rank) VALUES ('c2', 'giden', 1), ('c2', 'ece', 2)`);
+    const { rows: msgs } = await pool.query(`INSERT INTO premiere_messages (chapter_id, user_id, body) VALUES
+      ('c2', 'giden', 'benim'), ('c2', 'ece', 'ecenin'), ('g2', 'ece', 'gidenin odasında') RETURNING id`);
+    await pool.query(`INSERT INTO premiere_reports (message_id, reporter_id, reason) VALUES ($1, 'giden', 'spam'), ($2, 'ece', 'spam')`,
+      [msgs[1].id, msgs[0].id]);
     assert.ok(await traces('giden') > 20, 'kurulumda izler oluştu');
   });
 
@@ -94,6 +106,12 @@ describe('hesap silme: Akış izleri', () => {
     assert.equal(await count('SELECT count(*) AS n FROM chapter_finishes WHERE chapter_id = $1', ['c1']), 1, 'başkasının bitişi kalır');
     assert.equal(await count('SELECT count(*) AS n FROM chapter_extras_mirror WHERE story_id = $1', ['s1']), 1, 'başkasının eki kalır');
     assert.equal(await count('SELECT count(*) AS n FROM user_mutes WHERE user_id = $1', ['ali']), 0);
+    assert.equal(await count(`SELECT count(*) AS n FROM premiere_messages WHERE chapter_id = 'c2'`), 1, 'ecenin mesajı kalır');
+    assert.equal(await count(`SELECT count(*) AS n FROM premiere_reports`), 0, 'mesajına gelen şikâyet de gider');
+    assert.equal(await count(`SELECT count(*) AS n FROM premiere_first_readers WHERE chapter_id = 'c2'`), 1);
+    assert.equal(await count(`SELECT count(*) AS n FROM premiere_reminded WHERE chapter_id = 'c2'`), 1);
+    assert.equal(await count(`SELECT count(*) AS n FROM premieres`), 1, 'gidenin odası mesajlarıyla gitti');
+    assert.equal(await count(`SELECT count(*) AS n FROM premiere_messages WHERE chapter_id = 'g2'`), 0);
   });
 
   it('yanıtsız gönderiler silinir; yanıtı olan boş iz olarak kalır, yanıtlar yaşar', async () => {
