@@ -1,11 +1,12 @@
 # Bluma v4 · Faz 4: Yazar tarafı ve prömiyer planı
 
-11 Aralık 2026. Dal: `docs/v4-faz4-plan` (`v4/native`, d26a91d). Takvim: **30 Aralık – 5 Ocak**
-(`V4-KODLAMA-PLANI.md` "Fazlar"). Kaynaklar: `docs/V4-KODLAMA-PLANI.md` (Faz 4), `docs/V4-BILESENLER.md`
+11 Aralık 2026. Dal: `v4/native` (d26a91d üstüne). Takvim: **11 – 27 Aralık** (Faz 3 bitti, Faz 4 öne
+alındı; 11 Ara Samet kararı, §8). Kaynaklar: `docs/V4-KODLAMA-PLANI.md` (Faz 4), `docs/V4-BILESENLER.md`
 (#41-58), `docs/V4-FAZ3-PLANI.md` (Faz 4'e devredilenler), `docs/V4-FAZ3-KAPANIS.md`, `docs/V4-YAYIN-ONCESI.md`,
 `docs/AKIS-API.md`, tasarım `design-refs/v4-tasarim/tur3-yazar/` (32 pano + `canvas.json` notları).
 
-**Durum: taslak.** §12'deki sorular cevaplanınca karar olarak işlenir; PR'lar §8 sırasıyla ilerler.
+**Durum: onaylandı (11 Aralık 2026).** Açık soruların cevapları §12'de karar olarak işlendi ve yukarıdaki
+bölümler onlara göre güncellendi. PR'lar §8 sırasıyla ilerler.
 
 ## 0. Verilmiş kararlar (değişmez)
 
@@ -27,6 +28,10 @@
    kaynak olduğu veride; sayaçlar `increment()`, bildirim `await` edilmez, her özellik bayrakla kapalı gelir.
 8. **Göçler yalnız ekleme:** `CREATE TABLE`, `ADD COLUMN`, `CREATE INDEX`. Mevcut CHECK'ler, sütunlar ve
    tablolar değiştirilmez, silinmez (yayındaki 3.0.x ve Faz 3 istemcileri aynı sunucuyu kullanıyor).
+9. **Eski binary uyumu (11 Ara):** Faz 4'ün JS'i bugünkü binary'ye de OTA ile gider. Native isteyen tek parça
+   PR 4.0n (tarih seçici + galeriye kaydetme), 28 Aralık build'ine girer. O binary'den önce: "Başka" gün/saat
+   **gizli**, yalnız hazır çipler; "Kaydet" **paylaşım sayfasına düşer**. Karar native modülün çalışma anında
+   var olup olmadığına göre verilir (sürüm numarasına göre değil).
 
 ## 1. Mevcut durum (v4/native, d26a91d)
 
@@ -291,7 +296,7 @@ CREATE TABLE premiere_reports (
 CREATE TABLE question_settings (
   user_id          text PRIMARY KEY,
   enabled          boolean NOT NULL,
-  allow_anonymous  boolean NOT NULL DEFAULT true,
+  allow_anonymous  boolean NOT NULL DEFAULT false,   -- karar §12-10: anonim soru varsayılan KAPALI
   followers_only   boolean NOT NULL DEFAULT false,
   updated_at       timestamptz NOT NULL DEFAULT now()
 );
@@ -328,7 +333,8 @@ kaynağı tek listede birleştirir (PR 4.12).
 **Hesap silme** (`services/accountPurge.js`, PR 3.16): yeni tablolardaki bütün satırlar kullanıcıyla silinir
 (`chapter_finishes`, `loyal_readers`, `reader_badges`, `premiere_messages`, `premiere_first_readers`,
 `premiere_reminded`, `premiere_reports`, `questions` (iki yönde), `question_settings`, `question_reports`,
-`story_mutes`). Firestore'a taşınmış prömiyer mesajları zaten yorum olarak mevcut hesap silme yolundan geçer.
+`story_mutes`). **`chapter_finishes` bu listede zorunlu (karar §12-5)** ve PR 4.2'de eklenir, tablo ilk
+satırı yazılmadan önce. Firestore'a taşınmış prömiyer mesajları zaten yorum olarak mevcut hesap silme yolundan geçer.
 `V4-YAYIN-ONCESI.md` "Doğrulama sorgusu"na bu tablolar eklenir (PR 4.13).
 
 ## 3. Planlı yayın (sunucuda)
@@ -408,14 +414,16 @@ yayınlandı" hatası.
 - **Mesajlar:** `GET /v1/premieres/:chapterId/messages?after=<id>` oda açıkken **4 sn'de bir** (kodlama planı
   "Canlılık"); ilk açılışta son 50. `POST …/messages` `{ body, quoteText?, paragraphKey? }`: kullanıcı başına
   3 sn'de 1, dakikada 15. Mesajda yazar rozeti (`author_id`) ve Sadık Okur rozeti (`loyal_readers`) sunucudan
-  işaretli gelir. Kendi mesajını silebilir; yazar odadaki her mesajı silebilir; şikâyet `premiere_reports`.
+  işaretli gelir. **Herkes kendi mesajını silebilir** (oda açıkken; silinen mesaj yorumlara taşınmaz); yazar
+  odadaki her mesajı silebilir; şikâyet `premiere_reports`. Oda açıkken giriş alanının üstünde sabit, açık
+  uyarı: **"Sohbet bitince mesajlar bölümün yorumlarına taşınır."** (karar §12-4)
   Engel: yazarla engelli okur odaya giremez; okurlar arası engel mesaj listesinde süzülür.
 - **Sayılar:** "64 kişi bölümü bitirip burada" = son 2 dk'da mesaj listesini yoklayanlar (bellekte, 15 sn
   önbellek, 3 altı gösterilmez — presence deseni). Tasarım notu: "Sayılar birkaç saniye gecikmeli".
 - **Kapanış (dakikalık iş):** `ends_at <= now()` ve `closed_at IS NULL` → oda salt okunur (`closed_at`),
-  özet dondurulur (`summary` jsonb), mesajlar Firestore'a taşınır (§12-4'teki karara göre; öneri: yazar adına
+  özet dondurulur (`summary` jsonb), mesajlar Firestore'a taşınır (karar §12-4: yazar adına
   tek kök yorum "Prömiyer sohbeti · 212 mesaj" ve mesajlar onun yanıtları, `premiereMessageId` alanıyla,
-  bildirimsiz; `chapterStats.commentsCount` ve `stories.commentsCount` `increment()` ile), `moved_at`. Yazara
+  bildirimsiz — karar §12-4; `chapterStats.commentsCount` ve `stories.commentsCount` `increment()` ile), `moved_at`. Yazara
   `premiere_summary` bildirimi. Taşıma yarıda kalırsa kaldığı `premiereMessageId`'den sürer (deterministik
   yorum kimliği `premiere_<mesajId>`).
 - **Özet** (`GET /v1/premieres/:chapterId/summary`, yalnız yazar): ilk saatte bitiren okur
@@ -432,6 +440,9 @@ yayınlandı" hatası.
   anonim sorabilirsin"). Soru kutusu kapalıysa, soran engelliyse ya da "yalnız takipçiler" açık ve soran takip
   etmiyorsa satır **hiç görünmez** (kapalı hâli görünmezlik). Kendi profilinde görünmez; yerine Stüdyo'da ve
   profil taşma menüsünde "Gelen sorular · 6 yanıt bekliyor".
+- **Varsayılan (karar §12-10):** en az bir yayınlanmış hikâyesi olan yazarda kutu **açık**, anonim soru
+  **kapalı**, yalnız takipçiler kapalı. Ayar satırı yoksa bu varsayılanlar geçerli (`question_settings`'e satır
+  yazmadan). Şikâyet ve engelleme **ilk günden** (4.10'un parçası, sonraya kalmaz).
 - **AskSheet:** 300 karakter, "Adımı gizle" (yazar `allow_anonymous` kapalıysa anahtar yok), dürüstlük metni
   tasarımdaki gibi. `POST /v1/users/:id/questions` → `201`; hız sınırı kullanıcı başına alıcıya günde 5, toplam
   günde 20. Metin Akış'ın mevcut metin denetiminden (`lib/text.js`) geçer.
@@ -487,7 +498,8 @@ soru kutusu `features/questions/`, sadık okur `features/loyal/`, kart ailesi ve
   bilgisi sayfasına gider), alt not. **İlk yayın:** başlık "Hikâyeni yayınla"; tür ya da kapak eksikse sayfa
   içinde sorar (bugünkü `needsStoryInfo` uyarısının yerine), Planla sekmesi yok.
   - **Planla:** gün çipleri (Bugün · Yarın · sonraki 3 gün), saat çipleri (19-22, en sık seçilen akşamlar önde;
-    sıralama cihazda yazarın son seçimlerinden), "Başka" → sistem tarih/saat seçicisi (§12-2), altta düz cümle
+    sıralama cihazda yazarın son seçimlerinden), "Başka" → sistem tarih/saat seçicisi (§12-2; native modül
+    yoksa — 28 Aralık öncesi binary — "Başka" çipi hiç çizilmez, karar 9), altta düz cümle
     "Cuma 4 Aralık, 21:00 · 2 gün 4 saat sonra", "Prömiyer yap" anahtarı **varsayılan açık**, birincil buton
     zamanı tekrar eder ("Cuma 21:00'de yayınla"). Planlanan bölüm yalnız taslağın son ve yeni bölümüyse
     Planla etkin; değilse sekmede tek satır açıklama.
@@ -530,7 +542,7 @@ anonim · adlı). Davranış §5.
 
 - Bölüm listesinin üstünde üç bölüm başlığı + liste (kart değil):
   - **Soundtrack:** `GET /v1/stories/:id/soundtrack` (ayna). Satıra dokunuş o bölümü okuyucuda şarkı kartında
-    açar; "Hepsini çal" §12-8'e göre.
+    açar; "Hepsini çal" Faz 4'te yok (karar §12-8).
   - **Sadık Okurlar (LoyalReadersRow #55):** 5 avatar, bal halkası, "En çok okuyan 5 kişi. Sen 9. sıradasın."
     (listede değilsen; listedeysen "Sen de listedesin"). "Tümü" → Sadık Okurlar ekranı.
   - **Teoriler:** en çok beğenilen teori + "Tüm teorileri gör (okuduğun yere kadar açık)" (mevcut Teoriler).
@@ -559,7 +571,9 @@ anonim · adlı). Davranış §5.
   Gizem", serif başlık, "Mert'in kaleminden", tek satır tanıtım, "Şimdi okumaya başla"). Ekran aynı.
 - **Dönüm noktası kutlaması:** uygulama içi kutlama + 9:16 kart, "İlk bölümü yayınladığın günden bu yana 41
   gün geçti". Tetik: sync eşik geçişini görünce `milestone` bildirimi (deterministik, `milestones_reached`);
-  dokununca CelebrationScreen. Eşikler §12-7.
+  dokununca CelebrationScreen. Eşikler (karar §12-7): hikâye okuru **10 · 50 · 100 · 500 · 1.000**, takipçi
+  **10 · 50 · 100 · 500**, yayınlanan bölüm **10 · 25 · 50 · 100**. "Okur" = farklı okur (`views` doküman sayısı).
+  Faz 4'ten önce geçilmiş eşikler kutlanmaz: ilk eşitlemede `milestones_reached` sessizce doldurulur.
 
 ## 7. Sunucu değişiklikleri (`server/feed`)
 
@@ -595,7 +609,8 @@ Sync ve işler:
   `users` aynasında).
 - Dakikalık iş (`jobs.js` `startMinuteJobs`): planlı yayın (§3), prömiyer kapanışı ve taşıma (§4).
 - Gecelik iş (03:30, API süreci): Sadık Okurlar (`chapter_finishes` → hikâye başına ilk 5; en az 3 bölüm
-  bitirmiş, yazar ve engelliler hariç, gizli hesaplar §12-6), yeni girenlere `loyal_reader` bildirimi ve
+  bitirmiş, yazar ve engelliler hariç; gizli hesaplar ve "Sadık Okur listelerinde görün" kapalı olanlar hariç;
+  **yetişkin hikâyelerde (`is_adult`) liste hiç hesaplanmaz**, uç boş döner, hikâye sayfasında bölüm yok — karar §12-6), yeni girenlere `loyal_reader` bildirimi ve
   `reader_badges`; listeden düşenin rozeti `loyal_readers`'tan kalkar (rozet tablosunda iz kalır, profilde
   "eski Sadık Okur" gösterilmez). Silinmiş/pending sorular 30 gün sonra temizlenir (`deleted`/`removed`
   gövdeleri boşaltılır).
@@ -625,9 +640,10 @@ iş (PR 4.14):
 ### Deploy zamanlaması
 
 Faz 3 kararı geçerli: PR'lar birleştikçe deploy yapılmaz, her parça ilk gerçekten gerektiği PR'da.
-- 004 göçü + planlı yayın işi + sync kaynakları: **PR 4.7** (planlama ekranı) canlıya çıkmadan.
+- 004 göçü + planlı yayın işi + sync kaynakları: **PR 4.7** (planlama ekranı) canlıya çıkmadan (17-20 Ara).
+  Akış servisi deploy'u push-worker değildir; Wrapped haftasında yapılabilir, **20 Aralık'ın kendisi hariç**.
 - Firestore kuralları: PR 4.7 ile.
-- 005 (prömiyer): PR 4.9 ile. 006 (sorular): PR 4.10 ile.
+- 005 (prömiyer): PR 4.9 ile. 006 (sorular): PR 4.10 ile (21-27 Ara).
 - push-worker: 21 Aralık sonrası, `V4-YAYIN-ONCESI.md` §2'nin rsync'iyle birlikte ya da ayrı (PR 4.14).
 
 ### Samet'in deploy adımları (Claude hiçbirini çalıştırmaz)
@@ -649,27 +665,35 @@ Dal adları `v4/faz4-N-…`, hepsi `v4/native`'e. Her PR'da `npx tsc --noEmit`, 
 
 | # | Kapsam | Bağımlılık | Teslim | Cihazda test |
 |---|---|---|---|---|
-| **4.0n** | **Native hazırlık (28 Aralık build'ine):** `@react-native-community/datetimepicker` ve `expo-media-library` paketleri + config plugin + izin metinleri 11 dil; JS'te kullanılmaz, Native testler ekranında iki deneme satırı. **§12-2 ve §12-3 cevabına göre** biri ya da ikisi düşer. | — (Faz 4'ten önce, 27 Ara'ya kadar) | **Native** → 28 Ara listesine (`V4-KODLAMA-PLANI.md` §5) | Preview build'de tarih seçici iki platformda açılıyor; görsel galeriye kaydediliyor (iOS ekleme izni, Android 13+) |
-| **4.1** | Veri + kurallar: `ScheduledChapter` tipi ve servisi, editörde `draftChapters`+`scheduledChapters` birleştirme, `nextChapter` yazımı, `chapterExtras` yazımı, `storyMutes`, kural değişiklikleri ve testleri, bayraklar, **yazar demo verisi** (Native testler › "Yazar demo verisi": sahte bekleyen sayısı, oda, soru kutusu) | — | OTA (+ kural deploy'u 4.7'de) | Demo açıkken Stüdyo'da sahte planlı bölüm görünüyor |
+| **4.0n** | **Native hazırlık (28 Aralık build'ine):** `@react-native-community/datetimepicker` ve `expo-media-library` paketleri + config plugin + izin metinleri 11 dil; JS'teki kullanım PR 4.4 ve 4.7'de, 4.1'in `nativeCapabilities.ts`'i üzerinden. Native testler ekranında iki deneme satırı. (Karar §12-2a, §12-3a) | — (27 Ara'ya kadar; JS'i kullanan PR'lar beklemez) | **Native** → 28 Ara listesine (`V4-KODLAMA-PLANI.md` §5) | Preview build'de tarih seçici iki platformda açılıyor; görsel galeriye kaydediliyor (iOS ekleme izni, Android 13+) |
+| **4.1** | Veri + kurallar: `ScheduledChapter` tipi ve servisi, editörde `draftChapters`+`scheduledChapters` birleştirme, `nextChapter` yazımı, `chapterExtras` yazımı, `storyMutes`, kural değişiklikleri ve testleri, bayraklar, `nativeCapabilities.ts` (`hasDateTimePicker()`, `hasMediaLibrary()`: native modül çalışma anında var mı; bugünkü binary'de ikisi de false), **yazar demo verisi** (Native testler › "Yazar demo verisi": sahte bekleyen sayısı, oda, soru kutusu) | — | OTA (+ kural deploy'u 4.7'de) | Demo açıkken Stüdyo'da sahte planlı bölüm görünüyor |
 | **4.2** | Sunucu A (`004_author.sql`): `chapterMeta.js` + eşitlik testi, planlı yayın dakikalık işi, `chapterAnnounce.js`, `chapter_postponed`, finish ucu, soundtrack, `chapter_extras` ve `storyMutes` aynası, anket `reveal_next`/`poll_locked`, `/health` gecikme sayacı, `accountPurge` eklemeleri, `seed-author-demo.js` | — (4.1 ile paralel) | **Sunucu** | Yerel dev-db + Firestore emülatörü: planla → 1 dk içinde `chapters/`'a yazıldı, `nextChapter` null, iptal → `chapter_postponed`; eski 3.0.1 editör yolu planlı bölüme dokunmuyor (kural testi) |
 | **4.3** | Editör ekleri: ChapterAttachments, AttachmentsSheet, SongPicker (Akış `SongSheet` ortaklaştırma), PollEditor (Akış ortak), MoodPicker, PollPreviewBlock | 4.1 | OTA | Ek ekle → okuyucuda görünüyor (Faz 3 bileşenleri); yayından sonra anket seçenekleri kilitli |
-| **4.4** | Kart ailesi: `ShareCard9x16`, `ShareScreen`, `CelebrationScreen`, lansman kartının geçişi, Kaydet (4.0n'e göre) | — | OTA (Kaydet `expo-media-library` ile → 28 Ara binary'si şart) | Lansman Story/Gönderi, kayıt galeride, Instagram Story yapıştırma |
+| **4.4** | Kart ailesi: `ShareCard9x16`, `ShareScreen`, `CelebrationScreen`, lansman kartının geçişi, Kaydet (4.0n'e göre) | — | OTA (Kaydet: modül varsa galeriye, yoksa paylaşım sayfasına düşer — karar 9) | Bugünkü binary'de Kaydet → paylaşım sayfası; lansman Story/Gönderi, Instagram Story yapıştırma. Galeriye kayıt 28 Ara build'inde ayrıca |
 | **4.5** | PublishSheet · Şimdi: Alert yerine, ilk yayın varyantı, kitle sayısı, içerik uyarısı, yayın sonrası akış | 4.1 | OTA | İlk yayın (tür/kapak eksik), sonraki bölüm, iptal; eski "Lansman yap" akışı |
 | **4.6** | Hikâye sayfası: NextChapterBanner, şu an okuyor künyesi, taşma menüsü + bildirimleri kapat, Soundtrack, Teoriler bölümü | 4.1, 4.2 | OTA | Demo plan + gerçek plan; susturulan hikâyenin bildirimi listede yok |
-| **4.7** | **Planla + Stüdyo:** PublishSheet Planla (çipler, "Başka", prömiyer anahtarı), ScheduledChapterRow, planlı bölüm menüsü (değiştir/prömiyer/şimdi/iptal). **Faz 3 devri: 3.13 Hatırlat uçtan uca cihaz testi** (`V4-YAYIN-ONCESI.md` 4.1, 4.2) bu PR'ın kabulü | 4.2 (deploy), 4.5, kural deploy'u | OTA ("Başka" sistem seçicisi 28 Ara binary'si ister; yoksa JS yedeği) | İki cihaz: yazar planlar (5 dk sonrası) → okur geri sayım + Hatırlat → sunucu yayınlar → okura TEK `chapter_reminder`, takipçiye `new_chapter`; prömiyerli ve prömiyersiz iki tur; iptal → "ertelendi"; 3.0.x cihazda planlı bölüm yayın anına kadar görünmüyor, yazar 3.0.x'te başka bölüm yayınlayınca da görünmüyor |
+| **4.7** | **Planla + Stüdyo:** PublishSheet Planla (çipler, "Başka", prömiyer anahtarı), ScheduledChapterRow, planlı bölüm menüsü (değiştir/prömiyer/şimdi/iptal). **Faz 3 devri: 3.13 Hatırlat uçtan uca cihaz testi** (`V4-YAYIN-ONCESI.md` 4.1, 4.2) bu PR'ın kabulü | 4.2 (deploy), 4.5, kural deploy'u | OTA — **bugünkü binary'de "Başka" gizli, yalnız hazır çipler**; seçici 28 Ara binary'siyle kendiliğinden görünür | İki cihaz (bugünkü binary): yazar planlar (5 dk sonrası) → okur geri sayım + Hatırlat → sunucu yayınlar → okura TEK `chapter_reminder`, takipçiye `new_chapter`; prömiyerli ve prömiyersiz iki tur; iptal → "ertelendi"; 3.0.x cihazda planlı bölüm yayın anına kadar görünmüyor, yazar 3.0.x'te başka bölüm yayınlayınca da görünmüyor |
 | **4.8** | Sunucu B (`005_premiere.sql`): oda uçları, kapı, mesajlar, sayılar, kapanış + Firestore'a taşıma, özet, İlk okurlar, `premiere_started`/`premiere_summary`, şikâyet | 4.2 | **Sunucu** | Yerel: sahte prömiyer, 50+ sahte bitiş (sıra çakışmıyor), kapanış taşıması yarıda kesilip sürdürülüyor |
 | **4.9** | Prömiyer istemcisi: PremiereRoom (açık/kilitli/kapandı), bitiş sinyali, PremiereChatEntry gerçek, İlk okurlar sayfası, üst çubuk işareti, PremiereSummary, "Akış'ta teşekkür et" | 4.7, 4.8, 4.4 | OTA | Üç hesap: biri bitirmeden kilitli, iki hesap konuşuyor, 4 sn gecikme; 1 saat sonra (sunucuda kısaltılmış süreyle) kapandı + yorumlarda; yazarda özet |
-| **4.10** | Yazara Sor: Sunucu C (`006_questions.sql`, uçlar, bildirimler, admin listesi) + istemci (QuestionBoxEntry, AskSheet, Gönderildi, Gelen sorular, Yanıtla, ayarlar, Akış `QuestionBlock`, Stüdyo girişi, Soru-Cevap paylaş) | 4.2, 4.4 | **Sunucu** + OTA | İki hesap: anonim ve adlı soru, yazarda "?" ve ad; yanıt Akış'ta ve profilde; soran bildirim alıyor; kapalı kutu görünmüyor; şikâyet admin listesinde; yazar bildiriminde gönderen kimliği yok (Firestore konsolu) |
-| **4.11** | Sadık Okur: gecelik iş, uç, `loyal_reader` bildirimi, rozetler ucu; istemci LoyalReadersRow, Sadık Okurlar ekranı, Sadık Okur oldun, rozetin yorum/paragraf/sohbet/Akış'ta görünmesi, Yazar istatistikleri, profil rozetleri; `backfill-finishes.js` (§12-5) | 4.2, 4.4, 4.9 (sohbette rozet) | **Sunucu** + OTA | Yerel: gece işini elle koştur → sıra; demo hesabıyla rozet yorumda görünüyor |
+| **4.10** | Yazara Sor: Sunucu C (`006_questions.sql`, uçlar, bildirimler, admin listesi) + istemci (QuestionBoxEntry, AskSheet, Gönderildi, Gelen sorular, Yanıtla, ayarlar, Akış `QuestionBlock`, Stüdyo girişi, Soru-Cevap paylaş) | 4.2, 4.4 | **Sunucu** + OTA | İki hesap: anonim ve adlı soru, yazarda "?" ve ad; yanıt Akış'ta ve profilde; soran bildirim alıyor; kapalı kutu görünmüyor; şikâyet admin listesinde; engellenen kişi soru gönderemiyor; anonim anahtarı varsayılan kapalı (yalnız yazar açınca görünüyor); yazar bildiriminde gönderen kimliği yok (Firestore konsolu) |
+| **4.11** | Sadık Okur: gecelik iş, uç, `loyal_reader` bildirimi, rozetler ucu; istemci LoyalReadersRow, Sadık Okurlar ekranı, Sadık Okur oldun, rozetin yorum/paragraf/sohbet/Akış'ta görünmesi, Yazar istatistikleri, profil rozetleri, Ayarlar › Gizlilik › "Sadık Okur listelerinde görün" (`users/{uid}.showInLoyalReaders`, sync aynası); yetişkin hikâyede liste yok; `backfill-finishes.js` (§12-5) | 4.2, 4.4, 4.9 (sohbette rozet) | **Sunucu** + OTA | Yerel: gece işini elle koştur → sıra; gizli hesap ve yetişkin hikâye listede yok; demo hesabıyla rozet yorumda görünüyor |
 | **4.12** | Dönüm noktaları: sync eşik tespiti, `milestone` bildirimi, kutlama ekranı + 3 kart; admin şikâyet listesi birleştirmesi (gönderi + soru + sohbet) | 4.4, 4.2 | **Sunucu** + OTA | Yerel: eşiği geçir (seed) → tek bildirim, ikinci kez yok |
 | **4.13** | Metinler + kapanış: gizlilik metni (§10), `AKIS-API.md`, analitik son kontrol (§9), `V4-YAYIN-ONCESI.md` doğrulama sorgusuna yeni tablolar, kapanış raporu `V4-FAZ4-KAPANIS.md` | hepsi | OTA | — |
 | **4.14** | **push-worker** (ayrı, 21 Aralık sonrası): tür eşlemesi, hikâye susturma süzgeci, `questionNotifications` ayarı | 4.6, 4.10 | **push-worker** | "Hikâye bildirimleri" kapalı ve hikâyesi susturulmuş iki hesapta push GELMEMELİ |
 
-**Tahmini sıra (30 Ara – 5 Oca):** 27 Ara'ya kadar 4.0n · 30 Ara 4.1 ‖ 4.2 · 31 Ara 4.3 ‖ 4.4 · 1 Oca 4.5, 4.6 ·
-2 Oca **4.7** (sunucu deploy + uçtan uca test) · 3 Oca 4.8 → 4.9 · 4 Oca 4.10 · 5 Oca 4.11, 4.12 · Faz 5'in ilk
-günü 4.13. 4.14 21 Aralık sonrası herhangi bir gün (4.6/4.10 türleri bilinince). Takvim tutmazsa kodlama
-planının kesme sırası: **Yazara Sor (4.10)** v4.1'e; ardından dönüm noktaları (4.12). Planlı yayın + prömiyer
-kesilmez.
+**Takvim (karar 11 Ara 2026, Samet):** Faz 3 bitti, Faz 4 bugün başlıyor. Native isteyen yalnız 4.0n; geri
+kalan hiçbir PR 28 Aralık binary'sini beklemez, bugünkü binary'ye OTA ile gider.
+
+| Tarih | PR'lar | Not |
+|---|---|---|
+| **11-16 Ara** | 4.1 ‖ 4.2 (iki paralel oturum), ardından 4.3, 4.4, 4.5, 4.6 | 4.3 ve 4.5 4.1'e, 4.6 4.1 + 4.2'ye bağlı |
+| **17-20 Ara** (Wrapped haftası, yarı tempo) | 4.7, 4.8 | Akış deploy'u (004) 4.7 için; 20 Aralık'ta deploy yok. push-worker'a dokunulmaz |
+| **21-27 Ara** | 4.9, 4.10, 4.11, 4.12, 4.14 | 4.14 = push-worker, `V4-YAYIN-ONCESI.md` §2 rsync'iyle aynı gün olabilir |
+| **27 Ara'ya kadar** | 4.0n | 28 Aralık native build'e girer |
+| 27-28 Ara | 4.13 kapanış | 28 Aralık build'inde "Başka" ve galeriye kayıt cihazda denenir |
+
+Takvim tutmazsa kesme sırası: **Yazara Sor (4.10)** v4.1'e, ardından dönüm noktaları (4.12). Planlı yayın +
+prömiyer kesilmez.
 
 **Editörsüz/yazarsız test yolu:** istemcide "Yazar demo verisi" (4.1); sunucuda
 `server/feed/scripts/seed-author-demo.js --story <id>` (sahte prömiyer odası, 60 mesaj, 50 bitiş, sorular,
@@ -712,7 +736,7 @@ Yeni işlenen veri ve gizlilik politikası (`GIZLILIK-POLITIKASI-V4.md`) ekleri,
   kapısı, İlk okurlar, Sadık Okurlar için). Okuma ilerlemesi gibi kişisel; başkasına yalnız sonuç (sıra, rozet)
   görünür, tek tek bölümler görünmez. Hesapla silinir. Saklama: hikâye silinince ya da hesapla.
 - **Sadık Okurlar listesi herkese açık** (ad + "12 bölüm"): yeni bir kamusal veri. Gizli hesaplar listede yok,
-  isteyen çıkabilir (§12-6). Politikaya bir paragraf.
+  isteyen Ayarlar › Gizlilik'ten çıkabilir; yetişkin hikâyelerde liste hiç yok (karar §12-6). Politikaya bir paragraf.
 - **İlk okurlardan rozeti** profilde herkese açık.
 - **Prömiyer sohbeti:** mesajlar kamusal (bölümü bitirenlere), kapanınca bölüm yorumu olur; yorumlarla aynı
   kurallar (silme, şikâyet, hesapla silinme).
@@ -741,38 +765,25 @@ Yeni işlenen veri ve gizlilik politikası (`GIZLILIK-POLITIKASI-V4.md`) ekleri,
 6. Faz 3'ten devreden riskler (`V4-FAZ3-KAPANIS.md`) aynen sürüyor; özellikle risk 2 (push-worker tür eşlemesi)
    Faz 4'ün yeni türleri için de geçerli.
 
-## 12. Samet'in karar vermesi gereken sorular
+## 12. Kararlar (Samet, 11 Aralık 2026)
 
-1. **Planlı yayını kim yapar?** (a) `server/feed` API sürecinde dakikalık iş — Admin SDK ve ayna zaten orada,
-   push-worker'a dokunmadan 21 Aralık'tan önce de çalışır; (b) push-worker (kodlama planındaki ilk fikir) —
-   ayrı süreç, ama 21 Aralık dondurması ve ayrı deploy. **Öneri: (a).**
-2. **"Başka" gün/saat:** (a) sistem seçicisi (`@react-native-community/datetimepicker`, 28 Aralık build'ine
-   native ekleme); (b) JS ile kendi tekerlek/takvim sayfamız, OTA. **Öneri: (a)**, tasarım notu "sistem
-   tarih/saat seçicisini açar (Android'de de)" diyor; 28 Aralık'a yetişmezse (b) yedek.
-3. **Kartı "Kaydet":** (a) `expo-media-library`, 28 Aralık build'ine; (b) paylaşım sayfası üzerinden (iOS'ta
-   "Görüntüyü Kaydet" var, Android'de çoğu cihazda yok). **Öneri: (a).**
-4. **Prömiyer bitince mesajlar:** (a) hepsi bölüm yorumlarına, yazar adına tek "Prömiyer sohbeti" kök yorumunun
-   yanıtları olarak, bildirimsiz; (b) her mesaj ayrı bölüm yorumu (tasarımın düz okuması; 200 mesaj yorum
-   listesini doldurur); (c) taşınmaz, salt okunur arşiv kalır, "Bölüm yorumlarına git" yalnız geçiş.
-   **Öneri: (a).**
-5. **Sadık Okur geçmişi:** `chapter_finishes` Faz 4'te boş başlar. (a) bir kerelik tahmini dolum:
-   `users/*/readingProgress` (`chapterIndex+1` bölüm bitirmiş sayılır), Samet koşturur, kuru çalıştırma önce;
-   (b) sıfırdan başla, liste ilk haftalarda boş/zayıf. **Öneri: (a)**, rozet dağıtımı ilk gecede değil (b)'deki
-   gibi ikinci geceden başlar (yanlış "Sadık Okur oldun" bildirimini önlemek için ilk gece bildirimsiz).
-6. **Sadık Okur görünürlüğü:** (a) gizli hesaplar listede yok + Ayarlar › Gizlilik'te "Sadık Okur listelerinde
-   görün" (varsayılan açık); (b) herkes listelenir; (c) yalnız isteyen (varsayılan kapalı). **Öneri: (a).**
-7. **Dönüm noktası eşikleri:** (a) okur 100 · 500 · 1.000, takipçi 10 · 100 · 1.000, bölüm 10 · 25 · 50 · 100;
-   (b) yalnız tasarımdakiler (100 okur, 10 takipçi, 50. bölüm). **Öneri: (a)**; "okur" = `views` doküman sayısı
-   (farklı okur), mevcut `viewsCount` alanı bu anlamdaysa o.
-8. **Soundtrack "Hepsini çal":** (a) Faz 4'te yok; satır o bölümü okuyucuda şarkı kartında açar; (b) Apple Music
-   kuyruğu (MusicKit modülüne `play(ids)`, native → 28 Aralık), YouTube'da tek tek; (c) Spotify'da arama
-   listesi. **Öneri: (a)** — hikâye dışında çalma Faz 3'ün "hikâyeden çıkınca durur" kuralıyla çelişir.
-9. **İlk bölümün planlanması:** (a) Faz 4'te yok (Planla yalnız yayındaki hikâyeye yeni bölüm); (b) var
-   (hikâye yayın anına kadar gizli, ilk yayın da sunucuda; lansman akışı ertelenir). **Öneri: (a).**
-10. **Soru kutusu varsayılanı:** (a) en az bir yayınlanmış hikâyesi olanlarda açık, anonim açık, yalnız
-    takipçiler kapalı; (b) herkes kapalı başlar, Stüdyo'da "Soru kutunu aç" önerisi; (c) herkeste açık.
-    **Öneri: (a)**, ilk soruda yazara ayar kısayolu olan bilgi satırı.
-11. **Hikâye susturma kapsamı:** (a) yeni bölüm, prömiyer, ertelendi susar; kişinin kendisinin bastığı
-    "Hatırlat" ve "Haber ver" yine bildirir; (b) hepsi susar. **Öneri: (a).**
-12. **Planlama penceresi:** en erken 15 dk, en geç 30 gün, hikâye başına tek planlı bölüm — onay ya da başka
-    sınır. **Öneri: onay.**
+Açık soruların cevapları. Yukarıdaki bölümler bunlara göre güncellendi.
+
+1. **Planlı yayını Akış servisi yapar** (`server/feed` dakikalık iş). push-worker'a bağlı değil.
+2. **"Başka" = sistem tarih/saat seçicisi** (`@react-native-community/datetimepicker`, PR 4.0n, 28 Aralık build'i).
+   Eski binary'de "Başka" gizli, yalnız hazır çipler (karar 9).
+3. **"Kaydet" = `expo-media-library`** (PR 4.0n). Eski binary'de paylaşım sayfasına düşer.
+4. **Prömiyer mesajları** kapanışta yazar adına tek "Prömiyer sohbeti" kök yorumunun yanıtları olarak, bildirimsiz
+   taşınır. Odada açık uyarı: "Sohbet bitince mesajlar bölümün yorumlarına taşınır." Herkes kendi mesajını
+   silebilir.
+5. **Sadık Okur geçmişi** okuma ilerlemesinden bir kerelik tahmini dolumla (Samet koşturur, kuru çalıştırma
+   önce; ilk gece bildirimsiz). `chapter_finishes` `accountPurge`'a eklenir (PR 4.2).
+6. **Sadık Okur görünürlüğü:** gizli hesaplar listede yok, Ayarlar › Gizlilik'te "Sadık Okur listelerinde görün"
+   (varsayılan açık). **Yetişkin hikâyelerde Sadık Okurlar listesi hiç yok.**
+7. **Dönüm noktası eşikleri:** okur 10 · 50 · 100 · 500 · 1.000; takipçi 10 · 50 · 100 · 500; bölüm 10 · 25 · 50 · 100.
+8. **"Hepsini çal" Faz 4'te yok;** Soundtrack satırı o bölümü okuyucuda şarkı kartında açar.
+9. **İlk bölüm planlanamaz** (Planla yalnız yayındaki hikâyeye yeni bölüm).
+10. **Soru kutusu:** en az bir yayınlanmış hikâyesi olanlarda açık, **anonim soru varsayılan kapalı**, yalnız
+    takipçiler kapalı. Şikâyet ve engelleme ilk günden.
+11. **Hikâye susturma:** yeni bölüm, prömiyer ve "ertelendi" susar; kişinin kendi Hatırlat / Haber ver'i bildirir.
+12. **Planlama penceresi** onaylandı: en erken 15 dk, en geç 30 gün, hikâye başına tek planlı bölüm.

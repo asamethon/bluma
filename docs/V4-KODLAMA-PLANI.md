@@ -79,6 +79,8 @@ gelen bir yedekle çalışır; yedek her maddede yazılı.
 |---|---|---|---|---|
 | 1 | `modules/bluma-music-kit`: `resume()` (`ApplicationMusicPlayer.shared.play()`, kuyruğu değiştirmeden) | Duraklatılan Apple Music şarkısını kaldığı yerden sürdürmek | MusicBar'da ▶, `play(id)` ile şarkıyı **baştan** başlatır | Faz 3 PR 3.7 |
 | 2 | **SDK 57 / RN 0.86.2+ (Hermes V1 bellek gerilemesi)** kararı | expo-doctor uyarısı: SDK 56'daki Hermes sürümünde bilinen bellek sorunu; çözüm sürüm yükseltmesi | SDK 56 ile sürüyor; cihaz testlerinde bellek sorunu görülmedi | Faz 3 PR 3.2 raporu |
+| 3 | `@react-native-community/datetimepicker` (PublishSheet › Planla › "Başka") | sistem tarih/saat seçicisi, iki platform | "Başka" çipi gizli, yalnız hazır gün/saat çipleri | Faz 4 PR 4.0n |
+| 4 | `expo-media-library` + ekleme izni metni 11 dil (paylaşım kartı "Kaydet") | kartı galeriye kaydetmek (Android'de paylaşım sayfasında yok) | paylaşım sayfasına düşer | Faz 4 PR 4.0n |
 
 ## Teknik riskler (önce spike)
 
@@ -122,12 +124,12 @@ Tarihler hedeftir. Wrapped (20 Aralık) bu planın dışında ama aynı haftalar
 - Bölüm sonu: anket, sonraki bölüm ya da geri sayım, beğen/yorum/paylaş, yazar künyesi ve takip, prömiyer girişi.
 - Şu an okuyor.
 
-### Faz 4: Yazar tarafı (Tur 3, 30 Aralık - 5 Ocak)
+### Faz 4: Yazar tarafı (Tur 3, 11 - 27 Aralık; öne alındı, ayrıntı `docs/V4-FAZ4-PLANI.md`)
 - Editör ekleri (şarkı, anket, ruh hali), PublishSheet (iOS onay diyaloğunun yerine).
-- **Planlı yayın sunucuda:** bölüm planlanınca taslak olarak kalır, yayın zamanı gelince push-worker yayınlar ve bildirimleri gönderir. İstemciye güvenilmez; eski sürümler planlı bölümü asla yayında görmemeli.
+- **Planlı yayın sunucuda:** bölüm planlanınca taslak olarak kalır, yayın zamanı gelince Akış servisi (`server/feed`, karar 11 Ara) yayınlar ve bildirimleri gönderir. İstemciye güvenilmez; eski sürümler planlı bölümü asla yayında görmemeli.
 - Prömiyer: bekleme, hatırlatma, 1 saatlik sohbet (yalnızca bölümü bitirenlere açılır), "İlk okurlardan" rozeti (ilk 50), yazar özeti.
 - Yazara Sor: anonim seçenek (yazara anonim, sistem bilir), gelen kutusu, yanıt Akış'a ve Gönderiler'e düşer. Metin: "kural ihlallerinde ve yasal bir zorunluluk olduğunda".
-- Sadık Okur: hikâye başına en çok okuyan 5 kişi, gecelik iş (`stories/{id}/views/{uid}.count` üzerinden), rozet yalnızca o hikâyenin bağlamında.
+- Sadık Okur: hikâye başına en çok okuyan 5 kişi, gecelik iş (`views.count` 3'te kesildiği için Postgres `chapter_finishes` üzerinden, bkz. `V4-FAZ4-PLANI.md` §2), rozet yalnızca o hikâyenin bağlamında.
 - Dönüm noktası kartları, lansman kartının yeni aileye geçişi.
 
 ### Faz 5: Paylaşım, alışkanlık, büyüme (Tur 4, 6-12 Ocak)
