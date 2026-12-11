@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "Um Kapitelsongs direkt in der App abzuspielen."
+    "NSAppleMusicUsageDescription": "Um Kapitelsongs direkt in der App abzuspielen.",
+    "NSPhotoLibraryUsageDescription": "Der Fotozugriff wird benötigt, um dein Launch-Bild und Teilen-Karten auf Instagram zu teilen.",
+    "NSPhotoLibraryAddUsageDescription": "Um Teilen-Karten in deinen Fotos zu speichern."
   }
 }

@@ -34,8 +34,8 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Sohbetlerde fotoğraf çekip gönderebilmen için kameraya erişim gerekir.",
-        "NSPhotoLibraryUsageDescription": "Lansman görselini Instagram'da paylaşabilmek için fotoğraflarına erişim gerekir.",
-        "NSPhotoLibraryAddUsageDescription": "Lansman görselini Instagram'da paylaşabilmek için fotoğraflarına ekleme izni gerekir.",
+        "NSPhotoLibraryUsageDescription": "Lansman görselini ve paylaşım kartlarını Instagram'da paylaşabilmek için fotoğraflarına erişim gerekir.",
+        "NSPhotoLibraryAddUsageDescription": "Paylaşım kartlarını fotoğraflarına kaydetmek için.",
         "LSApplicationQueriesSchemes": [
           "instagram",
           "instagram-stories"
@@ -98,6 +98,13 @@
             "DEFAULT"
           ]
         }
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.ACCESS_MEDIA_LOCATION"
       ]
     },
     "locales": {
@@ -178,6 +185,14 @@
         {
           "microphonePermission": "Sesli mesaj gönderebilmen için mikrofona erişim gerekir.",
           "enableBackgroundPlayback": true
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      [
+        "expo-media-library",
+        {
+          "granularPermissions": [],
+          "isAccessMediaLocationEnabled": false
         }
       ],
       "@bacons/apple-targets"

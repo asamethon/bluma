@@ -7,6 +7,7 @@ import { useMusicTest } from '../hooks/useMusicTest';
 import { useSelectionTest } from '../hooks/useSelectionTest';
 import { useTestAudioSession } from '../hooks/useTestAudioSession';
 import { AuthorDemoPanel } from './AuthorDemoPanel';
+import { DateTimePickerPanel, GallerySavePanel } from './NativeCapabilityPanels';
 import { ReaderDemoPanel } from './ReaderDemoPanel';
 import { ScheduleTestPanel } from './ScheduleTestPanel';
 import { SelectionOverlay } from './SelectionOverlay';
@@ -55,6 +56,8 @@ export function NativeTestsScreen() {
         <YouTubePanel />
         <WidgetPanel />
         <ShareCardsDemoPanel />
+        <DateTimePickerPanel />
+        <GallerySavePanel />
         <TestSection title="Gönderi yazma alanı">
           <Text variant="caption" tone="textSecondary">
             Akış kapalıyken de açılır. Yazmayı dene; Paylaş bu build’de Akış servisine ulaşmaz.

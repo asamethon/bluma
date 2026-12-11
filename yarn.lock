@@ -3096,6 +3096,13 @@
   dependencies:
     merge-options "^3.0.4"
 
+"@react-native-community/datetimepicker@9.1.0":
+  version "9.1.0"
+  resolved "https://registry.npmjs.org/@react-native-community/datetimepicker/-/datetimepicker-9.1.0.tgz#98359c2107fa900315e123a682a5f56f56d68339"
+  integrity sha512-eadbnk+I2vxvW30iTAsm/qlCnMMAadkifIMYNEB2lzhxN/SvlKc7S2V4k5DyrwjdCbqdcMk3t9K6fnUMcAV34w==
+  dependencies:
+    invariant "^2.2.4"
+
 "@react-native-community/netinfo@12.0.1":
   version "12.0.1"
   resolved "https://registry.npmjs.org/@react-native-community/netinfo/-/netinfo-12.0.1.tgz#fec75f4093c27778479d8927b4f51f133b8a13a4"
@@ -5578,6 +5585,11 @@ expo-manifests@~57.0.2:
   integrity sha512-pPIIcKR73OShwlWMg8H90WRzKUd2krDdKlKAwuQV1FtUwE7H3hQEFw0ePFQY9yFoGMF/77ryYwNKfI5umMcCog==
   dependencies:
     expo-json-utils "~57.0.2"
+
+expo-media-library@~57.0.6:
+  version "57.0.6"
+  resolved "https://registry.npmjs.org/expo-media-library/-/expo-media-library-57.0.6.tgz#7bb510ffefd4d64d5fc2e78431bd126ea0d74b23"
+  integrity sha512-47L8zrKrVgxhsgqNVwkdXam1tCcYO58Kn5GWssJUzNoSlISofC+4wCJFxVG1MRIW8mx6BwFz4E1SZSj21qH8lA==
 
 expo-modules-autolinking@~57.0.18:
   version "57.0.18"

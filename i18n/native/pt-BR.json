@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "Para tocar as músicas dos capítulos dentro do app."
+    "NSAppleMusicUsageDescription": "Para tocar as músicas dos capítulos dentro do app.",
+    "NSPhotoLibraryUsageDescription": "O acesso às fotos permite compartilhar a imagem de lançamento e os cartões no Instagram.",
+    "NSPhotoLibraryAddUsageDescription": "Para salvar os cartões de compartilhamento nas suas fotos."
   }
 }

@@ -79,8 +79,8 @@ gelen bir yedekle çalışır; yedek her maddede yazılı.
 |---|---|---|---|---|
 | 1 | `modules/bluma-music-kit`: `resume()` (`ApplicationMusicPlayer.shared.play()`, kuyruğu değiştirmeden) | Duraklatılan Apple Music şarkısını kaldığı yerden sürdürmek | MusicBar'da ▶, `play(id)` ile şarkıyı **baştan** başlatır | Faz 3 PR 3.7 |
 | 2 | **SDK 57 (expo 57.0.34, RN 0.86.3)**: karar verildi 10 Ara 2026 (Samet), dal `v4/sdk57`, 28 Aralık'ta birleşir | Hermes V1 bellek gerilemesi 57.0.9'da düzeldi; expo-notifications kilit yaması 57.0.26'da gereksiz (kilit pakette) | SDK 56 ile sürüyor | Faz 3 PR 3.2 raporu, SDK raporu 10 Ara 2026 |
-| 3 | `@react-native-community/datetimepicker` (PublishSheet › Planla › "Başka") | sistem tarih/saat seçicisi, iki platform | "Başka" çipi gizli, yalnız hazır gün/saat çipleri | Faz 4 PR 4.0n |
-| 4 | `expo-media-library` + ekleme izni metni 11 dil (paylaşım kartı "Kaydet") | kartı galeriye kaydetmek (Android'de paylaşım sayfasında yok) | paylaşım sayfasına düşer | Faz 4 PR 4.0n |
+| 3 | `@react-native-community/datetimepicker` (PublishSheet › Planla › "Başka") | sistem tarih/saat seçicisi, iki platform | "Başka" çipi gizli, yalnız hazır gün/saat çipleri | Faz 4 PR 4.0n  **Kod `v4/sdk57`'de (11 Ara):** paket 9.1.0, `useScheduleDateTimePicker` + `ScheduleDateTimePicker` (iOS satır içi tarih+saat, Android gün sonra saat, pencere 15 dk–30 gün). PublishSheet bağlantısı 4.7 `v4/native`'e girince rebase'de |
+| 4 | `expo-media-library` + ekleme izni metni 11 dil (paylaşım kartı "Kaydet") | kartı galeriye kaydetmek (Android'de paylaşım sayfasında yok) | paylaşım sayfasına düşer | Faz 4 PR 4.0n  **Kod `v4/sdk57`'de (11 Ara):** paket ~57.0.6 (yeni API `Asset.create`, modül `ExpoMediaLibraryNext`), `saveToGallery` (4.4'ün giriş noktası) dolduruldu; Android'de `READ_MEDIA_*` `blockedPermissions` ile kaldırıldı. |
 | 5 | **SDK 58: v4 sonrası, Mart'tan önce** (iOS 27 sahne yaşam döngüsü, Router, R8, RNFirebase 27) | v4'ten sonra ayrı iş; sahne yaşam döngüsü iOS 27 SDK'sıyla zorunlu hâle geliyor | SDK 57 | SDK raporu 10 Ara 2026 |
 
 ## Teknik riskler (önce spike)

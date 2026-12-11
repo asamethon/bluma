@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "用於在 App 內播放章節歌曲。"
+    "NSAppleMusicUsageDescription": "用於在 App 內播放章節歌曲。",
+    "NSPhotoLibraryUsageDescription": "需要存取照片，才能在 Instagram 分享發布圖片和分享卡片。",
+    "NSPhotoLibraryAddUsageDescription": "用於將分享卡片儲存到你的照片。"
   }
 }

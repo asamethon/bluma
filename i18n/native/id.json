@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "Untuk memutar lagu bab di dalam aplikasi."
+    "NSAppleMusicUsageDescription": "Untuk memutar lagu bab di dalam aplikasi.",
+    "NSPhotoLibraryUsageDescription": "Akses foto diperlukan untuk membagikan gambar peluncuran dan kartu bagikan di Instagram.",
+    "NSPhotoLibraryAddUsageDescription": "Untuk menyimpan kartu bagikan ke foto kamu."
   }
 }

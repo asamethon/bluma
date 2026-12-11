@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "To play chapter songs inside the app."
+    "NSAppleMusicUsageDescription": "To play chapter songs inside the app.",
+    "NSPhotoLibraryUsageDescription": "Photo access lets you share your launch image and share cards on Instagram.",
+    "NSPhotoLibraryAddUsageDescription": "To save share cards to your photos."
   }
 }

@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "لتشغيل أغاني الفصول داخل التطبيق."
+    "NSAppleMusicUsageDescription": "لتشغيل أغاني الفصول داخل التطبيق.",
+    "NSPhotoLibraryUsageDescription": "يلزم الوصول إلى الصور لمشاركة صورة الإطلاق وبطاقات المشاركة على Instagram.",
+    "NSPhotoLibraryAddUsageDescription": "لحفظ بطاقات المشاركة في صورك."
   }
 }

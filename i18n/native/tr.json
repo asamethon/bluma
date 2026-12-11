@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "Bölüm şarkılarını uygulama içinde çalmak için."
+    "NSAppleMusicUsageDescription": "Bölüm şarkılarını uygulama içinde çalmak için.",
+    "NSPhotoLibraryUsageDescription": "Lansman görselini ve paylaşım kartlarını Instagram'da paylaşabilmek için fotoğraflarına erişim gerekir.",
+    "NSPhotoLibraryAddUsageDescription": "Paylaşım kartlarını fotoğraflarına kaydetmek için."
   }
 }

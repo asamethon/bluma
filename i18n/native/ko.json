@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "앱 안에서 챕터 음악을 재생하기 위해서입니다."
+    "NSAppleMusicUsageDescription": "앱 안에서 챕터 음악을 재생하기 위해서입니다.",
+    "NSPhotoLibraryUsageDescription": "런칭 이미지와 공유 카드를 Instagram에 공유하려면 사진 접근 권한이 필요합니다.",
+    "NSPhotoLibraryAddUsageDescription": "공유 카드를 사진에 저장하기 위해 필요합니다."
   }
 }

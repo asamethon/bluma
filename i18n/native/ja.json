@@ -1,5 +1,7 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "アプリ内でチャプターの曲を再生するため。"
+    "NSAppleMusicUsageDescription": "アプリ内でチャプターの曲を再生するため。",
+    "NSPhotoLibraryUsageDescription": "ローンチ画像とシェアカードをInstagramで共有するには、写真へのアクセスが必要です。",
+    "NSPhotoLibraryAddUsageDescription": "シェアカードを写真に保存するため。"
   }
 }
