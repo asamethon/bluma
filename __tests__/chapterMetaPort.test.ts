@@ -36,11 +36,23 @@ const STORIES = [
   { isPublished: false, chaptersCount: 2 },
 ];
 
-function runPort(input: unknown) {
+/**
+ * Sunucu modülünü ayrı bir node sürecinde çalıştırır. Girdi stdin'den gider:
+ * argv'den geçen tek argüman Linux'ta 128 KB ile sınırlı (MAX_ARG_STRLEN) ve
+ * 50 bölümlük girdi bunu aşınca CI E2BIG ile düşüyordu (macOS'ta sınır yok).
+ * Betik girdiyi `input` adıyla okur.
+ */
+function runNode(script: string, input: unknown) {
   const { execFileSync } = jest.requireActual('node:child_process');
+  const prelude = "const input = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));\n";
+  return JSON.parse(execFileSync(process.execPath, ['-e', prelude + script],
+    { encoding: 'utf8', input: JSON.stringify(input), maxBuffer: 16 * 1024 * 1024 }));
+}
+
+function runPort(input: unknown) {
   const port = `${process.cwd()}/server/feed/lib/chapterMeta.js`;
   const script = `import(${JSON.stringify(port)}).then(m => {
-    const { cases, stories, texts } = JSON.parse(process.argv[1]);
+    const { cases, stories, texts } = input;
     const out = {};
     for (const [name, chapters] of Object.entries(cases)) {
       out[name] = { meta: m.chapterMetadata(chapters), identity: m.chapterIdentityFields(chapters),
@@ -49,8 +61,7 @@ function runPort(input: unknown) {
     out.texts = texts.map(text => [m.wordCount(text), m.readingMinutes(text)]);
     console.log(JSON.stringify(out));
   });`;
-  return JSON.parse(execFileSync(process.execPath, ['-e', script, JSON.stringify(input)],
-    { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }));
+  return runNode(script, input);
 }
 
 it('server/feed/lib/chapterMeta.js istemciyle aynı üstveriyi, kimliği ve duyuru sayısını verir', () => {
@@ -71,16 +82,15 @@ it('server/feed/lib/chapterMeta.js istemciyle aynı üstveriyi, kimliği ve duyu
 });
 
 it('server/feed/services/chapterAnnounce.js istemcinin duyuru alıcılarıyla aynı', () => {
-  const { execFileSync } = jest.requireActual('node:child_process');
   const port = `${process.cwd()}/server/feed/services/chapterAnnounce.js`;
   const followers = ['a', 'yazar', '', 'b', 'a'];
   const readers = ['b', 'c', 'yazar', 'd', 'e', 'f'];
   const script = `import(${JSON.stringify(port)}).then(m => {
-    const [followers, readers] = JSON.parse(process.argv[1]);
+    const [followers, readers] = input;
     console.log(JSON.stringify({ max: m.MAX_READER_RECIPIENTS, min: m.MIN_READER_VIEWS,
       all: m.announcementRecipients('yazar', followers, readers), two: m.announcementRecipients('yazar', followers, readers, 2) }));
   });`;
-  const output = JSON.parse(execFileSync(process.execPath, ['-e', script, JSON.stringify([followers, readers])], { encoding: 'utf8' }));
+  const output = runNode(script, [followers, readers]);
   expect(output).toEqual({ max: MAX_READER_RECIPIENTS, min: MIN_READER_VIEWS,
     all: announcementRecipients('yazar', followers, readers), two: announcementRecipients('yazar', followers, readers, 2) });
 });
