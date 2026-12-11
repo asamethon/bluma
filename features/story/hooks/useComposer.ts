@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useReducer } from 'react';
 import { charCount, readingMinutes, wordCount } from '../utils/textStats';
+import { useChapterAttachments } from './useChapterAttachments';
 import { useComposerDocument } from './useComposerDocument';
 import { useComposerPublish } from './useComposerPublish';
 
@@ -25,13 +26,22 @@ export function useComposer(id: string, chParam?: string) {
     onPublished: doc.markPublished,
   });
 
+  const cur = doc.chapters[doc.index];
+  const attachments = useChapterAttachments({
+    storyId: id,
+    chapterIds: doc.story?.chapterIds,
+    storyPublished: doc.isPublished,
+    chapterId: cur?.id,
+    chapterWasPublished: !!cur && doc.publishedChapters.some(chapter => chapter.id === cur.id),
+  });
+
   const { editor } = doc;
   return {
     story: doc.story,
     loading: doc.loading,
     chapters: doc.chapters,
     index: doc.index,
-    cur: doc.chapters[doc.index],
+    cur,
     isPublished: doc.isPublished,
     hasUnpublishedChanges: doc.hasUnpublishedChanges,
     retrySave: doc.retrySave,
@@ -49,6 +59,7 @@ export function useComposer(id: string, chParam?: string) {
     setPreview: (preview: boolean) => setPanels({ preview }),
 
     media: doc.media,
+    attachments,
     words: wordCount(editor.display),
     chars: charCount(editor.display),
     readMin: readingMinutes(editor.display),

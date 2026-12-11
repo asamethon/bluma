@@ -3,6 +3,7 @@ import { setChapterExtras } from '@/store/slices/readerExtrasSlice';
 import type { ChapterExtras, ChapterSong, ReaderMood } from '@/types';
 import { logger } from '@/utils/logger';
 import { deleteDoc, deleteField, doc, getFirestore, serverTimestamp, setDoc } from '@react-native-firebase/firestore';
+import { readerRequest } from './readerApi';
 
 /**
  * Editörün bölüm eki yazımı (`stories/{storyId}/chapterExtras/{chapterId}`,
@@ -30,23 +31,31 @@ async function writeExtras(storyId: string, chapterId: string, local: Partial<Ch
   }
 }
 
-/** @public PR 4.3 (SongPicker) kullanır. `null` şarkıyı kaldırır. */
+/** SongPicker: `null` şarkıyı kaldırır. */
 export function setChapterSong(storyId: string, chapterId: string, song: ChapterSong | null) {
   return writeExtras(storyId, chapterId, { song }, { song: song ?? deleteField() });
 }
 
-/** @public PR 4.3 (MoodPicker) kullanır. `null` ruh halini kaldırır. */
+/** MoodPicker: `null` ruh halini kaldırır. */
 export function setChapterMood(storyId: string, chapterId: string, mood: ReaderMood | null) {
   return writeExtras(storyId, chapterId, { mood }, { mood: mood ?? deleteField() });
 }
 
-/** @public PR 4.3 (PollEditor) kullanır: anket kaydedilince true, silinince false. */
+/** PollEditor: anket kaydedilince true, silinince false. */
 export function setChapterHasPoll(storyId: string, chapterId: string, hasPoll: boolean) {
   return writeExtras(storyId, chapterId, { hasPoll }, { hasPoll });
 }
 
-/** Bölüm silinince ekleri de silinir (fire-and-forget; yoksa iş yok). */
+/** Bölüm anketinin ucu (`server/feed`, Faz 3; yazar yazar/siler). */
+export const chapterPollPath = (chapterId: string) => `/v1/chapters/${encodeURIComponent(chapterId)}/poll`;
+
+/**
+ * Bölüm silinince ekleri ve anketi de silinir (fire-and-forget; yoksa iş yok,
+ * anket yoksa sunucu 404 döner).
+ */
 export async function deleteChapterExtras(storyId: string, chapterId: string) {
+  void readerRequest('DELETE', chapterPollPath(chapterId), { auth: 'required' })
+    .catch(error => logger.debug('Chapter poll delete skipped:', error));
   try {
     await deleteDoc(extrasRef(storyId, chapterId));
   } catch (error) {

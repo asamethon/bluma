@@ -237,7 +237,58 @@
     "mediaGifSearch": "Hazır GIF ara",
     "mediaGif": "Galeriden GIF",
     "mediaVideo": "Video",
-    "mediaVideoHint": "En fazla {{seconds}} saniye"
+    "mediaVideoHint": "En fazla {{seconds}} saniye",
+    "attachments": {
+      "pill": "Ekler",
+      "sheetTitle": "Bölüm ekleri",
+      "add": "Ekle",
+      "change": "Değiştir",
+      "songAdd": "Şarkı ekle",
+      "songHint": "Şarkı · bölüm başında görünür",
+      "pollAdd": "Anket ekle",
+      "pollHint": "Bölüm sonunda 2-4 seçenekli soru",
+      "pollFilledHint": "Anket · bölüm sonunda görünür",
+      "pollUnavailable": "Hikâyen yayınlanınca bölümlerine anket ekleyebilirsin",
+      "pollLockedEmpty": "Yayındaki bölüme anket eklenemez",
+      "moodAdd": "Ruh hali seç",
+      "moodFilled": "Ruh hali: {{mood}}",
+      "moodHint": "Okura ambiyans önerilir, zorla çalmaz",
+      "footer": "Ekler bu bölüme aittir. Kaldırmak için ekin üstüne dokun, “Kaldır”.",
+      "song": {
+        "title": "Bölüm şarkısı",
+        "previewLabel": "Okur böyle görecek",
+        "previewNote": "Okur bölümün başında görür, tek dokunuşla dinler.",
+        "select": "Seç",
+        "remove": "Şarkıyı kaldır",
+        "confirm": "Bölüme ekle"
+      },
+      "poll": {
+        "title": "Bölüm sonu anketi",
+        "question": "Soru",
+        "questionPlaceholder": "Okurlarına ne sormak istersin?",
+        "options": "Seçenekler · {{min}}-{{max}}",
+        "addOption": "Seçenek ekle",
+        "reveal": "Sonucu sonraki bölümde açıkla",
+        "revealHint": "Oy verenlere yeni bölüm çıkınca haber gider",
+        "note": "Anket bölümün sonunda, son paragraftan sonra görünür. Yayından sonra seçenekler değişmez.",
+        "add": "Anketi ekle",
+        "remove": "Anketi kaldır",
+        "locked": "Bölüm yayında: soru ve seçenekler artık değişmez, oylar korunur.",
+        "invalid": "Bir soru ve en az iki farklı seçenek yaz.",
+        "failed": "Anket kaydedilemedi. Bağlantını kontrol edip yeniden dene."
+      },
+      "mood": {
+        "title": "Bölümün ruh hali",
+        "hint": "Okur bölümü açınca bu ses önerilir. Tek dokunuşla başlar, zorla çalmaz.",
+        "none": "Yok",
+        "listen": "Dinle",
+        "stop": "Durdur"
+      },
+      "preview": {
+        "edit": "Düzenle",
+        "note": "Metne karışmaz; okur anketi bölümün sonunda görür."
+      }
+    }
   },
   "saved": {
     "title": "Kaydedilen Hikayeler",

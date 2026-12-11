@@ -141,6 +141,8 @@ export interface ChapterPoll {
   closed: boolean;
   myVote: number | null;
   notify: boolean;
+  /** "Sonucu sonraki bölümde açıkla" (Faz 4); eski sunucu göndermezse açık sayılır. */
+  revealNext: boolean;
 }
 
 export interface Comment {

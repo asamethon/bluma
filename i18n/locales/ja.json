@@ -215,7 +215,58 @@
     "mediaGifSearch": "GIFを検索",
     "mediaGif": "ギャラリーのGIF",
     "mediaVideo": "動画",
-    "mediaVideoHint": "最大{{seconds}}秒"
+    "mediaVideoHint": "最大{{seconds}}秒",
+    "attachments": {
+      "pill": "添付",
+      "sheetTitle": "章の添付",
+      "add": "追加",
+      "change": "変更",
+      "songAdd": "曲を追加",
+      "songHint": "曲 · 章の冒頭に表示",
+      "pollAdd": "投票を追加",
+      "pollHint": "章の最後に2〜4択の質問",
+      "pollFilledHint": "投票 · 章の最後に表示",
+      "pollUnavailable": "作品を公開すると、各章に投票を追加できます",
+      "pollLockedEmpty": "公開済みの章には投票を追加できません",
+      "moodAdd": "ムードを選ぶ",
+      "moodFilled": "ムード：{{mood}}",
+      "moodHint": "読者に環境音を提案します。勝手には流れません",
+      "footer": "添付はこの章に属します。削除するには添付をタップして「削除」を選んでください。",
+      "song": {
+        "title": "章の曲",
+        "previewLabel": "読者にはこう表示されます",
+        "previewNote": "読者は章の冒頭で目にし、ワンタップで再生できます。",
+        "select": "選ぶ",
+        "remove": "曲を削除",
+        "confirm": "章に追加"
+      },
+      "poll": {
+        "title": "章末の投票",
+        "question": "質問",
+        "questionPlaceholder": "読者に何を聞きたいですか？",
+        "options": "選択肢 · {{min}}〜{{max}}",
+        "addOption": "選択肢を追加",
+        "reveal": "結果を次の章で発表",
+        "revealHint": "投票した人には次の章の公開時にお知らせが届きます",
+        "note": "投票は章の最後、最終段落のあとに表示されます。公開後は選択肢を変更できません。",
+        "add": "投票を追加",
+        "remove": "投票を削除",
+        "locked": "この章は公開済みです。質問と選択肢は変更できず、票はそのまま残ります。",
+        "invalid": "質問と、異なる選択肢を2つ以上入力してください。",
+        "failed": "投票を保存できませんでした。接続を確認してもう一度お試しください。"
+      },
+      "mood": {
+        "title": "章のムード",
+        "hint": "読者が章を開くと提案されます。ワンタップで始まり、自動では流れません。",
+        "none": "なし",
+        "listen": "試聴",
+        "stop": "停止"
+      },
+      "preview": {
+        "edit": "編集",
+        "note": "本文には含まれません。読者には章の最後に投票が表示されます。"
+      }
+    }
   },
   "saved": {
     "title": "保存したストーリー",

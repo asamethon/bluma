@@ -5,12 +5,16 @@ import { Image } from 'expo-image';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import type { FeedSong } from '../../types';
-import { formatDuration } from '../../utils/itunesSong';
+import type { Song } from '@/types/song';
+import { formatDuration } from '../utils/itunesSong';
 
-/** Şarkı arama satırı: kapak kutusu, ad, "sanatçı · süre", Ekle / Seçildi. */
-export const SongResultRow = memo(function SongResultRow({ song, selected, onToggle }: {
-  song: FeedSong; selected: boolean; onToggle: (song: FeedSong) => void;
+/**
+ * Şarkı arama satırı: kapak kutusu, ad, "sanatçı · süre", Ekle / Seçildi.
+ * Akış oluşturma ve bölüm şarkısı (SongPicker) ortak kullanır; `addLabel`
+ * seçilmemiş satırın düğmesi (Akış "Ekle", bölüm "Seç").
+ */
+export const SongResultRow = memo(function SongResultRow({ song, selected, addLabel, onToggle }: {
+  song: Song; selected: boolean; addLabel: string; onToggle: (song: Song) => void;
 }) {
   const { colors, borders } = useTheme();
   const { t } = useTranslation();
@@ -37,7 +41,7 @@ export const SongResultRow = memo(function SongResultRow({ song, selected, onTog
           style={{ backgroundColor: colors.primarySoft }}
         />
       ) : (
-        <Button label={t('feed.compose.song.add')} variant="outline" size="sm" onPress={() => onToggle(song)} />
+        <Button label={addLabel} variant="outline" size="sm" onPress={() => onToggle(song)} />
       )}
     </View>
   );

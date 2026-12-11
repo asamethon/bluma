@@ -106,8 +106,12 @@ export function useComposerDocument(storyId: string, chapterParam?: string) {
     retrySave: retry,
     editor,
     media,
-    markPublished: (chapters: StudioChapter[]) =>
-      patch({ isPublished: true, publishedChapters: chapters.filter(chapter => !chapter.schedule) }),
+    markPublished: (chapters: StudioChapter[]) => {
+      const published = chapters.filter(chapter => !chapter.schedule);
+      // Yayın kimlik listesini yazdı; ekler (anket kilidi) yeniden okumadan bunu görür.
+      const story = state.story && { ...state.story, chapterIds: published.map(chapter => chapter.id) };
+      patch({ isPublished: true, publishedChapters: published, story });
+    },
     setChapterTitle: (title: string) => editCurrent({ title }),
     switchTo: (index: number) => goToChapter(index),
     addChapter: () => {

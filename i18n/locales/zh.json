@@ -215,7 +215,58 @@
     "mediaGifSearch": "搜索 GIF",
     "mediaGif": "相册中的 GIF",
     "mediaVideo": "视频",
-    "mediaVideoHint": "最长 {{seconds}} 秒"
+    "mediaVideoHint": "最长 {{seconds}} 秒",
+    "attachments": {
+      "pill": "附件",
+      "sheetTitle": "章节附件",
+      "add": "添加",
+      "change": "更换",
+      "songAdd": "添加歌曲",
+      "songHint": "歌曲 · 显示在章节开头",
+      "pollAdd": "添加投票",
+      "pollHint": "章节末尾的 2-4 个选项问题",
+      "pollFilledHint": "投票 · 显示在章节末尾",
+      "pollUnavailable": "故事发布后即可为章节添加投票",
+      "pollLockedEmpty": "已发布的章节无法添加投票",
+      "moodAdd": "选择氛围",
+      "moodFilled": "氛围：{{mood}}",
+      "moodHint": "向读者推荐环境音，不会强制播放",
+      "footer": "附件属于本章。要移除，请点按附件并选择“移除”。",
+      "song": {
+        "title": "章节歌曲",
+        "previewLabel": "读者将看到",
+        "previewNote": "读者在章节开头看到，轻点一下即可收听。",
+        "select": "选择",
+        "remove": "移除歌曲",
+        "confirm": "添加到章节"
+      },
+      "poll": {
+        "title": "章末投票",
+        "question": "问题",
+        "questionPlaceholder": "你想问读者什么？",
+        "options": "选项 · {{min}}-{{max}}",
+        "addOption": "添加选项",
+        "reveal": "在下一章公布结果",
+        "revealHint": "下一章发布时会通知投票者",
+        "note": "投票显示在章节末尾、最后一段之后。发布后选项不可更改。",
+        "add": "添加投票",
+        "remove": "移除投票",
+        "locked": "本章已发布：问题和选项不能再更改，投票会保留。",
+        "invalid": "请写一个问题和至少两个不同的选项。",
+        "failed": "无法保存投票。请检查网络后重试。"
+      },
+      "mood": {
+        "title": "章节氛围",
+        "hint": "读者打开章节时会看到推荐。轻点即开始，不会自动播放。",
+        "none": "无",
+        "listen": "试听",
+        "stop": "停止"
+      },
+      "preview": {
+        "edit": "编辑",
+        "note": "不属于正文；读者会在章节末尾看到投票。"
+      }
+    }
   },
   "saved": {
     "title": "已保存的故事",

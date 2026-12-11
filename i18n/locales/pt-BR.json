@@ -215,7 +215,58 @@
     "mediaGifSearch": "Buscar GIF",
     "mediaGif": "GIF da galeria",
     "mediaVideo": "Vídeo",
-    "mediaVideoHint": "Até {{seconds}} segundos"
+    "mediaVideoHint": "Até {{seconds}} segundos",
+    "attachments": {
+      "pill": "Extras",
+      "sheetTitle": "Extras do capítulo",
+      "add": "Adicionar",
+      "change": "Trocar",
+      "songAdd": "Adicionar música",
+      "songHint": "Música · aparece no início do capítulo",
+      "pollAdd": "Adicionar enquete",
+      "pollHint": "Pergunta com 2-4 opções no fim do capítulo",
+      "pollFilledHint": "Enquete · aparece no fim do capítulo",
+      "pollUnavailable": "Quando sua história for publicada, você pode adicionar enquetes aos capítulos",
+      "pollLockedEmpty": "Não dá para adicionar enquete a um capítulo publicado",
+      "moodAdd": "Escolher clima",
+      "moodFilled": "Clima: {{mood}}",
+      "moodHint": "Sugere um som ambiente ao leitor, nunca toca sozinho",
+      "footer": "Os extras pertencem a este capítulo. Para remover, toque no extra e escolha “Remover”.",
+      "song": {
+        "title": "Música do capítulo",
+        "previewLabel": "Assim o leitor vai ver",
+        "previewNote": "O leitor vê no início do capítulo e ouve com um toque.",
+        "select": "Escolher",
+        "remove": "Remover música",
+        "confirm": "Adicionar ao capítulo"
+      },
+      "poll": {
+        "title": "Enquete de fim de capítulo",
+        "question": "Pergunta",
+        "questionPlaceholder": "O que você quer perguntar aos seus leitores?",
+        "options": "Opções · {{min}}-{{max}}",
+        "addOption": "Adicionar opção",
+        "reveal": "Revelar o resultado no próximo capítulo",
+        "revealHint": "Quem votar é avisado quando o próximo capítulo sair",
+        "note": "A enquete aparece no fim do capítulo, depois do último parágrafo. As opções não mudam depois de publicar.",
+        "add": "Adicionar enquete",
+        "remove": "Remover enquete",
+        "locked": "O capítulo está publicado: a pergunta e as opções não mudam mais, os votos são mantidos.",
+        "invalid": "Escreva uma pergunta e pelo menos duas opções diferentes.",
+        "failed": "Não foi possível salvar a enquete. Confira sua conexão e tente de novo."
+      },
+      "mood": {
+        "title": "Clima do capítulo",
+        "hint": "Sugerido ao leitor ao abrir o capítulo. Começa com um toque, nunca sozinho.",
+        "none": "Nenhum",
+        "listen": "Ouvir",
+        "stop": "Parar"
+      },
+      "preview": {
+        "edit": "Editar",
+        "note": "Não faz parte do texto; o leitor vê a enquete no fim do capítulo."
+      }
+    }
   },
   "saved": {
     "title": "Histórias salvas",

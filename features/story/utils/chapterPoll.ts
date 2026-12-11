@@ -26,6 +26,7 @@ export function parseChapterPoll(raw: unknown): ChapterPoll | null {
     closed: raw.closed === true,
     myVote,
     notify: raw.notify === true,
+    revealNext: raw.revealNext !== false,
   };
 }
 
@@ -65,6 +66,7 @@ export function demoChapterPoll(): ChapterPoll {
     closed: false,
     myVote: null,
     notify: false,
+    revealNext: true,
   };
 }
 

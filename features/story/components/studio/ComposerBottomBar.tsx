@@ -3,6 +3,7 @@ import { Radius, Spacing, useTheme } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ComposerModel } from '../../hooks/useComposer';
+import { AttachmentsPill } from './attachments/AttachmentsPill';
 
 export function ComposerBottomBar({ c, bottomInset }: { c: ComposerModel; bottomInset: number }) {
   const { colors, shadows } = useTheme();
@@ -50,6 +51,7 @@ export function ComposerBottomBar({ c, bottomInset }: { c: ComposerModel; bottom
             onPress={c.media.open}
             color={c.media.uploading ? colors.textLight : undefined}
           />
+          <AttachmentsPill a={c.attachments} />
         </View>
       )}
 

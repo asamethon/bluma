@@ -237,7 +237,58 @@
     "mediaGifSearch": "Search GIFs",
     "mediaGif": "GIF from gallery",
     "mediaVideo": "Video",
-    "mediaVideoHint": "Up to {{seconds}} seconds"
+    "mediaVideoHint": "Up to {{seconds}} seconds",
+    "attachments": {
+      "pill": "Extras",
+      "sheetTitle": "Chapter extras",
+      "add": "Add",
+      "change": "Change",
+      "songAdd": "Add a song",
+      "songHint": "Song · shown at the start of the chapter",
+      "pollAdd": "Add a poll",
+      "pollHint": "A 2-4 option question at the end of the chapter",
+      "pollFilledHint": "Poll · shown at the end of the chapter",
+      "pollUnavailable": "Once your story is published you can add polls to its chapters",
+      "pollLockedEmpty": "Polls can't be added to a published chapter",
+      "moodAdd": "Pick a mood",
+      "moodFilled": "Mood: {{mood}}",
+      "moodHint": "Suggests an ambience to readers, never forces it",
+      "footer": "Extras belong to this chapter. To remove one, tap it and choose “Remove”.",
+      "song": {
+        "title": "Chapter song",
+        "previewLabel": "What readers will see",
+        "previewNote": "Readers see it at the start of the chapter and play it with one tap.",
+        "select": "Select",
+        "remove": "Remove song",
+        "confirm": "Add to chapter"
+      },
+      "poll": {
+        "title": "End-of-chapter poll",
+        "question": "Question",
+        "questionPlaceholder": "What would you like to ask your readers?",
+        "options": "Options · {{min}}-{{max}}",
+        "addOption": "Add option",
+        "reveal": "Reveal the result in the next chapter",
+        "revealHint": "Voters are notified when the next chapter is out",
+        "note": "The poll appears at the end of the chapter, after the last paragraph. Options can't change after publishing.",
+        "add": "Add poll",
+        "remove": "Remove poll",
+        "locked": "This chapter is published: the question and options can no longer change, votes are kept.",
+        "invalid": "Write a question and at least two different options.",
+        "failed": "Couldn't save the poll. Check your connection and try again."
+      },
+      "mood": {
+        "title": "Chapter mood",
+        "hint": "Suggested to readers when they open the chapter. Starts with one tap, never on its own.",
+        "none": "None",
+        "listen": "Listen",
+        "stop": "Stop"
+      },
+      "preview": {
+        "edit": "Edit",
+        "note": "Not part of the text; readers see the poll at the end of the chapter."
+      }
+    }
   },
   "saved": {
     "title": "Saved Stories",

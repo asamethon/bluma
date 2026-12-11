@@ -18,6 +18,7 @@ jest.mock('@/features/story/services/storyMutations', () => ({ publishSideEffect
 jest.mock('@/store/storyStore', () => ({ storyActions: { getStoryById: jest.fn(), loadAllChapters: jest.fn() } }));
 jest.mock('@/features/story/services/storyCache', () => ({ forgetStory: jest.fn() }));
 jest.mock('@/features/story/services/listeners/storyFeedListeners', () => ({ applyStoryChange: jest.fn() }));
+jest.mock('@/features/story/services/readerApi', () => ({ readerRequest: jest.fn(async () => undefined) }));
 jest.mock('@/utils/logger', () => ({ logger: { error: jest.fn(), warn: jest.fn(), debug: jest.fn() } }));
 
 const HOUR = 3_600_000;
