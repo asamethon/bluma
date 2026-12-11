@@ -59,6 +59,18 @@ test('istemci okuyucu bildirimi önekiyle oluşturamaz (kendisine de, başkasın
   assert.equal(await clientNotify(reader, `chapterReminder_c9_${reader}`, 'new_chapter'), 403, 'izinli türle de');
 });
 
+test('istemci Faz 4 planlı yayın önekleriyle oluşturamaz', async () => {
+  for (const kind of ['newChapter', 'chapterPostponed', 'scheduleFailed']) {
+    assert.equal(await clientNotify(reader, `${kind}_c9_${author}`, 'new_chapter'), 403, `${kind} başkası adına`);
+    assert.equal(await clientNotify(author, `${kind}_c9_${author}`, 'new_chapter'), 403, `${kind} kendisine`);
+  }
+});
+
+test('3.0.1 anında new_chapter duyurusu (rastgele kimlik) geçer', async () => {
+  assert.equal(await clientNotify(author, `${runId}-announce`, 'new_chapter'), 200);
+  assert.equal(await clientNotify(author, `${runId}-newChapter_c9`, 'new_chapter'), 200, 'önek yalnız başta sayılır');
+});
+
 test('3.0.1 rastgele kimlik ve v4 commentLike_ kimliği kabul (değişmedi)', async () => {
   assert.equal(await clientNotify(reader, `${runId}-random`), 200);
   assert.equal(await clientNotify(reader, `commentLike_${runId}_${reader}`), 200);
