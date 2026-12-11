@@ -2,6 +2,7 @@ import { categoryColor, CategoryMeta, Fonts } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 import type { CardStory } from '../../types';
+import { cardFont } from '../../utils/lineHeight';
 import { upper } from '../../utils/upper';
 import { CardCover } from '../CardCover';
 import { useCard } from '../cardContext';
@@ -23,7 +24,7 @@ export function LaunchContent({ story, category, author, tagline, chapters }: Pr
         {upper(t('shareCards.launch.nowOn', { genre }))}
       </Text>
       <Text
-        style={[type.title, { fontSize: px(compact ? 24 : 29), lineHeight: px(compact ? 31 : 37), marginTop: px(4) }]}
+        style={[type.title, { ...cardFont(px, compact ? 24 : 29, 'serif'), marginTop: px(4) }]}
         numberOfLines={2}
       >
         {story.title}
@@ -32,7 +33,7 @@ export function LaunchContent({ story, category, author, tagline, chapters }: Pr
       {!compact && tagline ? (
         <Text
           style={{
-            fontFamily: Fonts.serifItalic, fontSize: px(13.3), lineHeight: px(19.3), color: palette.ink,
+            fontFamily: Fonts.serifItalic, ...cardFont(px, 13.3, 'serif'), color: palette.ink,
             textAlign: 'center', marginTop: px(11), maxWidth: px(211),
           }}
           numberOfLines={2}

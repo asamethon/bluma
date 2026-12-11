@@ -1,39 +1,57 @@
-import { Button, PageHeader, Screen, SegmentedControl, Text } from '@/components/ui';
-import { Radius, Spacing, useTheme } from '@/constants/theme';
-import { Stack, useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { DEMO_CARDS } from '../demo/demoCards';
-import type { CardBackground } from '../types';
-import { shareCardHref } from '../utils/cardSpec';
-import { launchCardSpec } from '../utils/launchCard';
+import { PageHeader, Screen, SegmentedControl } from '@/components/ui';
+import { Spacing } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
-import { ShareCardView } from './ShareCardView';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
+import { DEMO_CARDS, type DemoCard } from '../demo/demoCards';
+import { GLYPH_CARDS } from '../demo/glyphCards';
+import type { CardBackground } from '../types';
+import { launchCardSpec } from '../utils/launchCard';
+import { ShareCardsDemoGrid } from './ShareCardsDemoGrid';
+import { ShareCardsExportCheck } from './ShareCardsExportCheck';
 
 type Choice = CardBackground | 'default';
+type DataSet = 'sample' | 'glyph';
+type ViewMode = 'screen' | 'png';
+
+const pick = <T extends string>(raw: unknown, options: readonly T[], fallback: T): T =>
+  (options.includes(raw as T) ? raw as T : fallback);
 
 /**
  * Native testler › Paylaşılabilir kartlar: yedi kart, seçilen zeminde.
- * Karta dokun → paylaşım ekranı; "Kutlama" → CelebrationScreen. Metinler
- * bilerek yalnız Türkçe (ekran mağaza sürümünde yok). Liste sabit yedi öğe.
+ * Veri: tasarım örnekleri ya da "Türkçe sınır" (en büyük rakamlar + uzun
+ * Türkçe başlık). Görünüm: ekrandaki kart ya da dışa aktarılan PNG.
+ * Rota parametreleri (?set=glyph&bg=night&view=png) başlangıç seçimidir.
+ * Metinler bilerek yalnız Türkçe (ekran mağaza sürümünde yok).
  */
 export function ShareCardsDemo() {
   const router = useRouter();
-  const { colors } = useTheme();
-  const [background, setBackground] = useState<Choice>('default');
+  const params = useLocalSearchParams<{ set?: string; bg?: string; view?: string }>();
+  const [background, setBackground] = useState<Choice>(() => pick(params.bg, ['default', 'paper', 'night', 'lilac'], 'default'));
+  const [dataSet, setDataSet] = useState<DataSet>(() => pick(params.set, ['sample', 'glyph'], 'sample'));
+  const [view, setView] = useState<ViewMode>(() => pick(params.view, ['screen', 'png'], 'screen'));
   // Gerçek kapakla lansman: anasayfada yüklü ilk kapaklı hikâye (yakalamada uzak görsel denensin).
   const sample = useAppSelector(state => state.story.stories.find(story => !!story.coverImage));
-  const cards = sample
-    ? [{ label: 'Lansman · gerçek kapak', spec: launchCardSpec(sample, 'Yazar') }, ...DEMO_CARDS]
-    : DEMO_CARDS;
-  const withBackground = <T extends object>(spec: T): T =>
-    (background === 'default' ? spec : { ...spec, background });
+  const base = dataSet === 'glyph' ? GLYPH_CARDS : DEMO_CARDS;
+  const withSample = sample && dataSet === 'sample'
+    ? [{ label: 'Lansman · gerçek kapak', spec: launchCardSpec(sample, 'Yazar') }, ...base]
+    : base;
+  const cards: DemoCard[] = background === 'default'
+    ? withSample
+    : withSample.map(item => ({ ...item, spec: { ...item.spec, background } }));
 
   return (
     <Screen>
       <Stack.Screen options={{ headerShown: false }} />
       <PageHeader title="Paylaşılabilir kartlar" onBack={router.back} />
       <ScrollView contentContainerStyle={styles.content}>
+        <SegmentedControl
+          appearance="solid"
+          value={dataSet}
+          options={[{ value: 'sample', label: 'Örnek' }, { value: 'glyph', label: 'Türkçe sınır' }]}
+          onChange={value => setDataSet(value as DataSet)}
+        />
         <SegmentedControl
           appearance="solid"
           value={background}
@@ -45,29 +63,15 @@ export function ShareCardsDemo() {
           ]}
           onChange={value => setBackground(value as Choice)}
         />
-        <View style={styles.grid}>
-          {cards.map((item: (typeof DEMO_CARDS)[number]) => (
-            <View key={item.label} style={styles.cell}>
-              <Text variant="caption" tone="textSecondary">{item.label}</Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={`${item.label} kartını paylaş`}
-                onPress={() => router.push(shareCardHref(withBackground(item.spec)))}
-                style={[styles.thumb, { borderColor: colors.border }]}
-              >
-                <ShareCardView spec={withBackground(item.spec)} />
-              </Pressable>
-              {item.celebrate ? (
-                <Button
-                  label="Kutlama"
-                  size="sm"
-                  variant="outline"
-                  onPress={() => router.push(shareCardHref(withBackground(item.spec), 'celebrate'))}
-                />
-              ) : null}
-            </View>
-          ))}
-        </View>
+        <SegmentedControl
+          appearance="solid"
+          value={view}
+          options={[{ value: 'screen', label: 'Ekran' }, { value: 'png', label: 'PNG' }]}
+          onChange={value => setView(value as ViewMode)}
+        />
+        {view === 'png'
+          ? <ShareCardsExportCheck key={`${dataSet}-${background}`} cards={cards} />
+          : <ShareCardsDemoGrid cards={cards} />}
       </ScrollView>
     </Screen>
   );
@@ -75,7 +79,4 @@ export function ShareCardsDemo() {
 
 const styles = StyleSheet.create({
   content: { padding: Spacing.screenX, gap: Spacing.lg, paddingBottom: 80 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.md },
-  cell: { width: '47%', gap: Spacing.xs },
-  thumb: { borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
 });

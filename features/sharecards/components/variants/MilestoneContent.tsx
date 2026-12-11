@@ -2,6 +2,7 @@ import i18n from '@/i18n';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import type { CardStory, MilestoneMetric } from '../../types';
+import { cardFont } from '../../utils/lineHeight';
 import { upper } from '../../utils/upper';
 import { CardCover } from '../CardCover';
 import { useCard } from '../cardContext';
@@ -22,7 +23,7 @@ export function MilestoneContent({ metric, value, author, handle, story }: Props
     return (
       <>
         {story ? <Text style={type.eyebrow} numberOfLines={1}>{upper(story.title)}</Text> : null}
-        <Text style={[type.hero, { fontSize: px(87), lineHeight: px(96) }]} adjustsFontSizeToFit numberOfLines={1}>{count}</Text>
+        <Text style={[type.hero, cardFont(px, 87, 'figure')]} adjustsFontSizeToFit numberOfLines={1}>{count}</Text>
         <Text style={type.headline}>{t('shareCards.milestone.readersLabel')}</Text>
         {story ? <View style={{ marginTop: px(18) }}><CardCover uri={story.coverImage} width={77} /></View> : null}
         <Text style={[type.caption, { marginTop: px(11) }]} numberOfLines={1}>
@@ -35,7 +36,7 @@ export function MilestoneContent({ metric, value, author, handle, story }: Props
   const followers = metric === 'followers';
   return (
     <>
-      <Text style={[type.hero, { fontSize: px(78), lineHeight: px(86) }]} adjustsFontSizeToFit numberOfLines={1}>
+      <Text style={[type.hero, cardFont(px, 78, 'figure')]} adjustsFontSizeToFit numberOfLines={1}>
         {followers ? count : `${count}.`}
       </Text>
       <Text style={type.headline}>

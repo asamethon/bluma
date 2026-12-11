@@ -3,11 +3,8 @@ import { useState, type RefObject } from 'react';
 import { StyleSheet, View } from 'react-native';
 import ViewShot, { type ViewShotRef } from 'react-native-view-shot';
 import type { CardFormat, CardSpec } from '../types';
+import { CARD_EXPORT_WIDTH } from '../services/captureCard';
 import { ShareCardView } from './ShareCardView';
-
-// Dışa aktarım kaynağı bu genişlikte çizilir: captureRef 1080 piksele çıkarır,
-// 2x/3x ekranda büyütme olmaz (bkz. eski BookLaunchScreen).
-const EXPORT_WIDTH = 540;
 
 type Props = { spec: CardSpec; format: CardFormat; cardRef: RefObject<ViewShotRef | null>; maxWidthRatio?: number };
 
@@ -40,6 +37,6 @@ export function CardStage({ spec, format, cardRef, maxWidthRatio = 0.72 }: Props
 const styles = StyleSheet.create({
   root: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   frame: { borderRadius: Radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  captureHost: { position: 'absolute', top: 0, left: -EXPORT_WIDTH * 2 },
-  capture: { width: EXPORT_WIDTH },
+  captureHost: { position: 'absolute', top: 0, left: -CARD_EXPORT_WIDTH * 2 },
+  capture: { width: CARD_EXPORT_WIDTH },
 });

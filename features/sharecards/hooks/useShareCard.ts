@@ -2,12 +2,13 @@ import i18n from '@/i18n';
 import { logger } from '@/utils/logger';
 import { Image } from 'expo-image';
 import { useCallback, useRef, useState } from 'react';
-import { Alert, PixelRatio } from 'react-native';
-import { captureRef, type ViewShotRef } from 'react-native-view-shot';
+import { Alert } from 'react-native';
+import type { ViewShotRef } from 'react-native-view-shot';
 import { CARD_PALETTES } from '../palette';
+import { captureCard } from '../services/captureCard';
 import { saveCard } from '../services/saveCard';
 import { shareCard } from '../services/shareCard';
-import { CARD_SIZE, type CardFormat, type CardSpec, type ShareTarget } from '../types';
+import type { CardFormat, CardSpec, ShareTarget } from '../types';
 import { cardBackground, cardLink } from '../utils/cardSpec';
 
 export type CardAction = ShareTarget | 'save';
@@ -47,12 +48,7 @@ export function useShareCard(spec: CardSpec | null) {
       const cover = coverOf(spec);
       if (cover) await Image.prefetch(cover).catch(() => false);
       await nextFrames();
-      // view-shot ölçüyü nokta olarak alır (× ekran ölçeği); hedef piksel sabit 1080 genişlik.
-      const size = CARD_SIZE[selected];
-      const ratio = PixelRatio.get();
-      const imageUri = await captureRef(cardRef, {
-        format: 'png', result: 'tmpfile', width: size.width / ratio, height: size.height / ratio,
-      });
+      const imageUri = await captureCard(cardRef, selected);
       if (action === 'save') {
         if (await saveCard(imageUri) === 'saved') Alert.alert(i18n.t('shareCards.saved'));
         return;
