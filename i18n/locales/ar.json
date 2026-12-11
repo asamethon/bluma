@@ -1802,5 +1802,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}} شخص يقرأ الآن",
     "readingNow_other": "{{count}} أشخاص يقرؤون الآن"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "قصة جديدة",
+      "milestone": "إنجاز",
+      "loyal": "قارئ وفيّ",
+      "firstReaders": "القرّاء الأوائل",
+      "qa": "اسأل الكاتب"
+    },
+    "readOnBluma": "اقرأ على Bluma",
+    "askToo": "اسأل أنت أيضًا · bluma",
+    "launch": {
+      "nowOn": "الآن على Bluma · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "قارئًا وصلت إليهم",
+      "followersLabel": "أول {{value}} متابعين لك",
+      "chaptersLabel": "فصلًا منشورًا",
+      "followersBody": "{{value}} قارئًا ينتظرون الآن كل فصل جديد.",
+      "chaptersBody": "{{value}} فصلًا، صفحةً بعد صفحة. ما التالي؟",
+      "byline": "{{author}} · كاتب"
+    },
+    "loyal": {
+      "title": "قارئ وفيّ",
+      "byline": "{{reader}} · من أكثر 5 قرّاء قراءةً"
+    },
+    "firstReaders": {
+      "eyebrow": "العرض الأول · {{when}}",
+      "body": "{{title}} · الفصل {{chapter}}\nمن أول 50 أنهوه في العرض الأول"
+    },
+    "qa": {
+      "anonAsked": "سأل قارئ مجهول",
+      "namedAsked": "سأل {{name}}",
+      "author": "كاتب",
+      "authorOf": "· كاتب {{title}}"
+    },
+    "screen": {
+      "launch": "شارك إطلاقك",
+      "milestone": "شارك إنجازك",
+      "loyal": "شارك شارتك",
+      "firstReaders": "شارك شارتك",
+      "qa": "شارك السؤال والجواب",
+      "storySubtitle": "قصة إنستغرام · 9:16"
+    },
+    "save": "حفظ",
+    "message": "إرسال في رسالة",
+    "close": "إغلاق",
+    "linkHint": "يُنسخ الرابط؛ الصقه في ملصق «الرابط» على إنستغرام.",
+    "shareMessage": "اقرأ على Bluma:\n{{url}}",
+    "saved": "حُفظت في الصور",
+    "unavailable": "تعذّر تجهيز البطاقة",
+    "celebrate": {
+      "newBadge": "شارة جديدة",
+      "days": "مرّ {{value}} يومًا منذ نشرت فصلك الأول.",
+      "readersTitle": "وصلت قصتك إلى {{value}} قارئ",
+      "readersBody": "قرأ {{title}} {{value}} شخصًا مختلفًا.",
+      "followersTitle": "أول {{value}} متابعين لك",
+      "followersBody": "يتابعك الآن {{value}} شخصًا. كل فصل جديد يصل إليهم.",
+      "chaptersTitle": "نشرت الفصل {{value}}",
+      "chaptersBody": "كل فصل ليلة وصفحة. ما التالي؟",
+      "loyalTitle": "أصبحت قارئًا وفيًّا",
+      "loyalBody": "أنت من أكثر 5 أشخاص قراءةً لـ {{title}}. تظهر شارتك بجانب اسمك في التعليقات ودردشة العرض الأول.",
+      "firstReadersTitle": "أنت من القرّاء الأوائل",
+      "firstReadersBody": "أنت من أول 50 أنهوا الفصل {{chapter}} من {{title}} في العرض الأول. ترتيبك: #{{rank}}."
+    }
   }
 }

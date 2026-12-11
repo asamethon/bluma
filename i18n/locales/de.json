@@ -1803,5 +1803,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}} Person liest gerade",
     "readingNow_other": "{{count}} Personen lesen gerade"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "Neue Geschichte",
+      "milestone": "Meilenstein",
+      "loyal": "Treuer Leser",
+      "firstReaders": "Erste Leser",
+      "qa": "Frag den Autor"
+    },
+    "readOnBluma": "Auf Bluma lesen",
+    "askToo": "Frag auch du · bluma",
+    "launch": {
+      "nowOn": "Jetzt auf Bluma · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "Leser erreicht",
+      "followersLabel": "Deine ersten {{value}} Follower",
+      "chaptersLabel": "Kapitel veröffentlicht",
+      "followersBody": "{{value}} Leser warten jetzt auf jedes neue Kapitel.",
+      "chaptersBody": "{{value}} Kapitel, Seite für Seite. Was kommt als Nächstes?",
+      "byline": "{{author}} · Autor"
+    },
+    "loyal": {
+      "title": "Treuer Leser",
+      "byline": "{{reader}} · unter den 5 eifrigsten Lesern"
+    },
+    "firstReaders": {
+      "eyebrow": "Premiere · {{when}}",
+      "body": "{{title}} · Kapitel {{chapter}}\nunter den ersten 50, die es zur Premiere beendet haben"
+    },
+    "qa": {
+      "anonAsked": "Eine anonyme Person fragte",
+      "namedAsked": "{{name}} fragte",
+      "author": "Autor",
+      "authorOf": "· Autor von {{title}}"
+    },
+    "screen": {
+      "launch": "Teile deinen Launch",
+      "milestone": "Teile deinen Meilenstein",
+      "loyal": "Teile dein Abzeichen",
+      "firstReaders": "Teile dein Abzeichen",
+      "qa": "Teile das Q&A",
+      "storySubtitle": "Instagram-Story · 9:16"
+    },
+    "save": "Speichern",
+    "message": "Als Nachricht senden",
+    "close": "Schließen",
+    "linkHint": "Der Link wird kopiert; füge ihn auf Instagram im „Link“-Sticker ein.",
+    "shareMessage": "Auf Bluma lesen:\n{{url}}",
+    "saved": "In Fotos gespeichert",
+    "unavailable": "Die Karte konnte nicht erstellt werden",
+    "celebrate": {
+      "newBadge": "Neues Abzeichen",
+      "days": "{{value}} Tage seit deinem ersten Kapitel.",
+      "readersTitle": "Deine Geschichte hat {{value}} Leser erreicht",
+      "readersBody": "{{value}} verschiedene Menschen haben {{title}} gelesen.",
+      "followersTitle": "Deine ersten {{value}} Follower",
+      "followersBody": "{{value}} Menschen folgen dir jetzt. Jedes neue Kapitel erreicht sie.",
+      "chaptersTitle": "Du hast Kapitel {{value}} veröffentlicht",
+      "chaptersBody": "Jedes eine Nacht, eine Seite. Was kommt als Nächstes?",
+      "loyalTitle": "Du bist Treuer Leser",
+      "loyalBody": "Du gehörst zu den 5 Menschen, die {{title}} am meisten lesen. Dein Abzeichen steht in Kommentaren und im Premieren-Chat neben deinem Namen.",
+      "firstReadersTitle": "Du bist unter den ersten Lesern",
+      "firstReadersBody": "Du gehörst zu den ersten 50, die Kapitel {{chapter}} von {{title}} zur Premiere beendet haben. Dein Platz: #{{rank}}."
+    }
   }
 }

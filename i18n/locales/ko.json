@@ -1802,5 +1802,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}}명이 지금 읽는 중",
     "readingNow_other": "{{count}}명이 지금 읽는 중"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "새 이야기",
+      "milestone": "이정표",
+      "loyal": "단골 독자",
+      "firstReaders": "첫 독자",
+      "qa": "작가에게 질문"
+    },
+    "readOnBluma": "Bluma에서 읽기",
+    "askToo": "나도 질문하기 · bluma",
+    "launch": {
+      "nowOn": "지금 Bluma에서 · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "명의 독자에게 닿았어요",
+      "followersLabel": "첫 {{value}}명의 팔로워",
+      "chaptersLabel": "번째 회차 공개",
+      "followersBody": "{{value}}명의 독자가 새 회차를 기다리고 있어요.",
+      "chaptersBody": "{{value}}개의 회차, 한 장 한 장. 다음은 무엇일까요?",
+      "byline": "{{author}} · 작가"
+    },
+    "loyal": {
+      "title": "단골 독자",
+      "byline": "{{reader}} · 가장 많이 읽은 5명 중 한 명"
+    },
+    "firstReaders": {
+      "eyebrow": "프리미어 · {{when}}",
+      "body": "{{title}} · {{chapter}}화\n프리미어에서 완독한 첫 50명 중 한 명"
+    },
+    "qa": {
+      "anonAsked": "익명의 독자가 물었어요",
+      "namedAsked": "{{name}} 님이 물었어요",
+      "author": "작가",
+      "authorOf": "· {{title}} 작가"
+    },
+    "screen": {
+      "launch": "출간 소식 공유",
+      "milestone": "이정표 공유",
+      "loyal": "배지 공유",
+      "firstReaders": "배지 공유",
+      "qa": "Q&A 공유",
+      "storySubtitle": "인스타그램 스토리 · 9:16"
+    },
+    "save": "저장",
+    "message": "메시지로 보내기",
+    "close": "닫기",
+    "linkHint": "링크가 복사됩니다. 인스타그램의 “링크” 스티커에 붙여 넣으세요.",
+    "shareMessage": "Bluma에서 읽기:\n{{url}}",
+    "saved": "사진에 저장했어요",
+    "unavailable": "카드를 준비하지 못했어요",
+    "celebrate": {
+      "newBadge": "새 배지",
+      "days": "첫 회차를 공개한 지 {{value}}일이 지났어요.",
+      "readersTitle": "이야기가 {{value}}명의 독자에게 닿았어요",
+      "readersBody": "{{value}}명이 {{title}}을(를) 읽었어요.",
+      "followersTitle": "첫 {{value}}명의 팔로워",
+      "followersBody": "이제 {{value}}명이 당신을 팔로우해요. 새 회차가 그들에게 닿아요.",
+      "chaptersTitle": "{{value}}번째 회차를 공개했어요",
+      "chaptersBody": "한 회차마다 하룻밤, 한 장. 다음은 무엇일까요?",
+      "loyalTitle": "단골 독자가 되었어요",
+      "loyalBody": "{{title}}을(를) 가장 많이 읽은 5명 중 한 명이에요. 댓글과 프리미어 채팅에서 이름 옆에 배지가 보여요.",
+      "firstReadersTitle": "첫 독자 중 한 명이에요",
+      "firstReadersBody": "{{title}} {{chapter}}화를 프리미어에서 완독한 첫 50명 중 한 명이에요. 순위: #{{rank}}."
+    }
   }
 }

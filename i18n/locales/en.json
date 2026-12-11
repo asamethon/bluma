@@ -1803,5 +1803,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}} person reading now",
     "readingNow_other": "{{count}} people reading now"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "New story",
+      "milestone": "Milestone",
+      "loyal": "Loyal Reader",
+      "firstReaders": "First readers",
+      "qa": "Ask the author"
+    },
+    "readOnBluma": "Read on Bluma",
+    "askToo": "Ask yours · bluma",
+    "launch": {
+      "nowOn": "Now on Bluma · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "readers reached",
+      "followersLabel": "Your first {{value}} followers",
+      "chaptersLabel": "chapters published",
+      "followersBody": "{{value}} readers now wait for every new chapter.",
+      "chaptersBody": "{{value}} chapters, page by page. What's next?",
+      "byline": "{{author}} · author"
+    },
+    "loyal": {
+      "title": "Loyal Reader",
+      "byline": "{{reader}} · one of the top 5 readers"
+    },
+    "firstReaders": {
+      "eyebrow": "Premiere · {{when}}",
+      "body": "{{title}} · chapter {{chapter}}\none of the first 50 to finish at the premiere"
+    },
+    "qa": {
+      "anonAsked": "An anonymous reader asked",
+      "namedAsked": "{{name}} asked",
+      "author": "author",
+      "authorOf": "· author of {{title}}"
+    },
+    "screen": {
+      "launch": "Share your launch",
+      "milestone": "Share your milestone",
+      "loyal": "Share your badge",
+      "firstReaders": "Share your badge",
+      "qa": "Share the Q&A",
+      "storySubtitle": "Instagram story · 9:16"
+    },
+    "save": "Save",
+    "message": "Send in a message",
+    "close": "Close",
+    "linkHint": "The link is copied; paste it into the “Link” sticker on Instagram.",
+    "shareMessage": "Read on Bluma:\n{{url}}",
+    "saved": "Saved to your photos",
+    "unavailable": "The card couldn't be prepared",
+    "celebrate": {
+      "newBadge": "New badge",
+      "days": "{{value}} days since you published your first chapter.",
+      "readersTitle": "Your story reached {{value}} readers",
+      "readersBody": "{{value}} different people have read {{title}}.",
+      "followersTitle": "Your first {{value}} followers",
+      "followersBody": "{{value}} people follow you now. Every new chapter reaches them.",
+      "chaptersTitle": "You published chapter {{value}}",
+      "chaptersBody": "Each one a night, a page. What's next?",
+      "loyalTitle": "You're a Loyal Reader",
+      "loyalBody": "You're one of the 5 people who read {{title}} the most. Your badge shows next to your name in comments and the premiere chat.",
+      "firstReadersTitle": "You're one of the first readers",
+      "firstReadersBody": "You're one of the first 50 to finish chapter {{chapter}} of {{title}} at the premiere. Your place: #{{rank}}."
+    }
   }
 }

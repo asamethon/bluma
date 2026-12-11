@@ -1802,5 +1802,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}}人が今読んでいます",
     "readingNow_other": "{{count}}人が今読んでいます"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "新作",
+      "milestone": "マイルストーン",
+      "loyal": "常連読者",
+      "firstReaders": "最初の読者",
+      "qa": "作者に質問"
+    },
+    "readOnBluma": "Blumaで読む",
+    "askToo": "あなたも質問 · bluma",
+    "launch": {
+      "nowOn": "Blumaで公開中 · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "人の読者に届いた",
+      "followersLabel": "最初の{{value}}人のフォロワー",
+      "chaptersLabel": "話目を公開",
+      "followersBody": "{{value}}人の読者が新しい話を待っています。",
+      "chaptersBody": "{{value}}話、一ページずつ。次は何を書く？",
+      "byline": "{{author}} · 作者"
+    },
+    "loyal": {
+      "title": "常連読者",
+      "byline": "{{reader}} · 最もよく読む5人のひとり"
+    },
+    "firstReaders": {
+      "eyebrow": "プレミア · {{when}}",
+      "body": "{{title}} · 第{{chapter}}話\nプレミアで読み終えた最初の50人のひとり"
+    },
+    "qa": {
+      "anonAsked": "匿名の読者の質問",
+      "namedAsked": "{{name}}さんの質問",
+      "author": "作者",
+      "authorOf": "· {{title}}の作者"
+    },
+    "screen": {
+      "launch": "ローンチをシェア",
+      "milestone": "マイルストーンをシェア",
+      "loyal": "バッジをシェア",
+      "firstReaders": "バッジをシェア",
+      "qa": "Q&Aをシェア",
+      "storySubtitle": "Instagramストーリーズ · 9:16"
+    },
+    "save": "保存",
+    "message": "メッセージで送る",
+    "close": "閉じる",
+    "linkHint": "リンクをコピーしました。Instagramの「リンク」スタンプに貼り付けてください。",
+    "shareMessage": "Blumaで読む:\n{{url}}",
+    "saved": "写真に保存しました",
+    "unavailable": "カードを準備できませんでした",
+    "celebrate": {
+      "newBadge": "新しいバッジ",
+      "days": "最初の話を公開してから{{value}}日が経ちました。",
+      "readersTitle": "あなたの物語が{{value}}人の読者に届きました",
+      "readersBody": "{{value}}人が{{title}}を読みました。",
+      "followersTitle": "最初の{{value}}人のフォロワー",
+      "followersBody": "{{value}}人があなたをフォローしています。新しい話は彼らに届きます。",
+      "chaptersTitle": "{{value}}話目を公開しました",
+      "chaptersBody": "一話ごとに一夜、一ページ。次は何を書く？",
+      "loyalTitle": "常連読者になりました",
+      "loyalBody": "{{title}}を最もよく読む5人のひとりです。コメントとプレミアのチャットで名前の横にバッジが表示されます。",
+      "firstReadersTitle": "最初の読者のひとりです",
+      "firstReadersBody": "{{title}}の第{{chapter}}話をプレミアで読み終えた最初の50人のひとりです。順位: #{{rank}}。"
+    }
   }
 }
