@@ -4,8 +4,11 @@ import type { Story, StoryCategory } from '@/types';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import { Alert } from 'react-native';
+import { deleteChapterExtras } from '../services/chapterExtrasWrites';
+import { discardScheduledChapter } from '../services/scheduledChapters';
 import { newChapter, openStory } from '../services/storyDraft';
 import type { StudioChapter } from '../utils/chapterContent';
+import { insertChapter } from '../utils/scheduledDraft';
 import { useChapterAutosave } from './useChapterAutosave';
 import { useChapterEditor } from './useChapterEditor';
 import { useMediaInsert } from './useMediaInsert';
@@ -39,8 +42,10 @@ export function useComposerDocument(storyId: string, chapterParam?: string) {
     INITIAL,
   );
   const { saveState, schedule, saveNow, retry } = useChapterAutosave(storyId);
-  const hasUnpublishedChanges = useMemo(() => !state.isPublished || !sameChapters(state.chapters, state.publishedChapters),
-    [state.chapters, state.isPublished, state.publishedChapters]);
+  // Planlı bölüm (sonda, `schedule` işaretli) bugünkü yayına girmez; karşılaştırma taslakla.
+  const hasUnpublishedChanges = useMemo(() => !state.isPublished
+    || !sameChapters(state.chapters.filter(chapter => !chapter.schedule), state.publishedChapters),
+  [state.chapters, state.isPublished, state.publishedChapters]);
 
   const commitChapters = (chapters: StudioChapter[], extra?: Partial<DocumentState>) => {
     patch({ chapters, ...extra });
@@ -101,12 +106,13 @@ export function useComposerDocument(storyId: string, chapterParam?: string) {
     retrySave: retry,
     editor,
     media,
-    markPublished: (chapters: StudioChapter[]) => patch({ isPublished: true, publishedChapters: chapters }),
+    markPublished: (chapters: StudioChapter[]) =>
+      patch({ isPublished: true, publishedChapters: chapters.filter(chapter => !chapter.schedule) }),
     setChapterTitle: (title: string) => editCurrent({ title }),
     switchTo: (index: number) => goToChapter(index),
     addChapter: () => {
-      const chapters = [...state.chapters, newChapter(state.chapters.length + 1)];
-      commitChapters(chapters, { index: chapters.length - 1 });
+      const added = insertChapter(state.chapters, newChapter(state.chapters.length + 1));
+      commitChapters(added.chapters, { index: added.index });
       editor.load('');
     },
     deleteChapter: () => {
@@ -120,6 +126,13 @@ export function useComposerDocument(storyId: string, chapterParam?: string) {
           text: i18n.t('common.delete'),
           style: 'destructive',
           onPress: () => {
+            // Planlı bölüm silinince plan kapanır; yayında olmayan bölümün ekleri hemen silinir
+            // (yayındakininki yayında, bölüm gerçekten düşünce: chapterPublication).
+            const removed = state.chapters[state.index];
+            if (removed?.schedule) void discardScheduledChapter(storyId);
+            else if (removed && !state.publishedChapters.some(chapter => chapter.id === removed.id)) {
+              void deleteChapterExtras(storyId, removed.id);
+            }
             const chapters = state.chapters.filter((_, i) => i !== state.index);
             const index = Math.max(0, state.index - 1);
             commitChaptersNow(chapters, { index });

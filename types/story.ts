@@ -91,6 +91,19 @@ export interface NextChapterInfo {
   premiere: boolean;
 }
 
+/**
+ * `stories/{storyId}/scheduledChapters/{chapterId}` (v4 Faz 4, yalnız yazar):
+ * planlanan bölüm, zamanı milisaniyeye çevrilmiş hâliyle (utils/scheduledDraft).
+ */
+export interface ScheduledChapterInfo {
+  chapterId: string;
+  title: string;
+  content: string;
+  wordCount: number;
+  publishAt: number;
+  premiere: boolean;
+}
+
 /** Akış servisindeki kişi künyesi ("N kişi bekliyor" avatarları). */
 export interface ReaderUserRef {
   id: string;

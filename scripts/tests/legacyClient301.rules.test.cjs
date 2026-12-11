@@ -139,3 +139,67 @@ test('Wrapped kuralları korunur: özet sahibine, topluluk sayısı girişliye, 
   assert.equal(await commit(reader, [{ update: { name: name('config/wrapped'), fields: {} } }]), 403);
   await Promise.all(['stats/community-2026', 'config/wrapped'].map(path => db.doc(path).delete()));
 });
+
+// v4 Faz 4: yazar 3.0.1 editörünü kullanırken hikâyede planlı bölüm var (yeni sürümden planlandı).
+// 3.0.1'in yayını (features/story/services/chapterPublication.ts, transaction) ve otomatik kaydı
+// (chapterDraftStorage.ts, batch) bire bir gönderdiği biçimde. scheduledChapters'a hiç dokunmazlar;
+// kurallar onları geçirmeli ve nextChapter bozulmamalı (yayındaki main kurallarında da aynı sonuç).
+const val = data => {
+  if (data === null) return { nullValue: null };
+  if (data instanceof Date) return { timestampValue: data.toISOString() };
+  if (Array.isArray(data)) return { arrayValue: { values: data.map(val) } };
+  if (typeof data === 'number') return Number.isInteger(data) ? int(data) : { doubleValue: data };
+  if (typeof data === 'boolean') return { booleanValue: data };
+  return str(data);
+};
+const encode = data => Object.fromEntries(Object.entries(data).map(([key, item]) => [key, val(item)]));
+const paths = data => ({ fieldPaths: Object.keys(data) });
+const legacy = {
+  /** writer.set(ref, { sourceId, title, content, order, wordCount, updatedAt }, { merge: true }) */
+  chapter: (path, index, title, content) => {
+    const data = { sourceId: `c${index}`, title, content, order: index, wordCount: content.split(' ').length };
+    return { update: { name: name(path), fields: encode(data) }, updateMask: paths(data), updateTransforms: [now('updatedAt')] };
+  },
+  /** transaction.update(story, { ...chapterMetadata, chapterIds, chapterHashes, isPublished, lastNotifiedChapterCount, updatedAt }) */
+  story: (titles) => {
+    const data = { chapterTitles: titles, chapterWordCounts: titles.map(() => 2), chaptersCount: titles.length,
+      isBook: titles.length > 1, readingTime: 1, chaptersInSubcollection: true, chapterIds: titles.map((_, i) => `c${i}`),
+      chapterHashes: titles.map(() => 'abcd1234'), isPublished: true, lastNotifiedChapterCount: titles.length };
+    return { update: { name: name(story), fields: encode(data) }, updateMask: paths(data),
+      updateTransforms: [now('updatedAt')], currentDocument: { exists: true } };
+  },
+  /** batch.set(draftChapters/_meta, { ...chapterMetadata, updatedAt }) — birleştirmesiz */
+  meta: (titles) => ({ update: { name: name(`${story}/draftChapters/_meta`), fields: encode({ chapterTitles: titles,
+    chaptersCount: titles.length, chaptersInSubcollection: true }) }, updateTransforms: [now('updatedAt')] }),
+};
+const planned = `${story}/scheduledChapters/c-planned`;
+
+async function withPlannedChapter() {
+  const publishAt = new Date(Date.now() + 86400000);
+  await db.doc(story).update({ nextChapter: { chapterId: 'c-planned', number: 3, title: 'Planlı', publishAt, premiere: true } });
+  await db.doc(planned).set({ sourceId: 'c-planned', title: 'Planlı', content: 'Gizli metin', wordCount: 2, publishAt, premiere: true });
+}
+async function planIntact() {
+  const data = (await db.doc(story).get()).data();
+  assert.equal(data.nextChapter?.chapterId, 'c-planned', 'nextChapter bozulmadı');
+  assert.equal((await db.doc(planned).get()).data()?.content, 'Gizli metin', 'planlı bölüm yerinde');
+  assert.equal(await read(planned, reader), 403, 'okur planlı bölümü görmez');
+}
+
+test('3.0.1 editörü planlı bölümü olan hikâyede yayınlar; nextChapter\'a dokunmaz, geçer', async () => {
+  await withPlannedChapter();
+  assert.equal(await commit(author, [legacy.chapter(`${story}/chapters/0`, 0, 'Bir', 'Yayında metin'),
+    legacy.story(['Bir'])]), 200, 'tek bölümlük yayın');
+  await planIntact();
+});
+
+test('3.0.1 editörü yeni bölüm yayınlar ve otomatik kayıt yapar; scheduledChapters ve nextChapter bozulmaz', async () => {
+  await withPlannedChapter();
+  const titles = ['Bir', 'İki (eski editör)'];
+  assert.equal(await commit(author, [legacy.chapter(`${story}/draftChapters/0`, 0, 'Bir', 'Yayında metin'),
+    legacy.chapter(`${story}/draftChapters/1`, 1, titles[1], 'Yeni bölüm'), legacy.meta(titles)]), 200, 'otomatik kayıt');
+  assert.equal(await commit(author, [legacy.chapter(`${story}/chapters/0`, 0, 'Bir', 'Yayında metin'),
+    legacy.chapter(`${story}/chapters/1`, 1, titles[1], 'Yeni bölüm'), legacy.story(titles)]), 200, 'yeni bölüm yayını');
+  await planIntact();
+  assert.equal((await db.doc(story).get()).data().chaptersCount, 2);
+});
