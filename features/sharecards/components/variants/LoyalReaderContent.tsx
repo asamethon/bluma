@@ -2,7 +2,6 @@ import { Fonts } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import { LOYAL_GOLD } from '../../palette';
 import type { CardStory } from '../../types';
 import { upper } from '../../utils/upper';
 import { CardCover } from '../CardCover';
@@ -18,8 +17,8 @@ export function LoyalReaderContent({ story, reader }: { story: CardStory; reader
     <>
       <CardCover uri={story.coverImage} width={106} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(4), marginTop: px(18) }}>
-        <Ionicons name="ribbon-outline" size={px(10)} color={LOYAL_GOLD} />
-        <Text style={[type.eyebrow, { color: LOYAL_GOLD }]}>{upper(t('shareCards.tag.loyal'))}</Text>
+        <Ionicons name="ribbon-outline" size={px(10)} color={palette.honey} />
+        <Text style={[type.eyebrow, { color: palette.honey }]}>{upper(t('shareCards.tag.loyal'))}</Text>
       </View>
       <Text style={[type.title, { fontSize: px(27), lineHeight: px(34), marginTop: px(4) }]} numberOfLines={2}>
         {story.title}

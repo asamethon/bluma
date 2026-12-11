@@ -6,6 +6,8 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { DEMO_CARDS } from '../demo/demoCards';
 import type { CardBackground } from '../types';
 import { shareCardHref } from '../utils/cardSpec';
+import { launchCardSpec } from '../utils/launchCard';
+import { useAppSelector } from '@/store/hooks';
 import { ShareCardView } from './ShareCardView';
 
 type Choice = CardBackground | 'default';
@@ -19,6 +21,11 @@ export function ShareCardsDemo() {
   const router = useRouter();
   const { colors } = useTheme();
   const [background, setBackground] = useState<Choice>('default');
+  // Gerçek kapakla lansman: anasayfada yüklü ilk kapaklı hikâye (yakalamada uzak görsel denensin).
+  const sample = useAppSelector(state => state.story.stories.find(story => !!story.coverImage));
+  const cards = sample
+    ? [{ label: 'Lansman · gerçek kapak', spec: launchCardSpec(sample, 'Yazar') }, ...DEMO_CARDS]
+    : DEMO_CARDS;
   const withBackground = <T extends object>(spec: T): T =>
     (background === 'default' ? spec : { ...spec, background });
 
@@ -39,7 +46,7 @@ export function ShareCardsDemo() {
           onChange={value => setBackground(value as Choice)}
         />
         <View style={styles.grid}>
-          {DEMO_CARDS.map(item => (
+          {cards.map((item: (typeof DEMO_CARDS)[number]) => (
             <View key={item.label} style={styles.cell}>
               <Text variant="caption" tone="textSecondary">{item.label}</Text>
               <Pressable
