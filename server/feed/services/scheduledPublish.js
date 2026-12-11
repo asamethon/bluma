@@ -101,12 +101,14 @@ async function publishOne(context, item) {
   void announceScheduledChapter(context, {
     storyId: item.story_id, chapterId: item.chapter_id, authorId: result.authorId, storyTitle: result.storyTitle,
     chapterNumber: result.number, exclude: reminded.map(row => row.user_id),
+    premiere: result.premiere && context.flags?.premiere === true,
   }).catch(error => console.error('[schedule] duyuru yazılamadı:', error.message));
   return 'published';
 }
 
 /**
- * Bir tur: zamanı gelen planlar sırayla. context: { pool, firestore, notifier }.
+ * Bir tur: zamanı gelen planlar sırayla. context: { pool, firestore, notifier, flags? }
+ * (`flags.premiere` açıksa prömiyerli bölümün duyurusu `premiere_started`).
  * Dönen: { published, skipped, failed, waiting } sayıları.
  */
 export async function publishDueChapters(context) {

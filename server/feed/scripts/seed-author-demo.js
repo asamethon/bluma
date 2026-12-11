@@ -3,24 +3,29 @@
 // siler/yazar.
 //
 //   DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev \
-//     node scripts/seed-author-demo.js --story <id> [--plan <dakika>] [--no-premiere]
+//     node scripts/seed-author-demo.js --story <id> [--plan <dakika>] [--no-premiere] [--room open|closed|none]
 //
 // Postgres: bölüm bitişleri (demo okurlar, yeniden okumalar), soundtrack (chapter_extras_mirror),
 // bir susturma, Sadık Okur sırası ve rozetleri (gecelik iş PR 4.11'de; burada elle).
+// --room (PR 4.8, varsayılan open): son bölüme sahte prömiyer odası, 60 mesaj, 50+ bitiş, İlk
+// okurlar (scripts/premiereDemo.js). `closed`: süresi dolmuş oda (dakikalık kapanış işi denemesi).
 // --plan N: FIRESTORE_EMULATOR_HOST ile çalışan EMÜLATÖRDE hikâyeye N dakika sonrasına planlı bölüm
 // (scheduledChapters + nextChapter) yazar; sync çalışıyorsa ayna, `scheduledPublish` bayrağı açık
 // API'de dakikalık iş yayınlar. Emülatör adresi yoksa Firestore'a hiç dokunulmaz (canlıya yazmaz).
 import pg from 'pg';
 import { DEMO_USERS } from './demoContent.js';
 import { assertLocalDevDb } from './localDb.js';
+import { seedPremiere } from './premiereDemo.js';
 
 function args(argv) {
-  const out = { story: null, plan: null, premiere: true };
+  const out = { story: null, plan: null, premiere: true, room: 'open' };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--story') out.story = argv[++i];
     else if (argv[i] === '--plan') out.plan = Number(argv[++i]);
     else if (argv[i] === '--no-premiere') out.premiere = false;
+    else if (argv[i] === '--room') out.room = argv[++i];
   }
+  if (!['open', 'closed', 'none'].includes(out.room)) throw new Error('--room: open, closed ya da none.');
   if (!out.story) throw new Error('--story <id> gerekli.');
   if (out.plan !== null && !(out.plan > 0)) throw new Error('--plan: dakika (> 0).');
   return out;
@@ -33,7 +38,7 @@ const SONGS = [
 ].map(song => ({ ...song, artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/demo/100x100bb.jpg',
   durationMs: 201000, appleMusicUrl: null, storefront: 'tr' }));
 
-async function seedPostgres(client, story) {
+async function seedPostgres(client, story, room) {
   const readers = DEMO_USERS.map(user => user.id).filter(id => id !== story.author_id);
   const chapters = story.chapter_ids;
   await client.query('BEGIN');
@@ -73,8 +78,9 @@ async function seedPostgres(client, story) {
       `INSERT INTO reader_badges (user_id, kind, story_id, rank) VALUES ($1, 'loyal_reader', $2, $3)`,
       [userId, story.id, index + 1]);
   }
+  const premiere = room === 'none' ? null : await seedPremiere(client, story, { closed: room === 'closed' });
   await client.query('COMMIT');
-  return { finishes, readers: readers.length };
+  return { finishes, readers: readers.length, premiere };
 }
 
 /** Emülatörde planlı bölüm: scheduledChapters/{id} + stories.nextChapter (4.1 istemcisinin batch'i). */
@@ -110,9 +116,14 @@ async function main() {
       [opts.story]);
     if (!story) throw new Error(`Hikâye aynada yok (${opts.story}). Önce dev-db.sh setup ya da sync çalıştır.`);
     if (!story.chapter_ids.length) throw new Error('Hikâyenin kalıcı bölüm kimliği (chapter_ids) yok.');
-    const result = await seedPostgres(client, story);
+    const result = await seedPostgres(client, story, opts.room);
     console.log(`Yazar demo verisi: ${story.id} · ${result.finishes} bitiş (${result.readers} okur), soundtrack,`
       + ' 1 susturma, 5 Sadık Okur');
+    if (result.premiere) {
+      const room = result.premiere;
+      console.log(`  Prömiyer odası ${room.chapterId} (${room.closed ? 'süresi dolmuş' : 'açık'}): ${room.finishes} bitiş,`
+        + ` ${room.messages} mesaj, 50 İlk okur. Uçlar için API'de FEATURE_FLAGS='{"premiere":true}'.`);
+    }
     if (opts.plan) {
       const plan = await planInEmulator(story.id, opts.plan, opts.premiere);
       console.log(`  Emülatörde planlı bölüm ${plan.chapterId}: ${plan.publishAt.toISOString()}`

@@ -9,7 +9,7 @@ import { normalizeTag } from '../lib/text.js';
 import { HttpError } from './createPost.js';
 import { retract } from './engagement.js';
 
-const REPORT_REASONS = ['spam', 'harassment', 'hate', 'sexual', 'minors', 'violence_self_harm',
+export const REPORT_REASONS = ['spam', 'harassment', 'hate', 'sexual', 'minors', 'violence_self_harm',
   'untagged_spoiler', 'other'];
 
 /** Hedef: { userId } ya da { tag }. */

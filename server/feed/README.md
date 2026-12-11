@@ -251,6 +251,14 @@ transaction'ıyla yayınlar ve takipçi/okurlara `new_chapter` duyurusu yazar. *
 `storyMutes` (hikâye susturma) koleksiyon gruplarını yansıtır; plan iptalinde (`next_chapter_id` boşaldı,
 sayı artmadı) Hatırlat diyenlere `chapter_postponed` yazar.
 
+Prömiyer odası (v4 Faz 4, PR 4.8, `005_premiere.sql`): prömiyerli plan yayına girince sync odayı açar
+(`premieres`, 1 saat; Hatırlat satırlarının kopyası). Uçlar (`/v1/premieres/...`) ve bitiş ucundaki
+`firstReaderRank` yalnız `"premiere":true` iken; kapalıyken `404 premiere_disabled`. Aynı dakikalık iş süresi
+dolan odayı kapatır, özeti dondurur, mesajları Firestore'a yazar adına tek kök yorumun yanıtları olarak
+bildirimsiz taşır (`services/premiereClose.js`; yarıda kalırsa kaldığı yerden sürer) ve bayrak açıkken yazara
+`premiere_summary` yazar. `/health` `premieres.stuck` > 0 (15 dk'dır taşınmamış oda) ve bayrak açıksa 503.
+Yerel denemede oda süresi sync sürecinde `PREMIERE_MINUTES=5` ile kısaltılır (varsayılan 60).
+
 ## Testler
 
 Ayrı bir test veritabanı gerekir; adında `test` geçmeli, her dosyada şema
@@ -261,8 +269,8 @@ cd server/feed && TEST_DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_t
 # test DB'si scripts/dev-db.sh setup ile oluşur (aşağıda).
 ```
 
-Planlı yayın transaction testi (`test/scheduledPublish.test.js`) Firestore emülatörü ister; emülatör
-yoksa atlanır:
+Planlı yayın transaction testi (`test/scheduledPublish.test.js`) ve prömiyer taşıma testi
+(`test/premiereMove.test.js`) Firestore emülatörü ister; emülatör yoksa atlanır:
 
 ```bash
 firebase emulators:exec --only firestore --project demo-bluma \
@@ -274,7 +282,9 @@ iki yönlü engel, sessize alma, yanıt izni ve ağaç, silme sayaçları, anket
 Takip birleşimi (paylaşım + pano), new-count, Gündem/etiket, Teoriler, olay
 kartı farkı ve tekilliği, şikâyet ve moderasyon kuyruğu; okuyucu: bölüm anketi,
 hatırlatma ve bekleyen sayısı, yayında/30 günde tek bildirim, şu an okuyor, YouTube eşleştirme
-(aday seçimi, kota, kuyruk, yenileme; dış API'ler sahte).
+(aday seçimi, kota, kuyruk, yenileme; dış API'ler sahte); prömiyer: oda açılışı, kapı, eşzamanlı 60 bitişte
+çakışmasız İlk okurlar sırası, mesajlar, engel, silme, şikâyet, hız sınırı, özet, bayrak, kapanış ve taşıma
+(yarıda kesilip sürdürme, silinen mesaj taşınmaz).
 
 ## Yerelde deneme
 
@@ -325,5 +335,10 @@ DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev node scripts/seed-au
 FIRESTORE_EMULATOR_HOST=localhost:8085 DATABASE_URL=... node scripts/seed-author-demo.js --story <id> --plan 1
 curl http://localhost:8790/v1/stories/demo_sontren/soundtrack
 ```
+
+Aynı betik son bölüme sahte prömiyer odası da kurar (`--room open`, varsayılan): 55 sahte okur
+(`demo_okur_NN`) + demo okurlar bölümü bitirmiş, 50 İlk okur, 60 mesaj (2'si silinmiş), 42 Hatırlat.
+`--room closed` süresi dolmuş oda kurar: `"premiere":true` bayraklı API'nin dakikalık işi bir dakika içinde
+kapatır ve (Firestore emülatöründe hikâye varsa) mesajları yorumlara taşır. `--room none` odasız.
 
 Uygulamayı yerel API'ye bağlamak: `EXPO_PUBLIC_FEED_API_URL=http://localhost:8790 npx expo start --dev-client`.

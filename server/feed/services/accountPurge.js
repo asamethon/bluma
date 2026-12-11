@@ -12,6 +12,9 @@
 //   okuyucu    bölüm anketi oyları, kendi anketleri, Haber ver/Hatırlat, şu an okuyor
 //   yazar (F4) bölüm bitişleri (karar §12-5), hikâye susturmaları, Sadık Okur sırası ve
 //              rozetleri; kendi hikâyelerinin ek aynası (chapter_extras_mirror)
+//   prömiyer   sohbet mesajları (taşınmamışsa; taşınanlar Firestore yorumu olarak yorum silme
+//              yolundan geçer), İlk okurlar sırası, Hatırlat kopyası, yaptığı şikâyetler;
+//              yazarsa odaları (mesajlar, sıra, şikâyetler CASCADE)
 //   diğer      sessize almalar (iki yön), etiket susturmaları, şikâyetler
 //              (yaptığı, hakkındaki ve gönderilerine ait)
 //
@@ -97,6 +100,11 @@ export async function purgeUser(pool, uid) {
     counts.storyMutes = await one(tx, 'DELETE FROM story_mutes WHERE user_id = $1', uid);
     counts.loyalReaders = await one(tx, 'DELETE FROM loyal_readers WHERE user_id = $1', uid);
     counts.readerBadges = await one(tx, 'DELETE FROM reader_badges WHERE user_id = $1', uid);
+    counts.premiereReports = await one(tx, 'DELETE FROM premiere_reports WHERE reporter_id = $1', uid);
+    counts.premiereMessages = await one(tx, 'DELETE FROM premiere_messages WHERE user_id = $1', uid);
+    counts.premiereFirstReaders = await one(tx, 'DELETE FROM premiere_first_readers WHERE user_id = $1', uid);
+    counts.premiereReminded = await one(tx, 'DELETE FROM premiere_reminded WHERE user_id = $1', uid);
+    counts.premieres = await one(tx, 'DELETE FROM premieres WHERE author_id = $1', uid);
     counts.chapterExtras = await one(tx,
       'DELETE FROM chapter_extras_mirror WHERE story_id IN (SELECT id FROM stories WHERE author_id = $1)', uid);
 
@@ -115,6 +123,8 @@ const TRACE_TABLES = [
   ['chapter_poll_votes', 'user_id'], ['chapter_polls', 'author_id'], ['chapter_watchers', 'user_id'],
   ['presence', 'user_id'], ['user_mutes', 'user_id'], ['tag_mutes', 'user_id'], ['reports', 'reporter_id'],
   ['chapter_finishes', 'user_id'], ['story_mutes', 'user_id'], ['loyal_readers', 'user_id'], ['reader_badges', 'user_id'],
+  ['premiere_messages', 'user_id'], ['premiere_first_readers', 'user_id'], ['premiere_reminded', 'user_id'],
+  ['premiere_reports', 'reporter_id'], ['premieres', 'author_id'],
 ];
 
 /**

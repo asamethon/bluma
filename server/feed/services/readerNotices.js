@@ -6,6 +6,10 @@
 //                      ve aynı i18n anahtarlarını kullanır)
 //   chapter_postponed  "Hatırlat" dediğin planlı bölüm ertelendi (yazar planı iptal etti)
 //   schedule_failed    yazara: planlı bölüm 3 denemede yayınlanamadı
+// v4 Faz 4 (PR 4.8, prömiyer; `premiere` bayrağı açıkken):
+//   premiere_started   planlı prömiyer yayında: takipçi/okur duyurusunun prömiyer metni
+//                      (new_chapter yerine; Hatırlat diyen yine chapter_reminder alır)
+//   premiere_summary   yazara: prömiyer sohbeti kapandı, özet hazır
 //
 // Eski istemciler bu türleri tanımaz: genel zil ikonu ve dokümandaki yazılı
 // başlık/metin görünür; push da yazılı metinle gider. v4 istemcisi metni
@@ -46,12 +50,25 @@ const COPY = {
     titleKey: 'notifications.scheduleFailedTitle',
     messageKey: 'notifications.scheduleFailedMessage',
   },
+  premiere_started: {
+    title: 'Prömiyer başladı',
+    message: ({ author, story, chapter }) => `${author}, "${story}" hikâyesinin ${chapter}. bölümünü yayınladı. Prömiyer sohbeti 1 saat açık.`,
+    titleKey: 'notifications.premiereStartedTitle',
+    messageKey: 'notifications.premiereStartedMessage',
+  },
+  premiere_summary: {
+    title: 'Prömiyer özetin hazır',
+    message: ({ story, chapter }) => `${story}: ${chapter}. bölümün prömiyer sohbeti bitti. Özete bak.`,
+    titleKey: 'notifications.premiereSummaryTitle',
+    messageKey: 'notifications.premiereSummaryMessage',
+  },
 };
 
 // Kimlik önekleri istemciye kapalı olmalı (firestore.rules notifications: PR 4.1).
 const ID_PREFIX = {
   chapter_reminder: 'chapterReminder', poll_result: 'pollResult',
   new_chapter: 'newChapter', chapter_postponed: 'chapterPostponed', schedule_failed: 'scheduleFailed',
+  premiere_started: 'premiereStarted', premiere_summary: 'premiereSummary',
 };
 
 /**
@@ -73,7 +90,8 @@ export function readerNotice({ userId, authorId, type, storyId, chapterId, story
   if (!copy) throw new Error(`bilinmeyen tür: ${type}`);
   const params = { story, chapter: chapter ?? '', ...(author ? { author } : {}) };
   const data = { storyId, chapterId, i18n: { titleKey: copy.titleKey, messageKey: copy.messageKey, params } };
-  if (type === 'new_chapter') data.storyTitle = story;
+  if (type === 'new_chapter' || type === 'premiere_started') data.storyTitle = story;
+  if (type === 'premiere_started' || type === 'premiere_summary') data.premiere = true;
   if (Number.isInteger(chapterNumber) && chapterNumber > 0) data.chapterNumber = chapterNumber;
   return {
     id: readerNoticeId(type, key ?? chapterId, userId),

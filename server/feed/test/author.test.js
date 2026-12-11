@@ -94,7 +94,8 @@ describe('plan iptali ve planlıyken başka bölüm', () => {
     const cancelled = storyRow(storyDoc('s1', { chaptersCount: 2, chapterIds: ['c1', 'c2'], nextChapter: null }));
     const published = storyRow(storyDoc('s1', { chaptersCount: 3, chapterIds: ['c1', 'c2', 'c3'], nextChapter: null }));
     assert.deepEqual(diffStory(prev, cancelled).map(event => [event.type, event.chapterId]), [['chapter_postponed', 'c3']]);
-    assert.deepEqual(diffStory(prev, published).map(event => event.type), ['new_chapter']);
+    assert.deepEqual(diffStory(prev, published).map(event => event.type), ['premiere_opened', 'new_chapter'],
+      'prömiyerli plan yayında: önce oda (Hatırlat kopyası), sonra yayın');
     const legacy = storyRow(storyDoc('s1', { chaptersCount: 3, chapterIds: ['c1', 'c2'], nextChapter: PLAN }));
     assert.equal(needsRenumber(prev, legacy), true, 'eski sürüm bölüm ekledi, plan duruyor');
     assert.equal(needsRenumber(prev, prev), false);

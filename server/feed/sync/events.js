@@ -17,14 +17,18 @@
 //   chapter_postponed  plan kalktı (next_chapter_id boşaldı) ve bölüm sayısı artmadı → yazar
 //                      planı iptal etti; Hatırlat diyenlere tek bildirim, satırlar silinir.
 //                      story_mutes SÜZMEZ (karar 11: kişinin kendi Hatırlat'ı bildirir).
+//   premiere_opened    prömiyerli plan yayına girdi (sayı arttı, plan kalktı, planlı bölüm artık
+//                      chapter_ids'te) → `premieres` odası + Hatırlat kopyası; new_chapter'dan
+//                      ÖNCE işlenir (releaseChapter hatırlatma satırlarını siler). PR 4.8.
 //   Plan dururken bölüm sayısı değişirse (yazar eski sürümle başka bölüm yayınladı)
 //   Firestore'daki nextChapter.number düzeltilir (services/scheduledChapterWrite.js).
 import { postponeChapter, releaseChapter } from '../services/chapterRelease.js';
+import { openPremiere } from '../services/premieres.js';
 import { noopNotifier } from '../services/reportNotices.js';
 import { renumberNextChapter } from '../services/scheduledChapterWrite.js';
 
 const PREV_COLUMNS = `id, author_id, chapters_count, chapter_ids, is_completed, is_hidden,
-  next_chapter_id, next_chapter_at`;
+  next_chapter_id, next_chapter_at, next_chapter_premiere`;
 const CARD_TYPES = new Set(['new_story', 'new_chapter', 'story_completed']);
 const shown = row => Boolean(row) && !row.is_hidden;
 const epoch = date => (date instanceof Date ? Math.floor(date.getTime() / 1000) : 0);
@@ -35,6 +39,11 @@ export function diffStory(prev, next) {
   const base = { storyId: next.id, authorId: next.author_id };
   if (!shown(prev)) return [{ ...base, type: 'new_story', key: `new_story:${next.id}`, chapterId: null }];
   const events = [];
+  const planned = prev.next_chapter_id;
+  if (next.chapters_count > prev.chapters_count && planned && prev.next_chapter_premiere
+      && next.next_chapter_id !== planned && (next.chapter_ids ?? []).includes(planned)) {
+    events.push({ ...base, type: 'premiere_opened', chapterId: planned, key: `premiere_opened:${planned}` });
+  }
   if (next.chapters_count > prev.chapters_count) {
     // Kalıcı kimlik listesi bölüm sayısıyla uyuşmuyorsa (eski istemci) sıra numarasıyla tekilleşir.
     const chapterId = next.chapter_ids.length === next.chapters_count ? next.chapter_ids.at(-1) : null;
@@ -68,6 +77,7 @@ export async function insertEvents(db, events) {
 async function afterEvents(pool, notifier, events, rows) {
   const byId = new Map(rows.map(row => [row.id, row]));
   for (const event of events) {
+    if (event.type === 'premiere_opened') await openPremiere(pool, event, byId.get(event.storyId));
     if (event.type === 'new_chapter') await releaseChapter(pool, notifier, event, byId.get(event.storyId));
     if (event.type === 'chapter_postponed') await postponeChapter(pool, notifier, event, byId.get(event.storyId));
   }
