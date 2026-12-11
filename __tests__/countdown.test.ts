@@ -1,4 +1,4 @@
-import { countdownParts, countdownTickMs, premiereMinutesLeft, publishLabelParts } from '@/features/story/utils/countdown';
+import { compactRemaining, countdownParts, countdownTickMs, premiereMinutesLeft, publishLabelParts } from '@/features/story/utils/countdown';
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -52,5 +52,23 @@ describe('premiereMinutesLeft', () => {
     expect(premiereMinutesLeft(10 * MIN, 0)).toBeNull();
     expect(premiereMinutesLeft(0, 14 * MIN + 1)).toBe(46);
     expect(premiereMinutesLeft(0, HOUR)).toBeNull();
+  });
+});
+
+describe('compactRemaining (hikâye sayfası bandı)', () => {
+  const text = (ms: number) => compactRemaining(ms).map(part => `${part.value}${part.unit[0]}`).join(' ');
+  it('en çok iki birim, dolgusuz', () => {
+    expect(text(2 * DAY + 4 * HOUR + 31 * MIN)).toBe('2d 4h');
+    expect(text(4 * HOUR + 31 * MIN + 50_000)).toBe('4h 31m');
+    expect(text(31 * MIN + 10_000)).toBe('31m');
+  });
+  it('sıfır birim yazılmaz', () => {
+    expect(text(3 * DAY + 20 * MIN)).toBe('3d');
+    expect(text(2 * HOUR + 30_000)).toBe('2h');
+  });
+  it('bir dakikadan az: 1 dk; süre dolduysa boş', () => {
+    expect(text(20_000)).toBe('1m');
+    expect(compactRemaining(0)).toEqual([]);
+    expect(compactRemaining(-1)).toEqual([]);
   });
 });

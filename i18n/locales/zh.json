@@ -1867,5 +1867,26 @@
       "firstReadersTitle": "你是首批读者之一",
       "firstReadersBody": "你是首映时最先读完 {{title}} 第 {{chapter}} 章的 50 人之一。你的名次：#{{rank}}。"
     }
+  },
+  "storyPage": {
+    "nextChapter": {
+      "left": "还剩 {{time}}"
+    },
+    "menu": {
+      "mute": "关闭此故事的通知",
+      "muteHint": "不再收到新章节和首映消息",
+      "addToLibrary": "加入书库",
+      "report": "举报故事"
+    },
+    "soundtrack": {
+      "title": "原声音乐",
+      "row": "{{artist}} · 第 {{number}} 章",
+      "hint": "打开该章节及其歌曲",
+      "more_one": "还有 {{count}} 首",
+      "more_other": "还有 {{count}} 首"
+    },
+    "theories": {
+      "seeAll": "查看所有推理（只显示到你读到的地方）"
+    }
   }
 }

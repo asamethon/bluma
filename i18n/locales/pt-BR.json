@@ -1868,5 +1868,26 @@
       "firstReadersTitle": "Você está entre os primeiros leitores",
       "firstReadersBody": "Você é um dos 50 primeiros a terminar o capítulo {{chapter}} de {{title}} na estreia. Sua posição: #{{rank}}."
     }
+  },
+  "storyPage": {
+    "nextChapter": {
+      "left": "Faltam {{time}}"
+    },
+    "menu": {
+      "mute": "Desativar notificações desta história",
+      "muteHint": "Sem avisos de novos capítulos nem estreias",
+      "addToLibrary": "Adicionar à biblioteca",
+      "report": "Denunciar história"
+    },
+    "soundtrack": {
+      "title": "Trilha sonora",
+      "row": "{{artist}} · Capítulo {{number}}",
+      "hint": "Abre o capítulo com a música dele",
+      "more_one": "Mais {{count}} música",
+      "more_other": "Mais {{count}} músicas"
+    },
+    "theories": {
+      "seeAll": "Ver todas as teorias (visíveis até onde você leu)"
+    }
   }
 }

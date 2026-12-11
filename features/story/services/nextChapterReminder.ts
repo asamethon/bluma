@@ -18,6 +18,9 @@ import { trackReminderSet } from './readerEvents';
 /** `key` store anahtarı (demo'da `demo:` önekli); `chapterId` planlı bölüm. */
 export type ReminderTarget = { storyId: string; chapterId: string; key: string; demo: boolean };
 
+/** Hatırlat'ın dokunulduğu yer (`reminder_set.src`). */
+export type ReminderSource = 'chapter_end' | 'bottom_bar' | 'story_page';
+
 const singleFlight = createSingleFlight<void>();
 const current = (key: string) => store.getState().readerExtras.nextChapters[key];
 const put = (key: string, status: NextChapterStatus | null) => store.dispatch(setNextChapterStatus({ key, status }));
@@ -45,7 +48,7 @@ export function loadNextChapterStatus(target: ReminderTarget, force = false) {
 }
 
 /** "Hatırlat" / kaldır. Çakışmada (kendi hikâyesi, plan değişti) sunucunun gördüğü yeniden okunur. */
-export async function setNextChapterReminder(target: ReminderTarget, on: boolean, source: 'chapter_end' | 'bottom_bar') {
+export async function setNextChapterReminder(target: ReminderTarget, on: boolean, source: ReminderSource) {
   const status = current(target.key);
   if (!status || status.reminded === on) return;
   put(target.key, withReminder(status, on));

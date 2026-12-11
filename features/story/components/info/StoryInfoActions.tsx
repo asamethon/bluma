@@ -12,7 +12,8 @@ type Props = {
   styles: StoryInfoStyles;
   onDownload: () => void;
   onSave: () => void;
-  onShare: () => void;
+  /** Yoksa (taşma menüsü açık) paylaş düğmesi çizilmez. */
+  onShare?: () => void;
 };
 
 export const StoryInfoActions = memo(function StoryInfoActions(props: Props) {
@@ -44,7 +45,7 @@ export const StoryInfoActions = memo(function StoryInfoActions(props: Props) {
           onPress={onDownload}
         />
       )}
-      <IconButton icon="share-social-outline" variant="outline" size={46} iconSize={19} onPress={onShare} />
+      {onShare && <IconButton icon="share-social-outline" variant="outline" size={46} iconSize={19} onPress={onShare} />}
     </View>
   );
 });

@@ -84,7 +84,7 @@ export function trackChapterShare() {
 }
 
 /** `reminder_set`: planlı bölüm için hatırlatma kuruldu (kaldırma sayılmaz). */
-export function trackReminderSet(source: 'chapter_end' | 'bottom_bar') {
+export function trackReminderSet(source: 'chapter_end' | 'bottom_bar' | 'story_page') {
   log('reminder_set', { src: source });
 }
 

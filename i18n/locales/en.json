@@ -1868,5 +1868,26 @@
       "firstReadersTitle": "You're one of the first readers",
       "firstReadersBody": "You're one of the first 50 to finish chapter {{chapter}} of {{title}} at the premiere. Your place: #{{rank}}."
     }
+  },
+  "storyPage": {
+    "nextChapter": {
+      "left": "{{time}} left"
+    },
+    "menu": {
+      "mute": "Turn off notifications for this story",
+      "muteHint": "No news about new chapters or premieres",
+      "addToLibrary": "Add to library",
+      "report": "Report story"
+    },
+    "soundtrack": {
+      "title": "Soundtrack",
+      "row": "{{artist}} · Chapter {{number}}",
+      "hint": "Opens the chapter with its song",
+      "more_one": "{{count}} more song",
+      "more_other": "{{count}} more songs"
+    },
+    "theories": {
+      "seeAll": "See all theories (open up to where you've read)"
+    }
   }
 }

@@ -8,7 +8,10 @@ import { StyleSheet } from 'react-native';
 export const createStoryInfoStyles = (colors: Theme['colors']) =>
   StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.background },
-    headerBar: { paddingHorizontal: Spacing.screenX, paddingBottom: Spacing.sm },
+    headerBar: {
+      flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+      paddingHorizontal: Spacing.screenX, paddingBottom: Spacing.sm,
+    },
     listContent: { paddingBottom: 80 },
     status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.xxl },
 
