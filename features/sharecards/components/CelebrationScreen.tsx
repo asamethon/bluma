@@ -1,0 +1,59 @@
+import { EmptyState, IconButton, Screen, Text } from '@/components/ui';
+import { ContentMaxWidth, Spacing, useTheme } from '@/constants/theme';
+import { Stack, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useShareCard } from '../hooks/useShareCard';
+import type { CardSpec } from '../types';
+import { celebrationCopy } from '../utils/celebrationCopy';
+import { CardStage } from './CardStage';
+import { ShareActions } from './ShareActions';
+
+/**
+ * Kutlama (dönüm noktası, Sadık Okur, İlk okurlar): "Bin kişi olduk"
+ * ekranının düzeni + paylaşılabilir kart. Konfeti yok. Bildirimden açılma
+ * 4.11/4.12'de; bu PR'da rota ve Native testler girişi.
+ */
+export function CelebrationScreen({ spec }: { spec: CardSpec | null }) {
+  const { colors } = useTheme();
+  const { t } = useTranslation();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const card = useShareCard(spec);
+  const copy = spec ? celebrationCopy(spec) : null;
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)'));
+
+  return (
+    <Screen edges={[]} style={{ flex: 1, backgroundColor: colors.background }} maxContentWidth={ContentMaxWidth.content}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <View style={[styles.header, { paddingTop: insets.top + Spacing.sm }]}>
+        <IconButton icon="close" onPress={close} accessibilityLabel={t('shareCards.close')} />
+      </View>
+      {!spec || !copy ? (
+        <View style={styles.center}><EmptyState icon="sparkles-outline" title={t('shareCards.unavailable')} /></View>
+      ) : (
+        <View style={[styles.body, { paddingBottom: insets.bottom + Spacing.lg }]}>
+          <Animated.View entering={FadeIn.duration(450)} style={styles.intro}>
+            <Text variant="overline" tone="textLight" center>{copy.overline}</Text>
+            <Text variant="titleSm" center>{copy.title}</Text>
+            {copy.body ? <Text variant="body" tone="textSecondary" center>{copy.body}</Text> : null}
+          </Animated.View>
+          <Animated.View entering={FadeIn.delay(150).duration(500)} style={styles.stage}>
+            <CardStage spec={spec} format="story" cardRef={card.cardRef} maxWidthRatio={0.62} />
+          </Animated.View>
+          <ShareActions secondary={['save']} busy={card.busy} onRun={card.run} />
+        </View>
+      )}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { paddingHorizontal: Spacing.screenX, flexDirection: 'row', justifyContent: 'flex-end' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.xxl },
+  body: { flex: 1, paddingHorizontal: Spacing.screenX, gap: Spacing.lg },
+  intro: { gap: Spacing.xs },
+  stage: { flex: 1 },
+});

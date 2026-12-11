@@ -1802,5 +1802,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}} kişi şu an okuyor",
     "readingNow_other": "{{count}} kişi şu an okuyor"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "Yeni hikâye",
+      "milestone": "Dönüm noktası",
+      "loyal": "Sadık Okur",
+      "firstReaders": "İlk okurlardan",
+      "qa": "Yazara Sor"
+    },
+    "readOnBluma": "Bluma'da oku",
+    "askToo": "Sen de sor · bluma",
+    "launch": {
+      "nowOn": "Şimdi Bluma'da · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "okura ulaştı",
+      "followersLabel": "İlk {{value}} takipçin",
+      "chaptersLabel": "bölümünü yayınladın",
+      "followersBody": "{{value}} okur artık her yeni bölümü bekliyor.",
+      "chaptersBody": "{{value}} bölüm, sayfa sayfa. Sırada ne var?",
+      "byline": "{{author}} · yazar"
+    },
+    "loyal": {
+      "title": "Sadık Okuru",
+      "byline": "{{reader}} · en çok okuyan 5 kişiden biri"
+    },
+    "firstReaders": {
+      "eyebrow": "Prömiyer · {{when}}",
+      "body": "{{title}} · {{chapter}}. bölüm\nprömiyerde bitiren ilk 50 kişiden biri"
+    },
+    "qa": {
+      "anonAsked": "Anonim bir okur sordu",
+      "namedAsked": "{{name}} sordu",
+      "author": "yazar",
+      "authorOf": "· {{title}} yazarı"
+    },
+    "screen": {
+      "launch": "Lansmanı paylaş",
+      "milestone": "Dönüm noktanı paylaş",
+      "loyal": "Rozetini paylaş",
+      "firstReaders": "Rozetini paylaş",
+      "qa": "Soru-Cevap'ı paylaş",
+      "storySubtitle": "Instagram hikâyesi · 9:16"
+    },
+    "save": "Kaydet",
+    "message": "Mesajla gönder",
+    "close": "Kapat",
+    "linkHint": "Bağlantı panoya kopyalanır; Instagram'da “Bağlantı” etiketine yapıştır.",
+    "shareMessage": "Bluma'da oku:\n{{url}}",
+    "saved": "Galeriye kaydedildi",
+    "unavailable": "Kart hazırlanamadı",
+    "celebrate": {
+      "newBadge": "Yeni rozet",
+      "days": "İlk bölümü yayınladığın günden bu yana {{value}} gün geçti.",
+      "readersTitle": "Hikâyen {{value}} okura ulaştı",
+      "readersBody": "{{title}} hikâyesini {{value}} farklı kişi okudu.",
+      "followersTitle": "İlk {{value}} takipçin",
+      "followersBody": "Artık {{value}} kişi seni takip ediyor. Her yeni bölüm onlara ulaşıyor.",
+      "chaptersTitle": "{{value}}. bölümünü yayınladın",
+      "chaptersBody": "Her biri bir gece, bir sayfa. Sırada ne var?",
+      "loyalTitle": "Sadık Okur oldun",
+      "loyalBody": "{{title}} hikâyesini en çok okuyan 5 kişiden birisin. Rozetin yorumlarda ve prömiyer sohbetinde adının yanında.",
+      "firstReadersTitle": "İlk okurlardansın",
+      "firstReadersBody": "{{title}} hikâyesinin {{chapter}}. bölümünü prömiyerde bitiren ilk 50 kişiden birisin. Sıran: #{{rank}}."
+    }
   }
 }

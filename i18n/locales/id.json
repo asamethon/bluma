@@ -1802,5 +1802,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}} orang sedang membaca",
     "readingNow_other": "{{count}} orang sedang membaca"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "Cerita baru",
+      "milestone": "Pencapaian",
+      "loyal": "Pembaca Setia",
+      "firstReaders": "Pembaca pertama",
+      "qa": "Tanya penulis"
+    },
+    "readOnBluma": "Baca di Bluma",
+    "askToo": "Tanya juga · bluma",
+    "launch": {
+      "nowOn": "Kini di Bluma · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "pembaca tercapai",
+      "followersLabel": "{{value}} pengikut pertamamu",
+      "chaptersLabel": "bab diterbitkan",
+      "followersBody": "{{value}} pembaca kini menunggu setiap bab baru.",
+      "chaptersBody": "{{value}} bab, halaman demi halaman. Apa selanjutnya?",
+      "byline": "{{author}} · penulis"
+    },
+    "loyal": {
+      "title": "Pembaca Setia",
+      "byline": "{{reader}} · salah satu dari 5 pembaca teratas"
+    },
+    "firstReaders": {
+      "eyebrow": "Premiere · {{when}}",
+      "body": "{{title}} · bab {{chapter}}\nsalah satu dari 50 orang pertama yang menamatkannya saat premiere"
+    },
+    "qa": {
+      "anonAsked": "Pembaca anonim bertanya",
+      "namedAsked": "{{name}} bertanya",
+      "author": "penulis",
+      "authorOf": "· penulis {{title}}"
+    },
+    "screen": {
+      "launch": "Bagikan peluncuranmu",
+      "milestone": "Bagikan pencapaianmu",
+      "loyal": "Bagikan lencanamu",
+      "firstReaders": "Bagikan lencanamu",
+      "qa": "Bagikan tanya jawab",
+      "storySubtitle": "Story Instagram · 9:16"
+    },
+    "save": "Simpan",
+    "message": "Kirim lewat pesan",
+    "close": "Tutup",
+    "linkHint": "Tautan disalin; tempel di stiker “Tautan” Instagram.",
+    "shareMessage": "Baca di Bluma:\n{{url}}",
+    "saved": "Tersimpan di galeri",
+    "unavailable": "Kartu tidak dapat disiapkan",
+    "celebrate": {
+      "newBadge": "Lencana baru",
+      "days": "Sudah {{value}} hari sejak kamu menerbitkan bab pertama.",
+      "readersTitle": "Ceritamu mencapai {{value}} pembaca",
+      "readersBody": "{{value}} orang berbeda telah membaca {{title}}.",
+      "followersTitle": "{{value}} pengikut pertamamu",
+      "followersBody": "Kini {{value}} orang mengikutimu. Setiap bab baru sampai ke mereka.",
+      "chaptersTitle": "Kamu menerbitkan bab ke-{{value}}",
+      "chaptersBody": "Setiap bab, satu malam, satu halaman. Apa selanjutnya?",
+      "loyalTitle": "Kamu Pembaca Setia",
+      "loyalBody": "Kamu salah satu dari 5 orang yang paling banyak membaca {{title}}. Lencanamu muncul di samping namamu di komentar dan obrolan premiere.",
+      "firstReadersTitle": "Kamu termasuk pembaca pertama",
+      "firstReadersBody": "Kamu salah satu dari 50 orang pertama yang menamatkan bab {{chapter}} {{title}} saat premiere. Peringkatmu: #{{rank}}."
+    }
   }
 }

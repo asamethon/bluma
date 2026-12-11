@@ -1802,5 +1802,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}} 人正在阅读",
     "readingNow_other": "{{count}} 人正在阅读"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "新故事",
+      "milestone": "里程碑",
+      "loyal": "忠实读者",
+      "firstReaders": "首批读者",
+      "qa": "向作者提问"
+    },
+    "readOnBluma": "在 Bluma 阅读",
+    "askToo": "你也来问 · bluma",
+    "launch": {
+      "nowOn": "现已登陆 Bluma · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "位读者",
+      "followersLabel": "你的前 {{value}} 位关注者",
+      "chaptersLabel": "章已发布",
+      "followersBody": "{{value}} 位读者正在等待每一章新内容。",
+      "chaptersBody": "{{value}} 章，一页一页。接下来写什么？",
+      "byline": "{{author}} · 作者"
+    },
+    "loyal": {
+      "title": "忠实读者",
+      "byline": "{{reader}} · 阅读最多的 5 人之一"
+    },
+    "firstReaders": {
+      "eyebrow": "首映 · {{when}}",
+      "body": "{{title}} · 第 {{chapter}} 章\n首映时最先读完的 50 人之一"
+    },
+    "qa": {
+      "anonAsked": "一位匿名读者问",
+      "namedAsked": "{{name}} 问",
+      "author": "作者",
+      "authorOf": "· {{title}} 的作者"
+    },
+    "screen": {
+      "launch": "分享你的新书发布",
+      "milestone": "分享你的里程碑",
+      "loyal": "分享你的徽章",
+      "firstReaders": "分享你的徽章",
+      "qa": "分享问答",
+      "storySubtitle": "Instagram 快拍 · 9:16"
+    },
+    "save": "保存",
+    "message": "通过消息发送",
+    "close": "关闭",
+    "linkHint": "链接已复制；请粘贴到 Instagram 的“链接”贴纸中。",
+    "shareMessage": "在 Bluma 阅读：\n{{url}}",
+    "saved": "已保存到相册",
+    "unavailable": "无法生成卡片",
+    "celebrate": {
+      "newBadge": "新徽章",
+      "days": "距离你发布第一章已经过去 {{value}} 天。",
+      "readersTitle": "你的故事已有 {{value}} 位读者",
+      "readersBody": "已有 {{value}} 位不同的读者读过 {{title}}。",
+      "followersTitle": "你的前 {{value}} 位关注者",
+      "followersBody": "现在有 {{value}} 人关注你。每一章新内容都会送达他们。",
+      "chaptersTitle": "你发布了第 {{value}} 章",
+      "chaptersBody": "每一章，一个夜晚，一页纸。接下来写什么？",
+      "loyalTitle": "你成为了忠实读者",
+      "loyalBody": "你是阅读 {{title}} 最多的 5 人之一。你的徽章会显示在评论和首映聊天中你的名字旁边。",
+      "firstReadersTitle": "你是首批读者之一",
+      "firstReadersBody": "你是首映时最先读完 {{title}} 第 {{chapter}} 章的 50 人之一。你的名次：#{{rank}}。"
+    }
   }
 }

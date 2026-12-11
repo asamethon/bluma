@@ -1803,5 +1803,70 @@
   "liveReaders": {
     "readingNow_one": "{{count}} pessoa lendo agora",
     "readingNow_other": "{{count}} pessoas lendo agora"
+  },
+  "shareCards": {
+    "tag": {
+      "launch": "Nova história",
+      "milestone": "Marco",
+      "loyal": "Leitor fiel",
+      "firstReaders": "Primeiros leitores",
+      "qa": "Pergunte ao autor"
+    },
+    "readOnBluma": "Leia na Bluma",
+    "askToo": "Pergunte também · bluma",
+    "launch": {
+      "nowOn": "Agora na Bluma · {{genre}}"
+    },
+    "milestone": {
+      "readersLabel": "leitores alcançados",
+      "followersLabel": "Seus primeiros {{value}} seguidores",
+      "chaptersLabel": "capítulos publicados",
+      "followersBody": "{{value}} leitores agora esperam cada novo capítulo.",
+      "chaptersBody": "{{value}} capítulos, página por página. O que vem agora?",
+      "byline": "{{author}} · autor"
+    },
+    "loyal": {
+      "title": "Leitor fiel",
+      "byline": "{{reader}} · entre os 5 que mais leem"
+    },
+    "firstReaders": {
+      "eyebrow": "Estreia · {{when}}",
+      "body": "{{title}} · capítulo {{chapter}}\nentre os 50 primeiros a terminar na estreia"
+    },
+    "qa": {
+      "anonAsked": "Um leitor anônimo perguntou",
+      "namedAsked": "{{name}} perguntou",
+      "author": "autor",
+      "authorOf": "· autor de {{title}}"
+    },
+    "screen": {
+      "launch": "Compartilhe seu lançamento",
+      "milestone": "Compartilhe seu marco",
+      "loyal": "Compartilhe seu selo",
+      "firstReaders": "Compartilhe seu selo",
+      "qa": "Compartilhe a pergunta",
+      "storySubtitle": "Story do Instagram · 9:16"
+    },
+    "save": "Salvar",
+    "message": "Enviar por mensagem",
+    "close": "Fechar",
+    "linkHint": "O link é copiado; cole no adesivo “Link” do Instagram.",
+    "shareMessage": "Leia na Bluma:\n{{url}}",
+    "saved": "Salvo na galeria",
+    "unavailable": "Não foi possível preparar o cartão",
+    "celebrate": {
+      "newBadge": "Novo selo",
+      "days": "Já se passaram {{value}} dias desde o seu primeiro capítulo.",
+      "readersTitle": "Sua história alcançou {{value}} leitores",
+      "readersBody": "{{value}} pessoas diferentes leram {{title}}.",
+      "followersTitle": "Seus primeiros {{value}} seguidores",
+      "followersBody": "Agora {{value}} pessoas seguem você. Cada novo capítulo chega até elas.",
+      "chaptersTitle": "Você publicou o capítulo {{value}}",
+      "chaptersBody": "Cada um, uma noite, uma página. O que vem agora?",
+      "loyalTitle": "Você é Leitor fiel",
+      "loyalBody": "Você é uma das 5 pessoas que mais leem {{title}}. Seu selo aparece ao lado do seu nome nos comentários e no chat da estreia.",
+      "firstReadersTitle": "Você está entre os primeiros leitores",
+      "firstReadersBody": "Você é um dos 50 primeiros a terminar o capítulo {{chapter}} de {{title}} na estreia. Sua posição: #{{rank}}."
+    }
   }
 }

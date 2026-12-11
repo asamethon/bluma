@@ -15,6 +15,7 @@ import { AmbiencePanel, MusicPanel, WidgetPanel } from './TestPanels';
 import { YouTubeDebugPanel } from './YouTubeDebugPanel';
 import { YouTubePanel } from './YouTubePanel';
 import { TestSection } from './TestSection';
+import { ShareCardsDemoPanel } from '@/features/sharecards/components/ShareCardsDemoPanel';
 
 /**
  * Gizli "Native testler" ekranı (yalnız development/preview build).
@@ -53,6 +54,7 @@ export function NativeTestsScreen() {
         <YouTubeDebugPanel />
         <YouTubePanel />
         <WidgetPanel />
+        <ShareCardsDemoPanel />
         <TestSection title="Gönderi yazma alanı">
           <Text variant="caption" tone="textSecondary">
             Akış kapalıyken de açılır. Yazmayı dene; Paylaş bu build’de Akış servisine ulaşmaz.
