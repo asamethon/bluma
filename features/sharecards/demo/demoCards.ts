@@ -3,7 +3,9 @@ import type { CardSpec } from '../types';
 /** Native testler: yedi kart, sahte veriyle (tasarım panosundaki örnekler). */
 const STORY = { id: 'demo-story', title: 'Son Tren' };
 
-export const DEMO_CARDS: { label: string; spec: CardSpec; celebrate?: boolean }[] = [
+export type DemoCard = { label: string; spec: CardSpec; celebrate?: boolean };
+
+export const DEMO_CARDS: DemoCard[] = [
   {
     label: 'Lansman',
     spec: {

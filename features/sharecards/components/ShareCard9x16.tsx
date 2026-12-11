@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CARD_PALETTES } from '../palette';
 import type { CardBackground, CardFormat } from '../types';
+import { cardFont } from '../utils/lineHeight';
 import { upper } from '../utils/upper';
 import { CardBloom } from './CardBloom';
 import { CARD_BASE_WIDTH, CardContext } from './cardContext';
@@ -63,16 +64,16 @@ export function ShareCard9x16({ background, tag, cta, format = 'story', children
 function createStyles(scale: number, compact: boolean) {
   const px = (value: number) => value * scale;
   return StyleSheet.create({
-    canvas: { width: '100%', aspectRatio: compact ? 4 / 5 : 9 / 16, overflow: 'hidden' },
+    canvas: { width: '100%', aspectRatio: compact ? 4 / 5 : 9 / 16 },
     frame: { position: 'absolute', top: px(11), left: px(11), right: px(11), bottom: px(11), borderWidth: Math.max(1, px(1)), borderRadius: px(9) },
     header: {
       position: 'absolute', top: px(24), left: px(24), right: px(24),
       flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     },
     brand: { flexDirection: 'row', alignItems: 'center', gap: px(6) },
-    brandText: { fontFamily: Fonts.sansExtraBold, fontSize: px(14.4), lineHeight: px(19) },
+    brandText: { fontFamily: Fonts.sansExtraBold, ...cardFont(px, 14.4, 'sans') },
     tag: {
-      fontFamily: Fonts.sansBold, fontSize: px(8.3), lineHeight: px(11.5), letterSpacing: px(1),
+      fontFamily: Fonts.sansBold, ...cardFont(px, 8.3, 'sans'), letterSpacing: px(1),
       borderWidth: Math.max(1, px(1)), borderRadius: px(4),
       paddingHorizontal: px(6), paddingVertical: px(2), maxWidth: '60%',
     },
@@ -81,7 +82,8 @@ function createStyles(scale: number, compact: boolean) {
       alignItems: 'center', justifyContent: 'center',
     },
     footer: { position: 'absolute', left: 0, right: 0, bottom: px(compact ? 22 : 29), alignItems: 'center' },
-    cta: { height: px(29), paddingHorizontal: px(13), borderRadius: px(999), justifyContent: 'center' },
-    ctaText: { fontFamily: Fonts.sansBold, fontSize: px(10.6), lineHeight: px(14) },
+    // Sabit yükseklik yok: hap, metnin satırı + dikey boşlukla (29 taban) büyür.
+    cta: { minHeight: px(29), paddingHorizontal: px(13), paddingVertical: px(7), borderRadius: px(999), justifyContent: 'center' },
+    ctaText: { fontFamily: Fonts.sansBold, ...cardFont(px, 10.6, 'sans') },
   });
 }

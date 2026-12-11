@@ -1,5 +1,5 @@
 import { EmptyState, IconButton, Screen, Text } from '@/components/ui';
-import { ContentMaxWidth, Spacing, useTheme } from '@/constants/theme';
+import { ContentMaxWidth, Spacing, Typography, useTheme } from '@/constants/theme';
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShareCard } from '../hooks/useShareCard';
 import type { CardSpec } from '../types';
 import { celebrationCopy } from '../utils/celebrationCopy';
+import { cardLineHeight } from '../utils/lineHeight';
 import { CardStage } from './CardStage';
 import { ShareActions } from './ShareActions';
 
@@ -37,7 +38,7 @@ export function CelebrationScreen({ spec }: { spec: CardSpec | null }) {
         <View style={[styles.body, { paddingBottom: insets.bottom + Spacing.lg }]}>
           <Animated.View entering={FadeIn.duration(450)} style={styles.intro}>
             <Text variant="overline" tone="textLight" center>{copy.overline}</Text>
-            <Text variant="titleSm" center>{copy.title}</Text>
+            <Text variant="titleSm" center style={styles.title}>{copy.title}</Text>
             {copy.body ? <Text variant="body" tone="textSecondary" center>{copy.body}</Text> : null}
           </Animated.View>
           <Animated.View entering={FadeIn.delay(150).duration(500)} style={styles.stage}>
@@ -55,5 +56,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.xxl },
   body: { flex: 1, paddingHorizontal: Spacing.screenX, gap: Spacing.lg },
   intro: { gap: Spacing.xs },
+  // titleSm 21/28 (1.33) Android'de "İlk okurlardansın"ın İ noktasını sınırda keser; serif 1.4.
+  title: { lineHeight: cardLineHeight(Typography.titleSm.fontSize, 'serif') },
   stage: { flex: 1 },
 });

@@ -2,6 +2,7 @@ import { Fonts } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
+import { cardFont } from '../utils/lineHeight';
 import { useCard } from './cardContext';
 
 type Props = {
@@ -29,9 +30,9 @@ export function CardCover({ uri, width, chapters }: Props) {
       <View style={[styles.spine, { width: spine }]} />
       <View style={[styles.spineLight, { left: spine, width: Math.max(1, px(1)) }]} />
       {chapters ? (
-        <View style={[styles.badge, { left: px(8), bottom: px(6), height: px(20), paddingHorizontal: px(6), borderRadius: px(6), gap: px(3) }]}>
+        <View style={[styles.badge, { left: px(8), bottom: px(6), minHeight: px(20), paddingHorizontal: px(6), paddingVertical: px(2), borderRadius: px(6), gap: px(3) }]}>
           <Ionicons name="book-outline" size={px(11)} color="#FFFFFF" />
-          <Text style={[styles.badgeText, { fontSize: px(11), lineHeight: px(15) }]}>{chapters}</Text>
+          <Text style={[styles.badgeText, cardFont(px, 11, 'sans')]}>{chapters}</Text>
         </View>
       ) : null}
     </View>
