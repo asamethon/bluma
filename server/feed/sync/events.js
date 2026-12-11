@@ -12,11 +12,22 @@
 //
 // v4 Faz 3: `new_chapter` olayında hikâyenin açık anketleri kapanır, "Hatırlat"
 // ve "Haber ver" izleyicilerine kişi başına tek bildirim gider (services/chapterRelease.js).
-import { releaseChapter } from '../services/chapterRelease.js';
+//
+// v4 Faz 4 (kart değil, yalnız bildirim):
+//   chapter_postponed  plan kalktı (next_chapter_id boşaldı) ve bölüm sayısı artmadı → yazar
+//                      planı iptal etti; Hatırlat diyenlere tek bildirim, satırlar silinir.
+//                      story_mutes SÜZMEZ (karar 11: kişinin kendi Hatırlat'ı bildirir).
+//   Plan dururken bölüm sayısı değişirse (yazar eski sürümle başka bölüm yayınladı)
+//   Firestore'daki nextChapter.number düzeltilir (services/scheduledChapterWrite.js).
+import { postponeChapter, releaseChapter } from '../services/chapterRelease.js';
 import { noopNotifier } from '../services/reportNotices.js';
+import { renumberNextChapter } from '../services/scheduledChapterWrite.js';
 
-const PREV_COLUMNS = 'id, author_id, chapters_count, chapter_ids, is_completed, is_hidden';
+const PREV_COLUMNS = `id, author_id, chapters_count, chapter_ids, is_completed, is_hidden,
+  next_chapter_id, next_chapter_at`;
+const CARD_TYPES = new Set(['new_story', 'new_chapter', 'story_completed']);
 const shown = row => Boolean(row) && !row.is_hidden;
+const epoch = date => (date instanceof Date ? Math.floor(date.getTime() / 1000) : 0);
 
 /** Saf fark: önceki ayna satırı (yoksa null) → yeni satır → olaylar. */
 export function diffStory(prev, next) {
@@ -33,11 +44,20 @@ export function diffStory(prev, next) {
   if (next.is_completed && !prev.is_completed) {
     events.push({ ...base, type: 'story_completed', key: `story_completed:${next.id}`, chapterId: null });
   }
+  if (prev.next_chapter_id && !next.next_chapter_id && next.chapters_count <= prev.chapters_count) {
+    const chapterId = prev.next_chapter_id;
+    events.push({ ...base, type: 'chapter_postponed', chapterId, publishAt: prev.next_chapter_at,
+      key: `chapter_postponed:${chapterId}-${epoch(prev.next_chapter_at)}` });
+  }
   return events;
 }
 
+/** Plan dururken bölüm sayısı değişti mi (nextChapter.number kaydı)? */
+export const needsRenumber = (prev, next) => Boolean(prev?.next_chapter_id) && shown(next)
+  && next.next_chapter_id === prev.next_chapter_id && next.chapters_count !== prev.chapters_count;
+
 export async function insertEvents(db, events) {
-  for (const event of events) {
+  for (const event of events.filter(item => CARD_TYPES.has(item.type))) {
     await db.query(
       `INSERT INTO posts (author_id, kind, event_type, event_key, story_id, chapter_id)
        VALUES ($1, 'event', $2, $3, $4, $5) ON CONFLICT (event_key) DO NOTHING`,
@@ -47,13 +67,20 @@ export async function insertEvents(db, events) {
 
 async function afterEvents(pool, notifier, events, rows) {
   const byId = new Map(rows.map(row => [row.id, row]));
-  for (const event of events.filter(item => item.type === 'new_chapter')) {
-    await releaseChapter(pool, notifier, event, byId.get(event.storyId));
+  for (const event of events) {
+    if (event.type === 'new_chapter') await releaseChapter(pool, notifier, event, byId.get(event.storyId));
+    if (event.type === 'chapter_postponed') await postponeChapter(pool, notifier, event, byId.get(event.storyId));
   }
 }
 
-/** mirrorSource kancaları (sync/mirrorSource.js). */
-export function storyEventHooks(pool, { notifier = noopNotifier } = {}) {
+function renumber(firestore, prev, next) {
+  if (!firestore || !needsRenumber(prev, next)) return;
+  void renumberNextChapter(firestore, next.id, next.next_chapter_id)
+    .catch(error => console.error('[stories] nextChapter.number düzeltilemedi:', error.message));
+}
+
+/** mirrorSource kancaları (sync/mirrorSource.js). `firestore`: Admin (nextChapter.number düzeltmesi). */
+export function storyEventHooks(pool, { notifier = noopNotifier, firestore = null } = {}) {
   const guard = work => async arg => {
     try {
       await work(arg);
@@ -70,12 +97,14 @@ export function storyEventHooks(pool, { notifier = noopNotifier } = {}) {
       }
       const byId = new Map(previous.map(row => [row.id, row]));
       const events = rows.flatMap(row => diffStory(byId.get(row.id) ?? null, row));
+      for (const row of rows) renumber(firestore, byId.get(row.id), row);
       await insertEvents(pool, events);
       await afterEvents(pool, notifier, events, rows);
     }),
     upsert: guard(async row => {
       const { rows: [prev] } = await pool.query(`SELECT ${PREV_COLUMNS} FROM stories WHERE id = $1`, [row.id]);
       const events = diffStory(prev ?? null, row);
+      renumber(firestore, prev, row);
       await insertEvents(pool, events);
       await afterEvents(pool, notifier, events, [row]);
     }),

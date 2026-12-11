@@ -28,7 +28,8 @@ before(async () => {
   pool = await setupDb();
   api = await startApp(pool, { notifier });
   for (const id of ['yazar', 'ali', 'ece', 'mert', 'su', 'baran', 'engelli']) await seed.user(pool, id);
-  await seed.story(pool, 's1', 'yazar', { chapters: ['c1', 'c2'] });
+  // c2 henüz yayında değil: anket yalnız yayınlanmamış bölüme kurulur (Faz 4, poll_locked).
+  await seed.story(pool, 's1', 'yazar', { chapters: ['c1'] });
   await seed.story(pool, 'gizli', 'yazar', { hidden: true });
   await seed.follow(pool, 'ali', 'ece');
   await seed.follow(pool, 'ali', 'mert');
@@ -57,6 +58,9 @@ describe('bölüm anketi', () => {
     assert.deepEqual([again.status, again.body.error], [409, 'already_voted']);
     assert.equal((await api.call('POST', '/v1/chapters/c2/poll/vote', { as: 'ece', body: { option: 3 } })).status, 400);
     assert.equal((await api.call('PUT', '/v1/chapters/c2/poll', { as: 'yazar', body: POLL })).body.error, 'poll_has_votes');
+    // c2 yayına girdi: anket artık değiştirilemez.
+    await pool.query(`UPDATE stories SET chapter_ids = '{c1,c2}', chapters_count = 2 WHERE id = 's1'`);
+    assert.equal((await api.call('PUT', '/v1/chapters/c2/poll', { as: 'yazar', body: POLL })).body.error, 'poll_locked');
   });
 
   it('engelli kullanıcı anketi görmez; gizli hikâyenin anketi yok sayılır', async () => {
@@ -112,7 +116,9 @@ describe('sonraki bölüm ve hatırlatma', () => {
     await hooks.upsert(storyRow(doc));
 
     const byUser = Object.fromEntries(sent.map(notice => [notice.userId, notice]));
-    assert.deepEqual(Object.keys(byUser).sort(), ['baran', 'ece', 'mert', 'su'], 'engelli ve yazar yok, ece tek');
+    // ali oy verdi; anket "sonucu sonraki bölümde açıkla" (revealNext, varsayılan) → otomatik Haber ver.
+    assert.deepEqual(Object.keys(byUser).sort(), ['ali', 'baran', 'ece', 'mert', 'su'], 'engelli ve yazar yok, ece tek');
+    assert.equal(byUser.ali.type, 'poll_result');
     assert.equal(byUser.ece.type, 'chapter_reminder');
     assert.deepEqual(byUser.ece.data.i18n.params, { story: 'Hikâye s1', chapter: 3 });
     assert.equal(byUser.ece.data.chapterId, 'c3');
@@ -122,7 +128,7 @@ describe('sonraki bölüm ve hatırlatma', () => {
     assert.equal(byUser.baran.data.chapterNumber, 2, 'anketin bölümü');
     assert.equal(byUser.mert.senderId, 'yazar');
     assert.deepEqual(sentIds.sort(), ['chapterReminder_c3_ece', 'chapterReminder_c3_mert', 'chapterReminder_c3_su',
-      'pollResult_c2_baran'], 'deterministik kimlik: tür + bölüm + alıcı');
+      'pollResult_c2_ali', 'pollResult_c2_baran'], 'deterministik kimlik: tür + bölüm + alıcı');
 
     // Aynı olay ikinci kez işlenir (sync yeniden denemesi): izleyici satırı kalmadığı için bildirim yok.
     sent.length = 0;
@@ -139,8 +145,9 @@ describe('sonraki bölüm ve hatırlatma', () => {
   });
 
   it('30 günü dolan anket kapanır ve "Haber ver" diyene bildirim gider', async () => {
-    await seed.story(pool, 's2', 'yazar', { chapters: ['d1'] });
+    await seed.story(pool, 's2', 'yazar', { chapters: [] });
     await api.call('PUT', '/v1/chapters/d1/poll', { as: 'yazar', body: { ...POLL, storyId: 's2' } });
+    await pool.query(`UPDATE stories SET chapter_ids = '{d1}', chapters_count = 1 WHERE id = 's2'`);
     await api.call('POST', '/v1/chapters/d1/poll/notify', { as: 'mert' });
     await pool.query("UPDATE chapter_polls SET created_at = now() - interval '31 days' WHERE chapter_id = 'd1'");
     assert.equal(await closeExpiredPolls(pool, notifier), 1);

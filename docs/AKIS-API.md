@@ -195,7 +195,7 @@ varsa uçlar `404` döner.
 | `GET /v1/chapters/:chapterId/poll?storyId=` | misafir | `{ "question", "options": [{ "label", "votes"? }], "totalVotes", "closed", "myVote", "notify" }`. `votes` yalnız oy verdiysen, anket kapalıysa ya da yazarsan. `storyId` verilirse eşleşmeli. Anket yoksa, hikâye okunamıyorsa ya da `storyId` tutmuyorsa `404 poll_not_found`. |
 | `POST /v1/chapters/:chapterId/poll/vote` `{ "option": 0-3 }` | giriş | Anket görünümü. `409 already_voted` (tek oy, değişmez) · `409 poll_closed` · `400 bad_option` |
 | `POST` / `DELETE /v1/chapters/:chapterId/poll/notify` | giriş | `{ "notify": true\|false }` ("Haber ver"). Kapalı ankette `409 poll_closed`. |
-| `PUT /v1/chapters/:chapterId/poll` `{ "storyId", "question" (≤200), "options": 2-4 (≤80, benzersiz) }` | yazar | Anket görünümü. Oy geldiyse `409 poll_has_votes`; başkasının hikâyesi `403 not_owner`; hikâye aynada yoksa `404 story_not_found`; bölüm kimliği başka hikâyenin anketindeyse `409 chapter_conflict`. Faz 3 istemcisi çağırmaz (Faz 4 editörü). |
+| `PUT /v1/chapters/:chapterId/poll` `{ "storyId", "question" (≤200), "options": 2-4 (≤80, benzersiz), "revealNext"? }` | yazar | Anket görünümü (+ `revealNext`). Oy geldiyse `409 poll_has_votes`; başkasının hikâyesi `403 not_owner`; hikâye aynada yoksa `404 story_not_found`; bölüm kimliği başka hikâyenin anketindeyse `409 chapter_conflict`; bölüm yayındaysa `409 poll_locked` (Faz 4, aşağıda). Faz 3 istemcisi çağırmaz (Faz 4 editörü). |
 | `DELETE /v1/chapters/:chapterId/poll` | yazar | `204`. Faz 3 istemcisi çağırmaz. |
 | `GET /v1/stories/:storyId/next-chapter` | misafir | `{ "chapterId", "publishAt", "premiere", "waiting", "waitingAvatars": [User ≤3], "reminded", "now" }`. `now`: sunucu saati (ISO); istemci geri sayımı bununla karşılaştırır (3.13). `waiting < 3` ise `waiting: null` ve avatar yok; avatarlar yalnız çağıranın takip ettiklerinden. Plan yoksa `404 no_next_chapter`. |
 | `POST` / `DELETE /v1/stories/:storyId/next-chapter/remind` | giriş | Aynı görünüm. Kendi hikâyene `409 own_story`. |
@@ -211,6 +211,42 @@ Anket kapanışı: hikâyenin sonraki bölümü yayınlanınca (sync, `new_chapt
 Yazarla engelli olan izleyiciye gitmez. Doküman kimliği deterministik (3.13): `chapterReminder_<bölüm>_<alıcı>`,
 `pollResult_<bölüm>_<alıcı>`; olay ikinci kez işlense de var olan doküman atlanır (ikinci bildirim yok).
 İstemcinin bu önekle bildirim oluşturması `firestore.rules`'ta reddedilir.
+
+### Yazar (Faz 4)
+
+Plan: `docs/V4-FAZ4-PLANI.md` §2-§4, §7. Kimlik ve `404` kuralları Okuyucu (Faz 3) ile aynı. "Yayındaki
+bölüm" = hikâye aynasının `chapter_ids` listesinde.
+
+| Uç | Kimlik | Yanıt |
+|---|---|---|
+| `POST /v1/chapters/:chapterId/finish` `{ "storyId" }` | giriş | `{ "finishCount" }`. Okuyucu bölüm sonuna gelince (ChapterEnd görünür) bir kez, beklenmeden. Yalnız yayındaki bölüm (`404 chapter_not_found`). Yeniden okuma 6 saatte en çok +1 sayılır; yazarın kendi bölümü kaydedilmez (`finishCount: 0`). `react` hız sınırı. Prömiyerde `firstReaderRank` PR 4.8'de eklenir. |
+| `GET /v1/stories/:storyId/soundtrack` | misafir | `{ "songs": [{ "chapterId", "number", "song": { "trackId", "title", "artist", "artworkUrl", "durationMs", "appleMusicUrl", "storefront" } }] }` yalnız yayındaki bölümler, sırayla. Kaynak `chapterExtras` aynası (sync); bozuk şarkı yansımaz. |
+| `PUT /v1/chapters/:chapterId/poll` | yazar | Faz 3 ucu + `"revealNext": boolean` (varsayılan `true`, "Sonucu sonraki bölümde açıkla"). Açıkken oy veren otomatik "Haber ver" listesine girer. Anket görünümünde `"revealNext"`. Bölüm yayındaysa her değişiklik `409 poll_locked` (editör seçenekleri ve soruyu kilitli gösterir). `DELETE` serbest (bölüm silinirken editör siler). |
+
+**Planlı yayın (sunucu, `scheduledPublish` bayrağı).** İstemci (PR 4.1/4.7) planlanan bölümü
+`stories/{id}/scheduledChapters/{chapterId}`'ye taşır ve `stories.nextChapter`'ı yazar. API sürecinin
+dakikalık işi zamanı gelen planı Admin SDK transaction'ıyla yayınlar: `chapters/{n}` (n = o anki
+`chaptersCount`), `draftChapters` + `_meta`, hikâye üstverisi (istemcinin `chapterMetadata` /
+`chapterIdentityFields` hesabının kopyası, `server/feed/lib/chapterMeta.js`), `nextChapter: null`, planlı doküman
+silinir, prömiyerse `chapterExtras/{id}.premiere = { startsAt }` (bu alanı yalnız sunucu yazar). Plan değiştiyse
+ya da iptal edildiyse dokunmaz (`skipped`). Bayrak kapalıyken hiçbir şey yayınlanmaz (acil kapatma). Yazar
+planlıyken eski sürümle başka bölüm yayınlarsa `nextChapter.number` sync'te düzeltilir ve plan
+hatırlatmaları o yayında tüketilmez.
+
+**Bildirimler (Firestore `notifications`, deterministik kimlik, Türkçe yazılı metin + `data.i18n`).**
+
+| Tür | Kime | Kimlik | `data.i18n` anahtarları · parametreler |
+|---|---|---|---|
+| `new_chapter` (sunucu) | Planlı yayında takipçiler + `views.count ≥ 2` okurlar (en çok 500); Hatırlat diyenler, hikâyeyi susturanlar (`users/{uid}/storyMutes/{storyId}`), yazarla engelliler çıkar. Hemen yayında duyuruyu istemci yapar (değişmedi). | `newChapter_<bölüm>_<alıcı>` | `notifications.newChapterTitle`, `notifications.newChapterMessageNumbered` (istemcide var) · `{ author, story, chapter }`; `data: { storyId, storyTitle, chapterId, chapterNumber }` |
+| `chapter_postponed` | Plan iptal edildi (sayı artmadan `nextChapter` kalktı): Hatırlat diyenler; satırları silinir. Susturma süzmez (kişinin kendi Hatırlat'ı). | `chapterPostponed_<bölüm>-<planSaniye>_<alıcı>` | `notifications.chapterPostponedTitle`, `notifications.chapterPostponedMessage` · `{ story }` |
+| `schedule_failed` | Yazara: planlı bölüm 3 denemede yayınlanamadı (bölüm planlı kalır; Stüdyo'dan "Şimdi yayınla"). | `scheduleFailed_<bölüm>-<planSaniye>_<yazar>` | `notifications.scheduleFailedTitle`, `notifications.scheduleFailedMessage` · `{ story }` |
+
+Bu üç önek (`newChapter_`, `chapterPostponed_`, `scheduleFailed_`) `chapterReminder_`/`pollResult_` gibi
+istemciye kapalı olmalı (`firestore.rules`, PR 4.1). İstemci metinleri PR 4.7'de.
+
+`GET /health` (Faz 4): `"scheduled": { "enabled", "overdue", "failed" }`. `overdue`: zamanı 10 dakikadan fazla
+geçmiş ve hâlâ bekleyen plan; bayrak açıkken > 0 ise `503` (uyarı e-postası). `failed`: 3 denemede
+yayınlanamamış (sağlığı bozmaz). Sync kaynaklarına `chapterExtras` ve `storyMutes` eklendi.
 
 ### Değişmeyenler
 

@@ -9,6 +9,7 @@ import { createAuth } from './auth.js';
 import { readHealth } from './health.js';
 import { createLimits } from './limits.js';
 import { actionRoutes } from './routes/actions.js';
+import { authorRoutes } from './routes/author.js';
 import { feedRoutes } from './routes/feed.js';
 import { handle } from './routes/handle.js';
 import { readerRoutes } from './routes/reader.js';
@@ -32,7 +33,7 @@ export function createApp({
   app.use(express.json({ limit: '64kb' }));
 
   app.get('/health', async (_req, res) => {
-    const health = await readHealth(pool);
+    const health = await readHealth(pool, flags);
     res.status(health.ok ? 200 : 503).json(health);
   });
 
@@ -57,6 +58,7 @@ export function createApp({
   app.use('/v1', feedRoutes(pool, auth));
   app.use('/v1', actionRoutes(pool, auth, limits, { mediaOrigin, notifier }));
   app.use('/v1', readerRoutes(pool, auth, limits, { songs, presenceCounts: createPresenceCounter() }));
+  app.use('/v1', authorRoutes(pool, auth, limits));
 
   app.use((_req, res) => res.status(404).json({ error: 'not_found' }));
   app.use((error, _req, res, _next) => {

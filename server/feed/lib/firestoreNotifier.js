@@ -9,7 +9,8 @@ import { reportNotice } from '../services/reportNotices.js';
 import { createOnce } from './createOnce.js';
 
 let firestore = null;
-function db() {
+/** Admin SDK Firestore'u (planlı yayın da bunu kullanır: services/scheduledPublish.js). */
+export function adminFirestore() {
   if (!firestore) {
     const app = initializeApp(process.env.FIRESTORE_EMULATOR_HOST
       ? { projectId: process.env.GCLOUD_PROJECT || 'demo-bluma' }
@@ -23,9 +24,9 @@ export const firestoreNotifier = {
   /** Her şikâyet edene bir bildirim; tek batch (en çok 500 kişi). */
   async reportResolved(reporterIds, outcome, postId) {
     if (!reporterIds.length) return;
-    const batch = db().batch();
+    const batch = adminFirestore().batch();
     for (const id of reporterIds.slice(0, 500)) {
-      batch.create(db().collection('notifications').doc(), {
+      batch.create(adminFirestore().collection('notifications').doc(), {
         ...reportNotice(id, outcome, postId),
         createdAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp(),
@@ -34,11 +35,11 @@ export const firestoreNotifier = {
     await batch.commit();
   },
   /**
-   * Okuyucu bildirimleri (services/readerNotices.js): deterministik kimlikle, kişi
+   * Okuyucu ve yazar bildirimleri (services/readerNotices.js): deterministik kimlikle, kişi
    * başına bir kez. Var olan doküman atlanır (aynı yayın olayı ikinci kez geldi).
    */
   async readerNotices(notices) {
-    const result = await createOnce(db().collection('notifications'), notices, doc => ({
+    const result = await createOnce(adminFirestore().collection('notifications'), notices, doc => ({
       ...doc,
       createdAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),

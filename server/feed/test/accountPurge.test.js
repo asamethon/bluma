@@ -20,6 +20,9 @@ const traces = uid => count(
         + (SELECT count(*) FROM blocks WHERE blocker_id = $1 OR blocked_id = $1)
         + (SELECT count(*) FROM conversations WHERE author_id = $1 OR board_owner_id = $1)
         + (SELECT count(*) FROM stories WHERE author_id = $1) + (SELECT count(*) FROM users WHERE id = $1)
+        + (SELECT count(*) FROM chapter_finishes WHERE user_id = $1) + (SELECT count(*) FROM story_mutes WHERE user_id = $1)
+        + (SELECT count(*) FROM loyal_readers WHERE user_id = $1) + (SELECT count(*) FROM reader_badges WHERE user_id = $1)
+        + (SELECT count(*) FROM chapter_extras_mirror WHERE story_id = 'gs')
         + (SELECT count(*) FROM posts WHERE author_id = $1 AND (body <> '' OR media IS NOT NULL OR deleted_at IS NULL)) AS n`,
   [uid]);
 const postRow = async id => (await pool.query('SELECT * FROM posts WHERE id = $1', [Number(id)])).rows[0];
@@ -54,18 +57,25 @@ describe('hesap silme: Akış izleri', () => {
     await as('POST', '/v1/mutes', 'ali', { userId: 'giden' });
     await as('POST', '/v1/reports', 'giden', { postId: ctx.aliPost.id, reason: 'spam' });
     await as('POST', '/v1/reports', 'ece', { postId: ctx.discussed.id, reason: 'spam' });
-    await as('PUT', '/v1/chapters/c2/poll', 'yazar', { storyId: 's1', question: 'Ne olur?', options: ['X', 'Y'] });
-    await as('POST', '/v1/chapters/c2/poll/vote', 'giden', { option: 0 });
-    await as('POST', '/v1/chapters/c2/poll/notify', 'giden');
-    await as('PUT', '/v1/chapters/g2/poll', 'giden', { storyId: 'gs', question: 'Benim anketim', options: ['1', '2'] });
-    await as('POST', '/v1/chapters/g2/poll/vote', 'ece', { option: 1 });
+    await as('PUT', '/v1/chapters/c3/poll', 'yazar', { storyId: 's1', question: 'Ne olur?', options: ['X', 'Y'] });
+    await as('POST', '/v1/chapters/c3/poll/vote', 'giden', { option: 0 });
+    await as('POST', '/v1/chapters/c3/poll/notify', 'giden');
+    await as('PUT', '/v1/chapters/g3/poll', 'giden', { storyId: 'gs', question: 'Benim anketim', options: ['1', '2'] });
+    await as('POST', '/v1/chapters/g3/poll/vote', 'ece', { option: 1 });
     await as('POST', '/v1/presence/s1', 'giden');
     await seed.follow(pool, 'giden', 'ali');
     await seed.follow(pool, 'ece', 'giden');
     await seed.block(pool, 'ali', 'giden');
     await seed.board(pool, 'b1', 'giden', 'ali');
     await pool.query(`INSERT INTO chapter_watchers (story_id, chapter_id, user_id, reason) VALUES ('s1', 'c3', 'giden', 'reminder')`);
-    assert.ok(await traces('giden') > 15, 'kurulumda izler oluştu');
+    // Faz 4 (004_author.sql): bitiş, susturma, Sadık Okur, rozet, kendi hikâyesinin ek aynası.
+    assert.equal((await as('POST', '/v1/chapters/c1/finish', 'giden', { storyId: 's1' })).status, 200);
+    await as('POST', '/v1/chapters/c1/finish', 'ece', { storyId: 's1' });
+    await pool.query(`INSERT INTO story_mutes (story_id, user_id) VALUES ('s1', 'giden')`);
+    await pool.query(`INSERT INTO loyal_readers (story_id, user_id, rank, chapters, rereads) VALUES ('s1', 'giden', 1, 2, 0)`);
+    await pool.query(`INSERT INTO reader_badges (user_id, kind, story_id) VALUES ('giden', 'loyal_reader', 's1')`);
+    await pool.query(`INSERT INTO chapter_extras_mirror (chapter_id, story_id, mood) VALUES ('g1', 'gs', 'rain'), ('c1', 's1', 'sea')`);
+    assert.ok(await traces('giden') > 20, 'kurulumda izler oluştu');
   });
 
   it('kullanıcıya ait her satır gider, başkalarının sayaçları düzelir', async () => {
@@ -78,9 +88,11 @@ describe('hesap silme: Akış izleri', () => {
     const { rows: options } = await pool.query('SELECT votes_count FROM poll_options WHERE post_id = $1 ORDER BY idx',
       [Number(ctx.aliPoll.id)]);
     assert.deepEqual(options.map(row => row.votes_count), [0, 0]);
-    assert.equal(await count('SELECT count(*) AS n FROM chapter_poll_votes WHERE chapter_id = $1', ['c2']), 0);
-    assert.equal(await count('SELECT count(*) AS n FROM chapter_polls WHERE chapter_id = $1', ['g2']), 0, 'kendi anketi ve oyları');
-    assert.equal(await count('SELECT count(*) AS n FROM chapter_polls WHERE chapter_id = $1', ['c2']), 1, 'başkasının anketi kalır');
+    assert.equal(await count('SELECT count(*) AS n FROM chapter_poll_votes WHERE chapter_id = $1', ['c3']), 0);
+    assert.equal(await count('SELECT count(*) AS n FROM chapter_polls WHERE chapter_id = $1', ['g3']), 0, 'kendi anketi ve oyları');
+    assert.equal(await count('SELECT count(*) AS n FROM chapter_polls WHERE chapter_id = $1', ['c3']), 1, 'başkasının anketi kalır');
+    assert.equal(await count('SELECT count(*) AS n FROM chapter_finishes WHERE chapter_id = $1', ['c1']), 1, 'başkasının bitişi kalır');
+    assert.equal(await count('SELECT count(*) AS n FROM chapter_extras_mirror WHERE story_id = $1', ['s1']), 1, 'başkasının eki kalır');
     assert.equal(await count('SELECT count(*) AS n FROM user_mutes WHERE user_id = $1', ['ali']), 0);
   });
 

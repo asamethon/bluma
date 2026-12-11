@@ -1,0 +1,132 @@
+// YALNIZ YEREL: yazar tarafı (v4 Faz 4, PR 4.2) demo verisi. Güvenlik kapısı seed-demo.js ile
+// aynı (scripts/localDb.js). Yalnız verilen hikâyenin ve `demo_` kullanıcılarının satırlarını
+// siler/yazar.
+//
+//   DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev \
+//     node scripts/seed-author-demo.js --story <id> [--plan <dakika>] [--no-premiere]
+//
+// Postgres: bölüm bitişleri (demo okurlar, yeniden okumalar), soundtrack (chapter_extras_mirror),
+// bir susturma, Sadık Okur sırası ve rozetleri (gecelik iş PR 4.11'de; burada elle).
+// --plan N: FIRESTORE_EMULATOR_HOST ile çalışan EMÜLATÖRDE hikâyeye N dakika sonrasına planlı bölüm
+// (scheduledChapters + nextChapter) yazar; sync çalışıyorsa ayna, `scheduledPublish` bayrağı açık
+// API'de dakikalık iş yayınlar. Emülatör adresi yoksa Firestore'a hiç dokunulmaz (canlıya yazmaz).
+import pg from 'pg';
+import { DEMO_USERS } from './demoContent.js';
+import { assertLocalDevDb } from './localDb.js';
+
+function args(argv) {
+  const out = { story: null, plan: null, premiere: true };
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--story') out.story = argv[++i];
+    else if (argv[i] === '--plan') out.plan = Number(argv[++i]);
+    else if (argv[i] === '--no-premiere') out.premiere = false;
+  }
+  if (!out.story) throw new Error('--story <id> gerekli.');
+  if (out.plan !== null && !(out.plan > 0)) throw new Error('--plan: dakika (> 0).');
+  return out;
+}
+
+const SONGS = [
+  { trackId: 1440833098, title: 'Gece Treni', artist: 'Kuzey Sesi' },
+  { trackId: 1440833099, title: 'Son Durak', artist: 'Ayaz Kıyı' },
+  { trackId: 1440833100, title: 'Peron', artist: 'Kuzey Sesi' },
+].map(song => ({ ...song, artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/demo/100x100bb.jpg',
+  durationMs: 201000, appleMusicUrl: null, storefront: 'tr' }));
+
+async function seedPostgres(client, story) {
+  const readers = DEMO_USERS.map(user => user.id).filter(id => id !== story.author_id);
+  const chapters = story.chapter_ids;
+  await client.query('BEGIN');
+  await client.query('DELETE FROM chapter_finishes WHERE story_id = $1 AND user_id = ANY ($2)', [story.id, readers]);
+  await client.query('DELETE FROM chapter_extras_mirror WHERE story_id = $1', [story.id]);
+  await client.query('DELETE FROM story_mutes WHERE story_id = $1 AND user_id = ANY ($2)', [story.id, readers]);
+  await client.query('DELETE FROM loyal_readers WHERE story_id = $1', [story.id]);
+  await client.query('DELETE FROM reader_badges WHERE story_id = $1 AND user_id = ANY ($2)', [story.id, readers]);
+
+  // Okur i, ilk (len - i % len) bölümü bitirmiş; her üçüncüsü yeniden okumuş.
+  let finishes = 0;
+  for (const [index, userId] of readers.entries()) {
+    const upTo = Math.max(1, chapters.length - (index % chapters.length));
+    for (const chapterId of chapters.slice(0, upTo)) {
+      await client.query(
+        `INSERT INTO chapter_finishes (story_id, chapter_id, user_id, first_finished_at, last_finished_at, finish_count)
+         VALUES ($1, $2, $3, now() - make_interval(days => $4), now() - make_interval(hours => $4), $5)`,
+        [story.id, chapterId, userId, index + 1, index % 3 === 0 ? 2 : 1]);
+      finishes += 1;
+    }
+  }
+  for (const [index, chapterId] of chapters.entries()) {
+    if (index % 2) continue;
+    await client.query(
+      `INSERT INTO chapter_extras_mirror (chapter_id, story_id, song, mood, has_poll) VALUES ($1, $2, $3, $4, false)`,
+      [chapterId, story.id, JSON.stringify(SONGS[(index / 2) % SONGS.length]), index ? 'night' : 'rain']);
+  }
+  if (readers.length) {
+    await client.query('INSERT INTO story_mutes (story_id, user_id) VALUES ($1, $2)', [story.id, readers.at(-1)]);
+  }
+  for (const [index, userId] of readers.slice(0, 5).entries()) {
+    const read = Math.max(1, chapters.length - index);
+    await client.query(
+      `INSERT INTO loyal_readers (story_id, user_id, rank, chapters, rereads) VALUES ($1, $2, $3, $4, $5)`,
+      [story.id, userId, index + 1, read, index % 3 === 0 ? read : 0]);
+    await client.query(
+      `INSERT INTO reader_badges (user_id, kind, story_id, rank) VALUES ($1, 'loyal_reader', $2, $3)`,
+      [userId, story.id, index + 1]);
+  }
+  await client.query('COMMIT');
+  return { finishes, readers: readers.length };
+}
+
+/** Emülatörde planlı bölüm: scheduledChapters/{id} + stories.nextChapter (4.1 istemcisinin batch'i). */
+async function planInEmulator(storyId, minutes, premiere) {
+  if (!process.env.FIRESTORE_EMULATOR_HOST) throw new Error('--plan yalnız FIRESTORE_EMULATOR_HOST ile (emülatör).');
+  const { initializeApp } = await import('firebase-admin/app');
+  const { getFirestore, Timestamp } = await import('firebase-admin/firestore');
+  const firestore = getFirestore(initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'demo-bluma' }, 'seed-author'));
+  const ref = firestore.collection('stories').doc(storyId);
+  const snapshot = await ref.get();
+  if (!snapshot.exists) throw new Error(`Emülatörde hikâye yok (${storyId}).`);
+  const chapterId = `${Date.now()}`;
+  const publishAt = Timestamp.fromMillis(Date.now() + minutes * 60_000);
+  const number = (snapshot.data().chaptersCount ?? 0) + 1;
+  const title = 'Üçüncü Durak';
+  const batch = firestore.batch();
+  batch.set(ref.collection('scheduledChapters').doc(chapterId), {
+    sourceId: chapterId, title, content: 'Tren karanlıkta durdu.\n\nKapı kendiliğinden açıldı.',
+    wordCount: 6, publishAt, premiere, updatedAt: Timestamp.now() });
+  batch.update(ref, { nextChapter: { chapterId, number, title, publishAt, premiere } });
+  await batch.commit();
+  return { chapterId, publishAt: publishAt.toDate() };
+}
+
+async function main() {
+  const url = process.env.DATABASE_URL;
+  assertLocalDevDb(url);
+  const opts = args(process.argv.slice(2));
+  const client = new pg.Client({ connectionString: url });
+  await client.connect();
+  try {
+    const { rows: [story] } = await client.query('SELECT id, author_id, chapter_ids FROM stories WHERE id = $1',
+      [opts.story]);
+    if (!story) throw new Error(`Hikâye aynada yok (${opts.story}). Önce dev-db.sh setup ya da sync çalıştır.`);
+    if (!story.chapter_ids.length) throw new Error('Hikâyenin kalıcı bölüm kimliği (chapter_ids) yok.');
+    const result = await seedPostgres(client, story);
+    console.log(`Yazar demo verisi: ${story.id} · ${result.finishes} bitiş (${result.readers} okur), soundtrack,`
+      + ' 1 susturma, 5 Sadık Okur');
+    if (opts.plan) {
+      const plan = await planInEmulator(story.id, opts.plan, opts.premiere);
+      console.log(`  Emülatörde planlı bölüm ${plan.chapterId}: ${plan.publishAt.toISOString()}`
+        + `${opts.premiere ? ' (prömiyer)' : ''}. Yayın için API'de FEATURE_FLAGS='{"scheduledPublish":true}'.`);
+    }
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw error;
+  } finally {
+    await client.end();
+  }
+}
+
+main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

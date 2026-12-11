@@ -202,7 +202,8 @@ eski istemci) sync kullanıcının Akış'taki bütün izlerini temizler
 (`sync/userHooks.js` → `services/accountPurge.js`): ayna satırları, beğeni,
 yeniden paylaşım ve anket oyları (sayaçlar düşer), bölüm anketi oyları ve
 kendi anketleri, Haber ver/Hatırlat, şu an okuyor, sessize almalar,
-şikâyetler. Gönderileri silinir; yanıtı ya da alıntısı olan gönderi içeriği
+şikâyetler; Faz 4: bölüm bitişleri, hikâye susturmaları, Sadık Okur sırası ve
+rozetleri. Gönderileri silinir; yanıtı ya da alıntısı olan gönderi içeriği
 boşaltılmış iz olarak kalır (yanıt ağacı kopmasın).
 
 Sync kopukken silinenler yeniden bağlanmadaki tam eşitlemede yakalanır;
@@ -242,6 +243,14 @@ anketleri kapanır ve "Haber ver" bildirimi gider; YouTube anahtarı varsa 25 g�
 `videos.list` ile yenilenir ve kuyruktaki şarkılar kota ölçüsünde aranır. Sync süreci `new_chapter` olayında
 anketleri kapatıp hatırlatma bildirimlerini yazar (Firestore, servis hesabı).
 
+Dakikalık iş (v4 Faz 4, `services/scheduledPublish.js`): zamanı gelen planlı bölümleri Admin SDK
+transaction'ıyla yayınlar ve takipçi/okurlara `new_chapter` duyurusu yazar. **Yalnız `FEATURE_FLAGS`'te
+`"scheduledPublish":true` iken**; bayrak kapalıysa (acil kapatma) planlar bekler. Her deneme
+`scheduled_releases`'ta; 3 başarısız denemede yazara `schedule_failed` ve günlükte `[ALARM]`. `/health`
+`scheduled.overdue` > 0 (10 dk'dan eski) ve bayrak açıksa 503. Sync ayrıca `chapterExtras` (soundtrack) ve
+`storyMutes` (hikâye susturma) koleksiyon gruplarını yansıtır; plan iptalinde (`next_chapter_id` boşaldı,
+sayı artmadı) Hatırlat diyenlere `chapter_postponed` yazar.
+
 ## Testler
 
 Ayrı bir test veritabanı gerekir; adında `test` geçmeli, her dosyada şema
@@ -250,6 +259,14 @@ Ayrı bir test veritabanı gerekir; adında `test` geçmeli, her dosyada şema
 ```bash
 cd server/feed && TEST_DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_test npm test
 # test DB'si scripts/dev-db.sh setup ile oluşur (aşağıda).
+```
+
+Planlı yayın transaction testi (`test/scheduledPublish.test.js`) Firestore emülatörü ister; emülatör
+yoksa atlanır:
+
+```bash
+firebase emulators:exec --only firestore --project demo-bluma \
+  "TEST_DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_test npm test"
 ```
 
 Kapsam: doğrulama, etiket/bahsetme, sıralama formülü ve sayfalama, gizli hesap,
@@ -297,6 +314,16 @@ DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev node scripts/seed-re
 curl "http://localhost:8790/v1/chapters/demo_sontren_c12/poll?storyId=demo_sontren"
 curl http://localhost:8790/v1/stories/demo_sontren/next-chapter
 curl "http://localhost:8790/v1/presence?storyIds=demo_sontren"
+```
+
+Yazar (Faz 4) demo verisi: bölüm bitişleri, soundtrack, susturma, Sadık Okur; `--plan N` emülatördeki
+hikâyeye N dakika sonrasına planlı bölüm yazar (sync + `scheduledPublish` bayraklı API ile yayını yerelde
+denemek için; emülatör adresi yoksa Firestore'a dokunmaz):
+
+```bash
+DATABASE_URL=postgres://bluma@localhost:5433/bluma_feed_dev node scripts/seed-author-demo.js --story demo_sontren
+FIRESTORE_EMULATOR_HOST=localhost:8085 DATABASE_URL=... node scripts/seed-author-demo.js --story <id> --plan 1
+curl http://localhost:8790/v1/stories/demo_sontren/soundtrack
 ```
 
 Uygulamayı yerel API'ye bağlamak: `EXPO_PUBLIC_FEED_API_URL=http://localhost:8790 npx expo start --dev-client`.

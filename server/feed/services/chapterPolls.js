@@ -1,6 +1,9 @@
 // Bölüm anketi (v4 Faz 3, docs/V4-FAZ3-PLANI.md §7). Tek oy kuralı sunucuda:
 // kişi başına bir oy, değiştirilemez. Anket sonraki bölüm yayınlanınca
 // (sync/events.js) ya da en geç 30 gün sonra (jobs.js) kapanır.
+// Faz 4: `revealNext` ("Sonucu sonraki bölümde açıkla", varsayılan açık) açıksa oy veren
+// otomatik "Haber ver" listesine girer. Bölüm yayındaysa (`chapter_ids` içinde) anket
+// değiştirilemez: 409 poll_locked (editör seçenekleri ve soruyu kilitli gösterir).
 import { withTransaction } from '../db.js';
 import { BadRequest } from '../lib/cursor.js';
 import { HttpError } from './createPost.js';
@@ -10,7 +13,7 @@ export const POLL_LIFETIME = "interval '30 days'";
 
 const cleanText = (value, max) => (typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : '').slice(0, max);
 
-/** PUT gövdesi: { storyId, question, options: 2-4 metin }. */
+/** PUT gövdesi: { storyId, question, options: 2-4 metin, revealNext?: boolean (varsayılan true) }. */
 export function parsePoll(body) {
   const storyId = cleanText(body?.storyId, 128);
   const question = cleanText(body?.question, 200);
@@ -20,12 +23,13 @@ export function parsePoll(body) {
   if (new Set(options.map(option => option.toLocaleLowerCase('tr'))).size !== options.length) {
     throw new BadRequest('bad_options');
   }
-  return { storyId, question, options };
+  if (body.revealNext !== undefined && typeof body.revealNext !== 'boolean') throw new BadRequest('bad_input');
+  return { storyId, question, options, revealNext: body.revealNext !== false };
 }
 
 async function pollRow(db, chapterId) {
   const { rows: [poll] } = await db.query(
-    `SELECT chapter_id, story_id, author_id, question, options,
+    `SELECT chapter_id, story_id, author_id, question, options, reveal_next,
             (closed_at IS NOT NULL OR created_at < now() - ${POLL_LIFETIME}) AS closed
        FROM chapter_polls WHERE chapter_id = $1`, [chapterId]);
   return poll ?? null;
@@ -48,6 +52,7 @@ async function pollView(db, poll, viewer) {
     options: poll.options.map((label, index) => (showVotes ? { label, votes: votes.get(index) ?? 0 } : { label })),
     totalVotes: counts.reduce((sum, row) => sum + row.votes, 0),
     closed: poll.closed,
+    revealNext: poll.reveal_next,
     myVote,
     notify: watching.length > 0,
   };
@@ -74,6 +79,11 @@ export async function votePoll(pool, viewer, chapterId, option) {
       'INSERT INTO chapter_poll_votes (chapter_id, user_id, option) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
       [chapterId, viewer, option]);
     if (!rowCount) throw new HttpError(409, 'already_voted');
+    if (poll.reveal_next) {
+      await tx.query(
+        `INSERT INTO chapter_watchers (story_id, chapter_id, user_id, reason) VALUES ($1, $2, $3, 'poll_result')
+         ON CONFLICT DO NOTHING`, [poll.story_id, chapterId, viewer]);
+    }
     return pollView(tx, poll, viewer);
   });
 }
@@ -96,9 +106,10 @@ export async function setPollNotify(pool, viewer, chapterId, on) {
 /** Yazar (Faz 4 editörü): oluştur ya da oy gelmemişse düzenle. */
 export async function putPoll(pool, viewer, chapterId, input) {
   return withTransaction(pool, async tx => {
-    const { rows: [story] } = await tx.query('SELECT author_id FROM stories WHERE id = $1', [input.storyId]);
+    const { rows: [story] } = await tx.query('SELECT author_id, chapter_ids FROM stories WHERE id = $1', [input.storyId]);
     if (!story) throw new HttpError(404, 'story_not_found');
     if (story.author_id !== viewer) throw new HttpError(403, 'not_owner');
+    if (story.chapter_ids.includes(chapterId)) throw new HttpError(409, 'poll_locked');
     const existing = await pollRow(tx, chapterId);
     if (existing && existing.story_id !== input.storyId) throw new HttpError(409, 'chapter_conflict');
     if (existing) {
@@ -107,9 +118,11 @@ export async function putPoll(pool, viewer, chapterId, input) {
       if (votes) throw new HttpError(409, 'poll_has_votes');
     }
     await tx.query(
-      `INSERT INTO chapter_polls (chapter_id, story_id, author_id, question, options) VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (chapter_id) DO UPDATE SET question = EXCLUDED.question, options = EXCLUDED.options`,
-      [chapterId, input.storyId, viewer, input.question, input.options]);
+      `INSERT INTO chapter_polls (chapter_id, story_id, author_id, question, options, reveal_next)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (chapter_id) DO UPDATE SET question = EXCLUDED.question, options = EXCLUDED.options,
+         reveal_next = EXCLUDED.reveal_next`,
+      [chapterId, input.storyId, viewer, input.question, input.options, input.revealNext]);
     return pollView(tx, await pollRow(tx, chapterId), viewer);
   });
 }

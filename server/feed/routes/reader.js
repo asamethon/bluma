@@ -5,13 +5,8 @@ import { deletePoll, getPoll, parsePoll, putPoll, setPollNotify, votePoll } from
 import { HttpError } from '../services/createPost.js';
 import { getNextChapter, setReminder } from '../services/nextChapter.js';
 import { beat, leave, parseStoryIds } from '../services/presence.js';
+import { idParam } from './author.js';
 import { handle } from './handle.js';
-
-const idParam = value => {
-  const id = String(value ?? '');
-  if (!id || id.length > 128 || !/^[A-Za-z0-9_-]+$/.test(id)) throw new BadRequest('bad_id');
-  return id;
-};
 
 const trackParam = value => {
   const id = Number(value);
