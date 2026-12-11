@@ -1,6 +1,7 @@
 import { Fonts } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
+import { upper } from '../../utils/upper';
 import { useCard } from '../cardContext';
 
 type Props = { question: string; answer: string; author: string; asker?: string; storyTitle?: string };
@@ -17,11 +18,11 @@ export function QAContent({ question, answer, author, asker, storyTitle }: Props
         <Text
           style={{
             fontFamily: Fonts.sansBold, fontSize: px(8.3), lineHeight: px(11.5), letterSpacing: px(1),
-            textTransform: 'uppercase', color: palette.muted,
+            color: palette.muted,
           }}
           numberOfLines={1}
         >
-          {asker ? t('shareCards.qa.namedAsked', { name: asker }) : t('shareCards.qa.anonAsked')}
+          {upper(asker ? t('shareCards.qa.namedAsked', { name: asker }) : t('shareCards.qa.anonAsked'))}
         </Text>
         <Text
           style={{ fontFamily: Fonts.sansSemiBold, fontSize: px(12.8), lineHeight: px(17.9), color: palette.ink, marginTop: px(4) }}

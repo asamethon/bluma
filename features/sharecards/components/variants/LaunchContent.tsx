@@ -2,6 +2,7 @@ import { categoryColor, CategoryMeta, Fonts } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 import type { CardStory } from '../../types';
+import { upper } from '../../utils/upper';
 import { CardCover } from '../CardCover';
 import { useCard } from '../cardContext';
 import { cardType } from './cardType';
@@ -19,7 +20,7 @@ export function LaunchContent({ story, category, author, tagline, chapters }: Pr
     <>
       <CardCover uri={story.coverImage} width={compact ? 82 : 115} chapters={chapters} />
       <Text style={[type.eyebrow, { color: categoryColor(category), marginTop: px(compact ? 12 : 18) }]} numberOfLines={1}>
-        {t('shareCards.launch.nowOn', { genre })}
+        {upper(t('shareCards.launch.nowOn', { genre }))}
       </Text>
       <Text
         style={[type.title, { fontSize: px(compact ? 24 : 29), lineHeight: px(compact ? 31 : 37), marginTop: px(4) }]}

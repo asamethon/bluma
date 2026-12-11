@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import type { CardStory } from '../../types';
+import { upper } from '../../utils/upper';
 import { CardCover } from '../CardCover';
 import { useCard } from '../cardContext';
 import { cardType } from './cardType';
@@ -14,7 +15,7 @@ export function FirstReadersContent({ story, rank, chapter, premiere }: Props) {
   const type = cardType(px, palette);
   return (
     <>
-      <Text style={type.eyebrow} numberOfLines={1}>{t('shareCards.firstReaders.eyebrow', { when: premiere })}</Text>
+      <Text style={type.eyebrow} numberOfLines={1}>{upper(t('shareCards.firstReaders.eyebrow', { when: premiere }))}</Text>
       <Text style={[type.hero, { fontSize: px(71), lineHeight: px(82) }]} numberOfLines={1}>#{rank}</Text>
       <Text style={type.headline}>{t('shareCards.tag.firstReaders')}</Text>
       <Text style={[type.caption, { lineHeight: px(16.1), marginTop: px(9) }]} numberOfLines={3}>

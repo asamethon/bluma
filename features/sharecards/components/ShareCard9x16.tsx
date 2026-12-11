@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CARD_PALETTES } from '../palette';
 import type { CardBackground, CardFormat } from '../types';
+import { upper } from '../utils/upper';
 import { CardBloom } from './CardBloom';
 import { CARD_BASE_WIDTH, CardContext } from './cardContext';
 
@@ -45,7 +46,7 @@ export function ShareCard9x16({ background, tag, cta, format = 'story', children
               <CardBloom size={context.px(17.8)} />
               <Text style={[styles.brandText, { color: palette.ink }]}>bluma</Text>
             </View>
-            <Text style={[styles.tag, { color: palette.tag, borderColor: palette.line }]} numberOfLines={1}>{tag}</Text>
+            <Text style={[styles.tag, { color: palette.tag, borderColor: palette.line }]} numberOfLines={1}>{upper(tag)}</Text>
           </View>
           <View style={styles.body}>{children}</View>
           <View style={styles.footer}>
@@ -72,7 +73,7 @@ function createStyles(scale: number, compact: boolean) {
     brandText: { fontFamily: Fonts.sansExtraBold, fontSize: px(14.4), lineHeight: px(19) },
     tag: {
       fontFamily: Fonts.sansBold, fontSize: px(8.3), lineHeight: px(11.5), letterSpacing: px(1),
-      textTransform: 'uppercase', borderWidth: Math.max(1, px(1)), borderRadius: px(4),
+      borderWidth: Math.max(1, px(1)), borderRadius: px(4),
       paddingHorizontal: px(6), paddingVertical: px(2), maxWidth: '60%',
     },
     body: {

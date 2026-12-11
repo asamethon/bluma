@@ -2,6 +2,7 @@ import i18n from '@/i18n';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import type { CardStory, MilestoneMetric } from '../../types';
+import { upper } from '../../utils/upper';
 import { CardCover } from '../CardCover';
 import { useCard } from '../cardContext';
 import { cardType } from './cardType';
@@ -20,7 +21,7 @@ export function MilestoneContent({ metric, value, author, handle, story }: Props
   if (metric === 'readers') {
     return (
       <>
-        {story ? <Text style={type.eyebrow} numberOfLines={1}>{story.title}</Text> : null}
+        {story ? <Text style={type.eyebrow} numberOfLines={1}>{upper(story.title)}</Text> : null}
         <Text style={[type.hero, { fontSize: px(87), lineHeight: px(96) }]} adjustsFontSizeToFit numberOfLines={1}>{count}</Text>
         <Text style={type.headline}>{t('shareCards.milestone.readersLabel')}</Text>
         {story ? <View style={{ marginTop: px(18) }}><CardCover uri={story.coverImage} width={77} /></View> : null}

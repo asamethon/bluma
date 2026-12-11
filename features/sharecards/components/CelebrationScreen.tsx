@@ -26,7 +26,7 @@ export function CelebrationScreen({ spec }: { spec: CardSpec | null }) {
   const close = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)'));
 
   return (
-    <Screen edges={[]} style={{ backgroundColor: colors.background }} maxContentWidth={ContentMaxWidth.content}>
+    <Screen edges={[]} style={{ flex: 1, backgroundColor: colors.background }} maxContentWidth={ContentMaxWidth.content}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={[styles.header, { paddingTop: insets.top + Spacing.sm }]}>
         <IconButton icon="close" onPress={close} accessibilityLabel={t('shareCards.close')} />
