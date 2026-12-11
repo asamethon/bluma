@@ -4,6 +4,7 @@ import {
 } from '@/features/story/services/scheduledChapters';
 import { openStory } from '@/features/story/services/storyDraft';
 import { loadStoryMute, setStoryMute } from '@/features/story/services/storyMutes';
+import { scheduleBlocker } from '@/features/story/utils/scheduledDraft';
 import { useAppSelector } from '@/store/hooks';
 import { useMemo, useState } from 'react';
 import { inspectSchedule, type ScheduleInspection } from '../services/scheduleInspect';
@@ -40,7 +41,9 @@ export function useScheduleTest() {
     const opened = await openStory(id);
     if (!opened) return { success: false, error: 'Hikâye açılamadı' };
     const last = opened.chapters[opened.chapters.length - 1];
-    const isNew = last && !last.schedule && !(opened.story.chapterIds ?? []).includes(last.id) && !!last.content.trim();
+    // Servisle aynı kural: sondaki bölüm planlanabiliyorsa o, değilse sona deneme bölümü.
+    const isNew = !!last && !scheduleBlocker({ chapters: opened.chapters, chapterId: last.id, story: opened.story,
+      scheduledId: null });
     const time = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
     const chapters = isNew ? opened.chapters : [...opened.chapters, { id: `${Date.now()}`, title: `Deneme bölümü ${time}`,
       content: 'Planlı yayın denemesi. Bu bölüm Native testler ekranından beş dakika sonrasına planlandı.' }];
