@@ -3,6 +3,7 @@ import { EmptyState, IconButton, Screen } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { ShareStorySheet } from '@/features/messaging/components/ShareStorySheet';
 import { PrivateProfileNotice } from '@/features/privacy/components/PrivateProfileNotice';
+import { useFlag } from '@/features/flags/hooks/useFlag';
 import { useLiveReaderCounts } from '@/features/presence/hooks/useLiveReaderCounts';
 import { useProfileAccess } from '@/features/privacy/hooks/useProfileAccess';
 import { useStoryInfo } from '@/features/story/hooks/useStoryInfo';
@@ -16,6 +17,7 @@ import { challengeActions } from '@/store/challengeStore';
 import { useAppSelector } from '@/store/hooks';
 import { StoryChapterItem } from './StoryChapterRow';
 import { StoryInfoContent } from './StoryInfoContent';
+import { StoryPageMenu } from './StoryPageMenu';
 
 const toDate = (value: unknown) => {
   if (!value) return null;
@@ -68,6 +70,7 @@ export function StoryInfoScreen({ storyId }: { storyId: string }) {
     ? t('story.lastUpdated', { date: updated.toLocaleDateString(i18n.language) })
     : undefined;
   const blocked = access.locked || access.checking;
+  const menu = useFlag('scheduledPublish') && !!info.story && !blocked;
 
   return (
     <Screen edges={['bottom']} style={styles.container}>
@@ -75,6 +78,7 @@ export function StoryInfoScreen({ storyId }: { storyId: string }) {
       <OfflineIndicator showWhenOnline />
       <View style={[styles.headerBar, { paddingTop: insets.top }]}>
         <IconButton icon="arrow-back" iconSize={22} size={38} onPress={router.back} style={{ marginLeft: -10 }} />
+        {menu && info.story && <StoryPageMenu storyId={storyId} authorId={info.story.authorId} onShare={share} />}
       </View>
       {info.loading || access.checking ? (
         <View style={styles.status}><ActivityIndicator color={colors.primary} /></View>

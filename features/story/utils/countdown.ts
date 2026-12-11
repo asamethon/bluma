@@ -33,6 +33,22 @@ export function countdownParts(remainingMs: number): CountdownPart[] {
   ];
 }
 
+/**
+ * Hikâye sayfası bandının kısa kalan süresi (NextChapterBanner): en çok iki
+ * birim, dolgusuz ("2 gün 4 sa", "4 sa 31 dk", "31 dk"). Bir dakikadan az
+ * kalınca "1 dk"; süre dolduysa boş.
+ */
+export function compactRemaining(remainingMs: number): CountdownPart[] {
+  if (remainingMs <= 0) return [];
+  const part = (value: number, unit: CountdownUnit): CountdownPart[] => (value > 0 ? [{ value: String(value), unit }] : []);
+  const days = Math.floor(remainingMs / DAY);
+  const hours = Math.floor((remainingMs % DAY) / HOUR);
+  const minutes = Math.floor((remainingMs % HOUR) / MINUTE);
+  if (days > 0) return [...part(days, 'day'), ...part(hours, 'hour')];
+  if (hours > 0) return [...part(hours, 'hour'), ...part(minutes, 'minute')];
+  return part(Math.max(1, minutes), 'minute');
+}
+
 /** Sayacın yenilenme aralığı: saniye gösterilirken 1 sn, yoksa dakikanın başına kadar. */
 export function countdownTickMs(remainingMs: number): number {
   if (remainingMs <= 0) return 0;

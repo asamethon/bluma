@@ -739,6 +739,7 @@ sadık okurlar); gerçek veri yalnız `@bluma_test` ile, Samet çalıştırır.
 | `celebration_view` | `kind` |
 | `story_notifications_mute` | `on` (0/1) |
 | `soundtrack_play` | `src` (story_page) |
+| `reminder_set` | `src` (story_page) (Faz 3 olayı, kaynak genişler: hikâye sayfası bandı) |
 
 Başarı göstergeleri: planlı yayın oranı (planlanan / yayınlanan bölüm), prömiyerde Hatırlatan geldi oranı,
 prömiyer saatinde bölümü bitiren okur (normal yayına göre), sohbete katılım / bitiren, soru kutusu açık yazar

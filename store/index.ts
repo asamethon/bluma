@@ -24,12 +24,14 @@ import readerSongReducer from './slices/readerSongSlice';
 import readingListReducer from './slices/readingListSlice';
 import storyReducer from './slices/storySlice';
 import storyDraftReducer from './slices/storyDraftSlice';
+import storyPageReducer from './slices/storyPageSlice';
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
     story: storyReducer,
     storyDraft: storyDraftReducer,
+    storyPage: storyPageReducer,
     authorSchedule: authorScheduleReducer,
     preferences: preferencesReducer,
     presence: presenceReducer,

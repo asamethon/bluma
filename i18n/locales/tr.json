@@ -1867,5 +1867,26 @@
       "firstReadersTitle": "İlk okurlardansın",
       "firstReadersBody": "{{title}} hikâyesinin {{chapter}}. bölümünü prömiyerde bitiren ilk 50 kişiden birisin. Sıran: #{{rank}}."
     }
+  },
+  "storyPage": {
+    "nextChapter": {
+      "left": "{{time}} kaldı"
+    },
+    "menu": {
+      "mute": "Bu hikâyenin bildirimlerini kapat",
+      "muteHint": "Yeni bölüm ve prömiyer haberleri gelmez",
+      "addToLibrary": "Kitaplığa ekle",
+      "report": "Hikâyeyi şikâyet et"
+    },
+    "soundtrack": {
+      "title": "Soundtrack",
+      "row": "{{artist}} · {{number}}. bölüm",
+      "hint": "Bölümü şarkısıyla açar",
+      "more_one": "{{count}} şarkı daha",
+      "more_other": "{{count}} şarkı daha"
+    },
+    "theories": {
+      "seeAll": "Tüm teorileri gör (okuduğun yere kadar açık)"
+    }
   }
 }

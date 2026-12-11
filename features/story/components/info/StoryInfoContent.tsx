@@ -1,4 +1,5 @@
 import { Button, SectionHeader, Text } from '@/components/ui';
+import { useFlag } from '@/features/flags/hooks/useFlag';
 import type { StoryInfoStyles } from '@/features/story/styles/storyInfoStyles';
 import type { Story } from '@/types';
 import { memo, useCallback } from 'react';
@@ -7,6 +8,9 @@ import { FlatList, View } from 'react-native';
 import { StoryChapterItem, StoryChapterRow } from './StoryChapterRow';
 import { StoryInfoActions } from './StoryInfoActions';
 import { StoryInfoHero } from './StoryInfoHero';
+import { NextChapterBanner } from './NextChapterBanner';
+import { StorySoundtrack } from './StorySoundtrack';
+import { StoryTheories } from './StoryTheories';
 
 type Props = {
   chapters: StoryChapterItem[];
@@ -27,6 +31,8 @@ type Props = {
 export const StoryInfoContent = memo(function StoryInfoContent(props: Props) {
   const { t } = useTranslation();
   const { chapters, story, styles } = props;
+  // Taşma menüsü açıkken (scheduledPublish) paylaş oraya taşınır.
+  const menu = useFlag('scheduledPublish');
   const renderChapter = useCallback(
     ({ item }: { item: StoryChapterItem }) => <StoryChapterRow item={item} styles={styles} onPress={props.onRead} />,
     [props.onRead, styles],
@@ -42,6 +48,7 @@ export const StoryInfoContent = memo(function StoryInfoContent(props: Props) {
       ListHeaderComponent={(
         <>
           <StoryInfoHero story={story} styles={styles} onAuthorPress={props.onAuthorPress} />
+          <NextChapterBanner story={story} />
           <StoryInfoActions
             downloaded={props.downloaded}
             downloading={props.downloading}
@@ -49,13 +56,15 @@ export const StoryInfoContent = memo(function StoryInfoContent(props: Props) {
             styles={styles}
             onDownload={props.onDownload}
             onSave={props.onSave}
-            onShare={props.onShare}
+            onShare={menu ? undefined : props.onShare}
           />
           {story.description ? (
             <View style={styles.description}>
               <Text variant="bodyLg" tone="textSecondary">{story.description}</Text>
             </View>
           ) : null}
+          <StorySoundtrack storyId={story.id} />
+          <StoryTheories storyId={story.id} />
           <SectionHeader title={t('studio.chapters')} subtitle={props.updatedLabel} />
         </>
       )}

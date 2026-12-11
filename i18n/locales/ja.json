@@ -1867,5 +1867,26 @@
       "firstReadersTitle": "最初の読者のひとりです",
       "firstReadersBody": "{{title}}の第{{chapter}}話をプレミアで読み終えた最初の50人のひとりです。順位: #{{rank}}。"
     }
+  },
+  "storyPage": {
+    "nextChapter": {
+      "left": "あと{{time}}"
+    },
+    "menu": {
+      "mute": "この作品の通知をオフ",
+      "muteHint": "新しい章やプレミアのお知らせが届きません",
+      "addToLibrary": "ライブラリに追加",
+      "report": "作品を報告"
+    },
+    "soundtrack": {
+      "title": "サウンドトラック",
+      "row": "{{artist}} · 第{{number}}章",
+      "hint": "章を曲と一緒に開きます",
+      "more_one": "ほか{{count}}曲",
+      "more_other": "ほか{{count}}曲"
+    },
+    "theories": {
+      "seeAll": "すべての考察を見る（読んだところまで表示）"
+    }
   }
 }

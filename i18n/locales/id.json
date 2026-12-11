@@ -1867,5 +1867,26 @@
       "firstReadersTitle": "Kamu termasuk pembaca pertama",
       "firstReadersBody": "Kamu salah satu dari 50 orang pertama yang menamatkan bab {{chapter}} {{title}} saat premiere. Peringkatmu: #{{rank}}."
     }
+  },
+  "storyPage": {
+    "nextChapter": {
+      "left": "{{time}} lagi"
+    },
+    "menu": {
+      "mute": "Matikan notifikasi cerita ini",
+      "muteHint": "Tidak ada kabar bab baru dan premiere",
+      "addToLibrary": "Tambahkan ke perpustakaan",
+      "report": "Laporkan cerita"
+    },
+    "soundtrack": {
+      "title": "Soundtrack",
+      "row": "{{artist}} · Bab {{number}}",
+      "hint": "Membuka bab beserta lagunya",
+      "more_one": "{{count}} lagu lagi",
+      "more_other": "{{count}} lagu lagi"
+    },
+    "theories": {
+      "seeAll": "Lihat semua teori (terbuka sampai bagian yang kamu baca)"
+    }
   }
 }

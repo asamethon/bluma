@@ -11,6 +11,7 @@ import { ReaderDemoPanel } from './ReaderDemoPanel';
 import { ScheduleTestPanel } from './ScheduleTestPanel';
 import { SelectionOverlay } from './SelectionOverlay';
 import { SelectionPanel } from './SelectionPanel';
+import { StoryPageFlagsPanel } from './StoryPageFlagsPanel';
 import { AmbiencePanel, MusicPanel, WidgetPanel } from './TestPanels';
 import { YouTubeDebugPanel } from './YouTubeDebugPanel';
 import { YouTubePanel } from './YouTubePanel';
@@ -44,6 +45,7 @@ export function NativeTestsScreen() {
         </Text>
         <ReaderDemoPanel />
         <AuthorDemoPanel />
+        <StoryPageFlagsPanel />
         <ScheduleTestPanel />
         <SelectionPanel selection={selection} />
         <TestSection title="Birlikte">

@@ -1868,5 +1868,26 @@
       "firstReadersTitle": "Du bist unter den ersten Lesern",
       "firstReadersBody": "Du gehörst zu den ersten 50, die Kapitel {{chapter}} von {{title}} zur Premiere beendet haben. Dein Platz: #{{rank}}."
     }
+  },
+  "storyPage": {
+    "nextChapter": {
+      "left": "noch {{time}}"
+    },
+    "menu": {
+      "mute": "Benachrichtigungen für diese Geschichte ausschalten",
+      "muteHint": "Keine Hinweise auf neue Kapitel und Premieren",
+      "addToLibrary": "Zur Bibliothek hinzufügen",
+      "report": "Geschichte melden"
+    },
+    "soundtrack": {
+      "title": "Soundtrack",
+      "row": "{{artist}} · Kapitel {{number}}",
+      "hint": "Öffnet das Kapitel mit seinem Song",
+      "more_one": "{{count}} weiterer Song",
+      "more_other": "{{count}} weitere Songs"
+    },
+    "theories": {
+      "seeAll": "Alle Theorien ansehen (bis zu deiner Lesestelle offen)"
+    }
   }
 }
