@@ -1,5 +1,6 @@
 import { Badge, Divider, MenuButton, Text } from '@/components/ui';
 import { categoryLabel, Motion, Spacing, useTheme } from '@/constants/theme';
+import { useFlag } from '@/features/flags/hooks/useFlag';
 import { useAppSelector } from '@/store/hooks';
 import { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { splitChapters } from '../../utils/chapterContent';
 import { formatRelativeTime } from '../../utils/time';
-import { StudioChapterList } from './StudioChapterList';
+import { StudioChapters } from './StudioChapters';
 import { CoverThumb } from './CoverThumb';
 
 type Props = {
@@ -32,6 +33,8 @@ function StudioStoryCardBase({
 }: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  // "1 planlı": hikâye dokümanındaki `nextChapter` (ayrı dinleyici açılmaz).
+  const planned = useFlag('scheduledPublish') && !!story.nextChapter;
   const draft = useAppSelector(state => state.storyDraft.ownerId === state.auth.user?.id
     && state.auth.user?.id === story.authorId ? state.storyDraft.summaries[story.id] : undefined);
   const chapters = React.useMemo(
@@ -73,8 +76,9 @@ function StudioStoryCardBase({
               label={story.isPublished ? t('storyStatus.published') : t('storyStatus.draft')}
               tone={story.isPublished ? 'success' : 'neutral'}
             />
+            {planned ? <Badge icon="calendar-outline" tone="primary" label={t('studio.schedule.storyBadge', { count: 1 })} /> : null}
             <Text variant="caption" tone="textLight">
-              {t('studio.chapterCount', { count: chapters.length })}
+              {t('studio.chapterCount', { count: chapters.length + (planned ? 1 : 0) })}
             </Text>
           </View>
         </View>
@@ -92,7 +96,7 @@ function StudioStoryCardBase({
 
       {expanded && (
         <View style={styles.chapters}>
-          <StudioChapterList chapters={chapters} counts={draft?.chapterWordCounts
+          <StudioChapters story={story} chapters={chapters} counts={draft?.chapterWordCounts
             ?? (story.chaptersInSubcollection ? story.chapterWordCounts : undefined)}
             onOpen={onOpenChapter} onAdd={onAddChapter} />
         </View>

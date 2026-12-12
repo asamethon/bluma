@@ -24,7 +24,7 @@ import { readScheduledChapter, rememberScheduled, scheduledRef } from './schedul
 
 export type ScheduleResult = { success: true } | { success: false; error: string };
 
-const BLOCKER_KEYS: Record<ScheduleBlocker, string> = {
+export const BLOCKER_KEYS: Record<ScheduleBlocker, string> = {
   not_published: 'studio.scheduleFirstChapter',
   not_last: 'studio.scheduleOnlyNew',
   not_new: 'studio.scheduleOnlyNew',

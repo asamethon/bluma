@@ -296,7 +296,52 @@
     },
     "deletePublishedChapterMessage": "ستتم إزالة هذا الفصل من قصتك المنشورة فورًا مع تعليقاته وأغنيته واستطلاعه. لا يمكن التراجع عن ذلك.",
     "deletePublishedFailed": "تعذّر حذف الفصل",
-    "songNotPlayable": "هذه الأغنية غير موجودة على YouTube أو لا يمكن تضمينها؛ يمكن للقراء فتحها في Spotify أو Apple Music."
+    "songNotPlayable": "هذه الأغنية غير موجودة على YouTube أو لا يمكن تضمينها؛ يمكن للقراء فتحها في Spotify أو Apple Music.",
+    "schedule": {
+      "tab": "جدولة",
+      "title": "جدولة",
+      "day": "اليوم",
+      "hour": "الوقت",
+      "today": "اليوم",
+      "tomorrow": "غدًا",
+      "dayChip": "{{weekday}} {{day}}",
+      "other": "غير ذلك",
+      "noSlot": "لم يعد هناك وقت متاح في هذه الفترة.",
+      "sentence": "{{weekday}}، {{date}}، {{time}}",
+      "lead": "بعد {{time}}",
+      "unit": {
+        "day_one": "{{count}} يوم",
+        "day_other": "{{count}} أيام",
+        "hour_one": "{{count}} ساعة",
+        "hour_other": "{{count}} ساعات",
+        "minute_one": "{{count}} دقيقة",
+        "minute_other": "{{count}} دقائق"
+      },
+      "premiere": "اجعله عرضًا أول",
+      "premiereHint": "يبدأ عدّ تنازلي في الموجز ويمكن للقراء ضبط تذكير. دردشة مباشرة لمدة ساعة بعد النشر.",
+      "cta": "انشر {{when}}",
+      "badge": "مجدول · {{when}}",
+      "storyBadge_one": "{{count}} مجدول",
+      "storyBadge_other": "{{count}} مجدولة",
+      "rowPremiere": "عرض أول",
+      "rowPremiereWaiting_one": "عرض أول · {{count}} شخص ينتظر",
+      "rowPremiereWaiting_other": "عرض أول · {{count}} أشخاص ينتظرون",
+      "doneTitle": "تمت جدولة الفصل",
+      "doneMessage": "يُنشر {{when}}. يرى قراؤك العدّ التنازلي الآن."
+    },
+    "scheduleMenu": {
+      "title": "فصل مجدول",
+      "changeTime": "تغيير الوقت",
+      "premiereHint": "دردشة مباشرة لمدة ساعة بعد النشر",
+      "reminded_one": "{{count}} شخص ضبط تذكيرًا",
+      "reminded_other": "{{count}} أشخاص ضبطوا تذكيرًا",
+      "publishNow": "انشر الآن",
+      "publishNowHint": "يصل الخبر فورًا لمن ضبطوا تذكيرًا",
+      "publishNowConfirm": "هل تنشر الفصل الآن؟",
+      "cancel": "إلغاء الجدولة",
+      "cancelHint": "يعود الفصل إلى المسودات. يتلقى المنتظرون إشعار «تأجيل».",
+      "cancelConfirm": "هل تلغي الجدولة؟"
+    }
   },
   "saved": {
     "title": "القصص المحفوظة",
@@ -819,7 +864,11 @@
     "premiereStartedTitle": "بدأ العرض الأول",
     "premiereStartedMessage": "نشر {{author}} الفصل {{chapter}} من \"{{story}}\". دردشة العرض الأول مفتوحة لمدة ساعة.",
     "premiereSummaryTitle": "ملخص العرض الأول جاهز",
-    "premiereSummaryMessage": "{{story}}: انتهت دردشة العرض الأول للفصل {{chapter}}. اطّلع على الملخص."
+    "premiereSummaryMessage": "{{story}}: انتهت دردشة العرض الأول للفصل {{chapter}}. اطّلع على الملخص.",
+    "chapterPostponedTitle": "تأجل فصل كنت تنتظره",
+    "chapterPostponedMessage": "{{story}}: ألغى الكاتب جدولة هذا الفصل. سيظهر الموعد الجديد في صفحة القصة.",
+    "scheduleFailedTitle": "تعذّر نشر الفصل المجدول",
+    "scheduleFailedMessage": "{{story}}: لم يُنشر فصلك المجدول في موعده. يمكنك نشره الآن من الاستوديو."
   },
   "comments": {
     "writeOrAttach": "يرجى كتابة تعليق أو إرفاق صورة.",

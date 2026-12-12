@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ComposerModel } from '../../hooks/useComposer';
+import { ComposerScheduleBadge } from './schedule/ComposerScheduleBadge';
 
 export function ComposerHeader({ c }: { c: ComposerModel }) {
   const { colors } = useTheme();
@@ -48,9 +49,12 @@ export function ComposerHeader({ c }: { c: ComposerModel }) {
       </View>
 
       {!c.focus && (
-        <Text variant="overline" tone="textLight" numberOfLines={1} style={styles.overline}>
-          {c.story?.title || t('studio.untitled')}
-        </Text>
+        <View style={styles.overlineRow}>
+          <Text variant="overline" tone="textLight" numberOfLines={1} style={styles.overlineText}>
+            {c.story?.title || t('studio.untitled')}
+          </Text>
+          <ComposerScheduleBadge schedule={c.cur?.schedule} />
+        </View>
       )}
     </View>
   );
@@ -75,5 +79,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   save: { flexDirection: 'row', alignItems: 'center', gap: 5, marginRight: 2 },
-  overline: { paddingHorizontal: Spacing.screenX, paddingTop: 2 },
+  overlineRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingHorizontal: Spacing.screenX, paddingTop: 2 },
+  overlineText: { flexShrink: 1 },
 });

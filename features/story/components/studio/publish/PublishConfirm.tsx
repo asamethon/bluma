@@ -10,6 +10,7 @@ import { needsStoryInfo, titleMissing } from '../../../utils/publishSheet';
 import { PublishAudienceRow } from './PublishAudienceRow';
 import { PublishImprint } from './PublishImprint';
 import { PublishStoryInfoFields } from './PublishStoryInfoFields';
+import { PublishTabs } from './PublishTabs';
 
 /** Onay hâli. Gövde her açılışta yeniden kurulur: kitle sayısı taze; eksik bilgi taslağı hook'ta. */
 type Props = { c: ComposerModel; onEditInfo: () => void; onPickCover: () => void };
@@ -37,6 +38,7 @@ export function PublishConfirm({ c, onEditInfo, onPickCover }: Props) {
   return (
     <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={styles.body}>
       <PublishImprint c={c} storyTitle={title.trim() || story?.title || ''} cover={cover} category={category} />
+      <PublishTabs schedule={s.schedule} />
       {ask.title || ask.category || ask.cover ? (
         <PublishStoryInfoFields
           ask={ask}
@@ -56,7 +58,8 @@ export function PublishConfirm({ c, onEditInfo, onPickCover }: Props) {
         onPress={onEditInfo}
       />
       <Text variant="caption" tone="textSecondary">
-        {t(blocked ? 'studio.publishSheet.infoRequired' : 'studio.publishSheet.note')}
+        {t(blocked ? 'studio.publishSheet.infoRequired'
+          : s.schedule.planned ? 'studio.scheduleMenu.publishNowHint' : 'studio.publishSheet.note')}
       </Text>
       <Button
         label={t('studio.publishSheet.publishNow')}

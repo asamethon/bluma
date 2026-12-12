@@ -30,10 +30,12 @@ export function useComposer(id: string, chParam?: string) {
     storyId: id,
     story: doc.story,
     chapters: doc.chapters,
+    current: cur,
     category: doc.category,
     isPublished: doc.isPublished,
     attachments: attachments.visible ? attachments.count : 0,
     onPublished: doc.markPublished,
+    onScheduled: doc.markScheduled,
   });
 
   const { editor } = doc;

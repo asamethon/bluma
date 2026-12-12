@@ -318,7 +318,52 @@
     },
     "deletePublishedChapterMessage": "Bu bölüm yayından hemen kalkar; yorumları, şarkısı ve anketi de silinir. Bu işlem geri alınamaz.",
     "deletePublishedFailed": "Bölüm silinemedi",
-    "songNotPlayable": "Bu şarkı YouTube’da bulunamadı ya da gömülemiyor; okurlar onu Spotify’da veya Apple Music’te açabilir."
+    "songNotPlayable": "Bu şarkı YouTube’da bulunamadı ya da gömülemiyor; okurlar onu Spotify’da veya Apple Music’te açabilir.",
+    "schedule": {
+      "tab": "Planla",
+      "title": "Planla",
+      "day": "Gün",
+      "hour": "Saat",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "dayChip": "{{weekday}} {{day}}",
+      "other": "Başka",
+      "noSlot": "Bu pencerede uygun saat kalmadı.",
+      "sentence": "{{weekday}} {{date}}, {{time}}",
+      "lead": "{{time}} sonra",
+      "unit": {
+        "day_one": "{{count}} gün",
+        "day_other": "{{count}} gün",
+        "hour_one": "{{count}} saat",
+        "hour_other": "{{count}} saat",
+        "minute_one": "{{count}} dk",
+        "minute_other": "{{count}} dk"
+      },
+      "premiere": "Prömiyer yap",
+      "premiereHint": "Akış’ta geri sayım başlar, okurlar hatırlatma kurar. Yayından sonra 1 saat canlı sohbet.",
+      "cta": "{{when}} yayınla",
+      "badge": "Planlandı · {{when}}",
+      "storyBadge_one": "{{count}} planlı",
+      "storyBadge_other": "{{count}} planlı",
+      "rowPremiere": "Prömiyer",
+      "rowPremiereWaiting_one": "Prömiyer · {{count}} kişi bekliyor",
+      "rowPremiereWaiting_other": "Prömiyer · {{count}} kişi bekliyor",
+      "doneTitle": "Bölüm planlandı",
+      "doneMessage": "{{when}} yayına girer. Okurların geri sayımı şimdiden görüyor."
+    },
+    "scheduleMenu": {
+      "title": "Planlı bölüm",
+      "changeTime": "Zamanı değiştir",
+      "premiereHint": "Yayından sonra 1 saat canlı sohbet",
+      "reminded_one": "{{count}} kişi hatırlatma kurdu",
+      "reminded_other": "{{count}} kişi hatırlatma kurdu",
+      "publishNow": "Şimdi yayınla",
+      "publishNowHint": "Hatırlatma kuranlara hemen haber gider",
+      "publishNowConfirm": "Bölüm şimdi yayınlansın mı?",
+      "cancel": "Planı iptal et",
+      "cancelHint": "Bölüm taslağa döner. Bekleyenlere “ertelendi” bildirimi gider.",
+      "cancelConfirm": "Plan iptal edilsin mi?"
+    }
   },
   "saved": {
     "title": "Kaydedilen Hikayeler",
@@ -841,7 +886,11 @@
     "premiereStartedTitle": "Prömiyer başladı",
     "premiereStartedMessage": "{{author}}, \"{{story}}\" hikâyesinin {{chapter}}. bölümünü yayınladı. Prömiyer sohbeti 1 saat açık.",
     "premiereSummaryTitle": "Prömiyer özetin hazır",
-    "premiereSummaryMessage": "{{story}}: {{chapter}}. bölümün prömiyer sohbeti bitti. Özete bak."
+    "premiereSummaryMessage": "{{story}}: {{chapter}}. bölümün prömiyer sohbeti bitti. Özete bak.",
+    "chapterPostponedTitle": "Beklediğin bölüm ertelendi",
+    "chapterPostponedMessage": "{{story}}: Yazar bu bölümün planını iptal etti. Yeni zaman belli olunca hikâye sayfasında görünür.",
+    "scheduleFailedTitle": "Planlı bölüm yayınlanamadı",
+    "scheduleFailedMessage": "{{story}}: Planladığın bölüm zamanında yayınlanamadı. Stüdyo’dan şimdi yayınlayabilirsin."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",

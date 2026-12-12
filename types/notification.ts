@@ -20,6 +20,9 @@ type NotificationType =
   | 'premiere_started'
   | 'premiere_summary'
   | 'poll_result'
+  // Planlı yayın (Akış servisi, PR 4.2/4.7): plan iptal edildi · yazara plan yayınlanamadı.
+  | 'chapter_postponed'
+  | 'schedule_failed'
   | 'welcome'
   | 'conversation_announcement'
   | 'board_post'

@@ -296,7 +296,52 @@
     },
     "deletePublishedChapterMessage": "Dieses Kapitel wird sofort aus deiner veröffentlichten Geschichte entfernt, zusammen mit Kommentaren, Song und Umfrage. Das kann nicht rückgängig gemacht werden.",
     "deletePublishedFailed": "Kapitel konnte nicht gelöscht werden",
-    "songNotPlayable": "Dieser Song ist nicht auf YouTube oder kann nicht eingebettet werden; Leser können ihn in Spotify oder Apple Music öffnen."
+    "songNotPlayable": "Dieser Song ist nicht auf YouTube oder kann nicht eingebettet werden; Leser können ihn in Spotify oder Apple Music öffnen.",
+    "schedule": {
+      "tab": "Planen",
+      "title": "Planen",
+      "day": "Tag",
+      "hour": "Uhrzeit",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "dayChip": "{{weekday}} {{day}}",
+      "other": "Andere",
+      "noSlot": "In diesem Zeitraum ist keine Uhrzeit mehr frei.",
+      "sentence": "{{weekday}}, {{date}}, {{time}}",
+      "lead": "in {{time}}",
+      "unit": {
+        "day_one": "{{count}} Tag",
+        "day_other": "{{count}} Tagen",
+        "hour_one": "{{count}} Std.",
+        "hour_other": "{{count}} Std.",
+        "minute_one": "{{count}} Min.",
+        "minute_other": "{{count}} Min."
+      },
+      "premiere": "Als Premiere",
+      "premiereHint": "Im Feed startet ein Countdown, Leser können sich erinnern lassen. Nach Veröffentlichung 1 Stunde Live-Chat.",
+      "cta": "{{when}} veröffentlichen",
+      "badge": "Geplant · {{when}}",
+      "storyBadge_one": "{{count}} geplant",
+      "storyBadge_other": "{{count}} geplant",
+      "rowPremiere": "Premiere",
+      "rowPremiereWaiting_one": "Premiere · {{count}} Person wartet",
+      "rowPremiereWaiting_other": "Premiere · {{count}} Personen warten",
+      "doneTitle": "Kapitel geplant",
+      "doneMessage": "Erscheint {{when}}. Deine Leser sehen den Countdown schon jetzt."
+    },
+    "scheduleMenu": {
+      "title": "Geplantes Kapitel",
+      "changeTime": "Zeit ändern",
+      "premiereHint": "Nach Veröffentlichung 1 Stunde Live-Chat",
+      "reminded_one": "{{count}} Person hat eine Erinnerung gesetzt",
+      "reminded_other": "{{count}} Personen haben eine Erinnerung gesetzt",
+      "publishNow": "Jetzt veröffentlichen",
+      "publishNowHint": "Wer eine Erinnerung gesetzt hat, wird sofort benachrichtigt",
+      "publishNowConfirm": "Kapitel jetzt veröffentlichen?",
+      "cancel": "Planung abbrechen",
+      "cancelHint": "Das Kapitel wird wieder zum Entwurf. Wartende erhalten eine „verschoben“-Benachrichtigung.",
+      "cancelConfirm": "Planung abbrechen?"
+    }
   },
   "saved": {
     "title": "Gespeicherte Geschichten",
@@ -819,7 +864,11 @@
     "premiereStartedTitle": "Premiere gestartet",
     "premiereStartedMessage": "{{author}} hat Kapitel {{chapter}} von \"{{story}}\" veröffentlicht. Der Premieren-Chat ist 1 Stunde lang offen.",
     "premiereSummaryTitle": "Deine Premieren-Zusammenfassung ist da",
-    "premiereSummaryMessage": "{{story}}: Der Premieren-Chat zu Kapitel {{chapter}} ist beendet. Sieh dir die Zusammenfassung an."
+    "premiereSummaryMessage": "{{story}}: Der Premieren-Chat zu Kapitel {{chapter}} ist beendet. Sieh dir die Zusammenfassung an.",
+    "chapterPostponedTitle": "Ein erwartetes Kapitel wurde verschoben",
+    "chapterPostponedMessage": "{{story}}: Die Planung dieses Kapitels wurde abgebrochen. Der neue Termin erscheint auf der Geschichtsseite.",
+    "scheduleFailedTitle": "Geplantes Kapitel konnte nicht erscheinen",
+    "scheduleFailedMessage": "{{story}}: Dein geplantes Kapitel ist nicht rechtzeitig erschienen. Du kannst es jetzt im Studio veröffentlichen."
   },
   "comments": {
     "writeOrAttach": "Bitte schreibe einen Kommentar oder füge ein Bild an.",

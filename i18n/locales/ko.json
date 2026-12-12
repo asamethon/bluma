@@ -296,7 +296,52 @@
     },
     "deletePublishedChapterMessage": "이 챕터는 공개된 이야기에서 바로 삭제되며 댓글, 노래, 투표도 함께 삭제됩니다. 되돌릴 수 없어요.",
     "deletePublishedFailed": "챕터를 삭제하지 못했어요",
-    "songNotPlayable": "이 노래는 YouTube에 없거나 삽입할 수 없어요. 독자는 Spotify나 Apple Music에서 열 수 있어요."
+    "songNotPlayable": "이 노래는 YouTube에 없거나 삽입할 수 없어요. 독자는 Spotify나 Apple Music에서 열 수 있어요.",
+    "schedule": {
+      "tab": "예약",
+      "title": "예약",
+      "day": "날짜",
+      "hour": "시간",
+      "today": "오늘",
+      "tomorrow": "내일",
+      "dayChip": "{{day}}일 ({{weekday}})",
+      "other": "기타",
+      "noSlot": "이 기간에 남은 시간이 없습니다.",
+      "sentence": "{{date}} {{weekday}}, {{time}}",
+      "lead": "{{time}} 후",
+      "unit": {
+        "day_one": "{{count}}일",
+        "day_other": "{{count}}일",
+        "hour_one": "{{count}}시간",
+        "hour_other": "{{count}}시간",
+        "minute_one": "{{count}}분",
+        "minute_other": "{{count}}분"
+      },
+      "premiere": "프리미어로 공개",
+      "premiereHint": "피드에서 카운트다운이 시작되고 독자는 알림을 설정할 수 있어요. 공개 후 1시간 라이브 채팅.",
+      "cta": "{{when}}에 공개",
+      "badge": "예약됨 · {{when}}",
+      "storyBadge_one": "예약 {{count}}개",
+      "storyBadge_other": "예약 {{count}}개",
+      "rowPremiere": "프리미어",
+      "rowPremiereWaiting_one": "프리미어 · {{count}}명 대기 중",
+      "rowPremiereWaiting_other": "프리미어 · {{count}}명 대기 중",
+      "doneTitle": "챕터를 예약했어요",
+      "doneMessage": "{{when}}에 공개됩니다. 독자들은 이미 카운트다운을 보고 있어요."
+    },
+    "scheduleMenu": {
+      "title": "예약된 챕터",
+      "changeTime": "시간 변경",
+      "premiereHint": "공개 후 1시간 라이브 채팅",
+      "reminded_one": "{{count}}명이 알림을 설정함",
+      "reminded_other": "{{count}}명이 알림을 설정함",
+      "publishNow": "지금 공개",
+      "publishNowHint": "알림을 설정한 사람에게 바로 알려요",
+      "publishNowConfirm": "지금 챕터를 공개할까요?",
+      "cancel": "예약 취소",
+      "cancelHint": "챕터가 초안으로 돌아갑니다. 기다리던 사람에게 “연기” 알림이 가요.",
+      "cancelConfirm": "예약을 취소할까요?"
+    }
   },
   "saved": {
     "title": "저장한 스토리",
@@ -819,7 +864,11 @@
     "premiereStartedTitle": "프리미어 시작",
     "premiereStartedMessage": "{{author}}님이 \"{{story}}\"의 {{chapter}}화를 공개했어요. 프리미어 채팅은 1시간 동안 열려 있어요.",
     "premiereSummaryTitle": "프리미어 요약이 준비됐어요",
-    "premiereSummaryMessage": "{{story}}: {{chapter}}화 프리미어 채팅이 끝났어요. 요약을 확인해 보세요."
+    "premiereSummaryMessage": "{{story}}: {{chapter}}화 프리미어 채팅이 끝났어요. 요약을 확인해 보세요.",
+    "chapterPostponedTitle": "기다리던 챕터가 연기되었어요",
+    "chapterPostponedMessage": "{{story}}: 작가가 이 챕터의 예약을 취소했어요. 새 시간은 작품 페이지에 표시됩니다.",
+    "scheduleFailedTitle": "예약한 챕터를 공개하지 못했어요",
+    "scheduleFailedMessage": "{{story}}: 예약한 챕터가 제시간에 공개되지 않았어요. 스튜디오에서 지금 공개할 수 있어요."
   },
   "comments": {
     "writeOrAttach": "댓글을 작성하거나 이미지를 첨부해주세요.",

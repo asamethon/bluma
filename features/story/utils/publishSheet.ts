@@ -1,7 +1,7 @@
 import i18n from '@/i18n';
 
-/** Yayın sayfasının hâli: onay ya da yayın sonrası kapanış ("Lansman yap"). */
-export type PublishPhase = 'confirm' | 'done';
+/** Yayın sayfasının hâli: onay, yayın sonrası kapanış ("Lansman yap") ya da plan kuruldu. */
+export type PublishPhase = 'confirm' | 'done' | 'scheduled';
 
 /** Başlık ve tür yayından önce zorunlu (bugünkü `needsStoryInfo` ölçütü). */
 export const titleMissing = (title: string | undefined) => {

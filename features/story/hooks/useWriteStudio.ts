@@ -2,7 +2,7 @@ import { useAppSelector } from '@/store/hooks';
 import i18n from '@/i18n';
 import { storyActions } from '@/store/storyStore';
 import { Story } from '@/types';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert } from 'react-native';
 import { useQuickDraft } from './useQuickDraft';
@@ -14,6 +14,13 @@ export function useWriteStudio() {
 
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  // `schedule_failed` bildirimi: o hikâye açık gelir (menüyü ScheduledChapterMenu açar).
+  const linked = useLocalSearchParams<{ scheduled?: string }>().scheduled;
+  const [linkedSeen, setLinkedSeen] = useState<string | undefined>();
+  if (linked && linked !== linkedSeen) {
+    setLinkedSeen(linked);
+    setExpandedId(linked);
+  }
 
   const load = useCallback(() => {
     if (uid) storyActions.loadUserStories(uid);

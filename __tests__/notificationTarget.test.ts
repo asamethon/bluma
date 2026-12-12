@@ -45,6 +45,13 @@ describe('notificationTarget', () => {
     expect(notificationTarget({ type: 'premiere_started', data: { storyId: 's1' } })).toBeNull();
   });
 
+  it('planlı yayın: ertelendi hikâye sayfasına, yayınlanamadı Stüdyo\'daki planlı bölüme', () => {
+    expect(notificationTarget({ type: 'chapter_postponed', data: { storyId: 's1', chapterId: 'c3' } }))
+      .toEqual({ kind: 'route', value: '/story/s1/preview' });
+    expect(notificationTarget({ type: 'schedule_failed', data: { storyId: 's 1', chapterId: 'c3' } }))
+      .toEqual({ kind: 'route', value: '/(tabs)/write?scheduled=s%201' });
+  });
+
   it('bozuk bölüm numarasını güvenli varsayılanla açar', () => {
     expect(notificationTarget({ type: 'new_chapter', data: { storyId: 's1', chapterNumber: 'x' } }))
       .toEqual({ kind: 'route', value: '/story/s1?chapter=0' });

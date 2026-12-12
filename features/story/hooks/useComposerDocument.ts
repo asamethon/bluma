@@ -5,7 +5,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import { Alert } from 'react-native';
 import { newChapter, openStory } from '../services/storyDraft';
-import type { StudioChapter } from '../utils/chapterContent';
+import type { ChapterSchedule, StudioChapter } from '../utils/chapterContent';
 import { insertChapter } from '../utils/scheduledDraft';
 import { useChapterAutosave } from './useChapterAutosave';
 import { useChapterEditor } from './useChapterEditor';
@@ -111,6 +111,11 @@ export function useComposerDocument(storyId: string, chapterParam?: string) {
       const story = state.story && { ...state.story, chapterIds: published.map(chapter => chapter.id) };
       patch({ isPublished: true, publishedChapters: published, story });
     },
+    /** Plan kuruldu/değişti (`schedule`) ya da kalktı (`null`); yazım servisler tarafından yapıldı. */
+    markScheduled: (chapterId: string, schedule: ChapterSchedule | null) => patch({
+      chapters: state.chapters.map(chapter => (chapter.id !== chapterId ? chapter
+        : schedule ? { ...chapter, schedule } : { id: chapter.id, title: chapter.title, content: chapter.content })),
+    }),
     setChapterTitle: (title: string) => editCurrent({ title }),
     switchTo: (index: number) => goToChapter(index),
     addChapter: () => {
