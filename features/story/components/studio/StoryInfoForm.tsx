@@ -1,7 +1,6 @@
 import { storyInfoFormStyles as styles } from '@/features/story/styles/storyInfoFormStyles';
 import { Button, CategoryChip, IconButton, Text } from '@/components/ui';
 import { Spacing, useTheme } from '@/constants/theme';
-import { StoryCategory } from '@/types';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
@@ -13,6 +12,7 @@ import { StoryStatusField } from './StoryStatusField';
 import { ChoiceTile } from '@/components/ui/ChoiceTile';
 import { Ionicons } from '@expo/vector-icons';
 import { SUPPORTED_LANGUAGES } from '@/i18n';
+import { WRITE_GENRES } from '../../utils/writeGenres';
 
 const CONTENT_WARNING_OPTIONS = [
   { id: 'violence', key: 'studio.contentWarningViolence' },
@@ -39,9 +39,6 @@ const LANGUAGE_LABELS: Record<string, string> = {
   zh: '中文',
 };
 
-const WRITE_GENRES: StoryCategory[] = [
-  'fantasy', 'romance', 'mystery', 'sci_fi', 'drama', 'adventure', 'horror', 'poetry', 'comedy',
-];
 
 type Form = ReturnType<typeof useStoryInfoForm>;
 

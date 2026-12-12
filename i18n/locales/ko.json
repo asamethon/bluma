@@ -266,6 +266,33 @@
         "edit": "편집",
         "note": "본문에 포함되지 않아요. 독자는 챕터 끝에서 투표를 봐요."
       }
+    },
+    "publishSheet": {
+      "title": "챕터 공개",
+      "titleFirst": "이야기 공개",
+      "imprint": "{{number}}장: {{title}}",
+      "minutes": "{{minutes}}분",
+      "attachments_one": "첨부 {{count}}개",
+      "attachments_other": "첨부 {{count}}개",
+      "audience": {
+        "loading": "알림 받을 사람을 계산하는 중…",
+        "both": "팔로워 {{followers}}명과 독자 {{readers}}명이 알림을 받아요",
+        "followers": "팔로워 {{followers}}명이 알림을 받아요",
+        "readers": "독자 {{readers}}명이 알림을 받아요",
+        "none": "아직 알림을 받을 팔로워가 없어요"
+      },
+      "audienceHint": "팔로워와 이 이야기를 자주 읽는 독자에게 알림이 가요",
+      "audienceHintFirst": "팔로워에게 새 이야기가 알려져요",
+      "warningTitle": "콘텐츠 경고",
+      "warningNone": "없음",
+      "note": "공개 후에도 수정할 수 있어요. 독자는 항상 최신 버전을 봐요.",
+      "infoRequired": "공개하려면 제목과 장르를 선택하세요.",
+      "infoLabel": "공개하기 전에",
+      "titlePlaceholder": "이야기 제목",
+      "coverAdd": "표지 추가",
+      "coverChange": "표지 변경",
+      "coverHint": "선택 사항이에요. 나중에 추가할 수 있어요",
+      "publishNow": "지금 공개"
     }
   },
   "saved": {

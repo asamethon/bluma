@@ -266,6 +266,33 @@
         "edit": "編集",
         "note": "本文には含まれません。読者には章の最後に投票が表示されます。"
       }
+    },
+    "publishSheet": {
+      "title": "章を公開",
+      "titleFirst": "物語を公開",
+      "imprint": "第{{number}}章：{{title}}",
+      "minutes": "{{minutes}}分",
+      "attachments_one": "{{count}}件の添付",
+      "attachments_other": "{{count}}件の添付",
+      "audience": {
+        "loading": "通知先を計算しています…",
+        "both": "フォロワー{{followers}}人と読者{{readers}}人に通知されます",
+        "followers": "フォロワー{{followers}}人に通知されます",
+        "readers": "読者{{readers}}人に通知されます",
+        "none": "通知するフォロワーはまだいません"
+      },
+      "audienceHint": "フォロワーとこの物語をよく読む人に通知が届きます",
+      "audienceHintFirst": "フォロワーに新しい物語が届きます",
+      "warningTitle": "コンテンツ警告",
+      "warningNone": "なし",
+      "note": "公開後も編集できます。読者には常に最新版が表示されます。",
+      "infoRequired": "公開するにはタイトルとジャンルを選んでください。",
+      "infoLabel": "公開の前に",
+      "titlePlaceholder": "物語のタイトル",
+      "coverAdd": "表紙を追加",
+      "coverChange": "表紙を変更",
+      "coverHint": "任意。あとで追加できます",
+      "publishNow": "今すぐ公開"
     }
   },
   "saved": {

@@ -17,15 +17,6 @@ export function useComposer(id: string, chParam?: string) {
     CLOSED,
   );
 
-  const { publish, publishing } = useComposerPublish({
-    storyId: id,
-    story: doc.story,
-    chapters: doc.chapters,
-    category: doc.category,
-    isPublished: doc.isPublished,
-    onPublished: doc.markPublished,
-  });
-
   const cur = doc.chapters[doc.index];
   const attachments = useChapterAttachments({
     storyId: id,
@@ -33,6 +24,16 @@ export function useComposer(id: string, chParam?: string) {
     storyPublished: doc.isPublished,
     chapterId: cur?.id,
     chapterWasPublished: !!cur && doc.publishedChapters.some(chapter => chapter.id === cur.id),
+  });
+
+  const { publish, publishing, sheet: publishSheet } = useComposerPublish({
+    storyId: id,
+    story: doc.story,
+    chapters: doc.chapters,
+    category: doc.category,
+    isPublished: doc.isPublished,
+    attachments: attachments.visible ? attachments.count : 0,
+    onPublished: doc.markPublished,
   });
 
   const { editor } = doc;
@@ -52,6 +53,7 @@ export function useComposer(id: string, chParam?: string) {
     deleteChapter: doc.deleteChapter,
     publish,
     publishing,
+    publishSheet,
 
     ...panels,
     toggleFocus: () => setPanels({ focus: !panels.focus }),

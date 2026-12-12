@@ -288,6 +288,33 @@
         "edit": "Düzenle",
         "note": "Metne karışmaz; okur anketi bölümün sonunda görür."
       }
+    },
+    "publishSheet": {
+      "title": "Bölümü yayınla",
+      "titleFirst": "Hikâyeni yayınla",
+      "imprint": "{{number}}. Bölüm: {{title}}",
+      "minutes": "{{minutes}} dk",
+      "attachments_one": "{{count}} ek",
+      "attachments_other": "{{count}} ek",
+      "audience": {
+        "loading": "Kimlerin haber alacağı hesaplanıyor…",
+        "both": "{{followers}} takipçin ve {{readers}} okurun haber alır",
+        "followers": "{{followers}} takipçin haber alır",
+        "readers": "{{readers}} okurun haber alır",
+        "none": "Henüz haber alacak takipçin yok"
+      },
+      "audienceHint": "Takipçilerine ve hikâyeyi düzenli okuyanlara bildirim gider",
+      "audienceHintFirst": "Takipçilerine yeni hikâyen duyurulur",
+      "warningTitle": "İçerik uyarısı",
+      "warningNone": "Yok",
+      "note": "İstersen yayından sonra da düzenleyebilirsin; okurlar en son hâli görür.",
+      "infoRequired": "Yayınlamak için hikâyene bir ad ve tür seç.",
+      "infoLabel": "Yayından önce",
+      "titlePlaceholder": "Hikâyenin adı",
+      "coverAdd": "Kapak ekle",
+      "coverChange": "Kapağı değiştir",
+      "coverHint": "İsteğe bağlı; sonra da ekleyebilirsin",
+      "publishNow": "Şimdi yayınla"
     }
   },
   "saved": {

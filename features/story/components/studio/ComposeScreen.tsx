@@ -2,6 +2,7 @@ import { Screen } from '@/components/ui';
 import { ContentMaxWidth, Spacing, useTheme } from '@/constants/theme';
 import { ChapterSwitcherSheet } from '@/features/story/components/studio/ChapterSwitcherSheet';
 import { ChapterAttachmentSheets } from '@/features/story/components/studio/attachments/ChapterAttachmentSheets';
+import { PublishSheet } from '@/features/story/components/studio/publish/PublishSheet';
 import { ComposerBottomBar } from '@/features/story/components/studio/ComposerBottomBar';
 import { ComposerCanvas } from '@/features/story/components/studio/ComposerCanvas';
 import { ComposerHeader } from '@/features/story/components/studio/ComposerHeader';
@@ -44,6 +45,7 @@ export default function ComposeScreen() {
 
       <ChapterSwitcherSheet c={c} />
       <ChapterAttachmentSheets a={c.attachments} />
+      <PublishSheet c={c} />
       <ComposerPreview c={c} topInset={insets.top} />
 
       <MediaPickerSheet

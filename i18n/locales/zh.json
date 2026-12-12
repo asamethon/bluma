@@ -266,6 +266,33 @@
         "edit": "编辑",
         "note": "不属于正文；读者会在章节末尾看到投票。"
       }
+    },
+    "publishSheet": {
+      "title": "发布章节",
+      "titleFirst": "发布你的故事",
+      "imprint": "第{{number}}章：{{title}}",
+      "minutes": "{{minutes}} 分钟",
+      "attachments_one": "{{count}} 个附件",
+      "attachments_other": "{{count}} 个附件",
+      "audience": {
+        "loading": "正在计算通知对象…",
+        "both": "{{followers}} 位关注者和 {{readers}} 位读者会收到通知",
+        "followers": "{{followers}} 位关注者会收到通知",
+        "readers": "{{readers}} 位读者会收到通知",
+        "none": "还没有可通知的关注者"
+      },
+      "audienceHint": "你的关注者和常读这个故事的读者会收到通知",
+      "audienceHintFirst": "你的关注者会收到新故事的消息",
+      "warningTitle": "内容警告",
+      "warningNone": "无",
+      "note": "发布后仍可编辑；读者始终看到最新版本。",
+      "infoRequired": "请为故事选择标题和类型后再发布。",
+      "infoLabel": "发布之前",
+      "titlePlaceholder": "故事标题",
+      "coverAdd": "添加封面",
+      "coverChange": "更换封面",
+      "coverHint": "可选；之后也可以添加",
+      "publishNow": "立即发布"
     }
   },
   "saved": {

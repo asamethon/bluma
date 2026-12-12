@@ -15,3 +15,13 @@ export type AttachmentAction = 'add' | 'change' | 'remove';
 export function trackAttachmentSet(kind: AttachmentKind, action: AttachmentAction) {
   log('chapter_attachment_set', { kind, action });
 }
+
+/** `publish_sheet_open`: yayın sayfası açıldı (4.5'te yalnız "şimdi"). */
+export function trackPublishSheetOpen(firstPublish: boolean) {
+  log('publish_sheet_open', { mode: 'now', first_publish: firstPublish ? 1 : 0 });
+}
+
+/** `chapter_publish`: bölüm yayınlandı; `attachments` yayınlanan bölümün ek sayısı (0-3). */
+export function trackChapterPublish(attachments: number) {
+  log('chapter_publish', { mode: 'now', premiere: 0, attachments });
+}
