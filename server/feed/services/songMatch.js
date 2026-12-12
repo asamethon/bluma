@@ -4,7 +4,9 @@
 // ertesi gün yeniden aranır. Kota dolunca istek kuyruğa alınır (202).
 // Aramanın seçilebilir adayları sıralı saklanır: oynatıcı videoyu çalamazsa
 // (`reportUnplayable`) sıradaki adaya geçilir; hiçbiri kalmazsa `unplayable`.
+// Bildirimin doğrulanması: services/songReports.js.
 import { rankVideos } from '../lib/pickVideo.js';
+import { createReportGuard } from './songReports.js';
 
 /** Saklanan yedek aday sayısı (arama en çok 8 döndürür). */
 const MAX_CANDIDATES = 8;
@@ -14,8 +16,9 @@ const QUOTA_DAY = "(now() AT TIME ZONE 'America/Los_Angeles')::date";
 const FRESH = "interval '30 days'";
 
 /** Testte sahte istemcilerle kurulur. `dailyLimit`: günlük search.list sayısı. */
-export function createSongMatcher({ pool, itunes, youtube, dailyLimit = 100 }) {
+export function createSongMatcher({ pool, itunes, youtube, dailyLimit = 100, now = Date.now }) {
   const inFlight = new Map();
+  const guard = createReportGuard({ youtube, now });
 
   async function reserveSearch() {
     if (dailyLimit <= 0) return false;
@@ -33,17 +36,22 @@ export function createSongMatcher({ pool, itunes, youtube, dailyLimit = 100 }) {
        ON CONFLICT (day) DO UPDATE SET searches = greatest(youtube_quota.searches, $1)`, [dailyLimit]);
   }
 
-  /** Satırı arar; kota yoksa ya da YouTube hata verirse kuyrukta kalır. Dönen: yeni durum. */
-  async function search(row) {
-    if (!(await reserveSearch())) return { status: 'queued' };
-    let ranked;
+  /** Kota ayırıp arar; sıralı adaylar ya da null (kota yok / YouTube hatası). */
+  async function rankedSearch(row) {
+    if (!(await reserveSearch())) return null;
     try {
-      ranked = rankVideos(await youtube.search(`${row.artist} ${row.title}`), row).slice(0, MAX_CANDIDATES);
+      return rankVideos(await youtube.search(`${row.artist} ${row.title}`), row).slice(0, MAX_CANDIDATES);
     } catch (error) {
       if (error.status === 403) await exhaustQuota();
       console.error('[youtube] arama başarısız:', error.message);
-      return { status: 'queued' };
+      return null;
     }
+  }
+
+  /** Satırı arar; kota yoksa ya da YouTube hata verirse kuyrukta kalır. Dönen: yeni durum. */
+  async function search(row) {
+    const ranked = await rankedSearch(row);
+    if (!ranked) return { status: 'queued' };
     const videoId = ranked[0] ?? null;
     await pool.query(
       `UPDATE song_matches SET status = $2, video_id = $3, refreshed_at = now(), candidates = $4, rejected = '{}',
@@ -73,6 +81,13 @@ export function createSongMatcher({ pool, itunes, youtube, dailyLimit = 100 }) {
     return search({ track_id: trackId, ...song });
   }
 
+  async function currentState(trackId) {
+    const { rows: [row] } = await pool.query(
+      'SELECT status, video_id FROM song_matches WHERE track_id = $1', [trackId]);
+    if (!row) return { status: 'no_match' };
+    return row.status === 'matched' ? { status: 'matched', videoId: row.video_id } : { status: row.status };
+  }
+
   return {
     /** GET /v1/songs/:trackId/youtube → { status: matched|no_match|queued, videoId? }. */
     find(trackId) {
@@ -82,25 +97,51 @@ export function createSongMatcher({ pool, itunes, youtube, dailyLimit = 100 }) {
     },
 
     /**
-     * Oynatıcı `videoId`'yi çalamadı (101/150 gömme yasak, 100 kaldırılmış, bölge): video
-     * reddedilir, sıradaki aday seçilir ve herkes için saklanır. Bildirilen video artık
-     * eşleşme değilse (başka okur az önce bildirdi) bugünkü durum döner, bir şey değişmez.
+     * Oynatıcı `videoId`'yi çalamadı (101/150 gömme yasak, 100 kaldırılmış, bölge). Video
+     * bugünkü eşleşmeyse doğrulanır (songReports.js): bozuksa ya da yeterli farklı kullanıcı
+     * bildirdiyse reddedilir, sıradaki aday herkes için seçilir. Yoksa ya da video artık
+     * eşleşme değilse bugünkü durum döner, bir şey değişmez (istemci yedeğe düşer).
      */
-    async reportUnplayable(trackId, videoId) {
+    async reportUnplayable(trackId, videoId, uid) {
+      const current = await currentState(trackId);
+      if (current.status !== 'matched' || current.videoId !== videoId) return current;
+      if (!(await guard.accept(trackId, videoId, uid))) return current;
       const { rows: [row] } = await pool.query(
-        `UPDATE song_matches
-            SET rejected = CASE WHEN video_id = $2 THEN array_append(rejected, $2) ELSE rejected END
-          WHERE track_id = $1
-          RETURNING status, video_id, candidates, rejected`, [trackId, videoId]);
-      if (!row) return { status: 'no_match' };
-      if (row.status !== 'matched' || row.video_id !== videoId) {
-        return row.status === 'matched' ? { status: 'matched', videoId: row.video_id } : { status: row.status };
-      }
-      const next = row.candidates.find(id => !row.rejected.includes(id)) ?? null;
-      await pool.query(
-        `UPDATE song_matches SET video_id = $2, status = $3, refreshed_at = now()
-          WHERE track_id = $1 AND video_id = $4`, [trackId, next, next ? 'matched' : 'unplayable', videoId]);
+        'SELECT candidates, rejected FROM song_matches WHERE track_id = $1', [trackId]);
+      const rejected = [...row.rejected, videoId];
+      const next = row.candidates.find(id => !rejected.includes(id)) ?? null;
+      const { rowCount } = await pool.query(
+        `UPDATE song_matches SET video_id = $2, status = $3, refreshed_at = now(), rejected = $5
+          WHERE track_id = $1 AND status = 'matched' AND video_id = $4`,
+        [trackId, next, next ? 'matched' : 'unplayable', videoId, rejected]);
+      guard.forget(trackId, videoId);
+      if (!rowCount) return currentState(trackId); // aynı anda başka bildirim geçirdi
       return next ? { status: 'matched', videoId: next } : { status: 'unplayable' };
+    },
+
+    /**
+     * Tek seferlik yeniden değerlendirme (scripts/rematch-songs.js): bugünkü sıralamayla
+     * yeniden arar ve adayları saklar. Sonuç boşsa ve `keepOld` ise eski video tek aday
+     * olarak kalır (çalan şarkı kaybedilmez); değilse `no_match`. Kota yoksa `queued`.
+     */
+    async rematch(row, { keepOld }) {
+      const ranked = await rankedSearch(row);
+      if (!ranked) return { status: 'queued' };
+      const candidates = ranked.length ? ranked : keepOld ? [row.video_id] : [];
+      const videoId = candidates[0] ?? null;
+      const { rowCount } = await pool.query(
+        `UPDATE song_matches SET video_id = $2, status = $3, candidates = $4, rejected = '{}', refreshed_at = now(),
+                matched_at = CASE WHEN video_id IS DISTINCT FROM $2 THEN now() ELSE matched_at END
+          WHERE track_id = $1 AND status = 'matched' AND video_id = $5`,
+        [row.track_id, videoId, videoId ? 'matched' : 'no_match', candidates, row.video_id]);
+      if (!rowCount) return { status: 'skipped' }; // bu arada değişti
+      return videoId ? { status: 'matched', videoId, changed: videoId !== row.video_id } : { status: 'no_match' };
+    },
+
+    /** Bugün (Pasifik günü) harcanan search.list sayısı. */
+    async searchesToday() {
+      const { rows: [row] } = await pool.query(`SELECT searches FROM youtube_quota WHERE day = ${QUOTA_DAY}`);
+      return row?.searches ?? 0;
     },
 
     /** Kuyruktakileri (ve ertesi günü gelmiş `gone` satırlarını) kota bitene dek arar. */

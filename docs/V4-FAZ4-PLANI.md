@@ -167,9 +167,10 @@ reddedilir, `nextChapter` planlı doküman olmadan reddedilir, yazar `premiere` 
 Deploy: `firebase deploy --only firestore:rules` (Samet), **PR 4.7 canlıya çıkmadan önce**. `firestore.indexes.json`
 değişmez (yeni sorgu yok: sunucu planlı bölümleri Postgres aynasından bulur).
 
-### Postgres (`server/feed/migrations/004_author.sql`, `005_premiere.sql`, `006_questions.sql`)
+### Postgres (`server/feed/migrations/004_author.sql`, `005_premiere.sql`, `007_questions.sql`)
 
-Hepsi yalnız ekleme. Göç başına bir sunucu PR'ı (§8).
+Hepsi yalnız ekleme. Göç başına bir sunucu PR'ı (§8). `006` Faz 3 şarkı düzeltmesinin
+(`006_song_candidates.sql`, YouTube yedek adayları, 12 Ara); Yazara Sor bu yüzden `007`.
 
 ```sql
 -- 004_author.sql ------------------------------------------------------------
@@ -292,7 +293,7 @@ CREATE TABLE premiere_reports (
   PRIMARY KEY (message_id, reporter_id)
 );
 
--- 006_questions.sql ---------------------------------------------------------
+-- 007_questions.sql ---------------------------------------------------------
 CREATE TABLE question_settings (
   user_id          text PRIMARY KEY,
   enabled          boolean NOT NULL,
@@ -644,7 +645,7 @@ iş (PR 4.14):
 
 **Her gün tek akşam penceresi** (karar 11 Ara): o gün birleşen sunucu göçü/deploy'u, Firestore kuralları ve OTA
 birlikte, tek seferde. Gün içinde deploy yok. Sıra hep: sunucu (göç + restart + `/health`) → kurallar → OTA.
-Göçler sırayla canlıya çıkar, atlama yok: 004 (Cuma, 4.2) → 005 (Cmt, 4.8) → 006 (Paz ya da Pzt, 4.10 sunucu).
+Göçler sırayla canlıya çıkar, atlama yok: 004 (Cuma, 4.2) → 005 (Cmt, 4.8) → 006 (`006_song_candidates`, şarkı yedeği, 12 Ara) → 007 (4.10 sunucu, `007_questions`).
 - 004 + planlı yayın işi (bayrak kapalı) + sync kaynakları: Cuma 11 Ara akşamı.
 - Firestore kuralları (4.1): Cuma 11 Ara akşamı, 4.1 birleşmişse; değilse ilk akşam.
 - `scheduledPublish` bayrağı ilk kez Pazar 13 Ara akşamı, 4.7 cihaz testinden sonra (test hesabıyla).
@@ -653,7 +654,7 @@ Göçler sırayla canlıya çıkar, atlama yok: 004 (Cuma, 4.2) → 005 (Cmt, 4.
 
 ### Samet'in deploy adımları (Claude hiçbirini çalıştırmaz)
 
-1. `server/feed/scripts/deploy.sh origin/v4/native` (rsync, `npm ci`, `node migrate.js` ile 004/005/006,
+1. `server/feed/scripts/deploy.sh origin/v4/native` (rsync, `npm ci`, `node migrate.js` ile 004/005/006/007,
    `systemctl restart bluma-feed-sync bluma-feed`) → `/health`.
 2. `firebase deploy --only firestore:rules`.
 3. (4.11 için, isteğe bağlı) Sadık Okur geçmişi: `server/feed/scripts/backfill-finishes.js --dry-run` →
@@ -680,7 +681,7 @@ Dal adları `v4/faz4-N-…`, hepsi `v4/native`'e. Her PR'da `npx tsc --noEmit`, 
 | **4.7** | **Planla + Stüdyo:** PublishSheet Planla (çipler, "Başka", prömiyer anahtarı), ScheduledChapterRow, planlı bölüm menüsü (değiştir/prömiyer/şimdi/iptal). **Faz 3 devri: 3.13 Hatırlat uçtan uca cihaz testi** (`V4-YAYIN-ONCESI.md` 4.1, 4.2) bu PR'ın kabulü | 4.2 (deploy), 4.5, kural deploy'u | OTA — **bugünkü binary'de "Başka" gizli, yalnız hazır çipler**; seçici 28 Ara binary'siyle kendiliğinden görünür | İki cihaz (bugünkü binary): yazar planlar (5 dk sonrası) → okur geri sayım + Hatırlat → sunucu yayınlar → okura TEK `chapter_reminder`, takipçiye `new_chapter`; prömiyerli ve prömiyersiz iki tur; iptal → "ertelendi"; 3.0.x cihazda planlı bölüm yayın anına kadar görünmüyor, yazar 3.0.x'te başka bölüm yayınlayınca da görünmüyor |
 | **4.8** | Sunucu B (`005_premiere.sql`): oda uçları, kapı, mesajlar, sayılar, kapanış + Firestore'a taşıma, özet, İlk okurlar, `premiere_started`/`premiere_summary`, şikâyet | 4.2 | **Sunucu** | Yerel: sahte prömiyer, 50+ sahte bitiş (sıra çakışmıyor), kapanış taşıması yarıda kesilip sürdürülüyor |
 | **4.9** | Prömiyer istemcisi: PremiereRoom (açık/kilitli/kapandı), bitiş sinyali, PremiereChatEntry gerçek, İlk okurlar sayfası, üst çubuk işareti, PremiereSummary, "Akış'ta teşekkür et" | 4.7, 4.8, 4.4 | OTA | Üç hesap: biri bitirmeden kilitli, iki hesap konuşuyor, 4 sn gecikme; 1 saat sonra (sunucuda kısaltılmış süreyle) kapandı + yorumlarda; yazarda özet |
-| **4.10** | Yazara Sor: **sunucu kısmı** (`006_questions.sql`, uçlar, bildirimler, admin listesi; Sunucu şeridi) + **istemci** (Yazar şeridi) (QuestionBoxEntry, AskSheet, Gönderildi, Gelen sorular, Yanıtla, ayarlar, Akış `QuestionBlock`, Stüdyo girişi, Soru-Cevap paylaş) | 4.2, 4.4 | **Sunucu** + OTA | İki hesap: anonim ve adlı soru, yazarda "?" ve ad; yanıt Akış'ta ve profilde; soran bildirim alıyor; kapalı kutu görünmüyor; şikâyet admin listesinde; engellenen kişi soru gönderemiyor; anonim anahtarı varsayılan kapalı (yalnız yazar açınca görünüyor); yazar bildiriminde gönderen kimliği yok (Firestore konsolu) |
+| **4.10** | Yazara Sor: **sunucu kısmı** (`007_questions.sql`, uçlar, bildirimler, admin listesi; Sunucu şeridi) + **istemci** (Yazar şeridi) (QuestionBoxEntry, AskSheet, Gönderildi, Gelen sorular, Yanıtla, ayarlar, Akış `QuestionBlock`, Stüdyo girişi, Soru-Cevap paylaş) | 4.2, 4.4 | **Sunucu** + OTA | İki hesap: anonim ve adlı soru, yazarda "?" ve ad; yanıt Akış'ta ve profilde; soran bildirim alıyor; kapalı kutu görünmüyor; şikâyet admin listesinde; engellenen kişi soru gönderemiyor; anonim anahtarı varsayılan kapalı (yalnız yazar açınca görünüyor); yazar bildiriminde gönderen kimliği yok (Firestore konsolu) |
 | **4.11** | Sadık Okur: **sunucu kısmı** gecelik iş, uç, `loyal_reader` bildirimi, rozetler ucu, `backfill-finishes.js` (Sunucu şeridi); **istemci** (Okur şeridi) LoyalReadersRow, Sadık Okurlar ekranı, Sadık Okur oldun, rozetin yorum/paragraf/sohbet/Akış'ta görünmesi, Yazar istatistikleri, profil rozetleri, Ayarlar › Gizlilik › "Sadık Okur listelerinde görün" (`users/{uid}.showInLoyalReaders`, sync aynası); yetişkin hikâyede liste yok; `backfill-finishes.js` (§12-5) | 4.2, 4.4, 4.9 (sohbette rozet) | **Sunucu** + OTA | Yerel: gece işini elle koştur → sıra; gizli hesap ve yetişkin hikâye listede yok; demo hesabıyla rozet yorumda görünüyor |
 | **4.12** | Dönüm noktaları: **sunucu kısmı** sync eşik tespiti, `milestone` bildirimi, admin şikâyet listesi birleştirmesi (Sunucu şeridi); **istemci** kutlama ekranı + 3 kart (Okur şeridi) (gönderi + soru + sohbet) | 4.4, 4.2 | **Sunucu** + OTA | Yerel: eşiği geçir (seed) → tek bildirim, ikinci kez yok |
 | **4.13** | Metinler + kapanış: gizlilik metni (§10), `AKIS-API.md`, analitik son kontrol (§9), `V4-YAYIN-ONCESI.md` doğrulama sorgusuna yeni tablolar, kapanış raporu `V4-FAZ4-KAPANIS.md` | hepsi | OTA | — |
@@ -693,7 +694,7 @@ Dal adları `v4/faz4-N-…`, hepsi `v4/native`'e. Her PR'da `npx tsc --noEmit`, 
 |---|---|---|---|
 | **Cuma 11 Ara** | 4.2 (göç 004) | 4.1 | 4.4 |
 | **Cmt 12 Ara** | 4.8 (göç 005) | 4.3 + 4.5 | 4.6 |
-| **Paz 13 Ara** | 4.10 sunucu (göç 006) | 4.7 | 4.9 |
+| **Paz 13 Ara** | 4.10 sunucu (göç 007) | 4.7 | 4.9 |
 | **Pzt 14 Ara** | 4.11 sunucu | 4.10 istemci | 4.11 istemci |
 | **Sal 15 Ara** | 4.12 sunucu | 4.13 | 4.12 istemci |
 | **Çar 16 Ara** | tampon + tam regresyon | | |

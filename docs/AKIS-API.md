@@ -1,6 +1,6 @@
 # Akış API sözleşmesi (Faz 2 + Faz 3 okuyucu)
 
-Son gözden geçirme: 11 Aralık 2026, PR 3.15 (`server/feed/routes/*.js` ile uç uca karşılaştırıldı).
+Son gözden geçirme: 11 Aralık 2026, PR 3.15 (`server/feed/routes/*.js` ile uç uca karşılaştırıldı); 12 Aralık: şarkı bildirimi doğrulaması.
 
 Sunucu: `server/feed` (Express + Postgres). Kurulum ve VPS adımları:
 [server/feed/README.md](../server/feed/README.md), [VPS-KURULUM-FEED.md](VPS-KURULUM-FEED.md) §8.
@@ -27,7 +27,7 @@ Kök adres `https://blumaapi.d4tecompany.com`; istemcide `EXPO_PUBLIC_FEED_API_U
 - **Hız sınırları** (kişi başına; misafirde IP; `server/feed/limits.js`): okuma 120/dk (bütün `/v1`
   ve `/config`), gönderi+yanıt 5/dk ve 30/sa (bölüm anketi yazma da `postBurst`), beğeni/paylaşım/oy
   60/dk (bölüm anketi oyu, "Haber ver" ve "Hatırlat" da `react`), "şu an okuyor" sinyali 10/dk,
-  sessize alma 60/sa, şikâyet 30/gün.
+  sessize alma 60/sa, şikâyet 30/gün, "video çalınmıyor" bildirimi 10/sa.
 
 ## Görünürlük kuralları (sunucu uygular)
 
@@ -192,7 +192,7 @@ varsa uçlar `404` döner.
 | Uç | Kimlik | Yanıt |
 |---|---|---|
 | `GET /v1/songs/:trackId/youtube` | giriş | `trackId` iTunes parça kimliği (pozitif tam sayı, yoksa `400 bad_track`). `200 { "videoId" }` · `202 { "status": "queued" }` (günlük arama kotası doldu; saatlik iş arar) · `404 no_match` · `404 unplayable` (hiçbir aday burada çalınamadı) · `503 youtube_disabled` (anahtar yok) · `502 upstream`. Ad ve sanatçı sunucunun iTunes lookup'ından; YouTube verisi 30 günden eski sunulmaz. Aramanın seçilebilir adayları sıralı saklanır (`song_matches.candidates`). |
-| `POST /v1/songs/:trackId/youtube/unplayable` | giriş | Gövde `{ "videoId" }` (11 karakter, yoksa `400 bad_video`): oynatıcı bu videoyu çalamadı (101/150 gömme yasak, 100 kaldırılmış, bölge). Video bugünkü eşleşmeyse reddedilir, sıradaki aday herkes için seçilir; yeni arama yapılmaz. `200 { "status": "matched", "videoId" }` · `200 { "status": "unplayable" }` (aday kalmadı; 30 gün sonra yeniden aranır) · `200 { "status": "no_match" }`. Video artık eşleşme değilse bugünkü durum döner. |
+| `POST /v1/songs/:trackId/youtube/unplayable` | giriş | Gövde `{ "videoId" }` (11 karakter, yoksa `400 bad_video`): oynatıcı bu videoyu çalamadı (101/150 gömme yasak, 100 kaldırılmış, bölge). Bildirim herkesin eşleşmesini değiştirdiği için video bugünkü eşleşmeyse sunucu önce `videos.list` ile doğrular (10 dk önbellek): silinmiş, gizli, gömme kapalı ya da TR'de kısıtlıysa tek bildirim yeter; API'ye göre sağlamsa (ya da doğrulanamadıysa) son 24 saatte **en az 2 farklı kullanıcı** bildirmeli. Geçerse video reddedilir, sıradaki aday herkes için seçilir; yeni arama yapılmaz. `200 { "status": "matched", "videoId" }` (yeni video) · `200 { "status": "unplayable" }` (aday kalmadı; 30 gün sonra yeniden aranır) · `200 { "status": "no_match" }`. Geçmezse ya da video artık eşleşme değilse bugünkü durum döner (aynı `videoId`; istemci yedeği gösterir). Hız: kullanıcı başına saatte 10 (`songReport`, `429 rate_limited`). Aday listesi göç `006_song_candidates.sql`. |
 | `GET /v1/chapters/:chapterId/poll?storyId=` | misafir | `{ "question", "options": [{ "label", "votes"? }], "totalVotes", "closed", "myVote", "notify" }`. `votes` yalnız oy verdiysen, anket kapalıysa ya da yazarsan. `storyId` verilirse eşleşmeli. Anket yoksa, hikâye okunamıyorsa ya da `storyId` tutmuyorsa `404 poll_not_found`. |
 | `POST /v1/chapters/:chapterId/poll/vote` `{ "option": 0-3 }` | giriş | Anket görünümü. `409 already_voted` (tek oy, değişmez) · `409 poll_closed` · `400 bad_option` |
 | `POST` / `DELETE /v1/chapters/:chapterId/poll/notify` | giriş | `{ "notify": true\|false }` ("Haber ver"). Kapalı ankette `409 poll_closed`. |

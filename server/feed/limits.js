@@ -29,6 +29,9 @@ export function createLimits(scale = 1) {
     // arası hızlı geçişe pay; fazlası 429 ve istemci sessizce atlar.
     presence: limiter(MIN, 10, scale),
     report: limiter(24 * HOUR, 30, scale),
+    // "Bu video çalınmıyor" bildirimi: herkesin eşleşmesini etkileyebildiği için dar
+    // (okur saatte birkaç şarkı değiştirir). Fazlası 429; istemci yedeğe düşer.
+    songReport: limiter(HOUR, 10, scale),
     // Prömiyer sohbeti (PR 4.8): kullanıcı başına 3 sn'de 1, dakikada 15 mesaj. Yoklama
     // (4 sn'de bir GET) genel `read` kovasında.
     premiereBurst: limiter(3_000, 1, scale),

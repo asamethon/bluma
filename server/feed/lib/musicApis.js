@@ -27,6 +27,24 @@ export const itunes = {
   },
 };
 
+/** Oynatıcının bulunduğu bölge: kullanıcılar Türkiye'de. */
+const REGION = 'TR';
+
+/**
+ * videos.list öğesi bu bölgede gömülü çalınabilir mi: gizli/işlenmemiş değil, gömmeye
+ * açık, bölge kısıtı TR'yi dışlamıyor. Saf fonksiyon (test/songReports.test.js).
+ */
+export function playableHere(item, region = REGION) {
+  if (!item) return false;
+  if (item.status?.embeddable === false) return false;
+  if (item.status?.privacyStatus === 'private') return false;
+  if (item.status?.uploadStatus && item.status.uploadStatus !== 'processed') return false;
+  const restriction = item.contentDetails?.regionRestriction;
+  if (restriction?.allowed && !restriction.allowed.includes(region)) return false;
+  if (restriction?.blocked?.includes(region)) return false;
+  return true;
+}
+
 /**
  * YouTube Data API v3. Anahtar yoksa `enabled` false: uç 503, işler çalışmaz.
  * `YOUTUBE_API_BASE` yalnız yerel deneme içindir (scripts/fake-youtube.js); VPS'te tanımlanmaz.
@@ -53,6 +71,21 @@ export function createYouTube(apiKey = process.env.YOUTUBE_API_KEY, base = proce
       const params = new URLSearchParams({ part: 'status', id: videoIds.join(','), key: apiKey, maxResults: '50' });
       const body = await getJson(`${base}/videos?${params}`);
       return new Set((body.items ?? []).filter(item => item.status?.embeddable !== false).map(item => item.id));
+    },
+    /**
+     * videos.list (1 birim, en çok 50 kimlik): kimlik → { title, channelTitle, playable }.
+     * Listede olmayan kimlik silinmiş ya da gizlidir. `playable`: TR'de gömülü çalınabilir.
+     */
+    async inspect(videoIds) {
+      const params = new URLSearchParams({
+        part: 'snippet,status,contentDetails', id: videoIds.join(','), key: apiKey, maxResults: '50',
+      });
+      const body = await getJson(`${base}/videos?${params}`);
+      return new Map((body.items ?? []).map(item => [item.id, {
+        title: item.snippet?.title ?? '',
+        channelTitle: item.snippet?.channelTitle ?? '',
+        playable: playableHere(item),
+      }]));
     },
   };
 }
