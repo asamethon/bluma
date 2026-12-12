@@ -296,7 +296,52 @@
     },
     "deletePublishedChapterMessage": "Bab ini akan langsung dihapus dari ceritamu yang terbit, beserta komentar, lagu, dan polingnya. Tindakan ini tidak bisa dibatalkan.",
     "deletePublishedFailed": "Bab tidak dapat dihapus",
-    "songNotPlayable": "Lagu ini tidak ada di YouTube atau tidak bisa disematkan; pembaca bisa membukanya di Spotify atau Apple Music."
+    "songNotPlayable": "Lagu ini tidak ada di YouTube atau tidak bisa disematkan; pembaca bisa membukanya di Spotify atau Apple Music.",
+    "schedule": {
+      "tab": "Jadwalkan",
+      "title": "Jadwalkan",
+      "day": "Hari",
+      "hour": "Jam",
+      "today": "Hari ini",
+      "tomorrow": "Besok",
+      "dayChip": "{{weekday}} {{day}}",
+      "other": "Lainnya",
+      "noSlot": "Tidak ada jam tersisa dalam rentang ini.",
+      "sentence": "{{weekday}}, {{date}}, {{time}}",
+      "lead": "{{time}} lagi",
+      "unit": {
+        "day_one": "{{count}} hari",
+        "day_other": "{{count}} hari",
+        "hour_one": "{{count}} jam",
+        "hour_other": "{{count}} jam",
+        "minute_one": "{{count}} mnt",
+        "minute_other": "{{count}} mnt"
+      },
+      "premiere": "Jadikan premiere",
+      "premiereHint": "Hitung mundur dimulai di Feed dan pembaca bisa memasang pengingat. Obrolan langsung 1 jam setelah terbit.",
+      "cta": "Terbitkan {{when}}",
+      "badge": "Dijadwalkan · {{when}}",
+      "storyBadge_one": "{{count}} terjadwal",
+      "storyBadge_other": "{{count}} terjadwal",
+      "rowPremiere": "Premiere",
+      "rowPremiereWaiting_one": "Premiere · {{count}} orang menunggu",
+      "rowPremiereWaiting_other": "Premiere · {{count}} orang menunggu",
+      "doneTitle": "Bab dijadwalkan",
+      "doneMessage": "Terbit {{when}}. Pembacamu sudah bisa melihat hitung mundurnya."
+    },
+    "scheduleMenu": {
+      "title": "Bab terjadwal",
+      "changeTime": "Ubah waktu",
+      "premiereHint": "Obrolan langsung 1 jam setelah terbit",
+      "reminded_one": "{{count}} orang memasang pengingat",
+      "reminded_other": "{{count}} orang memasang pengingat",
+      "publishNow": "Terbitkan sekarang",
+      "publishNowHint": "Yang memasang pengingat langsung diberi tahu",
+      "publishNowConfirm": "Terbitkan bab sekarang?",
+      "cancel": "Batalkan jadwal",
+      "cancelHint": "Bab kembali menjadi draf. Yang menunggu mendapat notifikasi “ditunda”.",
+      "cancelConfirm": "Batalkan jadwal?"
+    }
   },
   "saved": {
     "title": "Cerita tersimpan",
@@ -819,7 +864,11 @@
     "premiereStartedTitle": "Premiere dimulai",
     "premiereStartedMessage": "{{author}} menerbitkan bab {{chapter}} dari \"{{story}}\". Obrolan premiere dibuka selama 1 jam.",
     "premiereSummaryTitle": "Ringkasan premiere-mu sudah siap",
-    "premiereSummaryMessage": "{{story}}: obrolan premiere bab {{chapter}} sudah berakhir. Lihat ringkasannya."
+    "premiereSummaryMessage": "{{story}}: obrolan premiere bab {{chapter}} sudah berakhir. Lihat ringkasannya.",
+    "chapterPostponedTitle": "Bab yang kamu tunggu ditunda",
+    "chapterPostponedMessage": "{{story}}: Penulis membatalkan jadwal bab ini. Waktu barunya akan muncul di halaman cerita.",
+    "scheduleFailedTitle": "Bab terjadwal gagal terbit",
+    "scheduleFailedMessage": "{{story}}: Bab yang kamu jadwalkan tidak terbit tepat waktu. Kamu bisa menerbitkannya sekarang dari Studio."
   },
   "comments": {
     "writeOrAttach": "Silakan tulis komentar atau lampirkan gambar.",

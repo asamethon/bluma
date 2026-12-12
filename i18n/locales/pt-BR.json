@@ -296,7 +296,52 @@
     },
     "deletePublishedChapterMessage": "Este capítulo será removido na hora da sua história publicada, junto com os comentários, a música e a enquete. Não dá para desfazer.",
     "deletePublishedFailed": "Não foi possível excluir o capítulo",
-    "songNotPlayable": "Essa música não está no YouTube ou não pode ser incorporada; os leitores podem abri-la no Spotify ou no Apple Music."
+    "songNotPlayable": "Essa música não está no YouTube ou não pode ser incorporada; os leitores podem abri-la no Spotify ou no Apple Music.",
+    "schedule": {
+      "tab": "Agendar",
+      "title": "Agendar",
+      "day": "Dia",
+      "hour": "Horário",
+      "today": "Hoje",
+      "tomorrow": "Amanhã",
+      "dayChip": "{{weekday}} {{day}}",
+      "other": "Outro",
+      "noSlot": "Não há mais horários livres neste período.",
+      "sentence": "{{weekday}}, {{date}}, {{time}}",
+      "lead": "em {{time}}",
+      "unit": {
+        "day_one": "{{count}} dia",
+        "day_other": "{{count}} dias",
+        "hour_one": "{{count}} h",
+        "hour_other": "{{count}} h",
+        "minute_one": "{{count}} min",
+        "minute_other": "{{count}} min"
+      },
+      "premiere": "Fazer estreia",
+      "premiereHint": "Começa uma contagem regressiva no Feed e os leitores podem ativar lembretes. 1 hora de chat ao vivo depois da publicação.",
+      "cta": "Publicar {{when}}",
+      "badge": "Agendado · {{when}}",
+      "storyBadge_one": "{{count}} agendado",
+      "storyBadge_other": "{{count}} agendados",
+      "rowPremiere": "Estreia",
+      "rowPremiereWaiting_one": "Estreia · {{count}} pessoa esperando",
+      "rowPremiereWaiting_other": "Estreia · {{count}} pessoas esperando",
+      "doneTitle": "Capítulo agendado",
+      "doneMessage": "Vai ao ar {{when}}. Seus leitores já veem a contagem regressiva."
+    },
+    "scheduleMenu": {
+      "title": "Capítulo agendado",
+      "changeTime": "Mudar horário",
+      "premiereHint": "1 hora de chat ao vivo depois da publicação",
+      "reminded_one": "{{count}} pessoa ativou um lembrete",
+      "reminded_other": "{{count}} pessoas ativaram um lembrete",
+      "publishNow": "Publicar agora",
+      "publishNowHint": "Quem ativou lembrete é avisado na hora",
+      "publishNowConfirm": "Publicar o capítulo agora?",
+      "cancel": "Cancelar agendamento",
+      "cancelHint": "O capítulo volta para os rascunhos. Quem está esperando recebe uma notificação de “adiado”.",
+      "cancelConfirm": "Cancelar o agendamento?"
+    }
   },
   "saved": {
     "title": "Histórias salvas",
@@ -819,7 +864,11 @@
     "premiereStartedTitle": "Estreia começou",
     "premiereStartedMessage": "{{author}} publicou o capítulo {{chapter}} de \"{{story}}\". O chat da estreia fica aberto por 1 hora.",
     "premiereSummaryTitle": "O resumo da sua estreia está pronto",
-    "premiereSummaryMessage": "{{story}}: o chat da estreia do capítulo {{chapter}} acabou. Veja o resumo."
+    "premiereSummaryMessage": "{{story}}: o chat da estreia do capítulo {{chapter}} acabou. Veja o resumo.",
+    "chapterPostponedTitle": "Um capítulo que você esperava foi adiado",
+    "chapterPostponedMessage": "{{story}}: O autor cancelou o agendamento deste capítulo. O novo horário vai aparecer na página da história.",
+    "scheduleFailedTitle": "Não foi possível publicar o capítulo agendado",
+    "scheduleFailedMessage": "{{story}}: Seu capítulo agendado não foi publicado a tempo. Você pode publicá-lo agora pelo Estúdio."
   },
   "comments": {
     "writeOrAttach": "Escreva um comentário ou anexe uma imagem.",

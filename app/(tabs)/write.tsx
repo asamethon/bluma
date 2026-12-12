@@ -1,6 +1,7 @@
 import { Screen } from "@/components/ui";
 import { useTheme } from "@/constants/theme";
 import { StudioHub } from "@/features/story/components/studio/StudioHub";
+import { ScheduledChapterMenu } from "@/features/story/components/studio/schedule/ScheduledChapterMenu";
 import { useWriteStudio } from "@/features/story/hooks/useWriteStudio";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -31,6 +32,7 @@ export default function WriteScreen() {
         onDelete={s.deleteStory}
         bottomInset={tabBar}
       />
+      <ScheduledChapterMenu />
     </Screen>
   );
 }

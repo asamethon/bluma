@@ -296,7 +296,52 @@
     },
     "deletePublishedChapterMessage": "この章は公開中のストーリーからすぐに削除され、コメント・曲・アンケートも削除されます。元に戻すことはできません。",
     "deletePublishedFailed": "章を削除できませんでした",
-    "songNotPlayable": "この曲はYouTubeにないか、埋め込みできません。読者はSpotifyまたはApple Musicで開けます。"
+    "songNotPlayable": "この曲はYouTubeにないか、埋め込みできません。読者はSpotifyまたはApple Musicで開けます。",
+    "schedule": {
+      "tab": "予約",
+      "title": "予約",
+      "day": "日付",
+      "hour": "時刻",
+      "today": "今日",
+      "tomorrow": "明日",
+      "dayChip": "{{day}}日({{weekday}})",
+      "other": "その他",
+      "noSlot": "この期間に選べる時刻がありません。",
+      "sentence": "{{date}}({{weekday}}) {{time}}",
+      "lead": "あと{{time}}",
+      "unit": {
+        "day_one": "{{count}}日",
+        "day_other": "{{count}}日",
+        "hour_one": "{{count}}時間",
+        "hour_other": "{{count}}時間",
+        "minute_one": "{{count}}分",
+        "minute_other": "{{count}}分"
+      },
+      "premiere": "プレミア公開にする",
+      "premiereHint": "フィードでカウントダウンが始まり、読者はリマインダーを設定できます。公開後1時間ライブチャット。",
+      "cta": "{{when}}に公開",
+      "badge": "予約済み · {{when}}",
+      "storyBadge_one": "予約{{count}}件",
+      "storyBadge_other": "予約{{count}}件",
+      "rowPremiere": "プレミア",
+      "rowPremiereWaiting_one": "プレミア · {{count}}人が待っています",
+      "rowPremiereWaiting_other": "プレミア · {{count}}人が待っています",
+      "doneTitle": "章を予約しました",
+      "doneMessage": "{{when}}に公開されます。読者にはもうカウントダウンが見えています。"
+    },
+    "scheduleMenu": {
+      "title": "予約中の章",
+      "changeTime": "時刻を変更",
+      "premiereHint": "公開後1時間ライブチャット",
+      "reminded_one": "{{count}}人がリマインダーを設定",
+      "reminded_other": "{{count}}人がリマインダーを設定",
+      "publishNow": "今すぐ公開",
+      "publishNowHint": "リマインダーを設定した人にすぐ通知されます",
+      "publishNowConfirm": "今すぐ章を公開しますか?",
+      "cancel": "予約を取り消す",
+      "cancelHint": "章は下書きに戻ります。待っている人には「延期」の通知が届きます。",
+      "cancelConfirm": "予約を取り消しますか?"
+    }
   },
   "saved": {
     "title": "保存したストーリー",
@@ -819,7 +864,11 @@
     "premiereStartedTitle": "プレミア開始",
     "premiereStartedMessage": "{{author}}さんが「{{story}}」の第{{chapter}}章を公開しました。プレミアチャットは1時間開いています。",
     "premiereSummaryTitle": "プレミアのまとめができました",
-    "premiereSummaryMessage": "{{story}}：第{{chapter}}章のプレミアチャットが終了しました。まとめを見てみよう。"
+    "premiereSummaryMessage": "{{story}}：第{{chapter}}章のプレミアチャットが終了しました。まとめを見てみよう。",
+    "chapterPostponedTitle": "待っていた章が延期されました",
+    "chapterPostponedMessage": "{{story}}: 作者がこの章の予約を取り消しました。新しい日時は作品ページに表示されます。",
+    "scheduleFailedTitle": "予約した章を公開できませんでした",
+    "scheduleFailedMessage": "{{story}}: 予約した章が時間どおりに公開されませんでした。スタジオから今すぐ公開できます。"
   },
   "comments": {
     "writeOrAttach": "コメントを入力するか、画像を添付してください。",

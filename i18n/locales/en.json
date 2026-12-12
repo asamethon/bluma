@@ -318,7 +318,52 @@
     },
     "deletePublishedChapterMessage": "This chapter will be removed from your published story right away, along with its comments, song and poll. This can't be undone.",
     "deletePublishedFailed": "Couldn't delete the chapter",
-    "songNotPlayable": "This song isn’t on YouTube or can’t be embedded; readers can open it in Spotify or Apple Music."
+    "songNotPlayable": "This song isn’t on YouTube or can’t be embedded; readers can open it in Spotify or Apple Music.",
+    "schedule": {
+      "tab": "Schedule",
+      "title": "Schedule",
+      "day": "Day",
+      "hour": "Time",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "dayChip": "{{weekday}} {{day}}",
+      "other": "Other",
+      "noSlot": "No open time left in this window.",
+      "sentence": "{{weekday}}, {{date}}, {{time}}",
+      "lead": "in {{time}}",
+      "unit": {
+        "day_one": "{{count}} day",
+        "day_other": "{{count}} days",
+        "hour_one": "{{count}} hr",
+        "hour_other": "{{count}} hr",
+        "minute_one": "{{count}} min",
+        "minute_other": "{{count}} min"
+      },
+      "premiere": "Make it a premiere",
+      "premiereHint": "A countdown starts in Feed and readers can set reminders. 1 hour of live chat after release.",
+      "cta": "Publish {{when}}",
+      "badge": "Scheduled · {{when}}",
+      "storyBadge_one": "{{count}} scheduled",
+      "storyBadge_other": "{{count}} scheduled",
+      "rowPremiere": "Premiere",
+      "rowPremiereWaiting_one": "Premiere · {{count}} person waiting",
+      "rowPremiereWaiting_other": "Premiere · {{count}} people waiting",
+      "doneTitle": "Chapter scheduled",
+      "doneMessage": "Goes live {{when}}. Your readers can already see the countdown."
+    },
+    "scheduleMenu": {
+      "title": "Scheduled chapter",
+      "changeTime": "Change time",
+      "premiereHint": "1 hour of live chat after release",
+      "reminded_one": "{{count}} person set a reminder",
+      "reminded_other": "{{count}} people set a reminder",
+      "publishNow": "Publish now",
+      "publishNowHint": "People with reminders hear about it right away",
+      "publishNowConfirm": "Publish this chapter now?",
+      "cancel": "Cancel schedule",
+      "cancelHint": "The chapter goes back to drafts. People waiting get a “postponed” notification.",
+      "cancelConfirm": "Cancel the schedule?"
+    }
   },
   "saved": {
     "title": "Saved Stories",
@@ -841,7 +886,11 @@
     "premiereStartedTitle": "Premiere started",
     "premiereStartedMessage": "{{author}} published chapter {{chapter}} of \"{{story}}\". The premiere chat is open for 1 hour.",
     "premiereSummaryTitle": "Your premiere summary is ready",
-    "premiereSummaryMessage": "{{story}}: the premiere chat for chapter {{chapter}} has ended. See the summary."
+    "premiereSummaryMessage": "{{story}}: the premiere chat for chapter {{chapter}} has ended. See the summary.",
+    "chapterPostponedTitle": "A chapter you were waiting for was postponed",
+    "chapterPostponedMessage": "{{story}}: The author canceled this chapter’s schedule. The new time will show on the story page.",
+    "scheduleFailedTitle": "Scheduled chapter couldn’t be published",
+    "scheduleFailedMessage": "{{story}}: Your scheduled chapter wasn’t published on time. You can publish it now from Studio."
   },
   "comments": {
     "writeOrAttach": "Please write a comment or attach an image.",

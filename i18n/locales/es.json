@@ -296,7 +296,52 @@
     },
     "deletePublishedChapterMessage": "Este capítulo se quitará de inmediato de tu historia publicada, junto con sus comentarios, canción y encuesta. No se puede deshacer.",
     "deletePublishedFailed": "No se pudo eliminar el capítulo",
-    "songNotPlayable": "Esta canción no está en YouTube o no se puede insertar; los lectores pueden abrirla en Spotify o Apple Music."
+    "songNotPlayable": "Esta canción no está en YouTube o no se puede insertar; los lectores pueden abrirla en Spotify o Apple Music.",
+    "schedule": {
+      "tab": "Programar",
+      "title": "Programar",
+      "day": "Día",
+      "hour": "Hora",
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "dayChip": "{{weekday}} {{day}}",
+      "other": "Otra",
+      "noSlot": "No quedan horas disponibles en este periodo.",
+      "sentence": "{{weekday}}, {{date}}, {{time}}",
+      "lead": "en {{time}}",
+      "unit": {
+        "day_one": "{{count}} día",
+        "day_other": "{{count}} días",
+        "hour_one": "{{count}} h",
+        "hour_other": "{{count}} h",
+        "minute_one": "{{count}} min",
+        "minute_other": "{{count}} min"
+      },
+      "premiere": "Hacer estreno",
+      "premiereHint": "Empieza una cuenta atrás en el Feed y los lectores pueden activar recordatorios. 1 hora de chat en vivo tras publicar.",
+      "cta": "Publicar {{when}}",
+      "badge": "Programado · {{when}}",
+      "storyBadge_one": "{{count}} programado",
+      "storyBadge_other": "{{count}} programados",
+      "rowPremiere": "Estreno",
+      "rowPremiereWaiting_one": "Estreno · {{count}} persona esperando",
+      "rowPremiereWaiting_other": "Estreno · {{count}} personas esperando",
+      "doneTitle": "Capítulo programado",
+      "doneMessage": "Se publica el {{when}}. Tus lectores ya ven la cuenta atrás."
+    },
+    "scheduleMenu": {
+      "title": "Capítulo programado",
+      "changeTime": "Cambiar hora",
+      "premiereHint": "1 hora de chat en vivo tras publicar",
+      "reminded_one": "{{count}} persona activó un recordatorio",
+      "reminded_other": "{{count}} personas activaron un recordatorio",
+      "publishNow": "Publicar ahora",
+      "publishNowHint": "Quienes activaron recordatorio reciben aviso al instante",
+      "publishNowConfirm": "¿Publicar el capítulo ahora?",
+      "cancel": "Cancelar programación",
+      "cancelHint": "El capítulo vuelve a borradores. Quienes esperan reciben un aviso de “aplazado”.",
+      "cancelConfirm": "¿Cancelar la programación?"
+    }
   },
   "saved": {
     "title": "Historias guardadas",
@@ -819,7 +864,11 @@
     "premiereStartedTitle": "Estreno en marcha",
     "premiereStartedMessage": "{{author}} ha publicado el capítulo {{chapter}} de \"{{story}}\". El chat del estreno estará abierto 1 hora.",
     "premiereSummaryTitle": "Tu resumen del estreno está listo",
-    "premiereSummaryMessage": "{{story}}: el chat del estreno del capítulo {{chapter}} ha terminado. Échale un vistazo al resumen."
+    "premiereSummaryMessage": "{{story}}: el chat del estreno del capítulo {{chapter}} ha terminado. Échale un vistazo al resumen.",
+    "chapterPostponedTitle": "Un capítulo que esperabas se aplazó",
+    "chapterPostponedMessage": "{{story}}: El autor canceló la programación de este capítulo. La nueva hora aparecerá en la página de la historia.",
+    "scheduleFailedTitle": "No se pudo publicar el capítulo programado",
+    "scheduleFailedMessage": "{{story}}: Tu capítulo programado no se publicó a tiempo. Puedes publicarlo ahora desde el Estudio."
   },
   "comments": {
     "writeOrAttach": "Escribe un comentario o adjunta una imagen.",

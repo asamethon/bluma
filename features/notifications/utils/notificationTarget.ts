@@ -64,6 +64,9 @@ export function notificationTarget(input: {
   if (story && (type === 'chapter_reminder' || type === 'poll_result')) {
     return route(data?.chapterNumber !== undefined ? `/story/${story}?chapter=${newChapterIndex}` : `/story/${story}/preview`);
   }
+  // Planlı yayın (PR 4.7): ertelendi → hikâye sayfası; yazara "yayınlanamadı" → Stüdyo'da o planlı bölüm.
+  if (story && type === 'chapter_postponed') return route(`/story/${story}/preview`);
+  if (story && type === 'schedule_failed') return route(`/(tabs)/write?scheduled=${story}`);
   if (story && type === 'like' && chapterIndex !== undefined) return route(`/story/${story}?chapter=${chapterIndex}`);
   if (story && ['like', 'story_published'].includes(type || '')) {
     return route(`/story/${story}/preview`);

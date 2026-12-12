@@ -296,7 +296,52 @@
     },
     "deletePublishedChapterMessage": "此章节将立即从已发布的故事中移除，其评论、歌曲和投票也会一并删除。此操作无法撤销。",
     "deletePublishedFailed": "无法删除章节",
-    "songNotPlayable": "此歌曲不在 YouTube 上或无法嵌入；读者可以在 Spotify 或 Apple Music 中打开。"
+    "songNotPlayable": "此歌曲不在 YouTube 上或无法嵌入；读者可以在 Spotify 或 Apple Music 中打开。",
+    "schedule": {
+      "tab": "定时发布",
+      "title": "定时发布",
+      "day": "日期",
+      "hour": "时间",
+      "today": "今天",
+      "tomorrow": "明天",
+      "dayChip": "{{weekday}} {{day}}日",
+      "other": "其他",
+      "noSlot": "此时间段内已没有可选时间。",
+      "sentence": "{{date}} {{weekday}} {{time}}",
+      "lead": "{{time}}后",
+      "unit": {
+        "day_one": "{{count}}天",
+        "day_other": "{{count}}天",
+        "hour_one": "{{count}}小时",
+        "hour_other": "{{count}}小时",
+        "minute_one": "{{count}}分钟",
+        "minute_other": "{{count}}分钟"
+      },
+      "premiere": "设为首映",
+      "premiereHint": "动态中会开始倒计时，读者可以设置提醒。发布后开放 1 小时实时聊天。",
+      "cta": "{{when}} 发布",
+      "badge": "已定时 · {{when}}",
+      "storyBadge_one": "{{count}} 个定时",
+      "storyBadge_other": "{{count}} 个定时",
+      "rowPremiere": "首映",
+      "rowPremiereWaiting_one": "首映 · {{count}} 人在等待",
+      "rowPremiereWaiting_other": "首映 · {{count}} 人在等待",
+      "doneTitle": "章节已定时",
+      "doneMessage": "将于{{when}}发布。读者已经能看到倒计时。"
+    },
+    "scheduleMenu": {
+      "title": "定时章节",
+      "changeTime": "更改时间",
+      "premiereHint": "发布后开放 1 小时实时聊天",
+      "reminded_one": "{{count}} 人设置了提醒",
+      "reminded_other": "{{count}} 人设置了提醒",
+      "publishNow": "立即发布",
+      "publishNowHint": "设置了提醒的人会立刻收到通知",
+      "publishNowConfirm": "现在发布这一章？",
+      "cancel": "取消定时",
+      "cancelHint": "章节将回到草稿。等待的人会收到“已推迟”通知。",
+      "cancelConfirm": "要取消定时吗？"
+    }
   },
   "saved": {
     "title": "已保存的故事",
@@ -819,7 +864,11 @@
     "premiereStartedTitle": "首映开始",
     "premiereStartedMessage": "{{author}}发布了“{{story}}”第{{chapter}}章。首映聊天开放1小时。",
     "premiereSummaryTitle": "你的首映总结已生成",
-    "premiereSummaryMessage": "{{story}}：第{{chapter}}章的首映聊天已结束。来看看总结吧。"
+    "premiereSummaryMessage": "{{story}}：第{{chapter}}章的首映聊天已结束。来看看总结吧。",
+    "chapterPostponedTitle": "你在等的章节推迟了",
+    "chapterPostponedMessage": "{{story}}：作者取消了这一章的定时。新时间确定后会显示在故事页面。",
+    "scheduleFailedTitle": "定时章节未能发布",
+    "scheduleFailedMessage": "{{story}}：你定时的章节没有按时发布。你可以在工作室中立即发布。"
   },
   "comments": {
     "writeOrAttach": "请写下评论或附加图片。",
