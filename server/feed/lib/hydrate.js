@@ -23,6 +23,8 @@ SELECT p.*,
   EXISTS (SELECT 1 FROM reposts r WHERE r.post_id = p.id AND r.user_id = $2) AS reposted,
   (p.is_theory AND EXISTS (SELECT 1 FROM post_likes al
      WHERE al.post_id = p.id AND al.user_id = ls.author_id)) AS author_liked,
+  q.body AS q_body, q.anonymous AS q_anonymous,
+  qu.id AS qu_id, qu.username AS qu_username, qu.display_name AS qu_display_name, qu.profile_image AS qu_profile_image,
   (SELECT json_agg(json_build_object('id', mu.id, 'username', mu.username))
      FROM users mu WHERE mu.id = ANY (p.mentions)) AS mention_users,
   CASE WHEN $2::text IS NULL OR rt.deleted_at IS NOT NULL OR rt.hidden_at IS NOT NULL THEN false
@@ -39,6 +41,9 @@ LEFT JOIN users su ON su.id = s.author_id
 LEFT JOIN stories ls ON ls.id = p.link_story_id
 LEFT JOIN users lsu ON lsu.id = ls.author_id
 LEFT JOIN posts rt ON rt.id = COALESCE(p.root_id, p.id)
+LEFT JOIN questions q ON q.id = p.question_id
+-- Anonim soruda soran hiç seçilmez (Yazara Sor gizliliği).
+LEFT JOIN users qu ON qu.id = q.asker_id AND NOT q.anonymous
 WHERE p.id = ANY ($1::bigint[])`;
 
 const VISIBLE_SQL = `${SELECT} AND ${visible('p', 'u', '$2')}`;

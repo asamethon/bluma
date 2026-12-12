@@ -9,6 +9,7 @@
 // bir susturma, Sadık Okur sırası ve rozetleri (gecelik iş PR 4.11'de; burada elle).
 // --room (PR 4.8, varsayılan open): son bölüme sahte prömiyer odası, 60 mesaj, 50+ bitiş, İlk
 // okurlar (scripts/premiereDemo.js). `closed`: süresi dolmuş oda (dakikalık kapanış işi denemesi).
+// Yazara Sor (PR 4.10): yazara 4 bekleyen + 2 yanıtlanmış soru (scripts/questionsDemo.js).
 // --plan N: FIRESTORE_EMULATOR_HOST ile çalışan EMÜLATÖRDE hikâyeye N dakika sonrasına planlı bölüm
 // (scheduledChapters + nextChapter) yazar; sync çalışıyorsa ayna, `scheduledPublish` bayrağı açık
 // API'de dakikalık iş yayınlar. Emülatör adresi yoksa Firestore'a hiç dokunulmaz (canlıya yazmaz).
@@ -16,6 +17,7 @@ import pg from 'pg';
 import { DEMO_USERS } from './demoContent.js';
 import { assertLocalDevDb } from './localDb.js';
 import { seedPremiere } from './premiereDemo.js';
+import { seedQuestions } from './questionsDemo.js';
 
 function args(argv) {
   const out = { story: null, plan: null, premiere: true, room: 'open' };
@@ -79,8 +81,9 @@ async function seedPostgres(client, story, room) {
       [userId, story.id, index + 1]);
   }
   const premiere = room === 'none' ? null : await seedPremiere(client, story, { closed: room === 'closed' });
+  const questions = await seedQuestions(client, story);
   await client.query('COMMIT');
-  return { finishes, readers: readers.length, premiere };
+  return { finishes, readers: readers.length, premiere, questions };
 }
 
 /** Emülatörde planlı bölüm: scheduledChapters/{id} + stories.nextChapter (4.1 istemcisinin batch'i). */
@@ -124,6 +127,8 @@ async function main() {
       console.log(`  Prömiyer odası ${room.chapterId} (${room.closed ? 'süresi dolmuş' : 'açık'}): ${room.finishes} bitiş,`
         + ` ${room.messages} mesaj, 50 İlk okur. Uçlar için API'de FEATURE_FLAGS='{"premiere":true}'.`);
     }
+    console.log(`  Yazara Sor: ${result.questions.pending} bekleyen, ${result.questions.answered} yanıtlanmış soru`
+      + ` (${story.author_id}). Uçlar için API'de FEATURE_FLAGS='{"questions":true}'.`);
     if (opts.plan) {
       const plan = await planInEmulator(story.id, opts.plan, opts.premiere);
       console.log(`  Emülatörde planlı bölüm ${plan.chapterId}: ${plan.publishAt.toISOString()}`

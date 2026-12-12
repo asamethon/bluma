@@ -203,7 +203,8 @@ eski istemci) sync kullanıcının Akış'taki bütün izlerini temizler
 yeniden paylaşım ve anket oyları (sayaçlar düşer), bölüm anketi oyları ve
 kendi anketleri, Haber ver/Hatırlat, şu an okuyor, sessize almalar,
 şikâyetler; Faz 4: bölüm bitişleri, hikâye susturmaları, Sadık Okur sırası ve
-rozetleri. Gönderileri silinir; yanıtı ya da alıntısı olan gönderi içeriği
+rozetleri; Yazara Sor: aldığı sorular, ayarı, yanıtsız sorduğu sorular (yanıtlanmışlarda
+kimliği düşer). Gönderileri silinir; yanıtı ya da alıntısı olan gönderi içeriği
 boşaltılmış iz olarak kalır (yanıt ağacı kopmasın).
 
 Sync kopukken silinenler yeniden bağlanmadaki tam eşitlemede yakalanır;
@@ -293,7 +294,10 @@ kartı farkı ve tekilliği, şikâyet ve moderasyon kuyruğu; okuyucu: bölüm 
 hatırlatma ve bekleyen sayısı, yayında/30 günde tek bildirim, şu an okuyor, YouTube eşleştirme
 (aday seçimi, kota, kuyruk, yenileme; dış API'ler sahte); prömiyer: oda açılışı, kapı, eşzamanlı 60 bitişte
 çakışmasız İlk okurlar sırası, mesajlar, engel, silme, şikâyet, hız sınırı, özet, bayrak, kapanış ve taşıma
-(yarıda kesilip sürdürme, silinen mesaj taşınmaz).
+(yarıda kesilip sürdürme, silinen mesaj taşınmaz); şarkı bildirimi doğrulaması ve yeniden değerlendirme
+betiği; Yazara Sor: kutu varsayılanı, ayarlar, anonim izni, engel, yalnız takipçiler, hız/spam, gelen kutusu,
+yanıt (Akış/profil QuestionBlock), sil, şikâyet + admin, günlük özet, saklama, hesap silme, bildirimde gönderen
+kimliği yok (emülatörde de).
 
 ## Yerelde deneme
 
@@ -349,5 +353,11 @@ Aynı betik son bölüme sahte prömiyer odası da kurar (`--room open`, varsay�
 (`demo_okur_NN`) + demo okurlar bölümü bitirmiş, 50 İlk okur, 60 mesaj (2'si silinmiş), 42 Hatırlat.
 `--room closed` süresi dolmuş oda kurar: `"premiere":true` bayraklı API'nin dakikalık işi bir dakika içinde
 kapatır ve (Firestore emülatöründe hikâye varsa) mesajları yorumlara taşır. `--room none` odasız.
+
+Yazara Sor (v4 Faz 4, PR 4.10, `007_questions.sql`): uçlar `/v1/users/:id/question-box`, `/v1/users/:id/questions`,
+`/v1/me/question-settings`, `/v1/questions/...`; yalnız `"questions":true` iken, kapalıyken `404 questions_disabled`.
+Admin: `/v1/admin/question-reports`, `/v1/admin/questions/:id/resolve`. Bildirimler (`question_received`, günlük özet,
+`question_answered`) Firestore'a Admin SDK'yla; yazara gidende gönderen kimliği yok. Saatlik iş 30 günlük saklamayı
+uygular. `seed-author-demo.js` yazara 4 bekleyen + 2 yanıtlanmış soru yazar (anonim izni açık).
 
 Uygulamayı yerel API'ye bağlamak: `EXPO_PUBLIC_FEED_API_URL=http://localhost:8790 npx expo start --dev-client`.

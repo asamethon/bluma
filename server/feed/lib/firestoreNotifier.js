@@ -47,4 +47,14 @@ export const firestoreNotifier = {
     if (result.skipped) console.log(`[reader] ${result.skipped} bildirim zaten vardı, atlandı`);
     return result;
   },
+  /**
+   * Yazara Sor (lib/questionNotices.js): tekil bildirimler bir kez; günlük "N yeni soru"
+   * özeti (`upsert`) her yeni soruda üstüne yazılır ve okunmamışa döner.
+   */
+  async questionNotices(notices) {
+    const collection = adminFirestore().collection('notifications');
+    const stamp = doc => ({ ...doc, createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
+    await Promise.all(notices.filter(item => item.upsert).map(item => collection.doc(item.id).set(stamp(item.doc))));
+    return createOnce(collection, notices.filter(item => !item.upsert), stamp);
+  },
 };

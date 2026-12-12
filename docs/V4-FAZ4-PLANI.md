@@ -304,9 +304,9 @@ CREATE TABLE question_settings (
 CREATE TABLE questions (
   id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   recipient_id  text NOT NULL,
-  asker_id      text NOT NULL,                  -- anonimde de saklanır; istemciye hiç dönmez
+  asker_id      text,                           -- anonimde de saklanır; istemciye hiç dönmez. NULL: soran hesabını sildi
   anonymous     boolean NOT NULL,
-  body          text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 300),
+  body          text NOT NULL CHECK (char_length(body) <= 300),   -- uç 1-300 ister; saklama işi boşaltır
   status        text NOT NULL DEFAULT 'pending'
                 CHECK (status IN ('pending', 'answered', 'deleted', 'removed')),
   answer_post_id bigint REFERENCES posts (id) ON DELETE SET NULL,
@@ -314,17 +314,22 @@ CREATE TABLE questions (
   resolved_at   timestamptz
 );
 CREATE INDEX questions_inbox_idx ON questions (recipient_id, status, created_at DESC);
-CREATE INDEX questions_asker_idx ON questions (asker_id);
+CREATE INDEX questions_asker_idx ON questions (asker_id, created_at);
+CREATE INDEX questions_answer_idx ON questions (answer_post_id) WHERE answer_post_id IS NOT NULL;
 ALTER TABLE posts ADD COLUMN question_id bigint REFERENCES questions (id);
 CREATE UNIQUE INDEX posts_question_idx ON posts (question_id) WHERE question_id IS NOT NULL;
 CREATE TABLE question_reports (
   question_id bigint NOT NULL REFERENCES questions ON DELETE CASCADE,
   reporter_id text NOT NULL,                     -- yalnız alıcı şikâyet edebilir
   reason      text NOT NULL,
+  note        text CHECK (char_length(note) <= 300),
   status      text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'removed', 'dismissed')),
+  resolved_by text,
+  resolved_at timestamptz,
   created_at  timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (question_id, reporter_id)
 );
+CREATE INDEX question_reports_status_idx ON question_reports (status, created_at);
 ```
 
 Neden `reports`'a eklenmedi: `reports.post_id NOT NULL` ve `UNIQUE (reporter_id, post_id)`; soru ve sohbet
@@ -758,9 +763,14 @@ Yeni işlenen veri ve gizlilik politikası (`GIZLILIK-POLITIKASI-V4.md`) ekleri,
 - **İlk okurlardan rozeti** profilde herkese açık.
 - **Prömiyer sohbeti:** mesajlar kamusal (bölümü bitirenlere), kapanınca bölüm yorumu olur; yorumlarla aynı
   kurallar (silme, şikâyet, hesapla silinme).
-- **Yazara Sor anonimliği:** soran kişinin kimliği sunucuda saklanır, yazara ve hiçbir uca dönmez; yalnız kural
-  ihlali incelemesinde ve yasal zorunlulukta kullanılır (tasarımdaki metin politikaya da aynen). Yanıtlanmamış
-  ve silinmiş soruların gövdesi 30 günde boşaltılır. Bildirim dokümanlarına gönderen kimliği yazılmaz.
+- **Yazara Sor anonimliği:** soran kişinin kimliği sunucuda saklanır (`questions.asker_id`), yazara ve hiçbir
+  kullanıcı ucuna dönmez; yalnız admin şikâyet listesinde (kural ihlali incelemesi) ve yasal zorunlulukta
+  kullanılır (tasarımdaki metin politikaya da aynen). Anonim soruda Akış kartı ve gelen kutusu soranı hiç seçmez.
+  Yazara giden `question_received` dokümanında anonim olsun olmasın `senderId` ve soran kimliği yok (adlı soruda
+  yalnız görünen ad metinde); soru metni bildirime girmez. Yanıtlanmamış soru 30 günde silinir, silinmiş ve
+  kaldırılmış soruların gövdesi 30 günde boşaltılır (açık şikâyeti olan beklenir). Soran hesabını silerse
+  yanıtsız soruları silinir, yanıtlanmışlarda kimliği düşer (anonim kalır, yazarın yanıtı yaşar). Engeli,
+  sonradan engellenen anonim soranın sorusunu kutudan düşürmez (kim olduğu çıkarılmasın). (PR 4.10 sunucu)
 - **Hikâye bildirimlerini kapatma:** cihaz değil hesap tercihi (Firestore + sunucu aynası).
 - **App Store App Privacy / Play Veri güvenliği:** yeni kategori yok (User Content › Other User Content ve
   Usage Data › Product Interaction zaten işaretli, `V4-YAYIN-ONCESI.md` 6.2). Kaydet için Photos ekleme izni

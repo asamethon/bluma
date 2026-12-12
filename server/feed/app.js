@@ -13,6 +13,7 @@ import { authorRoutes } from './routes/author.js';
 import { feedRoutes } from './routes/feed.js';
 import { handle } from './routes/handle.js';
 import { premiereRoutes } from './routes/premiere.js';
+import { questionRoutes } from './routes/questions.js';
 import { readerRoutes } from './routes/reader.js';
 import { createPresenceCounter } from './services/presence.js';
 import { noopNotifier } from './services/reportNotices.js';
@@ -61,6 +62,7 @@ export function createApp({
   app.use('/v1', readerRoutes(pool, auth, limits, { songs, presenceCounts: createPresenceCounter() }));
   app.use('/v1', authorRoutes(pool, auth, limits, { flags }));
   app.use('/v1', premiereRoutes(pool, auth, limits, { flags }));
+  app.use('/v1', questionRoutes(pool, auth, limits, { flags, notifier }));
 
   app.use((_req, res) => res.status(404).json({ error: 'not_found' }));
   app.use((error, _req, res, _next) => {

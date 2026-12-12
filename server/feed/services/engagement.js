@@ -68,6 +68,10 @@ export async function retract(tx, id, column) {
   if (post.quoted_post_id) {
     await tx.query('UPDATE posts SET quotes_count = greatest(quotes_count - 1, 0) WHERE id = $1', [post.quoted_post_id]);
   }
+  // Yazara Sor: yanıt silinince soru da görünmez olur (plan §5); moderasyonda `removed`.
+  await tx.query(
+    "UPDATE questions SET status = $2, resolved_at = now() WHERE answer_post_id = $1 AND status = 'answered'",
+    [id, column === 'hidden_at' ? 'removed' : 'deleted']);
   return true;
 }
 

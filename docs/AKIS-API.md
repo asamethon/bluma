@@ -1,6 +1,6 @@
 # Akış API sözleşmesi (Faz 2 + Faz 3 okuyucu)
 
-Son gözden geçirme: 11 Aralık 2026, PR 3.15 (`server/feed/routes/*.js` ile uç uca karşılaştırıldı); 12 Aralık: şarkı bildirimi doğrulaması.
+Son gözden geçirme: 11 Aralık 2026, PR 3.15 (`server/feed/routes/*.js` ile uç uca karşılaştırıldı); 12 Aralık: şarkı bildirimi doğrulaması, Yazara Sor (PR 4.10).
 
 Sunucu: `server/feed` (Express + Postgres). Kurulum ve VPS adımları:
 [server/feed/README.md](../server/feed/README.md), [VPS-KURULUM-FEED.md](VPS-KURULUM-FEED.md) §8.
@@ -20,7 +20,7 @@ Kök adres `https://blumaapi.d4tecompany.com`; istemcide `EXPO_PUBLIC_FEED_API_U
   `bad_media`, `bad_song`, `reply_attachment`, `bad_option`, `cannot_mute_self`, `cannot_report_self`).
   Okuyucu uçlarında ayrıca: `bad_id` / `bad_track` 400, `story_not_found` / `poll_not_found` /
   `no_next_chapter` / `no_match` 404, `own_story` / `poll_has_votes` / `chapter_conflict` 409,
-  `upstream` 502, `youtube_disabled` 503. Bilinmeyen yol `404 not_found`.
+  `upstream` 502, `youtube_disabled` 503. Yazara Sor kodları kendi bölümünde. Bilinmeyen yol `404 not_found`.
 - **Sayfalama:** `?limit=` (varsayılan 20, en fazla 50) ve `?cursor=`. Yanıtta
   `nextCursor` (opak metin; `null` = son sayfa). İmleç başka uca taşınmaz.
 - **Kimlikler** metindir (`"id": "123"`). Zamanlar ISO 8601.
@@ -294,6 +294,55 @@ taşımayı durduramaz). Taşınmış yoruma yanıt, beğeni ve silme sıradan y
 
 `GET /health` (PR 4.8): `"premieres": { "enabled", "open", "stuck" }`. `stuck`: süresi 15 dk'dan önce dolmuş ama
 yorumlara taşınmamış oda; bayrak açıkken > 0 ise `503`.
+
+### Yazara Sor (Faz 4, PR 4.10)
+
+Plan: `docs/V4-FAZ4-PLANI.md` §5, §10; göç `007_questions.sql`. Kullanıcı uçları `questions` bayrağının arkasında:
+kapalıyken `404 questions_disabled` (sunucu kapısı). Admin uçları bayraktan bağımsız.
+
+**Kutu açık mı.** Ayar satırı yoksa (karar §12-10): yayında en az bir hikâyesi olanda **açık**, anonim soru
+**kapalı**, yalnız takipçiler kapalı. Kutu izleyiciye kapalıdır: ayar kapalı, iki yönlü engel, gizli hesabı takip
+etmiyor, "yalnız takipçiler" açık ve takip etmiyor ya da kendi kutusu. Engel kapalı kutudan ayırt edilmez.
+
+**Gizlilik.** Soranın kimliği sunucuda saklanır (moderasyon ve şikâyet için). Anonim soruda yazara giden hiçbir
+yanıtta (`inbox`, Post `question`) ve hiçbir bildirimde yoktur; sorgu kimliği hiç seçmez. Yazara giden
+`question_received` bildiriminde **anonim olsun olmasın** `senderId` ve soran kimliği yoktur; adlı soruda yalnız
+görünen ad metinde. Soranın kimliği yalnız admin şikâyet listesinde döner.
+
+| Uç | Kimlik | Yanıt |
+|---|---|---|
+| `GET /v1/users/:userId/question-box` | misafir | Açıksa `{ "open": true, "allowAnonymous", "followersOnly", "answered" }`, kapalıysa yalnız `{ "open": false }`. `answered`: yanıtlanmış (görünen) soru sayısı. |
+| `POST /v1/users/:userId/questions` `{ "body", "anonymous"? }` | giriş | `201 { "question": { "id", "anonymous", "createdAt" } }`. `body` kırpılır, 1-300 karakter (kod noktası), bağlantı yok. Hatalar: `400 empty_body` · `too_long` · `links_not_allowed` · `bad_input`, `404 user_not_found`, `403 questions_closed` (kapalı, engel, kendine) · `followers_only` · `anonymous_disabled`, `409 duplicate_question` (aynı alıcıya 24 saatte aynı metin), `429 rate_limited` (aynı alıcıya 24 saatte 5, toplam 20; ayrıca `postBurst`/`postHourly`). |
+| `GET /v1/me/question-settings` | giriş | `{ "enabled", "allowAnonymous", "followersOnly", "isDefault" }` (`isDefault`: satır yok, varsayılanlar). |
+| `PUT /v1/me/question-settings` `{ "enabled"?, "allowAnonymous"?, "followersOnly"? }` | giriş | Kısmi; aynı görünüm (`isDefault: false`). Boolean değilse `400 bad_input`. |
+| `GET /v1/questions/inbox?status=pending\|answered&cursor=&limit=` | alıcı | `{ "items": [Soru], "nextCursor", "pendingCount" }` (`pendingCount` yalnız ilk sayfada). En yeni önce. Adlı soranı sonradan engellendiyse soru listeden düşer; anonim soru düşmez (engelden kim olduğu çıkarılmasın). |
+| `POST /v1/questions/:id/answer` `{ "body" }` | alıcı | `201 { "post": Post }`: Akış gönderisi (ekler yok; `#etiket`/`@bahsetme` çıkarılır), soru `answered`. Sorana `question_answered`. `404 question_not_found` (başkasının, silinmiş, kaldırılmış) · `409 already_answered` · `400 empty_body` · `too_long` (500). |
+| `DELETE /v1/questions/:id` | alıcı | `204`. Yalnız yanıt bekleyen; yanıtlanmış `409 already_answered` (yanıt gönderisi silinince soru da `deleted` olur). |
+| `POST /v1/questions/:id/report` `{ "reason", "note"? }` | alıcı | `201 { "ok": true }`, tekrar `200`. `reason` gönderi şikâyetiyle aynı liste; `note` ≤ 300. |
+| `GET /v1/admin/question-reports?status=open\|removed\|dismissed&cursor=` | admin | `{ "items": [{ "question": { "id", "body", "anonymous", "status", "createdAt", "answerPostId", "recipient": User, "askerId", "asker": User\|null }, "reports", "reasons", "firstAt", "lastAt", "entries" }], "nextCursor" }` — soru başına gruplu, en çok bildirilen önce. Gönderi + soru + sohbet şikâyetlerinin tek listede birleşmesi PR 4.12. |
+| `POST /v1/admin/questions/:id/resolve` `{ "action": "remove"\|"dismiss" }` | admin | `{ "resolved" }`. `remove`: soru `removed`, yanıt gönderisi Akış'tan kalkar. Açık şikâyet yoksa `404 no_open_reports`. |
+
+**Soru:** `{ "id", "body", "anonymous", "asker": User | null, "status", "createdAt", "answeredAt", "answerPostId" }` — anonimde
+`asker` her zaman `null`.
+
+**Post'a eklenen alan:** `"question": null | { "id", "body", "anonymous", "asker": User | null }` (yanıt gönderisinde
+QuestionBlock; Akış, profil Gönderiler, detay). Eski istemci alanı tanımaz, yanıtı düz gönderi olarak gösterir.
+
+**Bildirimler** (Firestore `notifications`, deterministik kimlik, Türkçe metin + `data.i18n`; istemci metinleri PR 4.10 istemci):
+
+| Tür | Kime | Kimlik | `data` · `data.i18n` |
+|---|---|---|---|
+| `question_received` | Yazara: günün ilk 3 sorusu ayrı ayrı | `questionReceived_<soru>_<alıcı>` | `{ questionId }` · `notifications.questionReceivedTitle`, `notifications.questionReceivedNamedMessage` `{ name }` (adlı) / `notifications.questionReceivedMessage` `{}` (anonim). `senderId` YOK. |
+| `question_received` (özet) | Yazara: günün 4. ve sonraki soruları tek dokümanda, her yeni soruda üstüne yazılır ve okunmamışa döner (Europe/Istanbul günü) | `questions_<alıcı>_<YYYY-MM-DD>` | `{ digest: true, count }` · `notifications.questionsDigestTitle`, `notifications.questionsDigestMessage` `{ count }`. `senderId` YOK. |
+| `question_answered` | Sorana (anonimde de); soran hesabını sildiyse ya da aralarında engel varsa gitmez | `questionAnswered_<soru>_<soran>` | `{ questionId, postId }`, `senderId` = yazar · `notifications.questionAnsweredTitle`, `notifications.questionAnsweredMessage` `{ name }` |
+
+Üç önek (`questionReceived_`, `questions_`, `questionAnswered_`) istemciye kapalı olmalı (`firestore.rules`
+notifications; ayrı kural PR'ı). Soru metni bildirime girmez.
+
+**Saklama (saatlik iş).** 30 günü dolan yanıtsız soru `deleted` olur ve gövdesi boşalır; silinmiş/kaldırılmış
+soruların gövdesi 30 gün sonra boşalır. Açık şikâyeti olan soru beklenir. Hesap silme: alıcının soruları,
+şikâyetleri ve ayarı gider; soranın yanıtsız soruları gider, yanıtlanmışlarda kimliği düşer (`asker_id` NULL,
+anonim) ki yazarın yanıtı kalsın.
 
 ### Değişmeyenler
 

@@ -68,6 +68,17 @@ function poll(row) {
   };
 }
 
+/** Yazara Sor yanıtı: QuestionBlock. Anonimde `asker` null (sorgu kimliği seçmez). */
+function question(row) {
+  if (!row.question_id) return null;
+  return {
+    id: String(row.question_id),
+    body: row.q_body ?? '',
+    anonymous: row.q_anonymous !== false,
+    asker: row.qu_id ? userRef(row.qu_id, row.qu_username, row.qu_display_name, row.qu_profile_image) : null,
+  };
+}
+
 function quotedPost(row, quoted) {
   if (!row.quoted_post_id) return null;
   // Silinmiş/görünmeyen alıntı: kart "Bu gönderi artık yok" gösterir.
@@ -94,6 +105,7 @@ export function serializePost(row, quoted) {
     theory: row.is_theory,
     authorLiked: row.author_liked === true,
     quotedPost: quotedPost(row, quoted),
+    question: question(row),
     parentId: row.parent_id ? String(row.parent_id) : null,
     rootId: row.root_id ? String(row.root_id) : null,
     depth: row.depth,
