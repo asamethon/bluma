@@ -21,7 +21,7 @@ export default function PremiereRoomScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { top } = useSafeAreaInsets();
-  const { requireAuth } = useGuestGate();
+  const { startAuth } = useGuestGate();
   const params = useLocalSearchParams<RoomParams>();
   const chapterId = params.chapterId ?? '';
   const label = labelFromParams(params);
@@ -35,7 +35,7 @@ export default function PremiereRoomScreen() {
     if (room.isGuest) {
       return (
         <EmptyState icon="chatbubbles-outline" title={t('premiere.guest.title')} description={t('premiere.guest.message')}>
-          <Button label={t('premiere.guest.signIn')} onPress={() => requireAuth('read')} />
+          <Button label={t('premiere.guest.signIn')} onPress={() => startAuth('login')} />
         </EmptyState>
       );
     }

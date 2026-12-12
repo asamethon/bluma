@@ -7,7 +7,12 @@ import { collection, getFirestore, limit, onSnapshot, orderBy, query } from '@re
 import { getUserById } from '../userCache';
 
 const PAGE_SIZE = 50;
-const listener = { pageSize: PAGE_SIZE, storyId: null as string | null, unsubscribe: null as (() => void) | null };
+// Odaklı açılışta (bildirim, prömiyer kökü) hedef ilk sayfada değilse sayfa ikiye katlanarak büyür.
+const FOCUS_MAX_PAGE = 800;
+const listener = {
+  pageSize: PAGE_SIZE, storyId: null as string | null, focusId: null as string | null,
+  unsubscribe: null as (() => void) | null,
+};
 const emptyUser = { id: '', email: '', displayName: '', authProvider: 'email' as const };
 
 const toMillis = (value: any) => {
@@ -40,9 +45,15 @@ function buildTree(comments: Comment[]) {
   }));
 }
 
-export function setupCommentsListener(storyId: string, pageSize = PAGE_SIZE) {
+/**
+ * `focusId` verilirse o yorum yüklenene kadar sayfa büyütülür: örn. prömiyer kökü sohbetin
+ * başlangıç saatini taşır, yanıtları ondan yeni olduğundan 50+ mesajda ilk sayfaya sığmaz
+ * (kök gelmeyince yanıtlar yetim sayılıp gizlenir, liste boş görünürdü).
+ */
+export function setupCommentsListener(storyId: string, pageSize = PAGE_SIZE, focusId?: string) {
   if (listener.unsubscribe && listener.storyId === storyId && listener.pageSize === pageSize) return;
   listener.unsubscribe?.();
+  if (listener.storyId !== storyId) listener.focusId = focusId ?? null;
   listener.storyId = storyId;
   listener.pageSize = pageSize;
   try {
@@ -54,6 +65,12 @@ export function setupCommentsListener(storyId: string, pageSize = PAGE_SIZE) {
     listener.unsubscribe = onSnapshot(source, snapshot => {
       const hasMore = snapshot.docs.length > pageSize;
       const documents = hasMore ? snapshot.docs.slice(0, pageSize) : snapshot.docs;
+      const focusId = listener.focusId;
+      if (focusId && hasMore && pageSize < FOCUS_MAX_PAGE && !documents.some(item => item.id === focusId)) {
+        setupCommentsListener(storyId, pageSize * 2);
+        return;
+      }
+      listener.focusId = null;
       void enrichComments(documents).then(comments => {
         store.dispatch(patchStory({ storyComments: buildTree(comments), storyCommentsHasMore: hasMore }));
       });
@@ -71,6 +88,7 @@ export function cleanupCommentsListener() {
   listener.unsubscribe?.();
   listener.unsubscribe = null;
   listener.storyId = null;
+  listener.focusId = null;
   listener.pageSize = PAGE_SIZE;
   store.dispatch(patchStory({ storyComments: [], storyCommentsHasMore: false }));
 }

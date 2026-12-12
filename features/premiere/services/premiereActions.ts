@@ -9,22 +9,29 @@ import { logger } from '@/utils/logger';
 import type { PremiereMessage } from '../types';
 import { lastServerId, PENDING_PREFIX } from '../utils/messages';
 import { premiereApi, type MessageInput } from './premiereApi';
+import { rememberHidden, restoreHidden } from './hiddenMessages';
 import { loadPremiereMoment } from './premiereMoment';
 import { trackPremiereLockedView, trackPremiereMessage } from './premiereEvents';
+import { viewerKey } from './viewerKey';
 
 const code = (error: unknown) => (error instanceof FeedApiError ? error.code : 'network');
 const inFlight = new Set<string>();
 const lockedSeen = new Set<string>();
 const counter = { pending: 0 };
 
-/** Odanın görünümü. Kilit/kapanış ve oda yokluğu store'a durum olarak yazılır. */
-async function loadRoom(chapterId: string) {
+/**
+ * Odanın görünümü. Kilit/kapanış ve oda yokluğu store'a durum olarak yazılır.
+ * `fromRoom`: oda ekranından okundu; kilitli görüntüleme yalnız o zaman ölçülür
+ * (Akış kartının ön yüklemesi saymaz).
+ */
+async function loadRoom(chapterId: string, fromRoom = false) {
   store.dispatch(roomRequested(chapterId));
+  if (fromRoom) void restoreHidden(chapterId);
   try {
     const view = await premiereApi.room(chapterId);
     store.dispatch(roomReceived(view));
-    if (view.state === 'locked' && !lockedSeen.has(chapterId)) {
-      lockedSeen.add(chapterId);
+    if (fromRoom && view.state === 'locked' && !lockedSeen.has(viewerKey(chapterId))) {
+      lockedSeen.add(viewerKey(chapterId));
       trackPremiereLockedView();
     }
   } catch (error) {
@@ -97,6 +104,7 @@ async function report(chapterId: string, id: string, reason: ReportReason): Prom
   store.dispatch(messageHidden({ chapterId, id, hidden: true }));
   try {
     await premiereApi.report(chapterId, id, reason);
+    rememberHidden(chapterId, id);
     return true;
   } catch {
     store.dispatch(messageHidden({ chapterId, id, hidden: false }));

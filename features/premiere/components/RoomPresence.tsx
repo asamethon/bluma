@@ -36,7 +36,7 @@ export function RoomPresence({ view }: { view: RoomView }) {
             <Avatar
               key={user.id}
               uri={user.profileImage ?? undefined}
-              name={user.displayName || user.username || ''}
+              name={user.displayName || user.username || t('common.anonymous')}
               size={20}
               shape="circle"
               style={index ? styles.overlap : undefined}

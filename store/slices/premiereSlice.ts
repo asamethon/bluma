@@ -3,6 +3,7 @@ import type {
 } from '@/features/premiere/types';
 import { mergeMessages, settlePending } from '@/features/premiere/utils/messages';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { feedReset } from './feedSlice';
 
 /**
  * Prömiyer odaları (v4 Faz 4, PR 4.9). `missing`: oda yok ya da görünmez (404);
@@ -50,7 +51,10 @@ const premiereSlice = createSlice({
     },
     messagesReceived(state, action: PayloadAction<{ chapterId: string; page: MessagesPage }>) {
       const { chapterId, page } = action.payload;
-      state.messages[chapterId] = mergeMessages(state.messages[chapterId] ?? [], page.messages, page.removedIds);
+      const current = state.messages[chapterId] ?? [];
+      // Boş yoklama listeyi yeniden kurmaz: liste (ve FlatList) her 4 sn'de boşuna çizilmez.
+      const changed = page.messages.length > 0 || page.removedIds.some(id => current.some(item => item.id === id));
+      if (changed || !state.messages[chapterId]) state.messages[chapterId] = mergeMessages(current, page.messages, page.removedIds);
       const view = state.rooms[chapterId]?.view;
       if (view) {
         view.inRoom = page.inRoom;
@@ -94,6 +98,10 @@ const premiereSlice = createSlice({
     firstReaderAwarded(state, action: PayloadAction<FirstReaderAward | null>) {
       state.firstReader = action.payload;
     },
+  },
+  // Oturum değişince (çıkış, hesap değişimi) önceki kişinin odaları ve mesajları kalmaz.
+  extraReducers: builder => {
+    builder.addCase(feedReset, () => initialState);
   },
 });
 

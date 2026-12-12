@@ -55,10 +55,11 @@ export function useComments(storyId: string, chapterIndex?: number, chapterId?: 
     filterChapter: chapterIndex !== undefined,
   });
 
+  const focusId = focus?.commentId;
   useEffect(() => {
-    storyActions.setupCommentsListener(storyId);
+    storyActions.setupCommentsListener(storyId, undefined, focusId);
     return storyActions.cleanupCommentsListener;
-  }, [storyId]);
+  }, [storyId, focusId]);
 
   // Satırı yerinde duran paragraf yorumları iki sekmede de gizli (okuyucudaki işaretinde);
   // satırı kaybolanlar alıntısıyla kalır. Başlıktaki sayı listede görünenle aynı.

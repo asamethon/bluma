@@ -3,6 +3,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { premiereActions } from '../services/premiereActions';
 import { trackPremiereJoin, type JoinSource } from '../services/premiereEvents';
+import { viewerKey } from '../services/viewerKey';
 import { usePremiereMessages } from './usePremiereMessages';
 
 /** Oturumda girişi ölçülmüş odalar: geri dönüş/odak yeniden sayılmaz. */
@@ -20,10 +21,10 @@ export function usePremiereRoom(chapterId: string, source?: string) {
 
   useFocusEffect(useCallback(() => {
     if (isGuest || !chapterId) return;
-    void premiereActions.loadRoom(chapterId);
+    void premiereActions.loadRoom(chapterId, true);
     const src = SOURCES.find(item => item === source);
-    if (src && !joined.has(chapterId)) {
-      joined.add(chapterId);
+    if (src && !joined.has(viewerKey(chapterId))) {
+      joined.add(viewerKey(chapterId));
       trackPremiereJoin(src);
     }
   }, [chapterId, isGuest, source]));
