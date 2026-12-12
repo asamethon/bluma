@@ -753,11 +753,12 @@ service cloud.firestore {
     match /notifications/{notificationId} {
       // Sunucu bildirimleri (chapterReminder_…, pollResult_…, PR 3.13; newChapter_…,
       // chapterPostponed_…, scheduleFailed_…, Faz 4 planlı yayın; premiereStarted_…,
-      // premiereSummary_…, Faz 4 prömiyer) yalnız Akış servisi (Admin SDK) yazar; kimlik tahmin edilebilir olduğu için istemci önceden
+      // premiereSummary_…, Faz 4 prömiyer; questionReceived_…, questions_…, questionAnswered_…,
+      // Faz 4 Yazara Sor) yalnız Akış servisi (Admin SDK) yazar; kimlik tahmin edilebilir olduğu için istemci önceden
       // oluşturup asıl bildirimi engelleyemesin. İstemcinin anında yayın duyurusu
       // (announceStory) rastgele kimlikle yazar, etkilenmez.
       allow create: if isSignedIn()
-        && !notificationId.matches('^(chapterReminder|pollResult|newChapter|chapterPostponed|scheduleFailed|premiereStarted|premiereSummary)_.*')
+        && !notificationId.matches('^(chapterReminder|pollResult|newChapter|chapterPostponed|scheduleFailed|premiereStarted|premiereSummary|questionReceived|questions|questionAnswered)_.*')
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.type in
           ['follow', 'follow_request', 'follow_accepted', 'like', 'comment', 'mention', 'story_published', 'new_chapter', 'welcome', 'conversation_announcement', 'board_post']

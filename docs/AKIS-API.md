@@ -336,8 +336,8 @@ QuestionBlock; Akış, profil Gönderiler, detay). Eski istemci alanı tanımaz,
 | `question_received` (özet) | Yazara: günün 4. ve sonraki soruları tek dokümanda, her yeni soruda üstüne yazılır ve okunmamışa döner (Europe/Istanbul günü) | `questions_<alıcı>_<YYYY-MM-DD>` | `{ digest: true, count }` · `notifications.questionsDigestTitle`, `notifications.questionsDigestMessage` `{ count }`. `senderId` YOK. |
 | `question_answered` | Sorana (anonimde de); soran hesabını sildiyse ya da aralarında engel varsa gitmez | `questionAnswered_<soru>_<soran>` | `{ questionId, postId }`, `senderId` = yazar · `notifications.questionAnsweredTitle`, `notifications.questionAnsweredMessage` `{ name }` |
 
-Üç önek (`questionReceived_`, `questions_`, `questionAnswered_`) istemciye kapalı olmalı (`firestore.rules`
-notifications; ayrı kural PR'ı). Soru metni bildirime girmez.
+Üç önek (`questionReceived_`, `questions_`, `questionAnswered_`) istemciye kapalı (`firestore.rules`
+notifications). Test: `scripts/tests/questionPrefixes.rules.test.cjs`. Soru metni bildirime girmez.
 
 **Saklama (saatlik iş).** 30 günü dolan yanıtsız soru `deleted` olur ve gövdesi boşalır; silinmiş/kaldırılmış
 soruların gövdesi 30 gün sonra boşalır. Açık şikâyeti olan soru beklenir. Hesap silme: alıcının soruları,
