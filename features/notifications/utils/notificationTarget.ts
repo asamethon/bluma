@@ -1,3 +1,4 @@
+import { premiereRoomPath } from '@/features/premiere/utils/routes';
 import type { Notification } from '@/types';
 
 type NotificationData = Notification['data'] & { type?: string; senderId?: string };
@@ -51,6 +52,14 @@ export function notificationTarget(input: {
     return route(`/story/${story}/comments${suffix}`);
   }
   if (story && type === 'new_chapter') return route(`/story/${story}?chapter=${newChapterIndex}`);
+  // Prömiyer (PR 4.9): okur odaya (bitirmediyse kilitli görünüm "Okumaya devam et"), yazar özete.
+  const premiereChapter = typeof data?.chapterId === 'string' && data.chapterId ? data.chapterId : null;
+  if (data?.storyId && premiereChapter && (type === 'premiere_started' || type === 'premiere_summary')) {
+    const storyTitle = data.storyTitle || String(data.i18n?.params?.story ?? '');
+    return route(premiereRoomPath(premiereChapter, {
+      storyId: data.storyId, storyTitle, chapterNumber: chapterNumber > 0 ? chapterNumber : undefined,
+    }, type === 'premiere_started' ? 'room' : 'summary'));
+  }
   // Okuyucu bildirimleri (Akış servisi, PR 3.13): hatırlatılan yeni bölüm ya da anketin bölümü.
   if (story && (type === 'chapter_reminder' || type === 'poll_result')) {
     return route(data?.chapterNumber !== undefined ? `/story/${story}?chapter=${newChapterIndex}` : `/story/${story}/preview`);

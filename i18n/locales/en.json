@@ -546,7 +546,9 @@
       "minutesLeft_other": "{{count}} min left",
       "join": "Join the chat",
       "soonTitle": "Premiere chat is coming soon",
-      "soonMessage": "The room where you can talk with other readers will be here very soon."
+      "soonMessage": "The room where you can talk with other readers will be here very soon.",
+      "marker": "premiere",
+      "moveNotice": "When the chat ends, messages move to the chapter comments."
     },
     "offline": {
       "title": "This chapter can’t open without internet",
@@ -835,7 +837,11 @@
     "chapterReminderTitle": "The chapter you were waiting for is out",
     "chapterReminderMessage": "{{story}}: Chapter {{chapter}} is out. Keep reading.",
     "pollResultTitle": "The poll results are in",
-    "pollResultMessage": "See the results of the {{story}} poll."
+    "pollResultMessage": "See the results of the {{story}} poll.",
+    "premiereStartedTitle": "Premiere started",
+    "premiereStartedMessage": "{{author}} published chapter {{chapter}} of \"{{story}}\". The premiere chat is open for 1 hour.",
+    "premiereSummaryTitle": "Your premiere summary is ready",
+    "premiereSummaryMessage": "{{story}}: the premiere chat for chapter {{chapter}} has ended. See the summary."
   },
   "comments": {
     "writeOrAttach": "Please write a comment or attach an image.",
@@ -1549,7 +1555,8 @@
     "event": {
       "new_story": "{{name}} published a new story",
       "new_chapter": "{{name}} published a new chapter",
-      "story_completed": "{{name}} completed their story"
+      "story_completed": "{{name}} completed their story",
+      "premiere_started": "{{name}}'s premiere started"
     },
     "read": "Read",
     "chapterTitle": "Chapter {{number}}: {{title}}",
@@ -1972,6 +1979,110 @@
     },
     "theories": {
       "seeAll": "See all theories (open up to where you've read)"
+    }
+  },
+  "premiere": {
+    "room": {
+      "title": "Premiere chat",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "minutesLeft_one": "{{count}} minute left",
+      "minutesLeft_other": "{{count}} minutes left",
+      "closed": "Closed",
+      "author": "Author",
+      "loyal": "Loyal Reader",
+      "moreHint": "Press and hold for options",
+      "newMessages_one": "{{count}} new message",
+      "newMessages_other": "{{count}} new messages",
+      "empty": "No messages yet. Be the first to write.",
+      "placeholder": "Write to the chat…",
+      "send": "Send",
+      "slowDownTitle": "Slow down a little",
+      "slowDownMessage": "You're writing very fast. Try again in a few seconds.",
+      "sendFailed": "Message couldn't be sent. Check your connection and try again.",
+      "deleteTitle": "Delete message?",
+      "deleteMessage": "Deleted messages aren't moved to the chapter comments.",
+      "deleteFailed": "Message couldn't be deleted.",
+      "moreTitle": "Message",
+      "report": "Report",
+      "inRoom_one": "{{count}} person finished the chapter and is here",
+      "inRoom_other": "{{count}} people finished the chapter and are here",
+      "closesAt": "closes at {{time}}"
+    },
+    "locked": {
+      "title": "Finish the chapter to join the chat",
+      "reason": "To avoid spoilers, the chat is only open to those who finished chapter {{number}}.",
+      "reasonCount_one": "To avoid spoilers, the chat is only open to those who finished chapter {{number}}. {{count}} person is talking now.",
+      "reasonCount_other": "To avoid spoilers, the chat is only open to those who finished chapter {{number}}. {{count}} people are talking now.",
+      "progress": "You've read {{percent}}%",
+      "continue": "Continue reading",
+      "closesAt": "The chat closes at {{time}}; after that the comments stay under the chapter."
+    },
+    "closed": {
+      "title_one": "Chat closed · {{count}} message {{duration}}",
+      "title_other": "Chat closed · {{count}} messages {{duration}}",
+      "hours_one": "in {{count}} hour",
+      "hours_other": "in {{count}} hours",
+      "minutes_one": "in {{count}} minute",
+      "minutes_other": "in {{count}} minutes",
+      "moved": "Messages moved to the chapter comments. You can keep replying there.",
+      "moving": "Messages will move to the chapter comments shortly.",
+      "toComments": "Go to chapter comments"
+    },
+    "report": {
+      "title": "Report message",
+      "subtitle": "Message from {{name}}",
+      "doneTitle": "Report received",
+      "doneMessage": "Thanks. We'll review the message; it's hidden for you now.",
+      "failed": "Report couldn't be sent. Try again."
+    },
+    "guest": {
+      "title": "Premiere chat",
+      "message": "Sign in to join the chat.",
+      "signIn": "Sign in"
+    },
+    "missing": {
+      "title": "This chat doesn't exist",
+      "message": "The premiere chat wasn't found or is no longer visible."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "message": "The chat couldn't load. Try again in a moment."
+    },
+    "summary": {
+      "title": "Premiere summary",
+      "chapter": "Chapter {{number}}",
+      "live": "The chat is still on; numbers are live.",
+      "readers": "Readers in the first hour",
+      "messages": "Chat messages",
+      "comments": "Comments",
+      "reminded": "Reminded and came",
+      "moment": "Most talked-about moment",
+      "paragraphComments_one": "{{count}} paragraph comment",
+      "paragraphComments_other": "{{count}} paragraph comments",
+      "chatMentions_one": "mentioned {{count}} time in the chat",
+      "chatMentions_other": "mentioned {{count}} times in the chat",
+      "poll": "Poll",
+      "votes_one": "{{count}} vote",
+      "votes_other": "{{count}} votes",
+      "firstReaders": "First readers",
+      "firstReadersCount_one": "{{count}} person earned the “First readers” badge",
+      "firstReadersCount_other": "{{count}} people earned the “First readers” badge",
+      "thank": "Say thanks in Feed",
+      "thankDraft": "Thank you to everyone who came to the premiere, read and talked! #FirstReaders",
+      "failed": "The summary couldn't load. Try again in a moment.",
+      "loading": "Loading summary"
+    },
+    "firstReader": {
+      "badge": "New badge",
+      "title": "You're one of the first readers",
+      "body": "You're number {{rank}} to finish chapter {{chapter}} at the premiere. The badge is on your profile.",
+      "share": "Share on Instagram"
+    },
+    "event": {
+      "started": "Premiere started",
+      "hint": "{{story}} · readers who finish join the premiere chat",
+      "open": "Open the premiere chat"
     }
   }
 }

@@ -121,20 +121,27 @@ export type ComposeParams = {
   /** "Akış'ta paylaş" (okuyucu seçimi): alıntı + hikâyesi; bölüm bilgisi varsa bölüm bağı da. */
   quoteText?: string;
   quoteStory?: string;
+  /** Hazır metin (prömiyer özeti "Akış'ta teşekkür et"). */
+  text?: string;
+  /** Bölüm bağı, spoiler ve teori kapalı (teşekkür taslağı). */
+  linkStory?: string;
 };
 
 export function initialDraft(params: ComposeParams): Partial<Draft> {
   const draft: Partial<Draft> = {};
   if (params.tag) draft.body = `#${params.tag} `;
+  if (params.text) draft.body = params.text;
   const number = Number(params.chapterNumber);
   const quote = params.quoteText?.trim();
   if (quote && params.quoteStory) draft.quote = { text: quote, storyId: params.quoteStory };
-  const linkStory = params.theoryStory ?? (draft.quote ? params.quoteStory : undefined);
+  const linkStory = params.theoryStory ?? (draft.quote ? params.quoteStory : params.linkStory);
   if (linkStory && params.chapterId && number > 0) {
-    // Bölümden alıntı da bölümün içeriğini açar: spoiler varsayılan açık, kullanıcı kapatabilir.
+    // Teori ve alıntı bölümün içeriğini açar: spoiler varsayılan açık, kullanıcı kapatabilir.
+    // Düz bölüm bağı (teşekkür taslağı) içerik açmaz: spoiler kapalı.
+    const plainLink = linkStory === params.linkStory && !params.theoryStory && !draft.quote;
     draft.chapterLink = {
       storyId: linkStory, storyTitle: params.storyTitle ?? '', chapterId: params.chapterId,
-      chapterNumber: number, spoiler: true, theory: !!params.theoryStory,
+      chapterNumber: number, spoiler: !plainLink, theory: !!params.theoryStory,
     };
   }
   return draft;

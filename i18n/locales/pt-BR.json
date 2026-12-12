@@ -524,7 +524,9 @@
       "minutesLeft_other": "Faltam {{count}} min",
       "join": "Entrar no chat",
       "soonTitle": "O chat da estreia vem aí",
-      "soonMessage": "A sala para conversar com outros leitores vai estar aqui muito em breve."
+      "soonMessage": "A sala para conversar com outros leitores vai estar aqui muito em breve.",
+      "marker": "estreia",
+      "moveNotice": "Quando o chat acabar, as mensagens vão para os comentários do capítulo."
     },
     "offline": {
       "title": "Este capítulo não abre sem internet",
@@ -813,7 +815,11 @@
     "chapterReminderTitle": "Saiu o capítulo que você esperava",
     "chapterReminderMessage": "{{story}}: o capítulo {{chapter}} saiu. Continue lendo.",
     "pollResultTitle": "Saiu o resultado da enquete",
-    "pollResultMessage": "Veja o resultado da enquete de {{story}}."
+    "pollResultMessage": "Veja o resultado da enquete de {{story}}.",
+    "premiereStartedTitle": "Estreia começou",
+    "premiereStartedMessage": "{{author}} publicou o capítulo {{chapter}} de \"{{story}}\". O chat da estreia fica aberto por 1 hora.",
+    "premiereSummaryTitle": "O resumo da sua estreia está pronto",
+    "premiereSummaryMessage": "{{story}}: o chat da estreia do capítulo {{chapter}} acabou. Veja o resumo."
   },
   "comments": {
     "writeOrAttach": "Escreva um comentário ou anexe uma imagem.",
@@ -1549,7 +1555,8 @@
     "event": {
       "new_story": "{{name}} published a new story",
       "new_chapter": "{{name}} published a new chapter",
-      "story_completed": "{{name}} completed their story"
+      "story_completed": "{{name}} completed their story",
+      "premiere_started": "A estreia de {{name}} começou"
     },
     "read": "Read",
     "chapterTitle": "Chapter {{number}}: {{title}}",
@@ -1972,6 +1979,110 @@
     },
     "theories": {
       "seeAll": "Ver todas as teorias (visíveis até onde você leu)"
+    }
+  },
+  "premiere": {
+    "room": {
+      "title": "Chat da estreia",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "minutesLeft_one": "Falta {{count}} minuto",
+      "minutesLeft_other": "Faltam {{count}} minutos",
+      "closed": "Encerrado",
+      "author": "Autor",
+      "loyal": "Leitor fiel",
+      "moreHint": "Pressione e segure para ver opções",
+      "newMessages_one": "{{count}} mensagem nova",
+      "newMessages_other": "{{count}} mensagens novas",
+      "empty": "Ainda não há mensagens. Escreva você primeiro.",
+      "placeholder": "Escreva no chat…",
+      "send": "Enviar",
+      "slowDownTitle": "Um pouco mais devagar",
+      "slowDownMessage": "Você está escrevendo muito rápido. Tente de novo em alguns segundos.",
+      "sendFailed": "Não foi possível enviar a mensagem. Verifique sua conexão e tente de novo.",
+      "deleteTitle": "Excluir a mensagem?",
+      "deleteMessage": "Mensagens excluídas não vão para os comentários do capítulo.",
+      "deleteFailed": "Não foi possível excluir a mensagem.",
+      "moreTitle": "Mensagem",
+      "report": "Denunciar",
+      "inRoom_one": "{{count}} pessoa terminou o capítulo e está aqui",
+      "inRoom_other": "{{count}} pessoas terminaram o capítulo e estão aqui",
+      "closesAt": "encerra às {{time}}"
+    },
+    "locked": {
+      "title": "Termine o capítulo e entre no chat",
+      "reason": "Para evitar spoilers, o chat é aberto só para quem terminou o capítulo {{number}}.",
+      "reasonCount_one": "Para evitar spoilers, o chat é aberto só para quem terminou o capítulo {{number}}. Agora {{count}} pessoa está conversando.",
+      "reasonCount_other": "Para evitar spoilers, o chat é aberto só para quem terminou o capítulo {{number}}. Agora {{count}} pessoas estão conversando.",
+      "progress": "Você leu {{percent}}%",
+      "continue": "Continuar lendo",
+      "closesAt": "O chat encerra às {{time}}; depois disso, os comentários ficam abaixo do capítulo."
+    },
+    "closed": {
+      "title_one": "Chat encerrado · {{count}} mensagem {{duration}}",
+      "title_other": "Chat encerrado · {{count}} mensagens {{duration}}",
+      "hours_one": "em {{count}} hora",
+      "hours_other": "em {{count}} horas",
+      "minutes_one": "em {{count}} minuto",
+      "minutes_other": "em {{count}} minutos",
+      "moved": "As mensagens foram para os comentários do capítulo. Você pode continuar respondendo por lá.",
+      "moving": "As mensagens vão para os comentários do capítulo em instantes.",
+      "toComments": "Ir para os comentários do capítulo"
+    },
+    "report": {
+      "title": "Denunciar mensagem",
+      "subtitle": "Mensagem de {{name}}",
+      "doneTitle": "Denúncia recebida",
+      "doneMessage": "Obrigado. Vamos analisar a mensagem; ela não aparece mais para você.",
+      "failed": "Não foi possível enviar a denúncia. Tente de novo."
+    },
+    "guest": {
+      "title": "Chat da estreia",
+      "message": "Entre na sua conta para participar do chat.",
+      "signIn": "Entrar"
+    },
+    "missing": {
+      "title": "Esse chat não existe",
+      "message": "O chat da estreia não foi encontrado ou não está mais visível."
+    },
+    "error": {
+      "title": "Algo deu errado",
+      "message": "Não foi possível carregar o chat. Tente de novo daqui a pouco."
+    },
+    "summary": {
+      "title": "Resumo da estreia",
+      "chapter": "Capítulo {{number}}",
+      "live": "O chat ainda está rolando; os números são ao vivo.",
+      "readers": "Leitores na primeira hora",
+      "messages": "Mensagens do chat",
+      "comments": "Comentários",
+      "reminded": "Vieram pelo lembrete",
+      "moment": "Momento mais comentado",
+      "paragraphComments_one": "{{count}} comentário de parágrafo",
+      "paragraphComments_other": "{{count}} comentários de parágrafo",
+      "chatMentions_one": "mencionado {{count}} vez no chat",
+      "chatMentions_other": "mencionado {{count}} vezes no chat",
+      "poll": "Enquete",
+      "votes_one": "{{count}} voto",
+      "votes_other": "{{count}} votos",
+      "firstReaders": "Primeiros leitores",
+      "firstReadersCount_one": "{{count}} pessoa ganhou o selo “Primeiros leitores”",
+      "firstReadersCount_other": "{{count}} pessoas ganharam o selo “Primeiros leitores”",
+      "thank": "Agradecer no Feed",
+      "thankDraft": "Obrigado a todo mundo que veio à estreia, leu e conversou! #PrimeirosLeitores",
+      "failed": "Não foi possível carregar o resumo. Tente de novo daqui a pouco.",
+      "loading": "Carregando resumo"
+    },
+    "firstReader": {
+      "badge": "Novo selo",
+      "title": "Você está entre os primeiros leitores",
+      "body": "Você é a pessoa nº {{rank}} a terminar o capítulo {{chapter}} na estreia. O selo está no seu perfil.",
+      "share": "Compartilhar no Instagram"
+    },
+    "event": {
+      "started": "Estreia começou",
+      "hint": "{{story}} · quem termina entra no chat da estreia",
+      "open": "Abrir o chat da estreia"
     }
   }
 }

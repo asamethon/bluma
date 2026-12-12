@@ -56,6 +56,8 @@ export interface ChapterLink {
 
 export type ReplyPolicy = 'everyone' | 'following' | 'mentioned';
 export type EventType = 'new_story' | 'new_chapter' | 'story_completed';
+/** Kartta görünen olay: yeni bölüm prömiyerse ve oda açıksa "prömiyeri başladı" (istemci, PR 4.9). */
+export type EventLabel = EventType | 'premiere_started';
 
 export interface UnavailablePost {
   id: string;

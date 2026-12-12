@@ -524,7 +524,9 @@
       "minutesLeft_other": "残り{{count}}分",
       "join": "チャットに参加",
       "soonTitle": "プレミアチャットはまもなく",
-      "soonMessage": "ほかの読者と話せるルームがもうすぐここに登場します。"
+      "soonMessage": "ほかの読者と話せるルームがもうすぐここに登場します。",
+      "marker": "プレミア",
+      "moveNotice": "チャットが終わると、メッセージは章のコメントに移動します。"
     },
     "offline": {
       "title": "この章はインターネットなしでは開けません",
@@ -813,7 +815,11 @@
     "chapterReminderTitle": "待っていた章が公開されました",
     "chapterReminderMessage": "{{story}}：第{{chapter}}章が公開されました。続きを読もう。",
     "pollResultTitle": "アンケートの結果が出ました",
-    "pollResultMessage": "{{story}}のアンケート結果を見てみよう。"
+    "pollResultMessage": "{{story}}のアンケート結果を見てみよう。",
+    "premiereStartedTitle": "プレミア開始",
+    "premiereStartedMessage": "{{author}}さんが「{{story}}」の第{{chapter}}章を公開しました。プレミアチャットは1時間開いています。",
+    "premiereSummaryTitle": "プレミアのまとめができました",
+    "premiereSummaryMessage": "{{story}}：第{{chapter}}章のプレミアチャットが終了しました。まとめを見てみよう。"
   },
   "comments": {
     "writeOrAttach": "コメントを入力するか、画像を添付してください。",
@@ -1548,7 +1554,8 @@
     "event": {
       "new_story": "{{name}} published a new story",
       "new_chapter": "{{name}} published a new chapter",
-      "story_completed": "{{name}} completed their story"
+      "story_completed": "{{name}} completed their story",
+      "premiere_started": "{{name}}のプレミアが始まりました"
     },
     "read": "Read",
     "chapterTitle": "Chapter {{number}}: {{title}}",
@@ -1971,6 +1978,110 @@
     },
     "theories": {
       "seeAll": "すべての考察を見る（読んだところまで表示）"
+    }
+  },
+  "premiere": {
+    "room": {
+      "title": "プレミアチャット",
+      "minutes_one": "{{count}}分",
+      "minutes_other": "{{count}}分",
+      "minutesLeft_one": "残り{{count}}分",
+      "minutesLeft_other": "残り{{count}}分",
+      "closed": "終了",
+      "author": "作者",
+      "loyal": "常連読者",
+      "moreHint": "長押しでオプション",
+      "newMessages_one": "新着メッセージ{{count}}件",
+      "newMessages_other": "新着メッセージ{{count}}件",
+      "empty": "まだメッセージはありません。最初に書いてみよう。",
+      "placeholder": "チャットに書く…",
+      "send": "送信",
+      "slowDownTitle": "ちょっとゆっくり",
+      "slowDownMessage": "入力が速すぎます。数秒後にもう一度お試しください。",
+      "sendFailed": "メッセージを送信できませんでした。接続を確認してもう一度お試しください。",
+      "deleteTitle": "メッセージを削除しますか？",
+      "deleteMessage": "削除したメッセージは章のコメントには移動しません。",
+      "deleteFailed": "メッセージを削除できませんでした。",
+      "moreTitle": "メッセージ",
+      "report": "報告する",
+      "inRoom_one": "{{count}}人が章を読み終えてここにいます",
+      "inRoom_other": "{{count}}人が章を読み終えてここにいます",
+      "closesAt": "{{time}}に終了"
+    },
+    "locked": {
+      "title": "章を読み終えてチャットに参加しよう",
+      "reason": "ネタバレ防止のため、チャットは第{{number}}章を読み終えた人だけが参加できます。",
+      "reasonCount_one": "ネタバレ防止のため、チャットは第{{number}}章を読み終えた人だけが参加できます。現在{{count}}人が会話中です。",
+      "reasonCount_other": "ネタバレ防止のため、チャットは第{{number}}章を読み終えた人だけが参加できます。現在{{count}}人が会話中です。",
+      "progress": "{{percent}}%読みました",
+      "continue": "読み続ける",
+      "closesAt": "チャットは{{time}}に終了します。終了後、コメントは章の下に残ります。"
+    },
+    "closed": {
+      "title_one": "チャット終了 · {{duration}}{{count}}件のメッセージ",
+      "title_other": "チャット終了 · {{duration}}{{count}}件のメッセージ",
+      "hours_one": "{{count}}時間で",
+      "hours_other": "{{count}}時間で",
+      "minutes_one": "{{count}}分で",
+      "minutes_other": "{{count}}分で",
+      "moved": "メッセージは章のコメントに移動しました。続きはそちらで返信できます。",
+      "moving": "まもなくメッセージが章のコメントに移動します。",
+      "toComments": "章のコメントへ"
+    },
+    "report": {
+      "title": "メッセージを報告",
+      "subtitle": "{{name}}さんのメッセージ",
+      "doneTitle": "報告を受け付けました",
+      "doneMessage": "ありがとうございます。メッセージを確認します。このメッセージはあなたには表示されなくなりました。",
+      "failed": "報告を送信できませんでした。もう一度お試しください。"
+    },
+    "guest": {
+      "title": "プレミアチャット",
+      "message": "チャットに参加するにはログインしてください。",
+      "signIn": "ログイン"
+    },
+    "missing": {
+      "title": "このチャットは存在しません",
+      "message": "プレミアチャットが見つからないか、すでに表示されていません。"
+    },
+    "error": {
+      "title": "問題が発生しました",
+      "message": "チャットを読み込めませんでした。しばらくしてからもう一度お試しください。"
+    },
+    "summary": {
+      "title": "プレミアのまとめ",
+      "chapter": "第{{number}}章",
+      "live": "チャットは継続中です。数字はリアルタイムです。",
+      "readers": "最初の1時間の読者",
+      "messages": "チャットメッセージ",
+      "comments": "コメント",
+      "reminded": "リマインドで来た人",
+      "moment": "最も盛り上がった瞬間",
+      "paragraphComments_one": "段落コメント{{count}}件",
+      "paragraphComments_other": "段落コメント{{count}}件",
+      "chatMentions_one": "チャットで{{count}}回言及",
+      "chatMentions_other": "チャットで{{count}}回言及",
+      "poll": "アンケート",
+      "votes_one": "{{count}}票",
+      "votes_other": "{{count}}票",
+      "firstReaders": "最初の読者",
+      "firstReadersCount_one": "{{count}}人が「最初の読者」バッジを獲得しました",
+      "firstReadersCount_other": "{{count}}人が「最初の読者」バッジを獲得しました",
+      "thank": "Feedでお礼を伝える",
+      "thankDraft": "プレミアに来て、読んで、語ってくれたみなさん、ありがとう！ #最初の読者",
+      "failed": "まとめを読み込めませんでした。しばらくしてからもう一度お試しください。",
+      "loading": "まとめを読み込み中"
+    },
+    "firstReader": {
+      "badge": "新しいバッジ",
+      "title": "あなたは最初の読者のひとりです",
+      "body": "プレミアで第{{chapter}}章を{{rank}}番目に読み終えました。バッジはプロフィールにあります。",
+      "share": "Instagramでシェア"
+    },
+    "event": {
+      "started": "プレミア開始",
+      "hint": "{{story}} · 読み終えるとプレミアチャットに参加できます",
+      "open": "プレミアチャットを開く"
     }
   }
 }

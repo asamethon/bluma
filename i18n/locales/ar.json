@@ -524,7 +524,9 @@
       "minutesLeft_other": "بقيت {{count}} دقائق",
       "join": "انضم إلى الدردشة",
       "soonTitle": "دردشة العرض الأول قريبًا",
-      "soonMessage": "الغرفة التي تتحدث فيها مع القرّاء الآخرين ستكون هنا قريبًا جدًا."
+      "soonMessage": "الغرفة التي تتحدث فيها مع القرّاء الآخرين ستكون هنا قريبًا جدًا.",
+      "marker": "العرض الأول",
+      "moveNotice": "عند انتهاء الدردشة تنتقل الرسائل إلى تعليقات الفصل."
     },
     "offline": {
       "title": "لا يمكن فتح هذا الفصل دون إنترنت",
@@ -813,7 +815,11 @@
     "chapterReminderTitle": "الفصل الذي كنت تنتظره متاح الآن",
     "chapterReminderMessage": "{{story}}: الفصل {{chapter}} متاح الآن. تابع القراءة.",
     "pollResultTitle": "ظهرت نتيجة الاستطلاع",
-    "pollResultMessage": "اطّلع على نتيجة استطلاع {{story}}."
+    "pollResultMessage": "اطّلع على نتيجة استطلاع {{story}}.",
+    "premiereStartedTitle": "بدأ العرض الأول",
+    "premiereStartedMessage": "نشر {{author}} الفصل {{chapter}} من \"{{story}}\". دردشة العرض الأول مفتوحة لمدة ساعة.",
+    "premiereSummaryTitle": "ملخص العرض الأول جاهز",
+    "premiereSummaryMessage": "{{story}}: انتهت دردشة العرض الأول للفصل {{chapter}}. اطّلع على الملخص."
   },
   "comments": {
     "writeOrAttach": "يرجى كتابة تعليق أو إرفاق صورة.",
@@ -1548,7 +1554,8 @@
     "event": {
       "new_story": "{{name}} published a new story",
       "new_chapter": "{{name}} published a new chapter",
-      "story_completed": "{{name}} completed their story"
+      "story_completed": "{{name}} completed their story",
+      "premiere_started": "بدأ العرض الأول لـ {{name}}"
     },
     "read": "Read",
     "chapterTitle": "Chapter {{number}}: {{title}}",
@@ -1971,6 +1978,110 @@
     },
     "theories": {
       "seeAll": "عرض كل النظريات (مفتوحة حتى حيث وصلت في القراءة)"
+    }
+  },
+  "premiere": {
+    "room": {
+      "title": "دردشة العرض الأول",
+      "minutes_one": "{{count}} د",
+      "minutes_other": "{{count}} د",
+      "minutesLeft_one": "بقيت {{count}} دقيقة",
+      "minutesLeft_other": "بقيت {{count}} دقائق",
+      "closed": "مُغلقة",
+      "author": "كاتب",
+      "loyal": "قارئ وفيّ",
+      "moreHint": "اضغط مطولًا لعرض الخيارات",
+      "newMessages_one": "{{count}} رسالة جديدة",
+      "newMessages_other": "{{count}} رسائل جديدة",
+      "empty": "لا توجد رسائل بعد. كن أول من يكتب.",
+      "placeholder": "اكتب في الدردشة…",
+      "send": "إرسال",
+      "slowDownTitle": "تمهّل قليلًا",
+      "slowDownMessage": "أنت تكتب بسرعة كبيرة. جرّب مجددًا بعد ثوانٍ.",
+      "sendFailed": "تعذّر إرسال الرسالة. تحقق من اتصالك وحاول مجددًا.",
+      "deleteTitle": "حذف الرسالة؟",
+      "deleteMessage": "الرسائل المحذوفة لا تنتقل إلى تعليقات الفصل.",
+      "deleteFailed": "تعذّر حذف الرسالة.",
+      "moreTitle": "رسالة",
+      "report": "إبلاغ",
+      "inRoom_one": "{{count}} شخص أنهى الفصل وهو هنا",
+      "inRoom_other": "{{count}} أشخاص أنهوا الفصل وهم هنا",
+      "closesAt": "تُغلق عند {{time}}"
+    },
+    "locked": {
+      "title": "أنهِ الفصل وانضم إلى الدردشة",
+      "reason": "تجنّبًا للحرق، الدردشة مفتوحة فقط لمن أنهى الفصل {{number}}.",
+      "reasonCount_one": "تجنّبًا للحرق، الدردشة مفتوحة فقط لمن أنهى الفصل {{number}}. يتحدث الآن {{count}} شخص.",
+      "reasonCount_other": "تجنّبًا للحرق، الدردشة مفتوحة فقط لمن أنهى الفصل {{number}}. يتحدث الآن {{count}} أشخاص.",
+      "progress": "قرأت {{percent}}٪",
+      "continue": "تابع القراءة",
+      "closesAt": "تُغلق الدردشة عند {{time}}؛ بعدها تبقى التعليقات أسفل الفصل."
+    },
+    "closed": {
+      "title_one": "أُغلقت الدردشة · {{count}} رسالة {{duration}}",
+      "title_other": "أُغلقت الدردشة · {{count}} رسائل {{duration}}",
+      "hours_one": "خلال {{count}} ساعة",
+      "hours_other": "خلال {{count}} ساعات",
+      "minutes_one": "خلال {{count}} دقيقة",
+      "minutes_other": "خلال {{count}} دقائق",
+      "moved": "انتقلت الرسائل إلى تعليقات الفصل. يمكنك متابعة الرد هناك.",
+      "moving": "ستنتقل الرسائل إلى تعليقات الفصل بعد قليل.",
+      "toComments": "اذهب إلى تعليقات الفصل"
+    },
+    "report": {
+      "title": "إبلاغ عن الرسالة",
+      "subtitle": "رسالة من {{name}}",
+      "doneTitle": "وصلنا بلاغك",
+      "doneMessage": "شكرًا لك. سنراجع الرسالة؛ وهي مخفية عنك الآن.",
+      "failed": "تعذّر إرسال البلاغ. حاول مجددًا."
+    },
+    "guest": {
+      "title": "دردشة العرض الأول",
+      "message": "سجّل الدخول للانضمام إلى الدردشة.",
+      "signIn": "تسجيل الدخول"
+    },
+    "missing": {
+      "title": "هذه الدردشة غير موجودة",
+      "message": "لم يتم العثور على دردشة العرض الأول أو لم تعد ظاهرة."
+    },
+    "error": {
+      "title": "حدث خطأ ما",
+      "message": "تعذّر تحميل الدردشة. حاول مجددًا بعد قليل."
+    },
+    "summary": {
+      "title": "ملخص العرض الأول",
+      "chapter": "الفصل {{number}}",
+      "live": "الدردشة مستمرة؛ الأرقام مباشرة.",
+      "readers": "قرّاء الساعة الأولى",
+      "messages": "رسائل الدردشة",
+      "comments": "التعليقات",
+      "reminded": "جاؤوا بعد التذكير",
+      "moment": "أكثر لحظة نقاشًا",
+      "paragraphComments_one": "{{count}} تعليق على فقرة",
+      "paragraphComments_other": "{{count}} تعليقات على فقرات",
+      "chatMentions_one": "ذُكرت {{count}} مرة في الدردشة",
+      "chatMentions_other": "ذُكرت {{count}} مرات في الدردشة",
+      "poll": "استطلاع",
+      "votes_one": "{{count}} صوت",
+      "votes_other": "{{count}} أصوات",
+      "firstReaders": "القرّاء الأوائل",
+      "firstReadersCount_one": "حصل {{count}} شخص على شارة “القرّاء الأوائل”",
+      "firstReadersCount_other": "حصل {{count}} أشخاص على شارة “القرّاء الأوائل”",
+      "thank": "اشكرهم في Feed",
+      "thankDraft": "شكرًا لكل من حضر العرض الأول وقرأ وتحدّث! #القراء_الأوائل",
+      "failed": "تعذّر تحميل الملخص. حاول مجددًا بعد قليل.",
+      "loading": "جارٍ تحميل الملخص"
+    },
+    "firstReader": {
+      "badge": "شارة جديدة",
+      "title": "أنت من القرّاء الأوائل",
+      "body": "أنت رقم {{rank}} في إنهاء الفصل {{chapter}} خلال العرض الأول. الشارة في ملفك الشخصي.",
+      "share": "شارك على Instagram"
+    },
+    "event": {
+      "started": "بدأ العرض الأول",
+      "hint": "{{story}} · من ينهي الفصل ينضم إلى دردشة العرض الأول",
+      "open": "افتح دردشة العرض الأول"
     }
   }
 }

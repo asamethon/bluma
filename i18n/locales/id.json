@@ -524,7 +524,9 @@
       "minutesLeft_other": "{{count}} mnt lagi",
       "join": "Ikut mengobrol",
       "soonTitle": "Obrolan premiere segera hadir",
-      "soonMessage": "Ruang untuk mengobrol dengan pembaca lain akan segera ada di sini."
+      "soonMessage": "Ruang untuk mengobrol dengan pembaca lain akan segera ada di sini.",
+      "marker": "premiere",
+      "moveNotice": "Setelah obrolan berakhir, pesan dipindahkan ke komentar bab."
     },
     "offline": {
       "title": "Bab ini tidak bisa dibuka tanpa internet",
@@ -813,7 +815,11 @@
     "chapterReminderTitle": "Bab yang kamu tunggu sudah terbit",
     "chapterReminderMessage": "{{story}}: Bab {{chapter}} sudah terbit. Lanjutkan membaca.",
     "pollResultTitle": "Hasil polling sudah keluar",
-    "pollResultMessage": "Lihat hasil polling {{story}}."
+    "pollResultMessage": "Lihat hasil polling {{story}}.",
+    "premiereStartedTitle": "Premiere dimulai",
+    "premiereStartedMessage": "{{author}} menerbitkan bab {{chapter}} dari \"{{story}}\". Obrolan premiere dibuka selama 1 jam.",
+    "premiereSummaryTitle": "Ringkasan premiere-mu sudah siap",
+    "premiereSummaryMessage": "{{story}}: obrolan premiere bab {{chapter}} sudah berakhir. Lihat ringkasannya."
   },
   "comments": {
     "writeOrAttach": "Silakan tulis komentar atau lampirkan gambar.",
@@ -1548,7 +1554,8 @@
     "event": {
       "new_story": "{{name}} published a new story",
       "new_chapter": "{{name}} published a new chapter",
-      "story_completed": "{{name}} completed their story"
+      "story_completed": "{{name}} completed their story",
+      "premiere_started": "Premiere {{name}} dimulai"
     },
     "read": "Read",
     "chapterTitle": "Chapter {{number}}: {{title}}",
@@ -1971,6 +1978,110 @@
     },
     "theories": {
       "seeAll": "Lihat semua teori (terbuka sampai bagian yang kamu baca)"
+    }
+  },
+  "premiere": {
+    "room": {
+      "title": "Obrolan premiere",
+      "minutes_one": "{{count}} mnt",
+      "minutes_other": "{{count}} mnt",
+      "minutesLeft_one": "Sisa {{count}} menit",
+      "minutesLeft_other": "Sisa {{count}} menit",
+      "closed": "Ditutup",
+      "author": "Penulis",
+      "loyal": "Pembaca Setia",
+      "moreHint": "Tekan dan tahan untuk opsi",
+      "newMessages_one": "{{count}} pesan baru",
+      "newMessages_other": "{{count}} pesan baru",
+      "empty": "Belum ada pesan. Jadilah yang pertama menulis.",
+      "placeholder": "Tulis di obrolan…",
+      "send": "Kirim",
+      "slowDownTitle": "Pelan-pelan dulu",
+      "slowDownMessage": "Kamu menulis terlalu cepat. Coba lagi beberapa detik lagi.",
+      "sendFailed": "Pesan gagal dikirim. Periksa koneksimu lalu coba lagi.",
+      "deleteTitle": "Hapus pesan?",
+      "deleteMessage": "Pesan yang dihapus tidak dipindahkan ke komentar bab.",
+      "deleteFailed": "Pesan gagal dihapus.",
+      "moreTitle": "Pesan",
+      "report": "Laporkan",
+      "inRoom_one": "{{count}} orang selesai membaca bab dan ada di sini",
+      "inRoom_other": "{{count}} orang selesai membaca bab dan ada di sini",
+      "closesAt": "ditutup pukul {{time}}"
+    },
+    "locked": {
+      "title": "Selesaikan bab untuk ikut mengobrol",
+      "reason": "Agar tidak ada spoiler, obrolan hanya terbuka untuk yang sudah menyelesaikan bab {{number}}.",
+      "reasonCount_one": "Agar tidak ada spoiler, obrolan hanya terbuka untuk yang sudah menyelesaikan bab {{number}}. Saat ini {{count}} orang sedang mengobrol.",
+      "reasonCount_other": "Agar tidak ada spoiler, obrolan hanya terbuka untuk yang sudah menyelesaikan bab {{number}}. Saat ini {{count}} orang sedang mengobrol.",
+      "progress": "Kamu sudah membaca {{percent}}%",
+      "continue": "Lanjut membaca",
+      "closesAt": "Obrolan ditutup pukul {{time}}; setelah itu komentar tetap ada di bawah bab."
+    },
+    "closed": {
+      "title_one": "Obrolan ditutup · {{count}} pesan {{duration}}",
+      "title_other": "Obrolan ditutup · {{count}} pesan {{duration}}",
+      "hours_one": "dalam {{count}} jam",
+      "hours_other": "dalam {{count}} jam",
+      "minutes_one": "dalam {{count}} menit",
+      "minutes_other": "dalam {{count}} menit",
+      "moved": "Pesan sudah dipindahkan ke komentar bab. Kamu bisa lanjut membalas di sana.",
+      "moving": "Pesan akan segera dipindahkan ke komentar bab.",
+      "toComments": "Ke komentar bab"
+    },
+    "report": {
+      "title": "Laporkan pesan",
+      "subtitle": "Pesan dari {{name}}",
+      "doneTitle": "Laporan diterima",
+      "doneMessage": "Terima kasih. Kami akan meninjau pesan ini; sekarang pesan itu disembunyikan darimu.",
+      "failed": "Laporan gagal dikirim. Coba lagi."
+    },
+    "guest": {
+      "title": "Obrolan premiere",
+      "message": "Masuk untuk ikut mengobrol.",
+      "signIn": "Masuk"
+    },
+    "missing": {
+      "title": "Obrolan ini tidak ada",
+      "message": "Obrolan premiere tidak ditemukan atau sudah tidak terlihat."
+    },
+    "error": {
+      "title": "Ada yang salah",
+      "message": "Obrolan gagal dimuat. Coba lagi sebentar lagi."
+    },
+    "summary": {
+      "title": "Ringkasan premiere",
+      "chapter": "Bab {{number}}",
+      "live": "Obrolan masih berlangsung; angkanya real-time.",
+      "readers": "Pembaca di jam pertama",
+      "messages": "Pesan obrolan",
+      "comments": "Komentar",
+      "reminded": "Datang karena pengingat",
+      "moment": "Momen paling ramai dibicarakan",
+      "paragraphComments_one": "{{count}} komentar paragraf",
+      "paragraphComments_other": "{{count}} komentar paragraf",
+      "chatMentions_one": "disebut {{count}} kali di obrolan",
+      "chatMentions_other": "disebut {{count}} kali di obrolan",
+      "poll": "Polling",
+      "votes_one": "{{count}} suara",
+      "votes_other": "{{count}} suara",
+      "firstReaders": "Pembaca pertama",
+      "firstReadersCount_one": "{{count}} orang mendapat lencana “Pembaca pertama”",
+      "firstReadersCount_other": "{{count}} orang mendapat lencana “Pembaca pertama”",
+      "thank": "Ucapkan terima kasih di Feed",
+      "thankDraft": "Terima kasih untuk semua yang datang ke premiere, membaca, dan ikut mengobrol! #PembacaPertama",
+      "failed": "Ringkasan gagal dimuat. Coba lagi sebentar lagi.",
+      "loading": "Memuat ringkasan"
+    },
+    "firstReader": {
+      "badge": "Lencana baru",
+      "title": "Kamu termasuk pembaca pertama",
+      "body": "Kamu orang ke-{{rank}} yang menyelesaikan bab {{chapter}} saat premiere. Lencananya ada di profilmu.",
+      "share": "Bagikan di Instagram"
+    },
+    "event": {
+      "started": "Premiere dimulai",
+      "hint": "{{story}} · yang selesai membaca bisa ikut obrolan premiere",
+      "open": "Buka obrolan premiere"
     }
   }
 }

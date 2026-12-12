@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useAppSelector } from '@/store/hooks';
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { usePremiereEvent } from '@/features/premiere/hooks/usePremiereEvent';
 import { PostMoreButton } from '@/features/safety/components/PostMoreButton';
 import { trackFeedPostOpen } from '../../services/feedEvents';
 import { SpoilerGate } from '../spoiler/SpoilerGate';
@@ -20,7 +21,10 @@ import { AuthorLikedMark, ChapterLinkRow } from './TheoryMeta';
 export const PostCard = memo(function PostCard({ postId }: { postId: string }) {
   const post = useAppSelector(s => s.feed.posts[postId]);
   const router = useRouter();
+  // Yeni bölüm prömiyerse ve oda açıksa "prömiyeri başladı" kartı (PR 4.9).
+  const premiere = usePremiereEvent(postId);
   if (!post) return null;
+  const eventType = premiere ? 'premiere_started' : post.eventType;
   const storyAuthor = post.chapterLink?.storyAuthor ?? post.story?.author ?? null;
   const open = () => {
     trackFeedPostOpen(postId);
@@ -29,18 +33,18 @@ export const PostCard = memo(function PostCard({ postId }: { postId: string }) {
 
   return (
     <Pressable onPress={open} style={styles.root}>
-      <PostAvatar user={post.author} eventType={post.eventType} />
+      <PostAvatar user={post.author} eventType={eventType} />
       <View style={styles.content}>
         <View style={styles.head}>
           <View style={styles.headText}>
-            <PostHeader user={post.author} eventType={post.eventType} createdAt={post.createdAt} />
+            <PostHeader user={post.author} eventType={eventType} createdAt={post.createdAt} />
           </View>
           {post.kind === 'post' ? <PostMoreButton postId={post.id} /> : null}
         </View>
         {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
         <SpoilerGate postId={post.id}>
           {post.body ? <PostBody body={post.body} mentions={post.mentions} /> : null}
-          <PostAttachments post={post} />
+          <PostAttachments post={post} premiere={premiere} />
           {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
         </SpoilerGate>
         <PostActions postId={post.id} />

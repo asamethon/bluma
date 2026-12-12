@@ -1,29 +1,41 @@
 import { Button, Text } from '@/components/ui';
 import { Radius, Spacing, useTheme } from '@/constants/theme';
+import { useGuestGate } from '@/contexts/GuestContext';
+import { premiereRoomHref } from '@/features/premiere/utils/routes';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useServerNow } from '../../../hooks/useServerNow';
-import { trackPremiereJoin } from '../../../services/readerEvents';
 import { PREMIERE_WINDOW_MS, premiereMinutesLeft } from '../../../utils/countdown';
 import type { ReaderColors } from '../types';
 
-type Props = { colors: ReaderColors; startsAt: number };
+type Props = {
+  colors: ReaderColors;
+  startsAt: number;
+  storyId: string;
+  storyTitle: string;
+  chapterId: string | null;
+  chapterNumber: number;
+  chapterTitle: string | null;
+};
 
 /**
  * Prömiyer sohbetine giriş (bileşen #40, `premiere` bayrağı). Yalnız prömiyerin
- * 1 saatlik süresinde ve bölümü bitirene (bölüm sonu) görünür. Oda Faz 4'te:
- * şimdilik dokunuş ölçülür ve "yakında" notu çıkar.
+ * 1 saatlik süresinde, bölüm sonunda görünür; odaya gider (PR 4.9). Bitirmeyen
+ * okur odada kilitli görünümü görür (sinyal bölüm sonunda gider).
  */
-export function PremiereChatEntry({ colors, startsAt }: Props) {
+export function PremiereChatEntry({ colors, startsAt, storyId, storyTitle, chapterId, chapterNumber, chapterTitle }: Props) {
   const { t } = useTranslation();
   const { colors: app } = useTheme();
+  const router = useRouter();
+  const { requireAuth } = useGuestGate();
   const now = useServerNow(startsAt + PREMIERE_WINDOW_MS);
   const minutes = premiereMinutesLeft(startsAt, now);
-  if (minutes === null) return null;
+  if (minutes === null || !chapterId) return null;
 
   const join = () => {
-    trackPremiereJoin();
-    Alert.alert(t('reader.premiere.soonTitle'), t('reader.premiere.soonMessage'));
+    if (!requireAuth('comment')) return;
+    router.push(premiereRoomHref(chapterId, { storyId, storyTitle, chapterNumber, chapterTitle }, 'chapter_end'));
   };
 
   return (
@@ -35,7 +47,13 @@ export function PremiereChatEntry({ colors, startsAt }: Props) {
       <Text variant="storyTitle" color={colors.text}>{t('reader.premiere.title')}</Text>
       <Text variant="caption" color={colors.textSecondary}>{t('reader.premiere.minutesLeft', { count: minutes })}</Text>
       <View style={styles.action}>
-        <Button label={t('reader.premiere.join')} variant="primary" size="sm" icon="chatbubbles-outline" onPress={join} />
+        <Button
+          label={t('reader.premiere.join')}
+          size="sm"
+          icon="chatbubbles-outline"
+          onPress={join}
+          palette={{ bg: colors.accent, fg: colors.onAccent }}
+        />
       </View>
     </View>
   );
