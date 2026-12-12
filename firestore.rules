@@ -636,7 +636,12 @@ service cloud.firestore {
             && data.get('paragraphOrder', 0) is int
             && data.get('paragraphExcerpt', '') is string && data.get('paragraphExcerpt', '').size() <= 160);
         }
+        // Prömiyer sohbetinin taşınan yorumları (premiereRoot_<bölüm>, premiere_<mesajId>; PR 4.8)
+        // yalnız Akış servisi (Admin SDK) yazar: istemci kimliği önceden alıp taşımayı durduramaz,
+        // sahte mesaj ekleyemez. addDoc kimliği [A-Za-z0-9]{20} olduğu için 3.0.1 etkilenmez.
+        // Taşınmış yoruma yanıt, beğeni ve silme sıradan yorum gibi.
         allow create: if canPublish() && request.resource.data.userId == request.auth.uid
+          && !commentId.matches('^premiere(Root)?_.*')
           && validParagraphFields(request.resource.data);
         // Ana yorumun sahibi, kendi yorumunu silerken altındaki yanıtları ve beğeni kayıtlarını da
         // silebilir (mağazadaki 3.0.1 bu sırayla siler; önceden reddediliyordu ve yorum kalıyordu).
@@ -747,12 +752,12 @@ service cloud.firestore {
     // arbitrary content into another user's notification feed.
     match /notifications/{notificationId} {
       // Sunucu bildirimleri (chapterReminder_…, pollResult_…, PR 3.13; newChapter_…,
-      // chapterPostponed_…, scheduleFailed_…, Faz 4 planlı yayın) yalnız Akış servisi
-      // (Admin SDK) yazar; kimlik tahmin edilebilir olduğu için istemci önceden
+      // chapterPostponed_…, scheduleFailed_…, Faz 4 planlı yayın; premiereStarted_…,
+      // premiereSummary_…, Faz 4 prömiyer) yalnız Akış servisi (Admin SDK) yazar; kimlik tahmin edilebilir olduğu için istemci önceden
       // oluşturup asıl bildirimi engelleyemesin. İstemcinin anında yayın duyurusu
       // (announceStory) rastgele kimlikle yazar, etkilenmez.
       allow create: if isSignedIn()
-        && !notificationId.matches('^(chapterReminder|pollResult|newChapter|chapterPostponed|scheduleFailed)_.*')
+        && !notificationId.matches('^(chapterReminder|pollResult|newChapter|chapterPostponed|scheduleFailed|premiereStarted|premiereSummary)_.*')
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.type in
           ['follow', 'follow_request', 'follow_accepted', 'like', 'comment', 'mention', 'story_published', 'new_chapter', 'welcome', 'conversation_announcement', 'board_post']
