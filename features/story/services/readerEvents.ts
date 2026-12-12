@@ -90,8 +90,3 @@ export function trackChapterShare() {
 export function trackReminderSet(source: 'chapter_end' | 'bottom_bar' | 'story_page') {
   log('reminder_set', { src: source });
 }
-
-/** `premiere_join`: bölüm sonundaki prömiyer sohbeti girişine dokunuldu (oda Faz 4'te). */
-export function trackPremiereJoin() {
-  log('premiere_join', { src: 'chapter_end' });
-}

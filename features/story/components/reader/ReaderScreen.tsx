@@ -1,5 +1,6 @@
 import { ProgressBar } from '@/components/ui';
 import { alpha, useTheme } from '@/constants/theme';
+import { usePremiereLive } from '@/features/premiere/hooks/usePremiereLive';
 import { useReaderPresence } from '@/features/presence/hooks/useReaderPresence';
 import { useAppSelector } from '@/store/hooks';
 import { getReadingAccent, getReadingPalette } from '@/store/preferencesStore';
@@ -66,6 +67,7 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
     openParagraph: ui.openParagraph,
     focusOn: ui.focusOn,
   });
+  const premiereLive = usePremiereLive(extras.extras?.premiereStartsAt ?? null);
   const commentCount = useReaderCommentCount(reader.story, reader.readerContent.paragraphs, extras.stats);
   useReaderAudioLifecycle(storyId);
   useReaderPresence(storyId, reader.story?.authorId);
@@ -87,6 +89,7 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
     : chapters.total > 1
       ? `${t('story.chapterN', { number: reader.chapterIndex + 1 })} / ${chapters.total}`
       : t('time.minutesShort', { count: reader.readerContent.readingMinutes });
+  const chapterMark = premiereLive ? `${chapterLabel} · ${t('reader.premiere.marker')}` : chapterLabel;
 
   return (
     <View style={[styles.page, { backgroundColor: reading.background }]}>
@@ -107,7 +110,7 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
         height={ui.chromeHeight}
         animation={ui.chromeAnimation}
         visible={ui.chromeVisible}
-        chapterLabel={chapterLabel}
+        chapterLabel={chapterMark}
         glassScheme={darkReading ? 'dark' : 'light'}
         currentUserId={currentUserId}
         onBack={router.back}

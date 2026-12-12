@@ -15,6 +15,7 @@ import milestoneReducer from './slices/milestoneSlice';
 import moderationReducer from './slices/moderationSlice';
 import notificationReducer from './slices/notificationSlice';
 import preferencesReducer from './slices/preferencesSlice';
+import premiereReducer from './slices/premiereSlice';
 import presenceReducer from './slices/presenceSlice';
 import privacyReducer from './slices/privacySlice';
 import readerAudioReducer from './slices/readerAudioSlice';
@@ -34,6 +35,7 @@ export const store = configureStore({
     storyPage: storyPageReducer,
     authorSchedule: authorScheduleReducer,
     preferences: preferencesReducer,
+    premiere: premiereReducer,
     presence: presenceReducer,
     readingList: readingListReducer,
     readerExtras: readerExtrasReducer,

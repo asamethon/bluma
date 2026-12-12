@@ -35,6 +35,16 @@ describe('notificationTarget', () => {
       .toEqual({ kind: 'route', value: '/story/s1/preview' });
   });
 
+  it('prömiyer: okur odaya, yazar özete; bölüm kimliği yoksa olağan yol', () => {
+    expect(notificationTarget({ type: 'premiere_started', data: {
+      storyId: 's1', storyTitle: 'Son Tren', chapterId: 'c12', chapterNumber: 12 } }))
+      .toEqual({ kind: 'route', value: '/premiere/c12?story=s1&title=Son%20Tren&n=12&src=notification' });
+    expect(notificationTarget({ type: 'premiere_summary', data: {
+      storyId: 's1', chapterId: 'c12', chapterNumber: 12, i18n: { titleKey: 't', params: { story: 'Son Tren', chapter: 12 } } } }))
+      .toEqual({ kind: 'route', value: '/premiere/c12/summary?story=s1&title=Son%20Tren&n=12' });
+    expect(notificationTarget({ type: 'premiere_started', data: { storyId: 's1' } })).toBeNull();
+  });
+
   it('bozuk bölüm numarasını güvenli varsayılanla açar', () => {
     expect(notificationTarget({ type: 'new_chapter', data: { storyId: 's1', chapterNumber: 'x' } }))
       .toEqual({ kind: 'route', value: '/story/s1?chapter=0' });

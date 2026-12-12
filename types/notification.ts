@@ -16,6 +16,9 @@ type NotificationType =
   | 'story_published'
   | 'new_chapter'
   | 'chapter_reminder'
+  // Prömiyer (Akış servisi, PR 4.8): okura "Prömiyer başladı", yazara özet hazır.
+  | 'premiere_started'
+  | 'premiere_summary'
   | 'poll_result'
   | 'welcome'
   | 'conversation_announcement'

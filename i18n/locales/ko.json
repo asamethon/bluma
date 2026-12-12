@@ -524,7 +524,9 @@
       "minutesLeft_other": "{{count}}분 남음",
       "join": "채팅 참여",
       "soonTitle": "프리미어 채팅이 곧 열려요",
-      "soonMessage": "다른 독자와 이야기할 수 있는 방이 곧 이곳에 생겨요."
+      "soonMessage": "다른 독자와 이야기할 수 있는 방이 곧 이곳에 생겨요.",
+      "marker": "프리미어",
+      "moveNotice": "채팅이 끝나면 메시지는 회차 댓글로 옮겨져요."
     },
     "offline": {
       "title": "이 회차는 인터넷 없이 열 수 없어요",
@@ -813,7 +815,11 @@
     "chapterReminderTitle": "기다리던 화가 공개됐어요",
     "chapterReminderMessage": "{{story}}: {{chapter}}화가 공개됐어요. 이어서 읽어 보세요.",
     "pollResultTitle": "투표 결과가 나왔어요",
-    "pollResultMessage": "{{story}} 투표 결과를 확인하세요."
+    "pollResultMessage": "{{story}} 투표 결과를 확인하세요.",
+    "premiereStartedTitle": "프리미어 시작",
+    "premiereStartedMessage": "{{author}}님이 \"{{story}}\"의 {{chapter}}화를 공개했어요. 프리미어 채팅은 1시간 동안 열려 있어요.",
+    "premiereSummaryTitle": "프리미어 요약이 준비됐어요",
+    "premiereSummaryMessage": "{{story}}: {{chapter}}화 프리미어 채팅이 끝났어요. 요약을 확인해 보세요."
   },
   "comments": {
     "writeOrAttach": "댓글을 작성하거나 이미지를 첨부해주세요.",
@@ -1548,7 +1554,8 @@
     "event": {
       "new_story": "{{name}} published a new story",
       "new_chapter": "{{name}} published a new chapter",
-      "story_completed": "{{name}} completed their story"
+      "story_completed": "{{name}} completed their story",
+      "premiere_started": "{{name}}님의 프리미어가 시작됐어요"
     },
     "read": "Read",
     "chapterTitle": "Chapter {{number}}: {{title}}",
@@ -1971,6 +1978,110 @@
     },
     "theories": {
       "seeAll": "모든 추리 보기 (읽은 곳까지 공개)"
+    }
+  },
+  "premiere": {
+    "room": {
+      "title": "프리미어 채팅",
+      "minutes_one": "{{count}}분",
+      "minutes_other": "{{count}}분",
+      "minutesLeft_one": "{{count}}분 남음",
+      "minutesLeft_other": "{{count}}분 남음",
+      "closed": "종료됨",
+      "author": "작가",
+      "loyal": "단골 독자",
+      "moreHint": "길게 눌러 옵션 보기",
+      "newMessages_one": "새 메시지 {{count}}개",
+      "newMessages_other": "새 메시지 {{count}}개",
+      "empty": "아직 메시지가 없어요. 첫 글을 남겨 보세요.",
+      "placeholder": "채팅에 입력…",
+      "send": "보내기",
+      "slowDownTitle": "조금만 천천히",
+      "slowDownMessage": "너무 빠르게 입력하고 있어요. 몇 초 뒤에 다시 시도해 주세요.",
+      "sendFailed": "메시지를 보내지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
+      "deleteTitle": "메시지를 삭제할까요?",
+      "deleteMessage": "삭제한 메시지는 회차 댓글로 옮겨지지 않아요.",
+      "deleteFailed": "메시지를 삭제하지 못했어요.",
+      "moreTitle": "메시지",
+      "report": "신고",
+      "inRoom_one": "{{count}}명이 회차를 다 읽고 여기 있어요",
+      "inRoom_other": "{{count}}명이 회차를 다 읽고 여기 있어요",
+      "closesAt": "{{time}}에 종료"
+    },
+    "locked": {
+      "title": "회차를 다 읽고 채팅에 참여하세요",
+      "reason": "스포일러를 막기 위해 {{number}}화를 다 읽은 사람만 채팅에 참여할 수 있어요.",
+      "reasonCount_one": "스포일러를 막기 위해 {{number}}화를 다 읽은 사람만 채팅에 참여할 수 있어요. 지금 {{count}}명이 대화 중이에요.",
+      "reasonCount_other": "스포일러를 막기 위해 {{number}}화를 다 읽은 사람만 채팅에 참여할 수 있어요. 지금 {{count}}명이 대화 중이에요.",
+      "progress": "{{percent}}% 읽었어요",
+      "continue": "계속 읽기",
+      "closesAt": "채팅은 {{time}}에 종료돼요. 이후 댓글은 회차 아래에 남아요."
+    },
+    "closed": {
+      "title_one": "채팅 종료 · {{duration}} 메시지 {{count}}개",
+      "title_other": "채팅 종료 · {{duration}} 메시지 {{count}}개",
+      "hours_one": "{{count}}시간 동안",
+      "hours_other": "{{count}}시간 동안",
+      "minutes_one": "{{count}}분 동안",
+      "minutes_other": "{{count}}분 동안",
+      "moved": "메시지가 회차 댓글로 옮겨졌어요. 거기서 계속 답글을 달 수 있어요.",
+      "moving": "곧 메시지가 회차 댓글로 옮겨져요.",
+      "toComments": "회차 댓글로 이동"
+    },
+    "report": {
+      "title": "메시지 신고",
+      "subtitle": "{{name}}님의 메시지",
+      "doneTitle": "신고가 접수됐어요",
+      "doneMessage": "감사합니다. 메시지를 검토할게요. 이 메시지는 이제 보이지 않아요.",
+      "failed": "신고를 보내지 못했어요. 다시 시도해 주세요."
+    },
+    "guest": {
+      "title": "프리미어 채팅",
+      "message": "채팅에 참여하려면 로그인하세요.",
+      "signIn": "로그인"
+    },
+    "missing": {
+      "title": "없는 채팅이에요",
+      "message": "프리미어 채팅을 찾을 수 없거나 더 이상 볼 수 없어요."
+    },
+    "error": {
+      "title": "문제가 생겼어요",
+      "message": "채팅을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
+    },
+    "summary": {
+      "title": "프리미어 요약",
+      "chapter": "{{number}}화",
+      "live": "채팅이 진행 중이에요. 숫자는 실시간이에요.",
+      "readers": "첫 1시간 동안의 독자",
+      "messages": "채팅 메시지",
+      "comments": "댓글",
+      "reminded": "알림 보고 온 독자",
+      "moment": "가장 많이 이야기한 순간",
+      "paragraphComments_one": "문단 댓글 {{count}}개",
+      "paragraphComments_other": "문단 댓글 {{count}}개",
+      "chatMentions_one": "채팅에서 {{count}}번 언급됨",
+      "chatMentions_other": "채팅에서 {{count}}번 언급됨",
+      "poll": "투표",
+      "votes_one": "{{count}}표",
+      "votes_other": "{{count}}표",
+      "firstReaders": "첫 독자",
+      "firstReadersCount_one": "{{count}}명이 “첫 독자” 배지를 받았어요",
+      "firstReadersCount_other": "{{count}}명이 “첫 독자” 배지를 받았어요",
+      "thank": "Feed에서 감사 전하기",
+      "thankDraft": "프리미어에 와서 읽고 이야기해 주신 모든 분께 감사해요! #첫독자",
+      "failed": "요약을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
+      "loading": "요약 불러오는 중"
+    },
+    "firstReader": {
+      "badge": "새 배지",
+      "title": "첫 독자가 되셨어요",
+      "body": "프리미어에서 {{chapter}}화를 {{rank}}번째로 다 읽었어요. 배지는 프로필에 있어요.",
+      "share": "Instagram에 공유"
+    },
+    "event": {
+      "started": "프리미어 시작",
+      "hint": "{{story}} · 다 읽으면 프리미어 채팅에 참여해요",
+      "open": "프리미어 채팅 열기"
     }
   }
 }

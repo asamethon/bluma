@@ -31,4 +31,12 @@ describe('composeDraft · okuyucudan alıntı (3.11)', () => {
     for (const tool of ['image', 'gif', 'song', 'poll', 'story'] as const) expect(toolEnabled(value, tool)).toBe(false);
     expect(toolEnabled(value, 'chapter')).toBe(true);
   });
+
+  it('teşekkür taslağı: hazır metin ve spoilersız düz bölüm bağı', () => {
+    const initial = initialDraft({ text: 'Teşekkürler! #İlkOkurlar', linkStory: 's1', chapterId: 'c1', chapterNumber: '12', storyTitle: 'Son Tren' });
+    expect(initial.body).toBe('Teşekkürler! #İlkOkurlar');
+    expect(initial.chapterLink).toEqual({
+      storyId: 's1', storyTitle: 'Son Tren', chapterId: 'c1', chapterNumber: 12, spoiler: false, theory: false,
+    });
+  });
 });

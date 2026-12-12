@@ -524,7 +524,9 @@
       "minutesLeft_other": "还剩 {{count}} 分钟",
       "join": "加入聊天",
       "soonTitle": "首映聊天即将上线",
-      "soonMessage": "和其他读者交流的聊天室很快就会出现在这里。"
+      "soonMessage": "和其他读者交流的聊天室很快就会出现在这里。",
+      "marker": "首映",
+      "moveNotice": "聊天结束后，消息会移到本章评论。"
     },
     "offline": {
       "title": "没有网络无法打开本章",
@@ -813,7 +815,11 @@
     "chapterReminderTitle": "你在等的章节已发布",
     "chapterReminderMessage": "{{story}}：第 {{chapter}} 章已发布，继续阅读吧。",
     "pollResultTitle": "投票结果出炉了",
-    "pollResultMessage": "查看《{{story}}》的投票结果。"
+    "pollResultMessage": "查看《{{story}}》的投票结果。",
+    "premiereStartedTitle": "首映开始",
+    "premiereStartedMessage": "{{author}}发布了“{{story}}”第{{chapter}}章。首映聊天开放1小时。",
+    "premiereSummaryTitle": "你的首映总结已生成",
+    "premiereSummaryMessage": "{{story}}：第{{chapter}}章的首映聊天已结束。来看看总结吧。"
   },
   "comments": {
     "writeOrAttach": "请写下评论或附加图片。",
@@ -1548,7 +1554,8 @@
     "event": {
       "new_story": "{{name}} published a new story",
       "new_chapter": "{{name}} published a new chapter",
-      "story_completed": "{{name}} completed their story"
+      "story_completed": "{{name}} completed their story",
+      "premiere_started": "{{name}}的首映开始了"
     },
     "read": "Read",
     "chapterTitle": "Chapter {{number}}: {{title}}",
@@ -1971,6 +1978,110 @@
     },
     "theories": {
       "seeAll": "查看所有推理（只显示到你读到的地方）"
+    }
+  },
+  "premiere": {
+    "room": {
+      "title": "首映聊天",
+      "minutes_one": "{{count}}分钟",
+      "minutes_other": "{{count}}分钟",
+      "minutesLeft_one": "还剩{{count}}分钟",
+      "minutesLeft_other": "还剩{{count}}分钟",
+      "closed": "已关闭",
+      "author": "作者",
+      "loyal": "忠实读者",
+      "moreHint": "长按查看选项",
+      "newMessages_one": "{{count}}条新消息",
+      "newMessages_other": "{{count}}条新消息",
+      "empty": "还没有消息，来当第一个发言的人吧。",
+      "placeholder": "在聊天中输入…",
+      "send": "发送",
+      "slowDownTitle": "慢一点",
+      "slowDownMessage": "你输入得太快了，请几秒后再试。",
+      "sendFailed": "消息发送失败，请检查网络后重试。",
+      "deleteTitle": "删除这条消息？",
+      "deleteMessage": "已删除的消息不会移到本章评论。",
+      "deleteFailed": "消息删除失败。",
+      "moreTitle": "消息",
+      "report": "举报",
+      "inRoom_one": "{{count}}人读完本章，正在这里",
+      "inRoom_other": "{{count}}人读完本章，正在这里",
+      "closesAt": "{{time}}关闭"
+    },
+    "locked": {
+      "title": "读完本章，加入聊天",
+      "reason": "为避免剧透，聊天仅对读完第{{number}}章的读者开放。",
+      "reasonCount_one": "为避免剧透，聊天仅对读完第{{number}}章的读者开放。目前有{{count}}人在聊天。",
+      "reasonCount_other": "为避免剧透，聊天仅对读完第{{number}}章的读者开放。目前有{{count}}人在聊天。",
+      "progress": "你已读了{{percent}}%",
+      "continue": "继续阅读",
+      "closesAt": "聊天将于{{time}}关闭；之后评论会保留在本章下方。"
+    },
+    "closed": {
+      "title_one": "聊天已结束 · {{duration}}共{{count}}条消息",
+      "title_other": "聊天已结束 · {{duration}}共{{count}}条消息",
+      "hours_one": "{{count}}小时内",
+      "hours_other": "{{count}}小时内",
+      "minutes_one": "{{count}}分钟内",
+      "minutes_other": "{{count}}分钟内",
+      "moved": "消息已移到本章评论，你可以在那里继续回复。",
+      "moving": "消息稍后会移到本章评论。",
+      "toComments": "前往本章评论"
+    },
+    "report": {
+      "title": "举报消息",
+      "subtitle": "来自{{name}}的消息",
+      "doneTitle": "已收到举报",
+      "doneMessage": "谢谢。我们会审核这条消息；它现在对你已隐藏。",
+      "failed": "举报发送失败，请重试。"
+    },
+    "guest": {
+      "title": "首映聊天",
+      "message": "登录后即可加入聊天。",
+      "signIn": "登录"
+    },
+    "missing": {
+      "title": "没有这个聊天",
+      "message": "找不到该首映聊天，或它已不可见。"
+    },
+    "error": {
+      "title": "出了点问题",
+      "message": "聊天加载失败，请稍后再试。"
+    },
+    "summary": {
+      "title": "首映总结",
+      "chapter": "第{{number}}章",
+      "live": "聊天仍在进行，数据为实时更新。",
+      "readers": "第一小时的读者",
+      "messages": "聊天消息",
+      "comments": "评论",
+      "reminded": "收到提醒前来的人",
+      "moment": "讨论最热烈的时刻",
+      "paragraphComments_one": "{{count}}条段落评论",
+      "paragraphComments_other": "{{count}}条段落评论",
+      "chatMentions_one": "在聊天中被提到{{count}}次",
+      "chatMentions_other": "在聊天中被提到{{count}}次",
+      "poll": "投票",
+      "votes_one": "{{count}}票",
+      "votes_other": "{{count}}票",
+      "firstReaders": "首批读者",
+      "firstReadersCount_one": "{{count}}人获得了“首批读者”徽章",
+      "firstReadersCount_other": "{{count}}人获得了“首批读者”徽章",
+      "thank": "在 Feed 中致谢",
+      "thankDraft": "感谢每一位来到首映、阅读并参与讨论的朋友！ #首批读者",
+      "failed": "总结加载失败，请稍后再试。",
+      "loading": "正在加载总结"
+    },
+    "firstReader": {
+      "badge": "新徽章",
+      "title": "你是首批读者之一",
+      "body": "你是首映中第{{rank}}位读完第{{chapter}}章的人。徽章已放在你的个人主页。",
+      "share": "分享到 Instagram"
+    },
+    "event": {
+      "started": "首映开始",
+      "hint": "{{story}} · 读完的人可加入首映聊天",
+      "open": "打开首映聊天"
     }
   }
 }

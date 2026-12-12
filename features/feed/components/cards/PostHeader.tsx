@@ -5,19 +5,20 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import type { EventType, FeedUser } from '../../types';
+import type { EventLabel, FeedUser } from '../../types';
 import { avatarTint } from '../../utils/feedFormat';
 
 const NAME_SLOT = '\u0000';
 
-const EVENT_ICON: Record<EventType, keyof typeof Ionicons.glyphMap> = {
+const EVENT_ICON: Record<EventLabel, keyof typeof Ionicons.glyphMap> = {
   new_story: 'sparkles',
   new_chapter: 'document-text',
   story_completed: 'checkmark',
+  premiere_started: 'calendar',
 };
 
 /** Avatar kolonu: olay kartında köşede küçük ikon rozeti. */
-export function PostAvatar({ user, eventType }: { user: FeedUser; eventType: EventType | null }) {
+export function PostAvatar({ user, eventType }: { user: FeedUser; eventType: EventLabel | null }) {
   const { colors } = useTheme();
   const router = useRouter();
   return (
@@ -39,7 +40,7 @@ export function PostAvatar({ user, eventType }: { user: FeedUser; eventType: Eve
 
 /** Künye: "Ad @kullanıcı · 25 dk" ya da olayda "Zeynep yeni hikâye yayınladı · 8 sa". */
 export function PostHeader({ user, eventType, createdAt }: {
-  user: FeedUser; eventType: EventType | null; createdAt: string;
+  user: FeedUser; eventType: EventLabel | null; createdAt: string;
 }) {
   const { t } = useTranslation();
   const time = shortTimeAgo(createdAt);

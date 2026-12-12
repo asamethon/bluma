@@ -546,7 +546,9 @@
       "minutesLeft_other": "{{count}} dk kaldı",
       "join": "Sohbete katıl",
       "soonTitle": "Prömiyer sohbeti yakında",
-      "soonMessage": "Okurlarla birlikte konuşacağın oda çok yakında burada."
+      "soonMessage": "Okurlarla birlikte konuşacağın oda çok yakında burada.",
+      "marker": "prömiyer",
+      "moveNotice": "Sohbet bitince mesajlar bölümün yorumlarına taşınır."
     },
     "offline": {
       "title": "Bu bölüm internet olmadan açılamıyor",
@@ -835,7 +837,11 @@
     "chapterReminderTitle": "Beklediğin bölüm yayında",
     "chapterReminderMessage": "{{story}}: Bölüm {{chapter}} yayında. Okumaya devam et.",
     "pollResultTitle": "Anketin sonucu belli oldu",
-    "pollResultMessage": "{{story}} anketinin sonucunu gör."
+    "pollResultMessage": "{{story}} anketinin sonucunu gör.",
+    "premiereStartedTitle": "Prömiyer başladı",
+    "premiereStartedMessage": "{{author}}, \"{{story}}\" hikâyesinin {{chapter}}. bölümünü yayınladı. Prömiyer sohbeti 1 saat açık.",
+    "premiereSummaryTitle": "Prömiyer özetin hazır",
+    "premiereSummaryMessage": "{{story}}: {{chapter}}. bölümün prömiyer sohbeti bitti. Özete bak."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",
@@ -1548,7 +1554,8 @@
     "event": {
       "new_story": "{{name}} yeni hikâye yayınladı",
       "new_chapter": "{{name}} yeni bölüm yayınladı",
-      "story_completed": "{{name}} hikâyesini tamamladı"
+      "story_completed": "{{name}} hikâyesini tamamladı",
+      "premiere_started": "{{name}} prömiyeri başladı"
     },
     "read": "Oku",
     "chapterTitle": "{{number}}. Bölüm: {{title}}",
@@ -1971,6 +1978,110 @@
     },
     "theories": {
       "seeAll": "Tüm teorileri gör (okuduğun yere kadar açık)"
+    }
+  },
+  "premiere": {
+    "room": {
+      "title": "Prömiyer sohbeti",
+      "minutes_one": "{{count}} dk",
+      "minutes_other": "{{count}} dk",
+      "minutesLeft_one": "{{count}} dakika kaldı",
+      "minutesLeft_other": "{{count}} dakika kaldı",
+      "closed": "Kapandı",
+      "author": "Yazar",
+      "loyal": "Sadık Okur",
+      "moreHint": "Seçenekler için basılı tut",
+      "newMessages_one": "{{count}} yeni mesaj",
+      "newMessages_other": "{{count}} yeni mesaj",
+      "empty": "Henüz mesaj yok. İlk sen yaz.",
+      "placeholder": "Sohbete yaz…",
+      "send": "Gönder",
+      "slowDownTitle": "Biraz yavaş",
+      "slowDownMessage": "Çok hızlı yazıyorsun. Birkaç saniye sonra yeniden dene.",
+      "sendFailed": "Mesaj gönderilemedi. Bağlantını kontrol edip yeniden dene.",
+      "deleteTitle": "Mesaj silinsin mi?",
+      "deleteMessage": "Silinen mesaj bölüm yorumlarına taşınmaz.",
+      "deleteFailed": "Mesaj silinemedi.",
+      "moreTitle": "Mesaj",
+      "report": "Şikâyet et",
+      "inRoom_one": "{{count}} kişi bölümü bitirip burada",
+      "inRoom_other": "{{count}} kişi bölümü bitirip burada",
+      "closesAt": "{{time}}’de kapanır"
+    },
+    "locked": {
+      "title": "Bölümü bitir, sohbete katıl",
+      "reason": "Spoiler olmasın diye sohbet yalnızca {{number}}. bölümü bitirenlere açık.",
+      "reasonCount_one": "Spoiler olmasın diye sohbet yalnızca {{number}}. bölümü bitirenlere açık. Şu an {{count}} kişi konuşuyor.",
+      "reasonCount_other": "Spoiler olmasın diye sohbet yalnızca {{number}}. bölümü bitirenlere açık. Şu an {{count}} kişi konuşuyor.",
+      "progress": "%{{percent}} okudun",
+      "continue": "Okumaya devam et",
+      "closesAt": "Sohbet {{time}}’de kapanır; sonra yorumlar bölümün altında kalır."
+    },
+    "closed": {
+      "title_one": "Sohbet kapandı · {{duration}} {{count}} mesaj",
+      "title_other": "Sohbet kapandı · {{duration}} {{count}} mesaj",
+      "hours_one": "{{count}} saatte",
+      "hours_other": "{{count}} saatte",
+      "minutes_one": "{{count}} dakikada",
+      "minutes_other": "{{count}} dakikada",
+      "moved": "Mesajlar bölüm yorumlarına taşındı. Yanıtlamaya orada devam edebilirsin.",
+      "moving": "Mesajlar birazdan bölüm yorumlarına taşınacak.",
+      "toComments": "Bölüm yorumlarına git"
+    },
+    "report": {
+      "title": "Mesajı şikâyet et",
+      "subtitle": "{{name}} adlı kişinin mesajı",
+      "doneTitle": "Şikâyetin alındı",
+      "doneMessage": "Teşekkürler. Mesajı inceleyeceğiz; artık sana görünmüyor.",
+      "failed": "Şikâyet gönderilemedi. Yeniden dene."
+    },
+    "guest": {
+      "title": "Prömiyer sohbeti",
+      "message": "Sohbete katılmak için giriş yap.",
+      "signIn": "Giriş yap"
+    },
+    "missing": {
+      "title": "Bu sohbet yok",
+      "message": "Prömiyer sohbeti bulunamadı ya da artık görünmüyor."
+    },
+    "error": {
+      "title": "Bir şeyler ters gitti",
+      "message": "Sohbet yüklenemedi. Biraz sonra yeniden dene."
+    },
+    "summary": {
+      "title": "Prömiyer özeti",
+      "chapter": "{{number}}. bölüm",
+      "live": "Sohbet sürüyor; sayılar canlı.",
+      "readers": "İlk saatte okur",
+      "messages": "Sohbet mesajı",
+      "comments": "Yorum",
+      "reminded": "Hatırlatan geldi",
+      "moment": "En çok konuşulan an",
+      "paragraphComments_one": "{{count}} paragraf yorumu",
+      "paragraphComments_other": "{{count}} paragraf yorumu",
+      "chatMentions_one": "sohbette {{count}} kez anıldı",
+      "chatMentions_other": "sohbette {{count}} kez anıldı",
+      "poll": "Anket",
+      "votes_one": "{{count}} oy",
+      "votes_other": "{{count}} oy",
+      "firstReaders": "İlk okurlar",
+      "firstReadersCount_one": "{{count}} kişi “İlk okurlardan” rozetini aldı",
+      "firstReadersCount_other": "{{count}} kişi “İlk okurlardan” rozetini aldı",
+      "thank": "Akış’ta teşekkür et",
+      "thankDraft": "Prömiyere gelen, okuyup konuşan herkese teşekkürler! #İlkOkurlar",
+      "failed": "Özet yüklenemedi. Biraz sonra yeniden dene.",
+      "loading": "Özet yükleniyor"
+    },
+    "firstReader": {
+      "badge": "Yeni rozet",
+      "title": "İlk okurlardan oldun",
+      "body": "{{chapter}}. bölümü prömiyerde bitiren {{rank}}. kişisin. Rozet profilinde duruyor.",
+      "share": "Instagram’da paylaş"
+    },
+    "event": {
+      "started": "Prömiyer başladı",
+      "hint": "{{story}} · bitirenler prömiyer sohbetine katılır",
+      "open": "Prömiyer sohbetini aç"
     }
   }
 }

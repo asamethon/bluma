@@ -1,5 +1,6 @@
 import { Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
+import { FirstReadersSheet } from '@/features/premiere/components/FirstReadersSheet';
 import { NextReadsSection } from '@/features/story/components/NextReadsSection';
 import { useAppSelector } from '@/store/hooks';
 import type { Story } from '@/types';
@@ -49,6 +50,7 @@ export function ChapterEnd({ story, colors, reader, chapters, ui, extras }: Prop
   const openComments = useOpenChapterComments(story.id, index, chapterId);
   const premiere = useAppSelector(state => state.flags.values.premiere);
   const premiereStartsAt = extras.extras?.premiereStartsAt ?? null;
+  const chapterTitle = chapters.chapters[index]?.title ?? null;
   const finished = !chapters.hasNext && story.isCompleted === true;
 
   return (
@@ -82,8 +84,28 @@ export function ChapterEnd({ story, colors, reader, chapters, ui, extras }: Prop
           }}
         />
         <ChapterEndAuthor story={story} colors={colors} />
-        {premiere && premiereStartsAt !== null && <PremiereChatEntry colors={colors} startsAt={premiereStartsAt} />}
+        {premiere && premiereStartsAt !== null && (
+          <PremiereChatEntry
+            colors={colors}
+            startsAt={premiereStartsAt}
+            storyId={story.id}
+            storyTitle={story.title}
+            chapterId={chapterId}
+            chapterNumber={index + 1}
+            chapterTitle={chapterTitle}
+          />
+        )}
       </View>
+      {premiere && chapterId && premiereStartsAt !== null && (
+        <FirstReadersSheet
+          story={story}
+          chapterId={chapterId}
+          chapterNumber={index + 1}
+          chapterTitle={chapterTitle}
+          startsAt={premiereStartsAt}
+          colors={colors}
+        />
+      )}
       {finished && (
         <>
           <View style={readerStyles.chapterNavEnd}>

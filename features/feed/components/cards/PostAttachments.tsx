@@ -1,4 +1,6 @@
 import { Spacing } from '@/constants/theme';
+import { PremiereEventCard } from '@/features/premiere/components/PremiereEventCard';
+import type { RoomView } from '@/features/premiere/types';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -16,15 +18,20 @@ const songContext = (post: Post, t: TFunction) =>
     ? t('feed.song.context', { story: post.story.title, number: post.chapter.number })
     : null;
 
-/** Kartın ekleri (akış kartı ve detay aynı): görsel, alıntı, hikâye, şarkı, anket, alıntılanan gönderi. */
-export function PostAttachments({ post }: { post: Post }) {
+/**
+ * Kartın ekleri (akış kartı ve detay aynı): görsel, alıntı, hikâye, şarkı, anket, alıntılanan gönderi.
+ * `premiere`: açık prömiyer odası varsa bölüm kutusu yerine "Prömiyer başladı" kutusu.
+ */
+export function PostAttachments({ post, premiere = null }: { post: Post; premiere?: RoomView | null }) {
   const { t } = useTranslation();
   const isEvent = post.kind === 'event';
   return (
     <View style={styles.root}>
       {post.media ? <MediaGrid media={post.media} /> : null}
       {post.quote ? <QuoteBlock text={post.quote.text} story={post.story} /> : null}
-      {post.story && !post.quote ? (
+      {premiere && post.story && post.chapter ? (
+        <PremiereEventCard story={post.story} chapter={post.chapter} view={premiere} />
+      ) : post.story && !post.quote ? (
         <StoryAttachment story={post.story} chapter={isEvent ? post.chapter : null} withRead={isEvent} />
       ) : null}
       {post.song ? <SongCard song={post.song} context={songContext(post, t)} /> : null}

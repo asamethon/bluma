@@ -1,4 +1,5 @@
 import { ContentMaxWidth, categoryColor, useTheme } from '@/constants/theme';
+import { useChapterFinishSignal } from '@/features/premiere/hooks/useChapterFinishSignal';
 import { useResponsive } from '@/hooks/useResponsive';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { hideSelectionMenu } from '@/store/slices/readerSelectionSlice';
@@ -48,6 +49,13 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
   // Seçim varken sayfaya dokunmak çubukları değil seçimi kapatır (sistemdeki gibi).
   const pageTap = useReaderPageTap(ui.toggleChrome);
   const chapterEnd = useChapterEndEnabled() && !isGuest;
+  // Bölüm sonu görünür alana girince bitiş sinyali (prömiyer kapısı, İlk okurlar; PR 4.9).
+  const finish = useChapterFinishSignal({
+    storyId: story.id,
+    chapterId: reader.chapterId ?? null,
+    enabled: !isGuest && !reader.isChapterLoading && !reader.chapterUnavailable,
+    offsetTop: topSpace,
+  });
 
   return (
     <ScrollView
@@ -62,6 +70,7 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
       onScroll={event => {
         ui.handleScroll(event);
         reader.saveScroll(event);
+        finish.onScroll(event);
       }}
       scrollEventThrottle={32}
       onScrollBeginDrag={() => dispatch(hideSelectionMenu())}
@@ -115,7 +124,9 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
           onFocusLayout={ui.focusLayout}
         />}
         {reader.chapterUnavailable ? null : chapterEnd ? (
-          <ChapterEnd story={story} colors={reading} reader={reader} chapters={chapters} ui={ui} extras={extras} />
+          <View onLayout={finish.onEndLayout}>
+            <ChapterEnd story={story} colors={reading} reader={reader} chapters={chapters} ui={ui} extras={extras} />
+          </View>
         ) : (
           <ReaderChapterTail
             story={story}

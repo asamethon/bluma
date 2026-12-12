@@ -16,6 +16,8 @@ const META: Partial<Record<Notification['type'], Meta>> = {
   story_published: { icon: 'book', color: '#4CAF50' },
   new_chapter: { icon: 'library', color: '#4CAF50' },
   chapter_reminder: { icon: 'alarm', color: '#7057D9' },
+  premiere_started: { icon: 'chatbubbles', color: '#348D6A' },
+  premiere_summary: { icon: 'stats-chart', color: '#7057D9' },
   poll_result: { icon: 'stats-chart', color: '#7057D9' },
   conversation_announcement: { icon: 'chatbubble-ellipses', color: '#2196F3' },
   board_post: { icon: 'create', color: '#2196F3' },
