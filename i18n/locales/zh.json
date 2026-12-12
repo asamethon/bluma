@@ -295,7 +295,8 @@
       "publishNow": "立即发布"
     },
     "deletePublishedChapterMessage": "此章节将立即从已发布的故事中移除，其评论、歌曲和投票也会一并删除。此操作无法撤销。",
-    "deletePublishedFailed": "无法删除章节"
+    "deletePublishedFailed": "无法删除章节",
+    "songNotPlayable": "此歌曲不在 YouTube 上或无法嵌入；读者可以在 Spotify 或 Apple Music 中打开。"
   },
   "saved": {
     "title": "已保存的故事",
@@ -451,7 +452,10 @@
       "error": "目前无法连接 YouTube。",
       "unplayable": "此视频无法在 Bluma 中播放。",
       "retry": "重试",
-      "dismiss": "关闭 YouTube 区域"
+      "dismiss": "关闭 YouTube 区域",
+      "cantPlayHere": "此歌曲无法在这里播放",
+      "openSpotify": "在 Spotify 中打开",
+      "openAppleMusic": "在 Apple Music 中打开"
     },
     "paragraphSheet": {
       "title": "段落评论 · {{count}}",

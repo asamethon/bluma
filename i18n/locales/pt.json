@@ -295,7 +295,8 @@
       "publishNow": "Publicar agora"
     },
     "deletePublishedChapterMessage": "Este capítulo será retirado de imediato da tua história publicada, com os comentários, a música e a sondagem. Não é possível anular.",
-    "deletePublishedFailed": "Não foi possível eliminar o capítulo"
+    "deletePublishedFailed": "Não foi possível eliminar o capítulo",
+    "songNotPlayable": "Esta música não está no YouTube ou não pode ser incorporada; os leitores podem abri-la no Spotify ou no Apple Music."
   },
   "saved": {
     "title": "Histórias guardadas",
@@ -451,7 +452,10 @@
       "error": "Não é possível aceder ao YouTube agora.",
       "unplayable": "Este vídeo não pode ser reproduzido no Bluma.",
       "retry": "Tentar de novo",
-      "dismiss": "Fechar a área do YouTube"
+      "dismiss": "Fechar a área do YouTube",
+      "cantPlayHere": "Esta música não pode ser reproduzida aqui",
+      "openSpotify": "Abrir no Spotify",
+      "openAppleMusic": "Abrir no Apple Music"
     },
     "paragraphSheet": {
       "title": "Comentários do parágrafo · {{count}}",

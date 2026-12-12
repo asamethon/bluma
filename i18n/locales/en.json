@@ -317,7 +317,8 @@
       "publishNow": "Publish now"
     },
     "deletePublishedChapterMessage": "This chapter will be removed from your published story right away, along with its comments, song and poll. This can't be undone.",
-    "deletePublishedFailed": "Couldn't delete the chapter"
+    "deletePublishedFailed": "Couldn't delete the chapter",
+    "songNotPlayable": "This song isn’t on YouTube or can’t be embedded; readers can open it in Spotify or Apple Music."
   },
   "saved": {
     "title": "Saved Stories",
@@ -473,7 +474,10 @@
       "error": "YouTube can’t be reached right now.",
       "unplayable": "This video can’t be played in Bluma.",
       "retry": "Try again",
-      "dismiss": "Close the YouTube area"
+      "dismiss": "Close the YouTube area",
+      "cantPlayHere": "This song can’t be played here",
+      "openSpotify": "Open in Spotify",
+      "openAppleMusic": "Open in Apple Music"
     },
     "paragraphSheet": {
       "title": "Paragraph comments · {{count}}",

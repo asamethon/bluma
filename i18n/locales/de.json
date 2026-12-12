@@ -295,7 +295,8 @@
       "publishNow": "Jetzt veröffentlichen"
     },
     "deletePublishedChapterMessage": "Dieses Kapitel wird sofort aus deiner veröffentlichten Geschichte entfernt, zusammen mit Kommentaren, Song und Umfrage. Das kann nicht rückgängig gemacht werden.",
-    "deletePublishedFailed": "Kapitel konnte nicht gelöscht werden"
+    "deletePublishedFailed": "Kapitel konnte nicht gelöscht werden",
+    "songNotPlayable": "Dieser Song ist nicht auf YouTube oder kann nicht eingebettet werden; Leser können ihn in Spotify oder Apple Music öffnen."
   },
   "saved": {
     "title": "Gespeicherte Geschichten",
@@ -451,7 +452,10 @@
       "error": "YouTube ist gerade nicht erreichbar.",
       "unplayable": "Dieses Video kann in Bluma nicht abgespielt werden.",
       "retry": "Erneut versuchen",
-      "dismiss": "YouTube-Bereich schließen"
+      "dismiss": "YouTube-Bereich schließen",
+      "cantPlayHere": "Dieser Song kann hier nicht abgespielt werden",
+      "openSpotify": "In Spotify öffnen",
+      "openAppleMusic": "In Apple Music öffnen"
     },
     "paragraphSheet": {
       "title": "Absatzkommentare · {{count}}",

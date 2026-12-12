@@ -7,6 +7,8 @@
 // Kip her istekte `FAKE_YT_MODE_FILE` dosyasından okunur (yoksa `match`):
 //   match → gömülebilir bir aday ("<sanatçı> - Topic"), empty → aday yok (404 no_match),
 //   quota → 403 (kota doldu, 202 queued). Dosyayı değiştirmek sunucuyu yeniden başlatmayı gerektirmez.
+// `FAKE_YT_RESULTS_FILE` (isteğe bağlı): `[{ videoId, title, channelTitle }]` JSON'u; varsa
+// `match` kipinde arama bu GERÇEK adayları döndürür (gömülemeyen şarkının oynatıcıda denenmesi).
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -16,6 +18,13 @@ const PORT = Number(process.env.PORT || 8791);
 const MODE_FILE = process.env.FAKE_YT_MODE_FILE || join(tmpdir(), 'bluma-fake-yt-mode');
 // Herkese açık, gömülebilir bir video: oynatıcı gerçek YouTube'dan çalar.
 const VIDEO_ID = process.env.FAKE_YT_VIDEO_ID || 'dQw4w9WgXcQ';
+const RESULTS_FILE = process.env.FAKE_YT_RESULTS_FILE;
+
+function fixedResults() {
+  if (!RESULTS_FILE) return null;
+  const list = JSON.parse(readFileSync(RESULTS_FILE, 'utf8'));
+  return list.map(item => ({ id: { videoId: item.videoId }, snippet: { title: item.title, channelTitle: item.channelTitle } }));
+}
 
 function mode() {
   try {
@@ -37,6 +46,8 @@ createServer((req, res) => {
   if (current === 'quota') return json(res, 403, { error: { message: 'quotaExceeded' } });
   if (url.pathname.endsWith('/search')) {
     if (current === 'empty') return json(res, 200, { items: [] });
+    const fixed = fixedResults();
+    if (fixed) return json(res, 200, { items: fixed });
     const [artist] = (url.searchParams.get('q') ?? '').split(' ');
     return json(res, 200, { items: [{
       id: { videoId: VIDEO_ID },

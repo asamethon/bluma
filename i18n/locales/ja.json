@@ -295,7 +295,8 @@
       "publishNow": "今すぐ公開"
     },
     "deletePublishedChapterMessage": "この章は公開中のストーリーからすぐに削除され、コメント・曲・アンケートも削除されます。元に戻すことはできません。",
-    "deletePublishedFailed": "章を削除できませんでした"
+    "deletePublishedFailed": "章を削除できませんでした",
+    "songNotPlayable": "この曲はYouTubeにないか、埋め込みできません。読者はSpotifyまたはApple Musicで開けます。"
   },
   "saved": {
     "title": "保存したストーリー",
@@ -451,7 +452,10 @@
       "error": "現在YouTubeに接続できません。",
       "unplayable": "この動画はBlumaでは再生できません。",
       "retry": "再試行",
-      "dismiss": "YouTubeエリアを閉じる"
+      "dismiss": "YouTubeエリアを閉じる",
+      "cantPlayHere": "この曲はここでは再生できません",
+      "openSpotify": "Spotifyで開く",
+      "openAppleMusic": "Apple Musicで開く"
     },
     "paragraphSheet": {
       "title": "段落のコメント · {{count}}",

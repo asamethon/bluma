@@ -317,7 +317,8 @@
       "publishNow": "Şimdi yayınla"
     },
     "deletePublishedChapterMessage": "Bu bölüm yayından hemen kalkar; yorumları, şarkısı ve anketi de silinir. Bu işlem geri alınamaz.",
-    "deletePublishedFailed": "Bölüm silinemedi"
+    "deletePublishedFailed": "Bölüm silinemedi",
+    "songNotPlayable": "Bu şarkı YouTube’da bulunamadı ya da gömülemiyor; okurlar onu Spotify’da veya Apple Music’te açabilir."
   },
   "saved": {
     "title": "Kaydedilen Hikayeler",
@@ -473,7 +474,10 @@
       "error": "YouTube’a şu an ulaşılamıyor.",
       "unplayable": "Bu video Bluma’da oynatılamıyor.",
       "retry": "Tekrar dene",
-      "dismiss": "YouTube alanını kapat"
+      "dismiss": "YouTube alanını kapat",
+      "cantPlayHere": "Bu şarkı burada çalınamıyor",
+      "openSpotify": "Spotify’da aç",
+      "openAppleMusic": "Apple Music’te aç"
     },
     "paragraphSheet": {
       "title": "Paragraf yorumları · {{count}}",

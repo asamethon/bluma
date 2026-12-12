@@ -1,6 +1,6 @@
 import { store } from '@/store';
 import { stopSong } from '@/features/story/services/song/songControls';
-import { findYouTubeVideo } from '@/features/story/services/song/youtubeApi';
+import { findYouTubeVideo, reportUnplayableVideo } from '@/features/story/services/song/youtubeApi';
 import { attachYouTubePlayer } from '@/features/story/services/song/youtubePlayer';
 import {
   closeYouTube, dismissYouTube, onYouTubeMessage, pauseYouTubeForBackground, resumeYouTube, setYouTubeSize, startYouTube,
@@ -14,7 +14,7 @@ jest.mock('@/store', () => {
   const readerSong = jest.requireActual('@/store/slices/readerSongSlice').default;
   return { store: configureStore({ reducer: { readerSong } }) };
 });
-jest.mock('@/features/story/services/song/youtubeApi', () => ({ findYouTubeVideo: jest.fn() }));
+jest.mock('@/features/story/services/song/youtubeApi', () => ({ findYouTubeVideo: jest.fn(), reportUnplayableVideo: jest.fn() }));
 jest.mock('@/features/devtools/utils/internalBuild', () => ({ isInternalBuild: false }));
 jest.mock('@/modules/bluma-music-kit', () => ({ isMusicKitAvailable: false, musicKit: {} }));
 jest.mock('@/utils/logger', () => ({ logger: { debug: jest.fn() } }));
@@ -62,12 +62,37 @@ describe('YouTube müzik alanı', () => {
     expect(state().youtube).toBeNull();
   });
 
-  it('gömmeye izin verilmeyen video (150) oynatılamaz satırına iner', async () => {
+  const flush = () => new Promise<void>(resolve => setImmediate(() => resolve()));
+
+  it('gömmeye izin verilmeyen video (150) sunucuya bildirilir, sıradaki adayla çalmaya devam eder', async () => {
     matched();
     await startYouTube(SONG);
+    onYouTubeMessage('state:1');
+    jest.mocked(reportUnplayableVideo).mockResolvedValueOnce({ status: 'matched', videoId: 'Tq0c-sXRBAA' });
     onYouTubeMessage('error:150');
+    await flush();
+    expect(reportUnplayableVideo).toHaveBeenCalledWith(SONG.trackId, 'dQw4w9WgXcQ');
+    expect(state().youtube).toMatchObject({ phase: 'ready', videoId: 'Tq0c-sXRBAA' });
+    expect(state().nowPlaying?.status).toBe('loading');
+    expect(events().at(-1)).toEqual({ action: 'skip', result: 'ok' });
+  });
+
+  it('aday kalmadıysa "burada çalınamıyor" yedeğine iner; çalan şarkı kalmaz', async () => {
+    matched();
+    await startYouTube(SONG);
+    jest.mocked(reportUnplayableVideo).mockResolvedValueOnce({ status: 'unplayable' });
+    onYouTubeMessage('error:101');
+    await flush();
     expect(state().youtube?.phase).toBe('unplayable');
     expect(state().nowPlaying).toBeNull();
+    expect(events().at(-1)).toEqual({ action: 'skip', result: 'unplayable' });
+  });
+
+  it('sunucu unplayable derse açılışta yedek gösterilir', async () => {
+    jest.mocked(findYouTubeVideo).mockResolvedValueOnce({ status: 'unplayable' });
+    await startYouTube(SONG);
+    expect(state().youtube?.phase).toBe('unplayable');
+    expect(events()).toEqual([{ action: 'open', result: 'unplayable' }]);
   });
 
   it('arka plana geçişte video bırakılır (kilit ekranında oynatıcı kalmaz), "Devam et" kalınan yerden çalar', async () => {

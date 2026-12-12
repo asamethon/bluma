@@ -40,11 +40,14 @@ export function trackSongPathSelect(path: SongPath, source: 'first_play' | 'sett
 }
 
 /**
- * `youtube_area`: alan eylemleri (büyüt, küçült, kapat, arka plandan devam) ve
- * açılıştaki eşleşme sonucu (`open` + `result`).
+ * `youtube_area`: alan eylemleri (büyüt, küçült, kapat, arka plandan devam),
+ * açılıştaki eşleşme sonucu (`open` + `result`), çalınamayan videodan sonrakine
+ * geçiş (`skip`) ve "burada çalınamıyor" yedeği (`fallback`: spotify · apple_music).
  */
 export function trackYouTubeArea(event: { action: 'expand' | 'shrink' | 'close' | 'resume' }
-  | { action: 'open'; result: 'ok' | 'queued' | 'no_match' | 'error' }) {
+  | { action: 'open'; result: 'ok' | 'queued' | 'no_match' | 'unplayable' | 'error' }
+  | { action: 'skip'; result: 'ok' | 'unplayable' }
+  | { action: 'fallback'; result: 'spotify' | 'apple_music' }) {
   log('youtube_area', event);
 }
 

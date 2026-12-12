@@ -612,7 +612,7 @@ sayacı ispat edemediği için şişirmeye karşı).
 | `song_play` | `path` (apple_music · youtube · spotify), `story_id`, `chapter_id`, `src` (card · panel · music_bar) |
 | `song_path_select` | `path`, `src` (first_play · settings · fallback) |
 | `apple_music_auth` | `result` (authorized · denied · no_subscription · not_in_region) |
-| `youtube_area` | `action` (expand · shrink · close · resume), `result` (ok · queued · no_match · error) |
+| `youtube_area` | `action` (expand · shrink · close · resume · open · skip · fallback), `result` (open: ok · queued · no_match · unplayable · error; skip: ok · unplayable; fallback: spotify · apple_music) |
 | `ambience_play` | `sound`, `src` (mood · panel), `with_song` (0/1) |
 | `mood_suggestion` | `action` (shown · start · dismiss), `mood` |
 | `sound_panel_open` | `src` (top_bar · music_bar) |
