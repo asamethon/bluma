@@ -1,5 +1,5 @@
 import type { FeedItem, Post } from '@/features/feed/types';
-import { parseSoundtrack, pickTopTheory } from '@/features/story/utils/storyPageSections';
+import { parseSoundtrack, pickTopTheory, soundtrackVersion, visibleSoundtrack } from '@/features/story/utils/storyPageSections';
 
 describe('parseSoundtrack', () => {
   const song = (title: string) => ({ trackId: 1, title, artist: 'Kuzey Sesi', artworkUrl: 'https://a/1.jpg', durationMs: 1 });
@@ -44,5 +44,23 @@ describe('pickTopTheory', () => {
   it('yazar kendi hikâyesinde hepsini görür; teori olmayan sayılmaz', () => {
     const items = [theory('1', 2, 1), theory('2', 50, 4), theory('3', 99, null, { theory: false })];
     expect(pickTopTheory(items, 'yazar', 0)?.id).toBe('2');
+  });
+});
+
+describe('visibleSoundtrack', () => {
+  const item = (chapterId: string, number: number) => ({ chapterId, number, title: chapterId, artist: 'A', artworkUrl: null });
+  it('silinen bölümün şarkısı düşer, sıra bugünkü listeden', () => {
+    const items = [item('c1', 1), item('c2', 2), item('c3', 3)];
+    const story = { chapterIds: ['c1', 'c3'], chaptersCount: 2 };
+    expect(visibleSoundtrack(items, story).map(row => [row.chapterId, row.number])).toEqual([['c1', 1], ['c3', 2]]);
+  });
+  it('kimlik listesi güvenilmezse sunucunun listesi', () => {
+    const items = [item('c1', 1)];
+    expect(visibleSoundtrack(items, { chapterIds: ['c9'], chaptersCount: 3 })).toBe(items);
+    expect(visibleSoundtrack(items, {})).toBe(items);
+  });
+  it('sürüm yayın listesiyle değişir', () => {
+    expect(soundtrackVersion({ chapterIds: ['a', 'b'], chaptersCount: 2 })).toBe('a,b');
+    expect(soundtrackVersion({ chaptersCount: 4 })).toBe('n4');
   });
 });

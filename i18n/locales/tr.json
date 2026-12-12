@@ -315,7 +315,9 @@
       "coverChange": "Kapağı değiştir",
       "coverHint": "İsteğe bağlı; sonra da ekleyebilirsin",
       "publishNow": "Şimdi yayınla"
-    }
+    },
+    "deletePublishedChapterMessage": "Bu bölüm yayından hemen kalkar; yorumları, şarkısı ve anketi de silinir. Bu işlem geri alınamaz.",
+    "deletePublishedFailed": "Bölüm silinemedi"
   },
   "saved": {
     "title": "Kaydedilen Hikayeler",

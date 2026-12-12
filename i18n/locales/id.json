@@ -293,7 +293,9 @@
       "coverChange": "Ganti sampul",
       "coverHint": "Opsional; bisa ditambahkan nanti",
       "publishNow": "Terbitkan sekarang"
-    }
+    },
+    "deletePublishedChapterMessage": "Bab ini akan langsung dihapus dari ceritamu yang terbit, beserta komentar, lagu, dan polingnya. Tindakan ini tidak bisa dibatalkan.",
+    "deletePublishedFailed": "Bab tidak dapat dihapus"
   },
   "saved": {
     "title": "Cerita tersimpan",

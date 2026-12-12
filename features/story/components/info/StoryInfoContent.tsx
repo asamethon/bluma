@@ -63,7 +63,7 @@ export const StoryInfoContent = memo(function StoryInfoContent(props: Props) {
               <Text variant="bodyLg" tone="textSecondary">{story.description}</Text>
             </View>
           ) : null}
-          <StorySoundtrack storyId={story.id} />
+          <StorySoundtrack story={story} />
           <StoryTheories storyId={story.id} />
           <SectionHeader title={t('studio.chapters')} subtitle={props.updatedLabel} />
         </>

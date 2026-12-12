@@ -293,7 +293,9 @@
       "coverChange": "Mudar capa",
       "coverHint": "Opcional; podes adicionar depois",
       "publishNow": "Publicar agora"
-    }
+    },
+    "deletePublishedChapterMessage": "Este capítulo será retirado de imediato da tua história publicada, com os comentários, a música e a sondagem. Não é possível anular.",
+    "deletePublishedFailed": "Não foi possível eliminar o capítulo"
   },
   "saved": {
     "title": "Histórias guardadas",

@@ -293,7 +293,9 @@
       "coverChange": "表紙を変更",
       "coverHint": "任意。あとで追加できます",
       "publishNow": "今すぐ公開"
-    }
+    },
+    "deletePublishedChapterMessage": "この章は公開中のストーリーからすぐに削除され、コメント・曲・アンケートも削除されます。元に戻すことはできません。",
+    "deletePublishedFailed": "章を削除できませんでした"
   },
   "saved": {
     "title": "保存したストーリー",

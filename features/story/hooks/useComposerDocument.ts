@@ -4,14 +4,13 @@ import type { Story, StoryCategory } from '@/types';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import { Alert } from 'react-native';
-import { deleteChapterExtras } from '../services/chapterExtrasWrites';
-import { discardScheduledChapter } from '../services/scheduledChapters';
 import { newChapter, openStory } from '../services/storyDraft';
 import type { StudioChapter } from '../utils/chapterContent';
 import { insertChapter } from '../utils/scheduledDraft';
 import { useChapterAutosave } from './useChapterAutosave';
 import { useChapterEditor } from './useChapterEditor';
 import { useMediaInsert } from './useMediaInsert';
+import { confirmChapterDelete } from './chapterDeleteFlow';
 import { sameChapters } from '../services/chapterMetadata';
 
 type DocumentState = {
@@ -120,30 +119,21 @@ export function useComposerDocument(storyId: string, chapterParam?: string) {
       editor.load('');
     },
     deleteChapter: () => {
-      if (state.chapters.length <= 1) {
+      const removed = state.chapters[state.index];
+      if (!removed || state.chapters.length <= 1) {
         Alert.alert(i18n.t('studio.cannotDeleteTitle'), i18n.t('studio.cannotDeleteMessage'));
         return;
       }
-      Alert.alert(i18n.t('studio.deleteChapterTitle'), i18n.t('studio.deleteChapterMessage'), [
-        { text: i18n.t('common.cancel'), style: 'cancel' },
-        {
-          text: i18n.t('common.delete'),
-          style: 'destructive',
-          onPress: () => {
-            // Planlı bölüm silinince plan kapanır; yayında olmayan bölümün ekleri hemen silinir
-            // (yayındakininki yayında, bölüm gerçekten düşünce: chapterPublication).
-            const removed = state.chapters[state.index];
-            if (removed?.schedule) void discardScheduledChapter(storyId);
-            else if (removed && !state.publishedChapters.some(chapter => chapter.id === removed.id)) {
-              void deleteChapterExtras(storyId, removed.id);
-            }
-            const chapters = state.chapters.filter((_, i) => i !== state.index);
-            const index = Math.max(0, state.index - 1);
-            commitChaptersNow(chapters, { index });
-            editor.load(chapters[index]?.content ?? '');
-          },
-        },
-      ]);
+      confirmChapterDelete({ storyId, chapter: removed, published: state.publishedChapters,
+        onRemoved: wasPublished => {
+          const chapters = state.chapters.filter(chapter => chapter.id !== removed.id);
+          const index = Math.max(0, state.index - 1);
+          // Yayından kalktı: yayın listesi ve kimlikler editörde de güncellenir.
+          const published = state.publishedChapters.filter(chapter => chapter.id !== removed.id);
+          const story = state.story && { ...state.story, chapterIds: published.map(chapter => chapter.id) };
+          commitChaptersNow(chapters, wasPublished ? { index, publishedChapters: published, story } : { index });
+          editor.load(chapters[index]?.content ?? '');
+        } });
     },
   };
 }

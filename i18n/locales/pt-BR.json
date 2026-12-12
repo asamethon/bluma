@@ -293,7 +293,9 @@
       "coverChange": "Trocar capa",
       "coverHint": "Opcional; dá para adicionar depois",
       "publishNow": "Publicar agora"
-    }
+    },
+    "deletePublishedChapterMessage": "Este capítulo será removido na hora da sua história publicada, junto com os comentários, a música e a enquete. Não dá para desfazer.",
+    "deletePublishedFailed": "Não foi possível excluir o capítulo"
   },
   "saved": {
     "title": "Histórias salvas",
