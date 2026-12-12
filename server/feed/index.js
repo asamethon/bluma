@@ -31,7 +31,8 @@ const flags = (() => {
 const youtube = createYouTube();
 const dailyLimit = Number(process.env.YOUTUBE_DAILY_SEARCH_LIMIT || 100);
 const matcher = createSongMatcher({ pool, itunes, youtube, dailyLimit });
-const songs = { enabled: youtube.enabled, find: trackId => matcher.find(trackId) };
+const songs = { enabled: youtube.enabled, find: trackId => matcher.find(trackId),
+  reportUnplayable: (trackId, videoId) => matcher.reportUnplayable(trackId, videoId) };
 
 const app = createApp({
   pool,

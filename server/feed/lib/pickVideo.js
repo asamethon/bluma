@@ -3,7 +3,8 @@
 // "official audio"; (2) diğerleri; (3) klip, canlı kayıt, cover, karaoke, lyric
 // video — bunlar elenmez, yalnız en sona düşer. Kat içinde puan: sanatçı adı,
 // "official". Remix, slowed, nightcore gibi başka kayıtlar (şarkı adında
-// geçmiyorsa) hiç seçilmez. Şarkı adı geçmeyen aday da seçilmez.
+// geçmiyorsa) hiç seçilmez. Şarkı adı geçmeyen aday da, "Başka Sanatçı - Şarkı"
+// biçimindeki (sanatçı ne başlıkta ne kanalda) aynı adlı başka şarkı da seçilmez.
 
 const normalize = value => String(value ?? '')
   .normalize('NFKD').replace(/[̀-ͯ]/g, '')
@@ -32,6 +33,9 @@ function scoreCandidate(candidate, { title, artist }) {
   // Şarkının adında geçen kelime ("Live Forever") sürüm işareti sayılmaz.
   const marked = list => list.some(word => has(name, word) && !has(songWords, word));
   if (marked(OTHER_RECORDINGS)) return null;
+  // "Başka Sanatçı - Şarkı": aynı adlı başka şarkı (yedeğe geçerken yanlış şarkıya düşülmez).
+  const sung = singer && (name.includes(singer) || channel.includes(singer));
+  if (singer && !sung && String(candidate.title).includes(' - ')) return null;
   const topic = / topic$/.test(channel);
   const audio = name.includes('official audio') || name.includes('resmi ses');
   const tier = marked(LAST_RESORT) ? 2 : topic || audio ? 0 : 1;
@@ -39,18 +43,24 @@ function scoreCandidate(candidate, { title, artist }) {
   if (topic) score += 2;
   if (audio) score += 1;
   if (name.includes('official')) score += 1;
-  if (singer && (name.includes(singer) || channel.includes(singer))) score += 2;
+  if (sung) score += 2;
   return { tier, score };
 }
 
-/** En iyi aday videonun kimliği ya da null. Eşitlikte YouTube sırası korunur. */
+/**
+ * Seçilebilir adayların kimlikleri, en iyiden kötüye (kat, sonra puan; eşitlikte
+ * YouTube sırası). Oynatıcı ilkini çalamazsa (gömme kapalı, bölge) sıradakine geçilir.
+ */
+export function rankVideos(candidates, song) {
+  return candidates
+    .map((candidate, order) => ({ rank: scoreCandidate(candidate, song), order, videoId: candidate.videoId }))
+    .filter(item => item.rank && item.videoId)
+    .sort((a, b) => a.rank.tier - b.rank.tier || b.rank.score - a.rank.score || a.order - b.order)
+    .map(item => item.videoId)
+    .filter((videoId, index, list) => list.indexOf(videoId) === index);
+}
+
+/** En iyi aday videonun kimliği ya da null. */
 export function pickVideo(candidates, song) {
-  let best = null;
-  for (const candidate of candidates) {
-    const rank = scoreCandidate(candidate, song);
-    if (!rank) continue;
-    const better = !best || rank.tier < best.tier || (rank.tier === best.tier && rank.score > best.score);
-    if (better) best = { ...rank, videoId: candidate.videoId };
-  }
-  return best?.videoId ?? null;
+  return rankVideos(candidates, song)[0] ?? null;
 }

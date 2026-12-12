@@ -295,7 +295,8 @@
       "publishNow": "انشر الآن"
     },
     "deletePublishedChapterMessage": "ستتم إزالة هذا الفصل من قصتك المنشورة فورًا مع تعليقاته وأغنيته واستطلاعه. لا يمكن التراجع عن ذلك.",
-    "deletePublishedFailed": "تعذّر حذف الفصل"
+    "deletePublishedFailed": "تعذّر حذف الفصل",
+    "songNotPlayable": "هذه الأغنية غير موجودة على YouTube أو لا يمكن تضمينها؛ يمكن للقراء فتحها في Spotify أو Apple Music."
   },
   "saved": {
     "title": "القصص المحفوظة",
@@ -451,7 +452,10 @@
       "error": "تعذّر الوصول إلى YouTube الآن.",
       "unplayable": "لا يمكن تشغيل هذا الفيديو في Bluma.",
       "retry": "أعد المحاولة",
-      "dismiss": "إغلاق منطقة YouTube"
+      "dismiss": "إغلاق منطقة YouTube",
+      "cantPlayHere": "لا يمكن تشغيل هذه الأغنية هنا",
+      "openSpotify": "افتح في Spotify",
+      "openAppleMusic": "افتح في Apple Music"
     },
     "paragraphSheet": {
       "title": "تعليقات الفقرة · {{count}}",

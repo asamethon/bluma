@@ -8,6 +8,7 @@ import { startYouTube } from '../../../../services/song/youtubePlayback';
 import type { ReaderColors } from '../../types';
 import { YouTubeAreaMeta } from './YouTubeAreaMeta';
 import { YouTubeAreaRow } from './YouTubeAreaRow';
+import { YouTubeFallback } from './YouTubeFallback';
 import { YouTubePlayerView } from './YouTubePlayerView';
 
 type Props = {
@@ -40,6 +41,8 @@ function AreaFrame({ colors, song, onFrame, area }: Props & { area: YouTubeArea 
   useYouTubeBackgroundPause();
   const title = now?.trackId === area.trackId ? now.title : song?.title ?? '';
   const artist = now?.trackId === area.trackId ? now.artist : song?.artist ?? '';
+  // Şarkı YouTube'da yok ya da burada çalınamıyor: Spotify / Apple Music yedeği.
+  const fallback = area.phase === 'unplayable' || area.phase === 'no_match';
   const row = area.size === 'closed' || !['resolving', 'ready'].includes(area.phase);
   const wide = area.size === 'wide';
   const playerWidth = wide ? columnWidth(width) - 40 : 200;
@@ -58,7 +61,9 @@ function AreaFrame({ colors, song, onFrame, area }: Props & { area: YouTubeArea 
         },
       ]}
     >
-      {row ? (
+      {fallback ? (
+        <YouTubeFallback colors={colors} song={song ?? { title, artist, appleMusicUrl: null }} />
+      ) : row ? (
         <YouTubeAreaRow
           colors={colors}
           area={area}
@@ -68,7 +73,8 @@ function AreaFrame({ colors, song, onFrame, area }: Props & { area: YouTubeArea 
         />
       ) : (
         <View style={wide ? styles.wide : styles.compact}>
-          <YouTubePlayerView videoId={area.videoId} width={playerWidth} height={playerHeight} />
+          {/* Sıradaki adaya geçilince (çalınamayan video) oynatıcı yeni videoyla baştan kurulur. */}
+          <YouTubePlayerView key={area.videoId ?? '-'} videoId={area.videoId} width={playerWidth} height={playerHeight} />
           <YouTubeAreaMeta colors={colors} area={area} title={title} artist={artist} />
         </View>
       )}

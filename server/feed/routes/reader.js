@@ -8,6 +8,8 @@ import { beat, leave, parseStoryIds } from '../services/presence.js';
 import { idParam } from './author.js';
 import { handle } from './handle.js';
 
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
 const trackParam = value => {
   const id = Number(value);
   if (!Number.isSafeInteger(id) || id <= 0) throw new BadRequest('bad_track');
@@ -28,9 +30,19 @@ export function readerRoutes(pool, { requireUser, optionalUser }, limits, { song
       throw new HttpError(502, 'upstream');
     }
     if (result.status === 'matched') return { videoId: result.videoId };
-    if (result.status === 'no_match') throw new HttpError(404, 'no_match');
+    // Eski istemci 404'ü "bulunamadı" okur; yeni istemci `unplayable` kodunu ayırır.
+    if (result.status === 'no_match' || result.status === 'unplayable') throw new HttpError(404, result.status);
     res.status(202).json({ status: 'queued' });
     return undefined;
+  }));
+
+  // Oynatıcı videoyu çalamadı (gömme yasak, bölge, kaldırılmış): sıradaki aday ya da `unplayable`.
+  router.post('/songs/:trackId/youtube/unplayable', requireUser, limits.react, handle(async req => {
+    if (!songs.enabled) throw new HttpError(503, 'youtube_disabled');
+    const videoId = req.body?.videoId;
+    if (typeof videoId !== 'string' || !VIDEO_ID.test(videoId)) throw new BadRequest('bad_video');
+    const result = await songs.reportUnplayable(trackParam(req.params.trackId), videoId);
+    return result.status === 'matched' ? { status: 'matched', videoId: result.videoId } : { status: result.status };
   }));
 
   router.get('/chapters/:chapterId/poll', optionalUser, handle(req => getPoll(

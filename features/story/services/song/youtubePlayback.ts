@@ -4,7 +4,7 @@ import {
 } from '@/store/slices/readerSongSlice';
 import type { ChapterSong } from '@/types';
 import { trackYouTubeArea } from '../readerEvents';
-import { findYouTubeVideo } from './youtubeApi';
+import { findYouTubeVideo, reportUnplayableVideo } from './youtubeApi';
 import { recordYouTube } from './youtubeDebug';
 import { youTubeCommand, youTubeSeek } from './youtubePlayer';
 
@@ -83,9 +83,33 @@ export function onYouTubeMessage(message: string) {
     store.dispatch(setSongProgress({ time: Number(a) || 0, duration: Number(b) || (now.durationMs ?? 0) / 1000 }));
   } else if (kind === 'error') {
     // 101 / 150: sahibi gömmeye izin vermiyor; 2 / 5 / 100: video yok ya da oynatılamıyor.
-    patch({ phase: 'unplayable' });
-    store.dispatch(setNowPlaying(null));
+    void skipUnplayable();
   }
+}
+
+/**
+ * Oynatıcı videoyu çalamadı: sunucuya bildirilir, sunucu sıradaki adayı seçer
+ * (herkes için). Yeni video gelirse oynatıcı onu yükler ve okur ▶'ye bastığı için
+ * hazır olunca çalar; aday kalmadıysa alan "burada çalınamıyor" yedeğine döner.
+ */
+async function skipUnplayable() {
+  const current = area();
+  if (!current?.videoId || current.phase !== 'ready') return;
+  const result = await reportUnplayableVideo(current.trackId, current.videoId);
+  if (area()?.trackId !== current.trackId || area()?.videoId !== current.videoId) return; // bu arada değişti
+  recordYouTube('atla', `${current.videoId} → ${result.status === 'matched' ? result.videoId : result.status}`);
+  if (result.status === 'matched' && result.videoId !== current.videoId) {
+    trackYouTubeArea({ action: 'skip', result: 'ok' });
+    const playing = store.getState().readerSong.nowPlaying?.trackId === current.trackId;
+    if (playing) store.dispatch(setSongStatus('loading'));
+    // Yeni video baştan çalar (hazır olunca kalınan yere atlanmaz).
+    store.dispatch(setSongProgress({ time: 0, duration: store.getState().readerSong.progress.duration }));
+    patch({ videoId: result.videoId });
+    return;
+  }
+  trackYouTubeArea({ action: 'skip', result: 'unplayable' });
+  patch({ phase: 'unplayable' });
+  store.dispatch(setNowPlaying(null));
 }
 
 export function setYouTubeSize(size: 'compact' | 'wide') {

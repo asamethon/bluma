@@ -295,7 +295,8 @@
       "publishNow": "Terbitkan sekarang"
     },
     "deletePublishedChapterMessage": "Bab ini akan langsung dihapus dari ceritamu yang terbit, beserta komentar, lagu, dan polingnya. Tindakan ini tidak bisa dibatalkan.",
-    "deletePublishedFailed": "Bab tidak dapat dihapus"
+    "deletePublishedFailed": "Bab tidak dapat dihapus",
+    "songNotPlayable": "Lagu ini tidak ada di YouTube atau tidak bisa disematkan; pembaca bisa membukanya di Spotify atau Apple Music."
   },
   "saved": {
     "title": "Cerita tersimpan",
@@ -451,7 +452,10 @@
       "error": "YouTube tidak dapat dijangkau saat ini.",
       "unplayable": "Video ini tidak dapat diputar di Bluma.",
       "retry": "Coba lagi",
-      "dismiss": "Tutup area YouTube"
+      "dismiss": "Tutup area YouTube",
+      "cantPlayHere": "Lagu ini tidak bisa diputar di sini",
+      "openSpotify": "Buka di Spotify",
+      "openAppleMusic": "Buka di Apple Music"
     },
     "paragraphSheet": {
       "title": "Komentar paragraf · {{count}}",
