@@ -4,6 +4,7 @@ import type { ScheduledChapterInfo } from '@/types';
 import { logger } from '@/utils/logger';
 import { doc, getDocs, onSnapshot, type QuerySnapshot } from '@react-native-firebase/firestore';
 import { parseScheduledChapter } from '../utils/scheduledDraft';
+import { refreshAuthorStory } from './authorStoryRefresh';
 import { chapterCollection } from './chapterWrites';
 
 /**
@@ -38,6 +39,18 @@ export async function readScheduledChapter(storyId: string): Promise<ScheduledCh
   return info;
 }
 
+/**
+ * Künye sunucu tarafında kapandıysa (yayınlandı / yayınlanamadı) Stüdyo kartı
+ * da tazelenir. İstemcinin kendi iptal ve "Şimdi yayınla"sı künyeyi önceden
+ * boşalttığı için burada ikinci okuma yapılmaz.
+ */
+function onScheduledSnapshot(storyId: string, snapshot: QuerySnapshot) {
+  const before = store.getState().authorSchedule.byStory[storyId];
+  const next = firstScheduled(snapshot);
+  rememberScheduled(storyId, next);
+  if (before && !next && !snapshot.metadata.hasPendingWrites) void refreshAuthorStory(storyId);
+}
+
 const listeners = new Map<string, { count: number; stop: () => void }>();
 
 /**
@@ -50,7 +63,7 @@ export function watchScheduledChapter(storyId: string): () => void {
   if (existing) existing.count += 1;
   else {
     const stop = onSnapshot(chapterCollection(storyId, 'scheduledChapters'),
-      snapshot => rememberScheduled(storyId, firstScheduled(snapshot)),
+      snapshot => onScheduledSnapshot(storyId, snapshot),
       error => logger.debug('Scheduled chapter listener stopped:', error));
     listeners.set(storyId, { count: 1, stop });
   }

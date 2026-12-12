@@ -58,7 +58,8 @@ export function useScheduleChoice() {
       if (base !== null) pick(withDay(base, dayStart));
     },
     pickHour: (hour: number, dayStart: number) => {
-      patch({ history: saveHourChoice(state.history, hour) });
+      // Sıra açılıştaki geçmişle sabit kalır (çip parmağın altında yer değiştirmesin); seçim sonraki açılışa yazılır.
+      saveHourChoice(hour);
       pick(withHour(state.publishAt ?? dayStart, hour));
     },
     /** Yalnız iç build'ler: şimdi + 2 dk (uçtan uca deneme). */

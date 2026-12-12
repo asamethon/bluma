@@ -33,7 +33,7 @@ export function useComposerSchedule(params: Params) {
   const choice = useScheduleChoice();
   const [tab, setTab] = useState<PublishTab>('now');
   const [busy, setBusy] = useState(false);
-  const planned = params.current?.schedule ?? null;
+  const planned = enabled ? params.current?.schedule ?? null : null;
   const scheduledId = params.chapters.find(chapter => chapter.schedule)?.id ?? null;
   const blocker = !enabled || planned || !params.current ? null : scheduleBlocker({
     chapters: params.chapters, chapterId: params.current.id, story: params.story ?? {}, scheduledId,

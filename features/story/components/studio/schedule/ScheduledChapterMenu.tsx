@@ -49,7 +49,7 @@ export function ScheduledChapterMenu() {
           <Text variant="caption" tone="textSecondary" numberOfLines={1}>{m.number ? heading : plan.title}</Text>
           <ListRow icon="calendar-outline" title={t('studio.scheduleMenu.changeTime')}
             subtitle={copy.sentence(plan.publishAt)} disabled={m.busy} onPress={m.changeTime} />
-          <ListRow icon="sparkles-outline" title={t('studio.schedule.premiere')} showChevron={false}
+          <ListRow icon="sparkles-outline" title={t('studio.schedule.rowPremiere')} showChevron={false}
             subtitle={counted === null ? t('studio.scheduleMenu.premiereHint')
               : t('studio.scheduleMenu.reminded', { count: counted })}
             right={<Switch checked={m.premiere} disabled={m.busy} onChange={m.togglePremiere} />} />

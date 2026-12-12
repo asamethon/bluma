@@ -20,10 +20,10 @@ export async function loadHourHistory(): Promise<number[]> {
 }
 
 /** Seçilen saat geçmişe yazılır (yalnız tam saat seçimleri; fire-and-forget). */
-export function saveHourChoice(history: number[], hour: number): number[] {
-  const next = rememberHour(history, hour);
-  AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
-  return next;
+export function saveHourChoice(hour: number) {
+  void loadHourHistory()
+    .then(history => AsyncStorage.setItem(KEY, JSON.stringify(rememberHour(history, hour))))
+    .catch(() => {});
 }
 
 /**
