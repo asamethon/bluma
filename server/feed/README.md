@@ -238,6 +238,15 @@ npx knip --directory server/feed
 | `YOUTUBE_API_KEY` | — | YouTube Data API v3 anahtarı (VPS IP'siyle kısıtlı). Yoksa `GET /v1/songs/:id/youtube` 503, YouTube işleri atlanır |
 | `YOUTUBE_DAILY_SEARCH_LIMIT` | `100` | Günlük `search.list` sayısı (100 birim/arama; 10.000 birimlik kotanın tamamı) |
 
+**Şarkı bildirimi** (`POST …/youtube/unplayable`): sunucu bildirilen videoyu `videos.list` ile doğrular
+(1 birim, 10 dk önbellek; yalnız bugünkü eşleşme için). API'ye göre bozuksa tek bildirim, sağlamsa 24 saatte
+2 farklı kullanıcı gerekir; bildirenler bellekte (yeniden başlatmada sıfırlanır). Kullanıcı başına saatte 10.
+
+**Eski eşleşmeleri yeniden değerlendirme** (tek seferlik, `scripts/rematch-songs.js`): sıralama düzeltmesinden
+önce yapılmış (aday listesi boş) eşleşmeleri okur; Topic / resmi ses olmayan ya da TR'de çalınmayanları yeniden
+arar. Canlı API'yle aynı günlük sayaçtan düşer, son 20 arama okurlara kalır; kota bitince durur, ertesi gün aynı
+komutla sürer. `deploy.sh` `scripts/`'i sunucuya göndermediği için dosya elle kopyalanır (PR açıklaması).
+
 Saatlik işler (`jobs.js`, API sürecinde): 1 günden eski `presence` satırları silinir; 30 günü dolan bölüm
 anketleri kapanır ve "Haber ver" bildirimi gider; YouTube anahtarı varsa 25 günü geçen eşleşmeler
 `videos.list` ile yenilenir ve kuyruktaki şarkılar kota ölçüsünde aranır. Sync süreci `new_chapter` olayında

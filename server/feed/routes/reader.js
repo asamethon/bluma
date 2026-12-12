@@ -36,12 +36,13 @@ export function readerRoutes(pool, { requireUser, optionalUser }, limits, { song
     return undefined;
   }));
 
-  // Oynatıcı videoyu çalamadı (gömme yasak, bölge, kaldırılmış): sıradaki aday ya da `unplayable`.
-  router.post('/songs/:trackId/youtube/unplayable', requireUser, limits.react, handle(async req => {
+  // Oynatıcı videoyu çalamadı (gömme yasak, bölge, kaldırılmış): doğrulanırsa sıradaki aday
+  // ya da `unplayable`; doğrulanmazsa bugünkü durum (services/songMatch.js).
+  router.post('/songs/:trackId/youtube/unplayable', requireUser, limits.songReport, handle(async req => {
     if (!songs.enabled) throw new HttpError(503, 'youtube_disabled');
     const videoId = req.body?.videoId;
     if (typeof videoId !== 'string' || !VIDEO_ID.test(videoId)) throw new BadRequest('bad_video');
-    const result = await songs.reportUnplayable(trackParam(req.params.trackId), videoId);
+    const result = await songs.reportUnplayable(trackParam(req.params.trackId), videoId, req.uid);
     return result.status === 'matched' ? { status: 'matched', videoId: result.videoId } : { status: result.status };
   }));
 

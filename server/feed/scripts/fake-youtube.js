@@ -56,7 +56,12 @@ createServer((req, res) => {
   }
   if (url.pathname.endsWith('/videos')) {
     const ids = (url.searchParams.get('id') ?? '').split(',').filter(Boolean);
-    return json(res, 200, { items: ids.map(id => ({ id, status: { embeddable: true } })) });
+    // inspect() snippet ve bölge kısıtını da okur; sahte videolar her yerde çalınır.
+    const known = new Map((fixedResults() ?? []).map(item => [item.id.videoId, item.snippet]));
+    return json(res, 200, { items: ids.map(id => ({
+      id, status: { embeddable: true, privacyStatus: 'public', uploadStatus: 'processed' },
+      snippet: known.get(id) ?? { title: '', channelTitle: '' }, contentDetails: {},
+    })) });
   }
   return json(res, 404, { error: 'not_found' });
 }).listen(PORT, '127.0.0.1', () => console.log(`[fake-youtube] http://127.0.0.1:${PORT}`));

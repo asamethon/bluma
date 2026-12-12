@@ -60,6 +60,14 @@ export function rankVideos(candidates, song) {
     .filter((videoId, index, list) => list.indexOf(videoId) === index);
 }
 
+/**
+ * Tek videonun katı: 0 (Topic / resmi ses), 1 (sıradan), 2 (klip, canlı, lyric…) ya da
+ * null (bugünkü sıralamada hiç seçilmez). Eski eşleşmeleri yeniden değerlendirirken.
+ */
+export function videoTier(candidate, song) {
+  return scoreCandidate(candidate, song)?.tier ?? null;
+}
+
 /** En iyi aday videonun kimliği ya da null. */
 export function pickVideo(candidates, song) {
   return rankVideos(candidates, song)[0] ?? null;

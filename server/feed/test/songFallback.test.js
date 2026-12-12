@@ -31,7 +31,9 @@ describe('oynatıcı çalamadı → sıradaki aday', () => {
   let api;
   const calls = { search: 0 };
   const itunes = { lookup: async id => (id === 7 ? SONG : null) };
-  const youtube = { enabled: true, search: async () => { calls.search++; return CANDIDATES; }, embeddable: async ids => new Set(ids) };
+  // Bildirilen videolar API'ye göre de bozuk: tek bildirim yeter (doğrulama: songReports.test.js).
+  const youtube = { enabled: true, search: async () => { calls.search++; return CANDIDATES; }, embeddable: async ids => new Set(ids),
+    inspect: async ids => new Map(ids.map(id => [id, { title: '', channelTitle: '', playable: false }])) };
   let matcher;
   const report = (videoId, as = 'ali') => api.call('POST', '/v1/songs/7/youtube/unplayable', { as, body: { videoId } });
 
@@ -39,7 +41,7 @@ describe('oynatıcı çalamadı → sıradaki aday', () => {
     pool = await setupDb();
     matcher = createSongMatcher({ pool, itunes, youtube, dailyLimit: 10 });
     api = await startApp(pool, { songs: { enabled: true, find: id => matcher.find(id),
-      reportUnplayable: (id, videoId) => matcher.reportUnplayable(id, videoId) } });
+      reportUnplayable: (id, videoId, uid) => matcher.reportUnplayable(id, videoId, uid) } });
   });
   after(async () => { await api.close(); await pool.end(); });
   beforeEach(() => { calls.search = 0; });
