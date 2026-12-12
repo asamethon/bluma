@@ -8,7 +8,8 @@ import { readerRequest } from './readerApi';
 
 /**
  * Hikâye sayfasının Soundtrack ve Teoriler bölümleri (PR 4.6, Akış servisi).
- * Hikâye başına bir kez okunur; servis yanıt vermezse bölüm hiç çizilmez.
+ * Soundtrack yayın listesi (`version`) değişmedikçe yeniden okunmaz; servis yanıt
+ * vermezse bölüm hiç çizilmez.
  */
 
 const singleFlight = createSingleFlight<void>();
@@ -16,15 +17,15 @@ const enc = encodeURIComponent;
 const THEORY_PAGE = 20;
 
 /** `GET /v1/stories/:id/soundtrack` (misafir de okur). */
-export function loadSoundtrack(storyId: string) {
-  if (store.getState().storyPage.soundtrack[storyId]) return Promise.resolve();
-  return singleFlight(`soundtrack:${storyId}`, async () => {
+export function loadSoundtrack(storyId: string, version: string) {
+  if (store.getState().storyPage.soundtrack[storyId]?.version === version) return Promise.resolve();
+  return singleFlight(`soundtrack:${storyId}:${version}`, async () => {
     try {
       const body = await readerRequest<unknown>('GET', `/v1/stories/${enc(storyId)}/soundtrack`);
-      store.dispatch(setSoundtrack({ storyId, items: parseSoundtrack(body) }));
+      store.dispatch(setSoundtrack({ storyId, version, items: parseSoundtrack(body) }));
     } catch (error) {
       logger.debug('Soundtrack unavailable:', error);
-      store.dispatch(setSoundtrack({ storyId, items: [] }));
+      store.dispatch(setSoundtrack({ storyId, version, items: [] }));
     }
   });
 }

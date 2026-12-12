@@ -293,7 +293,9 @@
       "coverChange": "更换封面",
       "coverHint": "可选；之后也可以添加",
       "publishNow": "立即发布"
-    }
+    },
+    "deletePublishedChapterMessage": "此章节将立即从已发布的故事中移除，其评论、歌曲和投票也会一并删除。此操作无法撤销。",
+    "deletePublishedFailed": "无法删除章节"
   },
   "saved": {
     "title": "已保存的故事",

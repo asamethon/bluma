@@ -1,4 +1,5 @@
 import { Text } from '@/components/ui';
+import type { Story } from '@/types';
 import { Motion, Spacing, useTheme } from '@/constants/theme';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,10 +14,10 @@ const VISIBLE = 3;
  * liste, kart değil. Üç şarkıdan fazlası "N şarkı daha" ile açılır (liste
  * bölüm sayısıyla sınırlı). Şarkı yoksa bölüm hiç çizilmez.
  */
-function StorySoundtrackView({ storyId }: { storyId: string }) {
+function StorySoundtrackView({ story }: { story: Story }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { items, open } = useStorySoundtrack(storyId);
+  const { items, open } = useStorySoundtrack(story);
   const [expanded, setExpanded] = useState(false);
   if (items.length === 0) return null;
   const shown = expanded ? items : items.slice(0, VISIBLE);

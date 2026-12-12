@@ -315,7 +315,9 @@
       "coverChange": "Change cover",
       "coverHint": "Optional; you can add one later",
       "publishNow": "Publish now"
-    }
+    },
+    "deletePublishedChapterMessage": "This chapter will be removed from your published story right away, along with its comments, song and poll. This can't be undone.",
+    "deletePublishedFailed": "Couldn't delete the chapter"
   },
   "saved": {
     "title": "Saved Stories",

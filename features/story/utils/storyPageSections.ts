@@ -11,6 +11,24 @@ type Raw = Record<string, unknown>;
 const isRecord = (value: unknown): value is Raw => !!value && typeof value === 'object' && !Array.isArray(value);
 const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value : null);
 
+/** Soundtrack önbelleğinin anahtarı: yayın listesi değişince (bölüm silindi/eklendi) yeniden okunur. */
+export function soundtrackVersion(story: { chapterIds?: string[]; chaptersCount?: number }) {
+  return story.chapterIds?.length ? story.chapterIds.join(',') : `n${story.chaptersCount ?? 0}`;
+}
+
+/**
+ * Sunucu aynası hikâyenin bölüm listesinden geride kalabilir: kimlik listesi
+ * güvenilirse yalnız listede olan bölümlerin şarkısı, bugünkü sırasıyla gösterilir.
+ */
+export function visibleSoundtrack(items: SoundtrackItem[], story: { chapterIds?: string[]; chaptersCount?: number }) {
+  const ids = story.chapterIds;
+  if (!ids?.length || ids.length !== story.chaptersCount) return items;
+  return items.flatMap(item => {
+    const index = ids.indexOf(item.chapterId);
+    return index < 0 ? [] : [{ ...item, number: index + 1 }];
+  }).sort((a, b) => a.number - b.number);
+}
+
 /** `{ songs:[{ chapterId, number, song }] }` → bölüm sırasıyla satırlar; bozuk satır atlanır. */
 export function parseSoundtrack(raw: unknown): SoundtrackItem[] {
   const songs = isRecord(raw) && Array.isArray(raw.songs) ? raw.songs : [];
