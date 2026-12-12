@@ -37,24 +37,30 @@ function assertStoreRuntime(platform, runtime, store) {
 }
 
 /**
- * Preview paketi telefondaki son preview build'ine inmeli. Yalnız `preview`
+ * Preview paketi telefondaki bir preview build'ine inmeli. Yalnız `preview`
  * profili sayılır: aynı kanala giden simülatör build'i telefonu temsil etmez.
  * 7 Aralık 2026'da paket bb924a30'a gitti, telefon 705b15b'deydi; fark
  * yayından sonra görüldü.
+ *
+ * Aynı kanalda farklı runtime'lı preview build'leri birlikte yaşayabilir (SDK
+ * yükseltmesi ayrı daldan denenirken eski build telefonlarda kalır). Bu yüzden
+ * yalnız en yeni build'e değil, runtime'ı tutan en yeni build'e bakılır.
  */
 function assertPreviewRuntime(platform, runtime, builds) {
-  const latest = (Array.isArray(builds) ? builds : []).find(build =>
+  const finished = (Array.isArray(builds) ? builds : []).filter(build =>
     build.status === 'FINISHED' && build.buildProfile === 'preview'
     && build.platform?.toLowerCase() === platform);
   const hint = 'Native değişiklik bilerek yapıldıysa yeni preview build alın ya da '
     + '`--new-runtime` ile yayınlayın (paket yalnız o runtime\'ı taşıyan build\'lere iner). Fark: '
     + `.ota/fingerprint-${platform}.json ile \`npx expo-updates fingerprint:generate\` (build commit'inde).`;
+  const latest = finished[0];
   assert.ok(latest?.runtime?.version, `${platform} için bitmiş preview build'i yok. ${hint}`);
-  assert.equal(runtime, latest.runtime.version,
-    `${platform}: yayınlanacak runtime ${runtime}, son preview build'i `
+  const match = finished.find(build => build.runtime?.version === runtime);
+  assert.ok(match,
+    `${platform}: yayınlanacak runtime ${runtime}, hiçbir preview build'iyle tutmuyor; son build `
     + `(${latest.id ?? '?'}, ${latest.gitCommitHash?.slice(0, 7) ?? '?'}, ${latest.completedAt ?? '?'}) `
     + `${latest.runtime.version}. Bu paket telefona inmez. ${hint}`);
-  return latest;
+  return match;
 }
 
 function assertChannel(channel, name) {
