@@ -286,9 +286,10 @@ silinmemiş mesajlar Firestore'a taşınır (karar §12-4), **bildirimsiz**:
 | `premiere_started` | Planlı prömiyer yayında, `new_chapter` (sunucu) yerine aynı alıcılara; bayrak kapalıyken `new_chapter` gider. Hatırlat diyen yine `chapter_reminder` alır. | `premiereStarted_<bölüm>_<alıcı>` | `notifications.premiereStartedTitle`, `notifications.premiereStartedMessage` · `{ author, story, chapter }`; `data: { storyId, storyTitle, chapterId, chapterNumber }` |
 | `premiere_summary` | Yazara, oda kapanınca (bayrak açıkken) | `premiereSummary_<bölüm>_<yazar>` | `notifications.premiereSummaryTitle`, `notifications.premiereSummaryMessage` · `{ story, chapter }` |
 
-`premiereStarted_` ve `premiereSummary_` önekleri istemciye kapalı olmalı (`firestore.rules` notifications).
-Yorum kimlikleri `premiereRoot_` ve `premiere_` de istemcinin oluşturmasına kapatılmalı (aksi hâlde istemci
-kimliği önceden alıp taşımayı durdurabilir). İstemci metinleri ve i18n anahtarları PR 4.9'da.
+`premiereStarted_` ve `premiereSummary_` önekleri istemciye kapalı (`firestore.rules` notifications); yorum
+kimlikleri `premiereRoot_` ve `premiere_` de istemcinin oluşturmasına kapalı (istemci kimliği önceden alıp
+taşımayı durduramaz). Taşınmış yoruma yanıt, beğeni ve silme sıradan yorum gibi. Test:
+`scripts/tests/premierePrefixes.rules.test.cjs`. İstemci metinleri ve i18n anahtarları PR 4.9'da.
 
 `GET /health` (PR 4.8): `"premieres": { "enabled", "open", "stuck" }`. `stuck`: süresi 15 dk'dan önce dolmuş ama
 yorumlara taşınmamış oda; bayrak açıkken > 0 ise `503`.
