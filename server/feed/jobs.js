@@ -3,6 +3,7 @@
 // turu engellemez. YouTube işleri yalnız anahtar varsa (YOUTUBE_API_KEY).
 //   - presence: 1 günden eski satırlar silinir
 //   - anket: 30 günü dolanlar kapanır, "Haber ver" bildirimi
+//   - Yazara Sor: 30 günü dolan yanıtsız soru silinir, silinenlerin gövdesi 30 günde boşaltılır
 //   - YouTube: 25 günü geçen eşleşmeler yenilenir, kuyruktakiler kota ölçüsünde aranır
 // Dakikalık iş (v4 Faz 4): planlı yayın (services/scheduledPublish.js), yalnız
 // `scheduledPublish` bayrağı açıkken. Bayrak acil kapatma anahtarıdır: kapalıyken hiçbir
@@ -12,6 +13,7 @@
 // yazara özet bildirimi yalnız `premiere` bayrağı açıkken.
 import { closeExpiredPolls } from './services/chapterRelease.js';
 import { closeDuePremieres } from './services/premiereClose.js';
+import { cleanupQuestions } from './services/questionAdmin.js';
 import { publishDueChapters } from './services/scheduledPublish.js';
 
 const HOUR = 60 * 60 * 1000;
@@ -26,6 +28,7 @@ export async function runHourly({ pool, notifier, songs, youtubeEnabled }) {
   const steps = [
     ['presence', () => cleanupPresence(pool)],
     ['polls', () => closeExpiredPolls(pool, notifier)],
+    ['questions', () => cleanupQuestions(pool)],
     ...(youtubeEnabled ? [['youtube-refresh', () => songs.refresh()], ['youtube-queue', () => songs.processQueue()]] : []),
   ];
   for (const [name, step] of steps) {

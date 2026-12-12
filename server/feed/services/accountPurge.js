@@ -15,6 +15,10 @@
 //   prömiyer   sohbet mesajları (taşınmamışsa; taşınanlar Firestore yorumu olarak yorum silme
 //              yolundan geçer), İlk okurlar sırası, Hatırlat kopyası, yaptığı şikâyetler;
 //              yazarsa odaları (mesajlar, sıra, şikâyetler CASCADE)
+//   Yazara Sor (PR 4.10) alıcıysa: bütün soruları (şikâyetleri CASCADE), ayarı; yanıt gönderileri
+//              yukarıdaki gönderi yolundan geçer. Soransa: yanıtlanmamış soruları silinir,
+//              yanıtlanmışlarda kimliği düşer (asker_id NULL, anonim) ki yazarın yanıtı kalsın;
+//              yaptığı soru şikâyetleri
 //   diğer      sessize almalar (iki yön), etiket susturmaları, şikâyetler
 //              (yaptığı, hakkındaki ve gönderilerine ait)
 //
@@ -77,6 +81,20 @@ async function dropPosts(tx, uid) {
   return { removed, tombstones: ids.length - removed };
 }
 
+/** Yazara Sor izleri. dropPosts'tan sonra: alıcının yanıt gönderileri o yoldan geçti. */
+async function dropQuestions(tx, uid) {
+  // Silinemeyen (iz kalan) yanıt gönderisi soruyu tutmasın.
+  await tx.query('UPDATE posts SET question_id = NULL WHERE question_id IN (SELECT id FROM questions WHERE recipient_id = $1)',
+    [uid]);
+  return {
+    questionReports: await one(tx, 'DELETE FROM question_reports WHERE reporter_id = $1', uid),
+    questionsReceived: await one(tx, 'DELETE FROM questions WHERE recipient_id = $1', uid),
+    questionsAsked: await one(tx, "DELETE FROM questions WHERE asker_id = $1 AND status <> 'answered'", uid),
+    questionsAnonymized: await one(tx, 'UPDATE questions SET asker_id = NULL, anonymous = true WHERE asker_id = $1', uid),
+    questionSettings: await one(tx, 'DELETE FROM question_settings WHERE user_id = $1', uid),
+  };
+}
+
 /**
  * @returns {Promise<Record<string, number>>} tablo başına silinen/boşaltılan satır
  */
@@ -105,6 +123,7 @@ export async function purgeUser(pool, uid) {
     counts.premiereFirstReaders = await one(tx, 'DELETE FROM premiere_first_readers WHERE user_id = $1', uid);
     counts.premiereReminded = await one(tx, 'DELETE FROM premiere_reminded WHERE user_id = $1', uid);
     counts.premieres = await one(tx, 'DELETE FROM premieres WHERE author_id = $1', uid);
+    Object.assign(counts, await dropQuestions(tx, uid));
     counts.chapterExtras = await one(tx,
       'DELETE FROM chapter_extras_mirror WHERE story_id IN (SELECT id FROM stories WHERE author_id = $1)', uid);
 
@@ -125,6 +144,8 @@ const TRACE_TABLES = [
   ['chapter_finishes', 'user_id'], ['story_mutes', 'user_id'], ['loyal_readers', 'user_id'], ['reader_badges', 'user_id'],
   ['premiere_messages', 'user_id'], ['premiere_first_readers', 'user_id'], ['premiere_reminded', 'user_id'],
   ['premiere_reports', 'reporter_id'], ['premieres', 'author_id'],
+  ['questions', 'recipient_id'], ['questions', 'asker_id'], ['question_settings', 'user_id'],
+  ['question_reports', 'reporter_id'],
 ];
 
 /**
@@ -139,6 +160,6 @@ export async function findOrphans(pool) {
     : `SELECT ${column} AS id FROM ${table}`));
   const { rows } = await pool.query(
     `SELECT DISTINCT t.id FROM (${parts.join(' UNION ')}) t
-      WHERE NOT EXISTS (SELECT 1 FROM users u WHERE u.id = t.id) ORDER BY t.id`);
+      WHERE t.id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM users u WHERE u.id = t.id) ORDER BY t.id`);
   return rows.map(row => row.id);
 }

@@ -41,7 +41,7 @@ async function loadStory(tx, storyId) {
   return rows[0];
 }
 
-async function resolveMentions(tx, body, author) {
+export async function resolveMentions(tx, body, author) {
   const names = extractMentions(body);
   if (!names.length) return [];
   const { rows } = await tx.query(
