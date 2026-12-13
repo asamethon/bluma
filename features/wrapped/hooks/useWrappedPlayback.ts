@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { cancelAnimation, Easing, runOnJS, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
-/** Kart süresi (Instagram kası): 6 sn. */
+/** Varsayılan kart süresi (Instagram kası): 6 sn; not kartı daha uzun (utils/closingNote). */
 export const CARD_DURATION = 6000;
 
 /**
@@ -10,7 +10,8 @@ export const CARD_DURATION = 6000;
  * Süre sayacı reanimated saatine bağlı tek dış kaynaktır; kart değişimi,
  * duraklatma ve geri/ileri olay işleyicilerinde olur.
  */
-export function useWrappedPlayback(count: number, planAutoAdvance: boolean, start = 0) {
+export function useWrappedPlayback(durations: number[], planAutoAdvance: boolean, start = 0) {
+  const count = durations.length;
   const reduceMotion = useReducedMotion();
   const autoAdvance = planAutoAdvance && !reduceMotion;
   const [index, setIndex] = useState(start);
@@ -18,6 +19,7 @@ export function useWrappedPlayback(count: number, planAutoAdvance: boolean, star
   const [holds, setHolds] = useState<Record<string, boolean>>({});
   const progress = useSharedValue(0);
   const held = Object.values(holds).some(Boolean);
+  const duration = durations[index] ?? CARD_DURATION;
 
   const go = useCallback((next: number) => {
     cancelAnimation(progress);
@@ -32,12 +34,12 @@ export function useWrappedPlayback(count: number, planAutoAdvance: boolean, star
 
   useEffect(() => {
     if (!autoAdvance || held || index >= count) return;
-    const remaining = Math.max(0, 1 - progress.value) * CARD_DURATION;
+    const remaining = Math.max(0, 1 - progress.value) * duration;
     progress.value = withTiming(1, { duration: remaining, easing: Easing.linear }, finished => {
       if (finished) runOnJS(advance)();
     });
     return () => cancelAnimation(progress);
-  }, [advance, autoAdvance, count, held, index, progress]);
+  }, [advance, autoAdvance, count, duration, held, index, progress]);
 
   const hold = useCallback((reason: string, on: boolean) => {
     setHolds(current => (current[reason] === on ? current : { ...current, [reason]: on }));

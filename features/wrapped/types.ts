@@ -104,10 +104,28 @@ export interface WrappedConfigDoc {
   endsAt?: string;
   /** Yayından önce deneyecek hesaplar (uid): tarih penceresinden bağımsız görür. */
   testers?: string[];
+  /** Akışın sonuna eklenen, paylaşılamayan kapanış notu (utils/closingNote). */
+  closingNote?: {
+    enabled: boolean;
+    title?: string;
+    body: string;
+    ctaLabel?: string;
+    ctaUrl?: string;
+  };
+}
+
+/** Doğrulanmış kapanış notu: metin config'den geldiği gibi, yalnız kırpılmış. */
+export interface WrappedClosingNote {
+  title: string | null;
+  body: string;
+  /** Yalnız geçerli https bağlantısı varsa; düğme sistem tarayıcısında açar. */
+  cta: { label: string | null; url: string } | null;
 }
 
 export type WrappedCardId =
-  | 'joined' | 'founder' | 'stories' | 'genre' | 'reader' | 'author' | 'traces' | 'writer' | 'community';
+  | 'joined' | 'founder' | 'stories' | 'genre' | 'reader' | 'author' | 'traces' | 'writer' | 'community'
+  /** Kapanış notu: config'den, her zaman son kart, paylaşılamaz. */
+  | 'note';
 
 export interface WrappedCard {
   id: WrappedCardId;

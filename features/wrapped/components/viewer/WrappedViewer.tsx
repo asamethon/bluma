@@ -9,6 +9,7 @@ import { useWrappedMusic } from '../../hooks/useWrappedMusic';
 import { useWrappedPlayback } from '../../hooks/useWrappedPlayback';
 import { useWrappedShareAll } from '../../hooks/useWrappedShareAll';
 import { cardTheme, WrappedColors } from '../../theme';
+import { shareableCards } from '../../utils/closingNote';
 import { cardEnter, cardExit } from '../content/motion';
 import { ShareCaptureHost } from '../share/ShareCaptureHost';
 import { WrappedShareSheet } from '../share/WrappedShareSheet';
@@ -44,10 +45,12 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
   onStartReading: () => void;
   onClose: () => void;
 }) {
-  const playback = useWrappedPlayback(deck.length, autoAdvance, start);
-  useWrappedEvents(playback.index, deck.length, newcomer, measure);
+  const playback = useWrappedPlayback(deck.map(item => item.duration), autoAdvance, start);
+  // Not kartı (varsa, her zaman son) paylaşılmaz ve ölçümde sayılmaz: sayılar notsuz akışla aynı kalır.
+  const shareable = shareableCards(deck);
+  useWrappedEvents(playback.index, shareable.length, newcomer, measure);
   const music = useWrappedMusic(playback.paused);
-  const shareAll = useWrappedShareAll(deck);
+  const shareAll = useWrappedShareAll(shareable);
   const [sharing, setSharing] = useState<number | null>(null);
   // Yazar adı anahtarı oturum boyu hatırlanır; "Tümünü paylaş" da bunu kullanır.
   const [showAuthor, setShowAuthor] = useState(true);
@@ -92,6 +95,7 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
           {card ? (
             <WrappedCardPage
               model={card.model}
+              note={card.note}
               theme={card.theme}
               reduceMotion={playback.reduceMotion}
               paused={playback.paused}
@@ -103,7 +107,7 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
           ) : (
             <View style={styles.root}>
               <WrappedClosing
-                count={deck.length}
+                count={shareable.length}
                 newcomer={newcomer}
                 visited={visited}
                 colors={stackColors(deck)}
@@ -127,7 +131,7 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
           onToggleMuted={music.toggleMuted}
         />
         <WrappedShareSheet
-          deck={deck}
+          deck={shareable}
           index={sharing}
           username={username}
           showAuthor={showAuthor}

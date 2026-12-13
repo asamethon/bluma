@@ -1,4 +1,4 @@
-import type { WrappedCommunityDoc, WrappedStoryRef, WrappedUserDoc } from '../types';
+import type { WrappedCommunityDoc, WrappedConfigDoc, WrappedStoryRef, WrappedUserDoc } from '../types';
 
 /**
  * YALNIZ GELİŞTİRME: simülatörde tasarım durumlarını görmek için sahte özetler
@@ -10,6 +10,18 @@ export type DemoKey = (typeof DEMO_KEYS)[number];
 /** Veri yerine ekran durumu gösteren demolar. */
 export const DEMO_STATES = ['yukleniyor', 'hata'] as const;
 export type DemoState = (typeof DEMO_STATES)[number];
+
+/**
+ * Demo kapanış notu, config/wrapped.closingNote biçiminde: gerçek ayrıştırıcıdan
+ * geçer. Yalnız demo metni; canlı metin Console'dan config'e yazılır.
+ */
+export const DEMO_CLOSING_NOTE: NonNullable<WrappedConfigDoc['closingNote']> = {
+  enabled: true,
+  title: 'Bir de şu var',
+  body: "Bu yıl burada birlikte yüzlerce hikâye okuduk. Gazze'de nice çocuğun hikâyesi yarım kaldı. 2027'ye onları da yanımıza alarak girelim.",
+  ctaLabel: 'Yardım etmek istersen',
+  ctaUrl: 'https://www.kizilay.org.tr',
+};
 
 const story = (title: string, genre: string, chapterCount: number, authorName = 'Işık', createdAt?: string): WrappedStoryRef => ({
   id: `demo-${title}`, title, coverImage: null, genre, authorName, authorUsername: 'isikyazar', chapterCount, createdAt: createdAt ?? null,

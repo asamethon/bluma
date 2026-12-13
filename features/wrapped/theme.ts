@@ -94,6 +94,7 @@ export function cardTheme(id: WrappedCardId | 'closing', options: { genre?: stri
     case 'traces': return night(WrappedColors.nightPurple);
     case 'writer': return onColor(WrappedColors.purpleDark);
     case 'community':
+    case 'note':
     case 'closing': return night(WrappedColors.night);
   }
 }

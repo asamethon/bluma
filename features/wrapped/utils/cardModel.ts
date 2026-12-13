@@ -99,6 +99,8 @@ export function cardModel(id: WrappedCardId, input: ModelInput, colorOf: (genre:
     traces: () => tracesModel(input),
     writer: () => writerModel(input),
     community: () => community(input),
+    // Not kartı modelden değil config metninden çizilir (ClosingNoteContent); paylaşılmaz.
+    note: () => [],
   };
-  return { id, align: id === 'community' ? 'center' : 'left', blocks: blocks[id]() };
+  return { id, align: id === 'community' || id === 'note' ? 'center' : 'left', blocks: blocks[id]() };
 }

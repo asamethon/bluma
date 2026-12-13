@@ -1468,6 +1468,10 @@
       "emptySub": "Özetin henüz oluşmamış. Ana sayfaya dönüp okumaya devam edebilirsin.",
       "home": "Ana sayfaya dön"
     },
+    "note": {
+      "cta": "افتح الرابط",
+      "ctaHint": "يُفتح في المتصفح"
+    },
     "closing": {
       "title": "Bu senin 2026'ndı.",
       "sub": "{{count}} kart, bir yıl. İstersen baştan izle, istersen hepsini tek seferde kaydet.",

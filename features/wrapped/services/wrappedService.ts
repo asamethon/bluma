@@ -3,7 +3,8 @@ import { wrappedConfigLoaded, wrappedFailed, wrappedLoaded, wrappedLoading } fro
 import { logger } from '@/utils/logger';
 import { doc, getDoc, getFirestore } from '@react-native-firebase/firestore';
 import { parseWrappedCommunity, parseWrappedUser } from '../utils/parseWrapped';
-import { demoWrapped, type DemoKey, type DemoState } from '../demo/demoDocs';
+import { DEMO_CLOSING_NOTE, demoWrapped, type DemoKey, type DemoState } from '../demo/demoDocs';
+import { parseClosingNote } from '../utils/closingNote';
 import { parseWrappedConfig } from '../utils/visibility';
 
 export const WRAPPED_YEAR = '2026';
@@ -73,5 +74,8 @@ export function loadWrappedDemo(uid: string, key: DemoKey | DemoState) {
     return;
   }
   const { doc, community } = demoWrapped(key, Date.now());
-  store.dispatch(wrappedLoaded({ uid, doc, community, window: { enabled: true, startsAt: 0, endsAt: Number.MAX_SAFE_INTEGER, testers: [] } }));
+  store.dispatch(wrappedLoaded({
+    uid, doc, community,
+    window: { enabled: true, startsAt: 0, endsAt: Number.MAX_SAFE_INTEGER, testers: [], closingNote: parseClosingNote(DEMO_CLOSING_NOTE) },
+  }));
 }
