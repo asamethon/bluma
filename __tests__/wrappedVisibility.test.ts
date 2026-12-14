@@ -1,5 +1,5 @@
 import { parseWrappedCommunity, parseWrappedUser } from '@/features/wrapped/utils/parseWrapped';
-import { isWrappedVisible, parseWrappedConfig } from '@/features/wrapped/utils/visibility';
+import { isHomeEntryVisible, isMemberEntryVisible, isWrappedVisible, parseWrappedConfig } from '@/features/wrapped/utils/visibility';
 
 const at = (iso: string) => Date.parse(iso);
 
@@ -74,5 +74,46 @@ describe('Wrapped belgelerini ayrıştırma', () => {
   it('topluluk sayıları güvenli sayıya çevrilir', () => {
     expect(parseWrappedCommunity({ year: 2026, members: 1500.4, publishedStories: -3 }))
       .toMatchObject({ members: 1500, publishedStories: 0 });
+  });
+});
+
+describe('Profil girişi (isMemberEntryVisible)', () => {
+  const open = { ...parseWrappedConfig(null) };
+  const base = { guest: false, uid: 'okur', cardCount: 6, window: open, now: at('2026-12-25T12:00:00Z'), language: 'tr' };
+
+  it('üye, pencere açık, özet hazır, Türkçe → görünür', () => {
+    expect(isMemberEntryVisible(base)).toBe(true);
+  });
+
+  it('pencere kapalı → görünmez (tarih dışı ya da bayrak kapalı)', () => {
+    expect(isMemberEntryVisible({ ...base, now: at('2027-01-16T12:00:00Z') })).toBe(false);
+    expect(isMemberEntryVisible({ ...base, window: { ...open, enabled: false } })).toBe(false);
+    expect(isMemberEntryVisible({ ...base, window: null })).toBe(false);
+  });
+
+  it('özet yok (kart planı boş) → görünmez', () => {
+    expect(isMemberEntryVisible({ ...base, cardCount: 0 })).toBe(false);
+  });
+
+  it('dil Türkçe değil → görünmez', () => {
+    expect(isMemberEntryVisible({ ...base, language: 'en' })).toBe(false);
+  });
+
+  it('misafir → görünmez', () => {
+    expect(isMemberEntryVisible({ ...base, guest: true })).toBe(false);
+    expect(isMemberEntryVisible({ ...base, uid: null })).toBe(false);
+  });
+
+  it('Ana Sayfa "×" bayrağından bağımsız: kart gizliyken Profil girişi durur', () => {
+    const memberVisible = isMemberEntryVisible(base);
+    expect(isHomeEntryVisible({ hidden: true, guest: false, guestWindowOpen: false, memberVisible })).toBe(false);
+    expect(isHomeEntryVisible({ hidden: false, guest: false, guestWindowOpen: false, memberVisible })).toBe(true);
+    expect(memberVisible).toBe(true);
+  });
+
+  it('Ana Sayfa kartı: bayrak okunmadan çizilmez; misafirde yalnız pencere', () => {
+    expect(isHomeEntryVisible({ hidden: null, guest: false, guestWindowOpen: true, memberVisible: true })).toBe(false);
+    expect(isHomeEntryVisible({ hidden: false, guest: true, guestWindowOpen: true, memberVisible: false })).toBe(true);
+    expect(isHomeEntryVisible({ hidden: false, guest: true, guestWindowOpen: false, memberVisible: true })).toBe(false);
   });
 });

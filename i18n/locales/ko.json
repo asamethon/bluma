@@ -1458,7 +1458,12 @@
       "subNew": "{{count}} kart, bir dakika. Bluma'daki ilk adımların.",
       "guestTitle": "2026'nı görmek için giriş yap",
       "guestSub": "Bluma'daki yılın seni bekliyor",
-      "hide": "Bu yıl gösterme"
+      "hide": "Bu yıl gösterme",
+      "movedToProfile": "Wrapped는 프로필에서 볼 수 있어요."
+    },
+    "profileEntry": {
+      "title": "나의 Bluma 2026",
+      "sub": "올해의 요약, 시즌 내내 여기에 있어요."
     },
     "loading": {
       "title": "2026'n hazırlanıyor",
