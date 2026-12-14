@@ -2,7 +2,8 @@ import { BloomMark } from '@/components/ui';
 import { categoryColor } from '@/constants/categories';
 import { Fonts } from '@/constants/tokens';
 import { Image } from 'expo-image';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { CardText } from './CardText';
 import type { WrappedAuthorRef, WrappedStoryRef } from '../../types';
 import { WrappedColors } from '../../theme';
 import { upperTr } from '../../utils/resolveCopy';
@@ -22,15 +23,15 @@ export function StoryTile({ story, eyebrow, meta, theme, s }: PartProps & { stor
         {story.coverImage ? (
           <Image source={{ uri: story.coverImage }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" />
         ) : (
-          <Text numberOfLines={3} style={{ fontFamily: Fonts.serifSemiBold, fontSize: 9 * s, lineHeight: 12 * s, color: '#FFFFFF' }}>{story.title}</Text>
+          <CardText numberOfLines={3} style={{ fontFamily: Fonts.serifSemiBold, fontSize: 9 * s, lineHeight: 12 * s, color: '#FFFFFF' }}>{story.title}</CardText>
         )}
       </View>
       <View style={{ flex: 1, minWidth: 0, gap: 2 * s }}>
-        <Text style={{ fontFamily: Fonts.sansSemiBold, fontSize: 11 * s, lineHeight: 16 * s, letterSpacing: 1.6 * s, color: theme.sub }}>
+        <CardText style={{ fontFamily: Fonts.sansSemiBold, fontSize: 11 * s, lineHeight: 16 * s, letterSpacing: 1.6 * s, color: theme.sub }}>
           {upperTr(eyebrow)}
-        </Text>
-        <Text numberOfLines={1} style={{ fontFamily: Fonts.serifSemiBold, fontSize: 20 * s, lineHeight: 26 * s, color: theme.ink }}>{story.title}</Text>
-        <Text numberOfLines={1} style={{ fontFamily: Fonts.sans, fontSize: 14 * s, lineHeight: 20 * s, color: theme.sub }}>{meta}</Text>
+        </CardText>
+        <CardText numberOfLines={1} style={{ fontFamily: Fonts.serifSemiBold, fontSize: 20 * s, lineHeight: 26 * s, color: theme.ink }}>{story.title}</CardText>
+        <CardText numberOfLines={1} style={{ fontFamily: Fonts.sans, fontSize: 14 * s, lineHeight: 20 * s, color: theme.sub }}>{meta}</CardText>
       </View>
     </View>
   );
@@ -46,15 +47,15 @@ export function ShelfStrip({ colors, more, caption, theme, s }: PartProps & { co
         {colors.map((color, index) => <View key={index} style={[tile, { backgroundColor: color }]} />)}
         {more > 0 ? (
           <View style={[tile, { borderWidth: 1.5, borderStyle: 'dashed', borderColor: theme.light ? WrappedColors.hairline : theme.divider, alignItems: 'center', justifyContent: 'center' }]}>
-            <Text style={{ fontFamily: Fonts.sansSemiBold, fontSize: 12 * s, lineHeight: 16 * s, color: theme.light ? WrappedColors.inkFaint : theme.sub }}>
+            <CardText style={{ fontFamily: Fonts.sansSemiBold, fontSize: 12 * s, lineHeight: 16 * s, color: theme.light ? WrappedColors.inkFaint : theme.sub }}>
               +{more.toLocaleString('tr-TR')}
-            </Text>
+            </CardText>
           </View>
         ) : null}
       </View>
-      <Text style={{ fontFamily: Fonts.sans, fontSize: 13 * s, lineHeight: 19 * s, marginTop: 10 * s, color: theme.light ? WrappedColors.inkFaint : theme.sub }}>
+      <CardText style={{ fontFamily: Fonts.sans, fontSize: 13 * s, lineHeight: 19 * s, marginTop: 10 * s, color: theme.light ? WrappedColors.inkFaint : theme.sub }}>
         {caption}
-      </Text>
+      </CardText>
     </View>
   );
 }
@@ -77,16 +78,16 @@ export function AuthorBlock({ author, hidden, hiddenName, hiddenSub, theme, s }:
         ) : author.profileImage ? (
           <Image source={{ uri: author.profileImage }} style={{ width: size, height: size }} contentFit="cover" />
         ) : (
-          <Text style={{ fontFamily: Fonts.serifSemiBold, fontSize: 44 * s, lineHeight: 57 * s, color: WrappedColors.rose }}>
+          <CardText style={{ fontFamily: Fonts.serifSemiBold, fontSize: 44 * s, lineHeight: 57 * s, color: WrappedColors.rose }}>
             {upperTr(name.trim().charAt(0) || 'B')}
-          </Text>
+          </CardText>
         )}
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: Fonts.serifSemiBold, fontSize: 40 * s, lineHeight: 52 * s, color: theme.ink }}>
+        <CardText numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: Fonts.serifSemiBold, fontSize: 40 * s, lineHeight: 52 * s, color: theme.ink }}>
           {name}
-        </Text>
-        {sub ? <Text numberOfLines={1} style={{ fontFamily: Fonts.sans, fontSize: 15 * s, lineHeight: 20 * s, color: theme.sub }}>{sub}</Text> : null}
+        </CardText>
+        {sub ? <CardText numberOfLines={1} style={{ fontFamily: Fonts.sans, fontSize: 15 * s, lineHeight: 20 * s, color: theme.sub }}>{sub}</CardText> : null}
       </View>
     </View>
   );
