@@ -1458,7 +1458,12 @@
       "subNew": "{{count}} kart, bir dakika. Bluma'daki ilk adımların.",
       "guestTitle": "2026'nı görmek için giriş yap",
       "guestSub": "Bluma'daki yılın seni bekliyor",
-      "hide": "Bu yıl gösterme"
+      "hide": "Bu yıl gösterme",
+      "movedToProfile": "Kamu bisa menemukan Wrapped di Profil."
+    },
+    "profileEntry": {
+      "title": "Bluma 2026 milikmu",
+      "sub": "Rangkuman tahunmu, ada di sini sepanjang musim."
     },
     "loading": {
       "title": "2026'n hazırlanıyor",
