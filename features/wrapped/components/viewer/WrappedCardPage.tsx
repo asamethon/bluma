@@ -14,7 +14,7 @@ export const contentScale = (width: number) => Math.min(1, width / 440);
 
 export function WrappedCardPage({ model, note, theme, reduceMotion, paused, onBack, onNext, onHold, onShare }: {
   model: CardModel;
-  /** Kapanış notu kartı: model yerine dayanışma kartı çizilir, Paylaş yok (düğme kartın içinde). */
+  /** Kapanış notu kartı: model yerine dayanışma kartı çizilir; Paylaş yalnız `note.shareable` ise. */
   note: WrappedClosingNote | null;
   theme: WrappedTheme;
   reduceMotion: boolean;
@@ -59,16 +59,21 @@ export function WrappedCardPage({ model, note, theme, reduceMotion, paused, onBa
       ) : null}
 
       {/* Not kartı dokunma katmanının üstünde: yalnız düğmesi dokunuş alır. */}
-      {note ? <ClosingNoteCard note={note} theme={theme} reduceMotion={reduceMotion} /> : (
+      {note ? <ClosingNoteCard note={note} theme={theme} reduceMotion={reduceMotion} /> : null}
+      {!note || note.shareable ? (
         <Pressable
           onPress={onShare}
           accessibilityRole="button"
-          style={({ pressed }) => [styles.share, { bottom: insets.bottom + 14, backgroundColor: theme.button, opacity: pressed ? 0.7 : 1 }]}
+          // Tatreez notunda düğme zemini saydam (kenarlıklı bağlantı düğmesi); Paylaş hafif dolgulu kalır.
+          style={({ pressed }) => [styles.share, {
+            bottom: insets.bottom + 14, opacity: pressed ? 0.7 : 1,
+            backgroundColor: theme.button === 'transparent' ? theme.track : theme.button,
+          }]}
         >
           <Ionicons name="share-outline" size={20} color={theme.buttonInk} />
           <Text style={[styles.shareText, { color: theme.buttonInk }]}>{t('wrapped.viewer.share')}</Text>
         </Pressable>
-      )}
+      ) : null}
     </View>
   );
 }

@@ -15,5 +15,9 @@ export function useWrappedCapture() {
   return { ref, capture };
 }
 
-/** Yeni hedef çizilsin diye iki kare bekler. */
-export const nextFrames = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+/** Yeni hedef çizilsin diye `pairs` × iki kare bekler. */
+export async function nextFrames(pairs = 1) {
+  for (let i = 0; i < pairs; i += 1) {
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  }
+}

@@ -1,6 +1,7 @@
 import { useWindowDimensions } from 'react-native';
 import { Easing, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import type { WrappedNoteStyle } from '../../../types';
 
 /**
  * Tasarım çerçevesi (design-refs/wrapped-dayanisma): 440×956, üst güvenli alan
@@ -39,6 +40,33 @@ export function useNoteFrame(): NoteFrame {
     x: designX => width / 2 + (designX - DESIGN.width / 2) * sv,
   };
 }
+
+/**
+ * Paylaşım görseli (432×768 mantıksal, ×2,5 = 1080×1920) için sabit çerçeve.
+ * Tasarımın 122–922 dikey aralığı 160–600'e oturur: Instagram'ın kapattığı
+ * üst/alt 100 pt (250 px) ve görselin logo/imza satırları (118, 618) dışarıda kalır.
+ */
+const SHARE = { width: 432, top: 160, bottom: 168, sv: 0.6, sw: 0.78 } as const;
+export const SHARE_NOTE_FRAME: NoteFrame = {
+  width: SHARE.width,
+  sw: SHARE.sw,
+  sv: SHARE.sv,
+  top: designY => SHARE.top + (designY - DESIGN.chromeBottom) * SHARE.sv,
+  bottom: designBottom => SHARE.bottom + (designBottom - DESIGN.homeBottom) * SHARE.sv,
+  x: designX => SHARE.width / 2 + (designX - DESIGN.width / 2) * SHARE.sv,
+};
+
+/**
+ * Metin alanı, tasarım çerçevesinde (üstten y, alttan uzaklık). Tam metinde
+ * kalan alanda ortalı; en uzun düzende çizim küçülür, metin yukarıdan başlar
+ * (Tatreez'de bantlar sabit, metin yine ortalı).
+ */
+export const NOTE_REGIONS: Record<WrappedNoteStyle, { full: NoteRegion; compact: NoteRegion }> = {
+  tatreez: { full: { top: 270, bottom: 180, center: true }, compact: { top: 270, bottom: 180, center: true } },
+  karpuz: { full: { top: 384, bottom: 72, center: true }, compact: { top: 296, bottom: 72, center: false } },
+  ucurtma: { full: { top: 556, bottom: 60, center: true }, compact: { top: 416, bottom: 60, center: false } },
+};
+export interface NoteRegion { top: number; bottom: number; center: boolean }
 
 /** Tek ilerleme değeri ms cinsinden 0 → NOTE_TIMELINE_MS akar; her parça buradan türer. */
 export const NOTE_TIMELINE_MS = 1400;

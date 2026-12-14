@@ -104,7 +104,7 @@ export interface WrappedConfigDoc {
   endsAt?: string;
   /** Yayından önce deneyecek hesaplar (uid): tarih penceresinden bağımsız görür. */
   testers?: string[];
-  /** Akışın sonuna eklenen, paylaşılamayan kapanış notu (utils/closingNote). */
+  /** Akışın sonuna eklenen kapanış notu (utils/closingNote). */
   closingNote?: {
     enabled: boolean;
     title?: string;
@@ -113,6 +113,8 @@ export interface WrappedConfigDoc {
     ctaUrl?: string;
     /** Görsel yön; yoksa ya da bilinmiyorsa 'tatreez'. */
     style?: string;
+    /** Paylaş + "Tümünü paylaş"a girer mi; yoksa true, yalnız false kapatır. */
+    shareable?: boolean;
   };
 }
 
@@ -126,11 +128,12 @@ export interface WrappedClosingNote {
   /** Yalnız geçerli https bağlantısı varsa; düğme sistem tarayıcısında açar. */
   cta: { label: string | null; url: string } | null;
   style: WrappedNoteStyle;
+  shareable: boolean;
 }
 
 export type WrappedCardId =
   | 'joined' | 'founder' | 'stories' | 'genre' | 'reader' | 'author' | 'traces' | 'writer' | 'community'
-  /** Kapanış notu: config'den, her zaman son kart, paylaşılamaz. */
+  /** Kapanış notu: config'den, her zaman son kart; paylaşımı `shareable` belirler. */
   | 'note';
 
 export interface WrappedCard {
