@@ -124,7 +124,7 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
           count={deck.length}
           index={playback.index}
           progress={playback.progress}
-          autoAdvance={playback.autoAdvance}
+          autoAdvance={playback.timed}
           theme={theme}
           onClose={onClose}
           muted={music.muted}

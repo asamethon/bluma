@@ -1,29 +1,20 @@
 import { Fonts } from '@/constants/tokens';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { WrappedTheme } from '../../theme';
 import type { WrappedClosingNote } from '../../types';
 import type { CardModel } from '../../utils/cardModel';
-import { logger } from '@/utils/logger';
-import { ClosingNoteContent } from '../content/ClosingNoteContent';
+import { ClosingNoteCard } from '../content/closingNote/ClosingNoteCard';
 import { WrappedContent } from '../content/WrappedContent';
 
 /** Tasarım çerçevesi 440pt; daha dar ekranlarda içerik orantılı küçülür. */
 export const contentScale = (width: number) => Math.min(1, width / 440);
 
-/**
- * Not düğmesi bağlantıyı sistem tarayıcısında (Safari / Chrome) açar; uygulama
- * içi tarayıcı bilerek kullanılmaz (Apple bağış kuralı).
- */
-const openInBrowser = (url: string) => {
-  Linking.openURL(url).catch(error => logger.warn('Wrapped notu bağlantısı açılamadı', error));
-};
-
 export function WrappedCardPage({ model, note, theme, reduceMotion, paused, onBack, onNext, onHold, onShare }: {
   model: CardModel;
-  /** Kapanış notu kartı: model yerine not çizilir, Paylaş yok, varsa bağlantı düğmesi. */
+  /** Kapanış notu kartı: model yerine dayanışma kartı çizilir, Paylaş yok (düğme kartın içinde). */
   note: WrappedClosingNote | null;
   theme: WrappedTheme;
   reduceMotion: boolean;
@@ -41,13 +32,11 @@ export function WrappedCardPage({ model, note, theme, reduceMotion, paused, onBa
   return (
     <View style={[styles.page, { backgroundColor: theme.bg }]}>
       {/* Hareketi azalt: öğeler doğrudan, sayılar son değerinde. */}
-      <View style={[styles.content, { top: insets.top + 88, bottom: insets.bottom + 90, paddingHorizontal: 28 * s }]}>
-        {note ? (
-          <ClosingNoteContent note={note} theme={theme} s={s} enter={!reduceMotion} />
-        ) : (
+      {note ? null : (
+        <View style={[styles.content, { top: insets.top + 88, bottom: insets.bottom + 90, paddingHorizontal: 28 * s }]}>
           <WrappedContent model={model} theme={theme} s={s} countUp={!reduceMotion} enter={!reduceMotion} />
-        )}
-      </View>
+        </View>
+      )}
 
       {/* Sol %30 geri, sağ %70 ileri; basılı tutunca duraklar. */}
       <Pressable
@@ -69,17 +58,8 @@ export function WrappedCardPage({ model, note, theme, reduceMotion, paused, onBa
         </View>
       ) : null}
 
-      {note?.cta ? (
-        <Pressable
-          onPress={() => openInBrowser(note.cta!.url)}
-          accessibilityRole="link"
-          accessibilityHint={t('wrapped.note.ctaHint')}
-          style={({ pressed }) => [styles.share, { bottom: insets.bottom + 14, backgroundColor: theme.button, opacity: pressed ? 0.7 : 1 }]}
-        >
-          <Text style={[styles.shareText, { color: theme.buttonInk }]} numberOfLines={1}>{note.cta.label ?? t('wrapped.note.cta')}</Text>
-          <Ionicons name="open-outline" size={18} color={theme.buttonInk} />
-        </Pressable>
-      ) : note ? null : (
+      {/* Not kartı dokunma katmanının üstünde: yalnız düğmesi dokunuş alır. */}
+      {note ? <ClosingNoteCard note={note} theme={theme} reduceMotion={reduceMotion} /> : (
         <Pressable
           onPress={onShare}
           accessibilityRole="button"

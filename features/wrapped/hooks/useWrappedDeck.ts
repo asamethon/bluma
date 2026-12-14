@@ -3,10 +3,9 @@ import { useAppSelector } from '@/store/hooks';
 import { useMemo } from 'react';
 import { cardTheme, type WrappedTheme } from '../theme';
 import type { WrappedCardId, WrappedClosingNote } from '../types';
-import { noteDuration } from '../utils/closingNote';
+import { cardDuration } from '../utils/cardDuration';
 import { cardModel, type CardModel, type Voice } from '../utils/cardModel';
 import { useWrapped } from './useWrapped';
-import { CARD_DURATION } from './useWrappedPlayback';
 
 export interface DeckCard {
   id: WrappedCardId;
@@ -16,8 +15,8 @@ export interface DeckCard {
   theme: WrappedTheme;
   /** Yalnız 'note' kartında: config'den gelen metin. */
   note: WrappedClosingNote | null;
-  /** Otomatik ilerleme süresi (ms). */
-  duration: number;
+  /** Otomatik ilerleme süresi (ms); null = kendiliğinden ilerlemez (not kartı: düğmeye dokunma şansı). */
+  duration: number | null;
 }
 
 /** Kartta görünen ad: görünen adın ilk kelimesi ("Defne"), yoksa kullanıcı adı. */
@@ -39,9 +38,9 @@ export function useWrappedDeck() {
       id: card.id,
       model: build(card.id, 'you'),
       shareModel: build(card.id, 'me'),
-      theme: cardTheme(card.id, { genre: doc.topGenre, opener: card.opener }),
+      theme: cardTheme(card.id, { genre: doc.topGenre, opener: card.opener, noteStyle: note?.style }),
       note: card.id === 'note' ? note : null,
-      duration: card.id === 'note' && note ? noteDuration(note) : CARD_DURATION,
+      duration: cardDuration(card.id),
     }));
   }, [community, doc, name, note, plan]);
 

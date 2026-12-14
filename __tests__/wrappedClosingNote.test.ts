@@ -1,7 +1,8 @@
-import { DEMO_CLOSING_NOTE } from '@/features/wrapped/demo/demoDocs';
+import { DEMO_CLOSING_NOTE, demoClosingNote } from '@/features/wrapped/demo/demoNote';
 import type { WrappedCardId } from '@/features/wrapped/types';
+import { CARD_DURATION, cardDuration } from '@/features/wrapped/utils/cardDuration';
 import {
-  isShareableCard, NOTE_MIN_DURATION, noteDuration, parseClosingNote, shareableCards,
+  COMPACT_NOTE_HEIGHT, fullNoteHeight, isCompactNote, isHeadlineNote, isShareableCard, parseClosingNote, parseNoteStyle, shareableCards,
 } from '@/features/wrapped/utils/closingNote';
 import { selectCards } from '@/features/wrapped/utils/selectCards';
 import { parseWrappedConfig } from '@/features/wrapped/utils/visibility';
@@ -57,6 +58,7 @@ describe('Kapanış notu ayrıştırma (config/wrapped.closingNote)', () => {
       title: 'Bir de şu var',
       body: 'Kısa bir not.',
       cta: { label: 'Yardım et', url: 'https://www.kizilay.org.tr' },
+      style: 'tatreez',
     });
     expect(parseWrappedConfig({ enabled: true, closingNote: valid }).closingNote).toEqual(note);
   });
@@ -65,10 +67,15 @@ describe('Kapanış notu ayrıştırma (config/wrapped.closingNote)', () => {
     expect(parseClosingNote(DEMO_CLOSING_NOTE)?.cta?.url).toBe('https://www.kizilay.org.tr');
   });
 
-  it('otomatik ilerleme en az 8 sn, uzun metinde uzar', () => {
-    expect(noteDuration(note)).toBe(NOTE_MIN_DURATION);
-    const long = parseClosingNote({ ...valid, body: 'kelime '.repeat(57).trim() })!;
-    expect(noteDuration(long)).toBeGreaterThan(NOTE_MIN_DURATION);
+  it('style: yok, geçersiz ya da tipi yanlışsa tatreez; üç geçerli değer aynen', () => {
+    expect(note.style).toBe('tatreez');
+    for (const style of [undefined, null, '', 'Karpuz', 'kite', 3, {}]) {
+      expect(parseClosingNote({ ...valid, style })?.style).toBe('tatreez');
+      expect(parseNoteStyle(style)).toBe('tatreez');
+    }
+    for (const style of ['tatreez', 'karpuz', 'ucurtma'] as const) {
+      expect(parseClosingNote({ ...valid, style })?.style).toBe(style);
+    }
   });
 });
 
@@ -98,6 +105,55 @@ describe('Kart seçimi: not kartı', () => {
 
   it('içerik kartı yoksa yalnız nottan oluşan akış açılmaz', () => {
     expect(selectCards(base({ joinedAt: null }), null, note).cards).toEqual([]);
+  });
+});
+
+describe('Deck: kart süreleri', () => {
+  it('not kartı kendiliğinden ilerlemez; diğer kartlar 6 sn (notsuz akış aynı)', () => {
+    expect(cardDuration('note')).toBeNull();
+    for (const id of selectCards(STATES.defne, community).cards.map(card => card.id)) {
+      expect(cardDuration(id)).toBe(CARD_DURATION);
+    }
+    expect(CARD_DURATION).toBe(6000);
+  });
+});
+
+describe('En uzun düzen eşiği (saf)', () => {
+  const tam = parseClosingNote(demoClosingNote('tatreez-tam'))!;
+  const uzun = parseClosingNote(demoClosingNote('karpuz-uzun'))!;
+  const kisa = parseClosingNote(demoClosingNote('ucurtma-kisa'))!;
+
+  it('tasarımın üç metin durumu: Kısa ve Tam Metin büyük, En Uzun küçük düzende', () => {
+    expect(isCompactNote(kisa)).toBe(false);
+    expect(isCompactNote(tam)).toBe(false);
+    expect(isCompactNote(uzun)).toBe(true);
+    expect(fullNoteHeight(tam)).toBeLessThanOrEqual(COMPACT_NOTE_HEIGHT);
+  });
+
+  it('sınır: 300 pt tahmini yüksekliği aşan not küçük düzene geçer', () => {
+    const at = (body: string, extra: object = {}) => ({ title: null, body, cta: null, ...extra });
+    // 42 karakterlik satır, 27 pt: 11 satır = 297 (büyük), 12 satır = 324 (küçük).
+    expect(isCompactNote(at('a'.repeat(42 * 11)))).toBe(false);
+    expect(isCompactNote(at('a'.repeat(42 * 11 + 1)))).toBe(true);
+    // Düğme (94 pt) da hesaba girer: 7 satır + düğme = 283 (büyük), 8 satır + düğme = 310 (küçük).
+    const cta = { cta: { label: null, url: 'https://x.org' } };
+    expect(isCompactNote(at('a'.repeat(42 * 7), cta))).toBe(false);
+    expect(isCompactNote(at('a'.repeat(42 * 7 + 1), cta))).toBe(true);
+  });
+
+  it('en kötü durum (60 + 400 + düğme) her zaman küçük düzende', () => {
+    expect(isCompactNote({ title: 'ş'.repeat(60), body: 'ş'.repeat(400), cta: { label: 'a'.repeat(30), url: 'https://x.org' } })).toBe(true);
+  });
+
+  it('başlıksız, düğmesiz, ≤60 karakter gövde tek başına başlık boyunda', () => {
+    expect(isHeadlineNote(kisa)).toBe(true);
+    expect(isHeadlineNote(tam)).toBe(false);
+    expect(isHeadlineNote({ title: null, body: 'a'.repeat(61), cta: null })).toBe(false);
+  });
+
+  it('demo varyantları: yön ayrıştırılır, "yok" not üretmez', () => {
+    expect(parseClosingNote(demoClosingNote('ucurtma-uzun'))?.style).toBe('ucurtma');
+    expect(demoClosingNote('yok')).toBeNull();
   });
 });
 

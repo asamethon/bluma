@@ -18,11 +18,11 @@ const LOADING_THEME = cardTheme('closing');
  */
 export function WrappedScreen() {
   const router = useRouter();
-  const { demo, at } = useLocalSearchParams<{ demo?: string; at?: string }>();
+  const { demo, at, not: noteVariant } = useLocalSearchParams<{ demo?: string; at?: string; not?: string }>();
   const wrapped = useWrappedDeck();
   const close = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)'));
 
-  const demoKey = useWrappedDemo(demo, wrapped.uid);
+  const demoKey = useWrappedDemo(demo, wrapped.uid, noteVariant);
   // Demo + `at=N`: N. karttan, kendiliğinden ilerlemeden aç (tasarım karşılaştırması).
   const still = demoKey && at !== undefined ? Number(at) || 0 : undefined;
   const startReading = useWrappedStartReading(wrapped.deck.length, wrapped.plan?.newcomer ?? false, !demoKey);
@@ -30,7 +30,7 @@ export function WrappedScreen() {
   if (wrapped.visible && wrapped.plan && wrapped.deck.length > 0) {
     return (
       <WrappedViewer
-        key={`${demoKey ?? 'live'}-${still ?? ''}`}
+        key={`${demoKey ?? 'live'}-${still ?? ''}-${noteVariant ?? ''}`}
         deck={wrapped.deck}
         autoAdvance={still === undefined && wrapped.plan.autoAdvance}
         start={still}

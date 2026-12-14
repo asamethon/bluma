@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { cancelAnimation, Easing, runOnJS, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
-/** Varsayılan kart süresi (Instagram kası): 6 sn; not kartı daha uzun (utils/closingNote). */
-export const CARD_DURATION = 6000;
 
 /**
  * Görüntüleyicinin oynatma durumu. `index === count` kapanış ekranıdır.
@@ -10,7 +8,7 @@ export const CARD_DURATION = 6000;
  * Süre sayacı reanimated saatine bağlı tek dış kaynaktır; kart değişimi,
  * duraklatma ve geri/ileri olay işleyicilerinde olur.
  */
-export function useWrappedPlayback(durations: number[], planAutoAdvance: boolean, start = 0) {
+export function useWrappedPlayback(durations: (number | null)[], planAutoAdvance: boolean, start = 0) {
   const count = durations.length;
   const reduceMotion = useReducedMotion();
   const autoAdvance = planAutoAdvance && !reduceMotion;
@@ -19,7 +17,9 @@ export function useWrappedPlayback(durations: number[], planAutoAdvance: boolean
   const [holds, setHolds] = useState<Record<string, boolean>>({});
   const progress = useSharedValue(0);
   const held = Object.values(holds).some(Boolean);
-  const duration = durations[index] ?? CARD_DURATION;
+  const duration = index < count ? durations[index] : null;
+  /** Bu kart kendiliğinden ilerliyor mu (ilerleme çubuğu dolarak mı görünür). */
+  const timed = autoAdvance && duration !== null;
 
   const go = useCallback((next: number) => {
     cancelAnimation(progress);
@@ -33,7 +33,7 @@ export function useWrappedPlayback(durations: number[], planAutoAdvance: boolean
   }, [count, progress]);
 
   useEffect(() => {
-    if (!autoAdvance || held || index >= count) return;
+    if (!autoAdvance || held || duration === null) return;
     const remaining = Math.max(0, 1 - progress.value) * duration;
     progress.value = withTiming(1, { duration: remaining, easing: Easing.linear }, finished => {
       if (finished) runOnJS(advance)();
@@ -50,6 +50,7 @@ export function useWrappedPlayback(durations: number[], planAutoAdvance: boolean
     closing: index >= count,
     progress,
     autoAdvance,
+    timed,
     reduceMotion,
     /** "Duraklatıldı" hapı: yalnız basılı tutunca (kısa dokunuşta yanıp sönmesin). */
     paused: !!holds.pill,

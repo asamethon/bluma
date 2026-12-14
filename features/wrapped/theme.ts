@@ -1,5 +1,5 @@
 import { categoryColor } from '@/constants/categories';
-import type { WrappedCardId } from './types';
+import type { WrappedCardId, WrappedNoteStyle } from './types';
 
 /**
  * Wrapped zeminleri (tasarım: "ZEMİN RİTMİ"). Zemin karta bağlıdır, sıraya değil;
@@ -79,7 +79,21 @@ const ROSE = ink(WrappedColors.rose, { sub: 'rgba(18,17,22,0.86)', divider: 'rgb
 /** Tür kartı pembe tonluysa (romantik, şiir) okur tipi kartı bal zeminde: iki kart birbirine karışmasın. */
 const PINK_GENRES = new Set(['romance', 'poetry']);
 
-export function cardTheme(id: WrappedCardId | 'closing', options: { genre?: string | null; opener?: boolean } = {}): WrappedTheme {
+/** Kapanış notu (design-refs/wrapped-dayanisma): logo bayrak renklerinde, düğme metin renginde. */
+const NOTE_RED = '#CE1126';
+const NOTE_GREEN = '#007A3D';
+const NOTE_PAPER = ink(WrappedColors.paper, {
+  ink: WrappedColors.ink, sub: '#4A4458', button: 'transparent', buttonInk: WrappedColors.ink,
+  track: 'rgba(33,29,44,0.18)', petal: NOTE_RED, core: NOTE_GREEN, divider: WrappedColors.hairline,
+});
+const noteNight = (bg: string) => onColor(bg, { sub: 'rgba(255,255,255,0.78)', petal: NOTE_RED, core: NOTE_GREEN });
+
+export function noteTheme(style: WrappedNoteStyle = 'tatreez'): WrappedTheme {
+  // Uçurtma: zemin gök (#1B1921); yer (#121116) çizimin parçası.
+  return style === 'tatreez' ? NOTE_PAPER : noteNight(style === 'ucurtma' ? WrappedColors.nightRaised : WrappedColors.night);
+}
+
+export function cardTheme(id: WrappedCardId | 'closing', options: { genre?: string | null; opener?: boolean; noteStyle?: WrappedNoteStyle } = {}): WrappedTheme {
   switch (id) {
     case 'joined': return onColor(WrappedColors.purple);
     case 'founder': return ink(WrappedColors.honey);
@@ -93,8 +107,8 @@ export function cardTheme(id: WrappedCardId | 'closing', options: { genre?: stri
     case 'author': return night(WrappedColors.nightRaised);
     case 'traces': return night(WrappedColors.nightPurple);
     case 'writer': return onColor(WrappedColors.purpleDark);
+    case 'note': return noteTheme(options.noteStyle);
     case 'community':
-    case 'note':
     case 'closing': return night(WrappedColors.night);
   }
 }

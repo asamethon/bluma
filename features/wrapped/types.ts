@@ -111,8 +111,13 @@ export interface WrappedConfigDoc {
     body: string;
     ctaLabel?: string;
     ctaUrl?: string;
+    /** Görsel yön; yoksa ya da bilinmiyorsa 'tatreez'. */
+    style?: string;
   };
 }
+
+/** Kapanış notunun görsel yönü (design-refs/wrapped-dayanisma). */
+export type WrappedNoteStyle = 'tatreez' | 'karpuz' | 'ucurtma';
 
 /** Doğrulanmış kapanış notu: metin config'den geldiği gibi, yalnız kırpılmış. */
 export interface WrappedClosingNote {
@@ -120,6 +125,7 @@ export interface WrappedClosingNote {
   body: string;
   /** Yalnız geçerli https bağlantısı varsa; düğme sistem tarayıcısında açar. */
   cta: { label: string | null; url: string } | null;
+  style: WrappedNoteStyle;
 }
 
 export type WrappedCardId =

@@ -1,20 +1,20 @@
-import type { WrappedCardId, WrappedClosingNote } from '../types';
+import type { WrappedCardId, WrappedClosingNote, WrappedNoteStyle } from '../types';
 
 /** Karakter sınırları (Unicode kod noktası): aşan alan yok sayılır. */
 export const NOTE_LIMITS = { title: 60, body: 400, ctaLabel: 30 } as const;
 /** Bağlantı için makul üst sınır; daha uzunu yok sayılır. */
 const MAX_URL = 2048;
 
-/** Not kartında otomatik ilerleme en az 8 sn; uzun metinde kelime başına 300 ms uzar. */
-export const NOTE_MIN_DURATION = 8000;
-const NOTE_BASE_MS = 2000;
-const NOTE_WORD_MS = 300;
+export const NOTE_STYLES: readonly WrappedNoteStyle[] = ['tatreez', 'karpuz', 'ucurtma'];
+export const DEFAULT_NOTE_STYLE: WrappedNoteStyle = 'tatreez';
+
+const chars = (text: string) => Array.from(text).length;
 
 /** Tipi metin değilse, boşsa ya da sınırı aşıyorsa null. */
 function text(value: unknown, max: number): string | null {
   if (typeof value !== 'string') return null;
   const trimmed = value.trim();
-  if (!trimmed || Array.from(trimmed).length > max) return null;
+  if (!trimmed || chars(trimmed) > max) return null;
   return trimmed;
 }
 
@@ -24,6 +24,11 @@ function httpsUrl(value: unknown): string | null {
   const url = value.trim();
   if (!url.startsWith('https://') || url.length <= 'https://'.length || url.length > MAX_URL || /\s/.test(url)) return null;
   return url;
+}
+
+/** Bilinmeyen, eksik ya da tipi yanlış yön Tatreez'e düşer. */
+export function parseNoteStyle(value: unknown): WrappedNoteStyle {
+  return NOTE_STYLES.includes(value as WrappedNoteStyle) ? (value as WrappedNoteStyle) : DEFAULT_NOTE_STYLE;
 }
 
 /**
@@ -42,14 +47,39 @@ export function parseClosingNote(raw: unknown): WrappedClosingNote | null {
     title: text(data.title, NOTE_LIMITS.title),
     body,
     cta: url ? { label: text(data.ctaLabel, NOTE_LIMITS.ctaLabel), url } : null,
+    style: parseNoteStyle(data.style),
   };
 }
 
-/** Not kartının otomatik ilerleme süresi (ms): okuma hızına göre, en az 8 sn. */
-export function noteDuration(note: WrappedClosingNote): number {
-  const words = `${note.title ?? ''} ${note.body}`.split(/\s+/).filter(Boolean).length;
-  return Math.max(NOTE_MIN_DURATION, NOTE_BASE_MS + words * NOTE_WORD_MS);
+/**
+ * Düzen ölçüleri tasarım çerçevesinde (440 pt, metin genişliği 384). Satır
+ * tahmini kasıtlı olarak kötümser: harf genişliği 0,5 em sayılır (Spectral
+ * Türkçe metinde ~0,45 em ölçülüyor), kelime kırılması payı buradan gelir.
+ */
+const TEXT_WIDTH = 384;
+const lineCount = (value: string, fontSize: number) => Math.ceil(chars(value) / Math.floor(TEXT_WIDTH / (fontSize * 0.5)));
+/** Düğme (8 pt üst pay + 48) ve alt satır (8 + 16), gövdeyle arası 14 pt. */
+const CTA_HEIGHT = 14 + 8 + 48 + 8 + 16;
+
+/** Tam (büyük) yazıyla metin bloğunun tahmini yüksekliği: başlık 30/39, gövde 18/27. */
+export function fullNoteHeight(note: Pick<WrappedClosingNote, 'title' | 'body' | 'cta'>): number {
+  const title = note.title ? lineCount(note.title, 30) * 39 + 14 : 0;
+  return title + lineCount(note.body, 18) * 27 + (note.cta ? CTA_HEIGHT : 0);
 }
+
+/**
+ * "En uzun" düzeni (başlık 24, gövde 16, çizim küçük) bu yüksekliği aşan notta
+ * devreye girer. En dar alan Uçurtma'nın yer kısmı: tasarımda 340 pt; iPhone SE
+ * (375×667) çerçevesinde dikey ölçek yataydan küçük olduğundan ≈300 pt'ye iner.
+ */
+export const COMPACT_NOTE_HEIGHT = 300;
+
+export const isCompactNote = (note: Pick<WrappedClosingNote, 'title' | 'body' | 'cta'>) =>
+  fullNoteHeight(note) > COMPACT_NOTE_HEIGHT;
+
+/** Başlıksız, düğmesiz kısa not ("Kısa" tasarımı): gövde tek başına başlık boyunda (34). */
+export const isHeadlineNote = (note: Pick<WrappedClosingNote, 'title' | 'body' | 'cta'>) =>
+  !note.title && !note.cta && chars(note.body) <= NOTE_LIMITS.title;
 
 /** Paylaşım görseli üretilen kartlar: not kartı tek tek de, "Tümünü paylaş"ta da yok. */
 export const isShareableCard = (id: WrappedCardId) => id !== 'note';
