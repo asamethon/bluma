@@ -1437,7 +1437,8 @@
       "traces": "Bıraktığın iz",
       "writer": "Yazar olarak sen",
       "community": "Bluma'nın 2026'sı",
-      "reader": "Okur tipin"
+      "reader": "Okur tipin",
+      "note": "마무리 메모"
     },
     "viewer": {
       "brand": "Bluma 2026",
@@ -1467,6 +1468,10 @@
       "emptyTitle": "2026'n bu yıl hazır değil",
       "emptySub": "Özetin henüz oluşmamış. Ana sayfaya dönüp okumaya devam edebilirsin.",
       "home": "Ana sayfaya dön"
+    },
+    "note": {
+      "cta": "링크 열기",
+      "ctaHint": "브라우저에서 열립니다"
     },
     "closing": {
       "title": "Bu senin 2026'ndı.",
@@ -1499,9 +1504,13 @@
       "save": "Kaydet",
       "more": "Diğer",
       "linkHint": "Bağlantın panoya kopyalanır. Instagram'da “Bağlantı” etiketine yapıştırman yeterli; Instagram uygulamaların bunu kendiliğinden eklemesine izin vermiyor.",
+      "noteLinkHint": "기부 링크가 클립보드에 복사됩니다. 스토리의 ‘링크’ 스티커에 붙여 넣으세요. Instagram은 앱이 자동으로 추가하는 것을 허용하지 않아요.",
       "copiedTitle": "Bağlantı panoya kopyalandı",
       "copiedSub": "Instagram açılıyor, “Bağlantı” etiketine yapıştır.",
+      "noteCopiedTitle": "기부 링크를 복사했어요",
+      "noteCopiedSub": "스토리의 ‘링크’ 스티커에 붙여 넣으세요.",
       "message": "Benim 2026'm Bluma'da: {{url}}",
+      "noteMessage": "돕고 싶다면: {{url}}",
       "failedTitle": "Paylaşılamadı",
       "failedMessage": "Görsel hazırlanamadı. Biraz sonra yeniden dene."
     },

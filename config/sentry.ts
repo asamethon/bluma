@@ -11,7 +11,12 @@ export function initSentry() {
   }
   Sentry.init({
     dsn,
-    debug: __DEV__,
+    // Geliştirmede de kapalı: sentry-cocoa 8.58 `debug` açıkken yüklenen her
+    // görüntüyü LoadValidator'la tarar (dyld kilidi elde). Simülatörde sistem
+    // çerçeveleri taranır; ilk paylaşım sayfası çerçeve yüklerken app-hang
+    // izleyicisi iş parçacıklarını askıya alıp dladdr'da kilitlenir, uygulama
+    // donar ("Instagram açılıyor…"da kalma). Üretimde zaten kapalıydı.
+    debug: false,
     tracesSampleRate: __DEV__ ? 1.0 : 0.2,
     enabled: !__DEV__,
     environment: __DEV__ ? 'development' : Updates.channel ?? 'production',

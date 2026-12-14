@@ -16,13 +16,14 @@ export function useWrapped(now: number = Date.now()) {
   const doc = useAppSelector(s => s.wrapped.doc);
   const community = useAppSelector(s => s.wrapped.community);
   const timeWindow = useAppSelector(s => s.wrapped.window);
+  const note = useAppSelector(s => s.wrapped.window?.closingNote ?? null);
   const { i18n } = useTranslation();
 
   useEffect(() => {
     if (uid) void loadWrapped(uid);
   }, [uid]);
 
-  const plan = useMemo(() => (doc ? selectCards(doc, community) : null), [doc, community]);
+  const plan = useMemo(() => (doc ? selectCards(doc, community, note) : null), [doc, community, note]);
   const visible = !!plan && plan.cards.length > 0 && !!timeWindow && isWrappedVisible(timeWindow, now, i18n.language, uid);
-  return { uid, status, doc, community, plan, visible, retry: () => uid && void loadWrapped(uid) };
+  return { uid, status, doc, community, note, plan, visible, retry: () => uid && void loadWrapped(uid) };
 }

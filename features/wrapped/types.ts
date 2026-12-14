@@ -104,10 +104,37 @@ export interface WrappedConfigDoc {
   endsAt?: string;
   /** Yayından önce deneyecek hesaplar (uid): tarih penceresinden bağımsız görür. */
   testers?: string[];
+  /** Akışın sonuna eklenen kapanış notu (utils/closingNote). */
+  closingNote?: {
+    enabled: boolean;
+    title?: string;
+    body: string;
+    ctaLabel?: string;
+    ctaUrl?: string;
+    /** Görsel yön; yoksa ya da bilinmiyorsa 'tatreez'. */
+    style?: string;
+    /** Paylaş + "Tümünü paylaş"a girer mi; yoksa true, yalnız false kapatır. */
+    shareable?: boolean;
+  };
+}
+
+/** Kapanış notunun görsel yönü (design-refs/wrapped-dayanisma). */
+export type WrappedNoteStyle = 'tatreez' | 'karpuz' | 'ucurtma';
+
+/** Doğrulanmış kapanış notu: metin config'den geldiği gibi, yalnız kırpılmış. */
+export interface WrappedClosingNote {
+  title: string | null;
+  body: string;
+  /** Yalnız geçerli https bağlantısı varsa; düğme sistem tarayıcısında açar. */
+  cta: { label: string | null; url: string } | null;
+  style: WrappedNoteStyle;
+  shareable: boolean;
 }
 
 export type WrappedCardId =
-  | 'joined' | 'founder' | 'stories' | 'genre' | 'reader' | 'author' | 'traces' | 'writer' | 'community';
+  | 'joined' | 'founder' | 'stories' | 'genre' | 'reader' | 'author' | 'traces' | 'writer' | 'community'
+  /** Kapanış notu: config'den, her zaman son kart; paylaşımı `shareable` belirler. */
+  | 'note';
 
 export interface WrappedCard {
   id: WrappedCardId;
