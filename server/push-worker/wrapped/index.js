@@ -1,6 +1,21 @@
 // Wrapped 2026: taranan kayıtlar için arama tabloları ve uygunluk kuralları (saf).
 import { ms } from './collect.js';
 
+/** Bundan uzun adres görsel adresi sayılmaz (base64 ya da bozuk veri olabilir). */
+const MAX_IMAGE_URL = 2048;
+
+/**
+ * Özete yalnız gerçek görsel ADRESİ girer: http(s) ile başlayan ve 2048
+ * karakterden kısa. Eski kapak/profil fotoğrafları Firestore'da base64 data URI
+ * olarak duruyor; olduğu gibi kopyalanınca doküman 1 MiB sınırını aşıyordu.
+ * Diğer her şey null (istemci yer tutucu gösterir).
+ * @public kök testte (__tests__/wrappedApplySize.test.ts) doğrulanır.
+ */
+export function safeImageUrl(value) {
+  if (typeof value !== 'string' || value.length >= MAX_IMAGE_URL) return null;
+  return /^https?:\/\//.test(value) ? value : null;
+}
+
 /**
  * Üye sayılan hesap: users dokümanı VE Auth kaydı var, Auth'ta devre dışı değil.
  * Silinen hesap iki yerden de kalkar; banlı (cihaz banı) ve doğrulanmadığı için
@@ -63,7 +78,7 @@ export function buildIndex(raw) {
         id: uid,
         displayName: u.displayName || u.username || '',
         username: u.username || null,
-        profileImage: u.profileImage || null,
+        profileImage: safeImageUrl(u.profileImage),
       };
     },
   };
@@ -75,7 +90,7 @@ export function storyRef(ix, storyId) {
   return {
     id: s.id,
     title: s.title,
-    coverImage: s.coverImage,
+    coverImage: safeImageUrl(s.coverImage),
     genre: s.genre,
     authorName: author.displayName || null,
     authorUsername: author.username,
