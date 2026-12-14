@@ -1,5 +1,6 @@
 // Kuru çalıştırma raporu: dağılımlar (sıfırlar dahil), kenar durumlar, kart sayıları.
 import { planCards } from './plan.js';
+import { MAX_DOC_BYTES, largestDocs, oversizedDocs } from './size.js';
 import { ACTIVE_READER_SET, READER_ORDER, READER_SETS, readerTypeOf } from './readerType.js';
 
 const DAY = 86_400_000;
@@ -70,6 +71,9 @@ export function buildReport({ docs, community, undated, joinedFromAuth, oldest, 
   for (const p of plans) counts.set(p.length, (counts.get(p.length) ?? 0) + 1);
   out(`Kart sayısı: ${[...counts].sort((a, b) => a[0] - b[0]).map(([n, c]) => `${n} kart: ${c}`).join(', ')}`);
   out(`3 ya da daha az kart: ${plans.filter((p) => p.length <= 3).length}  (yalnız topluluk kartı: ${plans.filter((p) => p.length === 1).length})`);
+  out(`En büyük 5 doküman (uid, bayt): ${largestDocs(docs).map(([uid, b]) => `${uid} ${b}`).join(', ') || '-'}`);
+  const oversized = oversizedDocs(docs);
+  out(`900 KB üstü, atlanacak: ${oversized.length}${oversized.length ? ` (${oversized.map(([uid, b]) => `${uid} ${b}`).join(', ')}; sınır ${MAX_DOC_BYTES} bayt)` : ''}`);
   out(`Firestore okuma (tarama): ${reads}  · yazma (--apply): ${all.length + 1} (+ config ilk kez 1)`);
   return lines.join('\n');
 }
