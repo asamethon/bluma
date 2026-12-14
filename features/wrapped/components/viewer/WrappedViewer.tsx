@@ -9,7 +9,7 @@ import { useWrappedMusic } from '../../hooks/useWrappedMusic';
 import { useWrappedPlayback } from '../../hooks/useWrappedPlayback';
 import { useWrappedShareAll } from '../../hooks/useWrappedShareAll';
 import { cardTheme, WrappedColors } from '../../theme';
-import { shareableCards } from '../../utils/closingNote';
+import { contentCards, shareableCards } from '../../utils/noteShare';
 import { cardEnter, cardExit } from '../content/motion';
 import { ShareCaptureHost } from '../share/ShareCaptureHost';
 import { WrappedShareSheet } from '../share/WrappedShareSheet';
@@ -46,9 +46,10 @@ export function WrappedViewer({ deck, autoAdvance, start, username, newcomer, vi
   onClose: () => void;
 }) {
   const playback = useWrappedPlayback(deck.map(item => item.duration), autoAdvance, start);
-  // Not kartı (varsa, her zaman son) paylaşılmaz ve ölçümde sayılmaz: sayılar notsuz akışla aynı kalır.
+  // Not kartı (varsa, her zaman son) ölçümde sayılmaz: açılış/bitirme notsuz akışla aynı.
+  // Paylaşıma ise `shareable` açıksa son görsel olarak girer.
   const shareable = shareableCards(deck);
-  useWrappedEvents(playback.index, shareable.length, newcomer, measure);
+  useWrappedEvents(playback.index, contentCards(deck).length, newcomer, measure);
   const music = useWrappedMusic(playback.paused);
   const shareAll = useWrappedShareAll(shareable);
   const [sharing, setSharing] = useState<number | null>(null);

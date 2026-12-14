@@ -1,8 +1,7 @@
 import { DEMO_CLOSING_NOTE, demoClosingNote } from '@/features/wrapped/demo/demoNote';
-import type { WrappedCardId } from '@/features/wrapped/types';
 import { CARD_DURATION, cardDuration } from '@/features/wrapped/utils/cardDuration';
 import {
-  COMPACT_NOTE_HEIGHT, fullNoteHeight, isCompactNote, isHeadlineNote, isShareableCard, MIN_NOTE_FIT, nextNoteFit, parseClosingNote, parseNoteStyle, shareableCards,
+  COMPACT_NOTE_HEIGHT, fullNoteHeight, isCompactNote, isHeadlineNote, MIN_NOTE_FIT, nextNoteFit, parseClosingNote, parseNoteStyle,
 } from '@/features/wrapped/utils/closingNote';
 import { selectCards } from '@/features/wrapped/utils/selectCards';
 import { parseWrappedConfig } from '@/features/wrapped/utils/visibility';
@@ -59,6 +58,7 @@ describe('Kapanış notu ayrıştırma (config/wrapped.closingNote)', () => {
       body: 'Kısa bir not.',
       cta: { label: 'Yardım et', url: 'https://www.kizilay.org.tr' },
       style: 'tatreez',
+      shareable: true,
     });
     expect(parseWrappedConfig({ enabled: true, closingNote: valid }).closingNote).toEqual(note);
   });
@@ -164,21 +164,5 @@ describe('En uzun düzen eşiği (saf)', () => {
   it('demo varyantları: yön ayrıştırılır, "yok" not üretmez', () => {
     expect(parseClosingNote(demoClosingNote('ucurtma-uzun'))?.style).toBe('ucurtma');
     expect(demoClosingNote('yok')).toBeNull();
-  });
-});
-
-describe('Paylaşım: not kartı', () => {
-  it('"Tümünü paylaş" listesinde not yok, sıra korunur', () => {
-    const deck = ids(STATES.defne).map(id => ({ id }));
-    const shared = shareableCards(deck).map(card => card.id);
-    expect(shared).not.toContain('note');
-    expect(shared).toEqual(selectCards(STATES.defne, community).cards.map(card => card.id));
-  });
-
-  it('yalnız not kartı paylaşılamaz', () => {
-    expect(isShareableCard('note')).toBe(false);
-    for (const id of ['joined', 'founder', 'stories', 'genre', 'reader', 'author', 'traces', 'writer', 'community'] as WrappedCardId[]) {
-      expect(isShareableCard(id)).toBe(true);
-    }
   });
 });

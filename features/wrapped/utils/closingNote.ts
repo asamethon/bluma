@@ -1,4 +1,4 @@
-import type { WrappedCardId, WrappedClosingNote, WrappedNoteStyle } from '../types';
+import type { WrappedClosingNote, WrappedNoteStyle } from '../types';
 
 /** Karakter sınırları (Unicode kod noktası): aşan alan yok sayılır. */
 export const NOTE_LIMITS = { title: 60, body: 400, ctaLabel: 30 } as const;
@@ -48,6 +48,7 @@ export function parseClosingNote(raw: unknown): WrappedClosingNote | null {
     body,
     cta: url ? { label: text(data.ctaLabel, NOTE_LIMITS.ctaLabel), url } : null,
     style: parseNoteStyle(data.style),
+    shareable: data.shareable !== false,
   };
 }
 
@@ -80,13 +81,6 @@ export const isCompactNote = (note: Pick<WrappedClosingNote, 'title' | 'body' | 
 /** Başlıksız, düğmesiz kısa not ("Kısa" tasarımı): gövde tek başına başlık boyunda (34). */
 export const isHeadlineNote = (note: Pick<WrappedClosingNote, 'title' | 'body' | 'cta'>) =>
   !note.title && !note.cta && chars(note.body) <= NOTE_LIMITS.title;
-
-/** Paylaşım görseli üretilen kartlar: not kartı tek tek de, "Tümünü paylaş"ta da yok. */
-export const isShareableCard = (id: WrappedCardId) => id !== 'note';
-
-export function shareableCards<T extends { id: WrappedCardId }>(cards: T[]): T[] {
-  return cards.filter(card => isShareableCard(card.id));
-}
 
 /** Yazı çarpanının alt sınırı: daha küçüğü okunmaz; 400 karakter sınırı buna göre seçildi. */
 export const MIN_NOTE_FIT = 0.6;

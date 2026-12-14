@@ -46,24 +46,30 @@ const Cell = memo(function Cell({ spec, size, time }: { spec: CellSpec; size: nu
   return <Animated.View style={[{ position: 'absolute', left: spec.left, top: spec.top, width: size, height: size, backgroundColor: spec.color }, style]} />;
 });
 
-function Band({ cells, size, time, style }: { cells: CellSpec[]; size: number; time: SharedValue<number>; style: object }) {
+function Band({ cells, size, time, still, style }: { cells: CellSpec[]; size: number; time: SharedValue<number>; still: boolean; style: object }) {
   return (
     <View style={[styles.band, style]}>
-      {cells.map(spec => <Cell key={spec.key} spec={spec} size={size} time={time} />)}
+      {cells.map(spec => (still
+        ? <View key={spec.key} style={{ position: 'absolute', left: spec.left, top: spec.top, width: size, height: size, backgroundColor: spec.color }} />
+        : <Cell key={spec.key} spec={spec} size={size} time={time} />))}
     </View>
   );
 }
 
-/** Tatreez: kâğıt zeminde üstte ve altta işlenen iki bant (en uzun düzende de sabit). */
-export function TatreezArt({ frame, time }: { frame: NoteFrame; time: SharedValue<number> }) {
+/**
+ * Tatreez: kâğıt zeminde üstte ve altta işlenen iki bant (en uzun düzende de sabit).
+ * `still`: paylaşım görselinde animasyonsuz düz hücreler (yüzlerce animasyon stili kurulmaz).
+ * `lift`: alt bant bu kadar yukarı alınır (karttaki Paylaş düğmesine yer).
+ */
+export function TatreezArt({ frame, time, still = false, lift = 0 }: { frame: NoteFrame; time: SharedValue<number>; still?: boolean; lift?: number }) {
   const { width, sv } = frame;
   const top = useMemo(() => bandCells(width, sv, false), [width, sv]);
   const bottom = useMemo(() => bandCells(width, sv, true), [width, sv]);
   const height = 11 * PITCH * sv;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Band cells={top} size={CELL * sv} time={time} style={{ top: frame.top(140), height }} />
-      <Band cells={bottom} size={CELL * sv} time={time} style={{ bottom: frame.bottom(52), height }} />
+      <Band cells={top} size={CELL * sv} time={time} still={still} style={{ top: frame.top(140), height }} />
+      <Band cells={bottom} size={CELL * sv} time={time} still={still} style={{ bottom: frame.bottom(52) + lift, height }} />
     </View>
   );
 }

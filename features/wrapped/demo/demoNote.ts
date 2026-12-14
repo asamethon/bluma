@@ -35,13 +35,14 @@ const LENGTHS: Record<string, Omit<RawNote, 'enabled' | 'style'>> = {
 };
 
 /**
- * `?not=karpuz-uzun` (ya da `-sinir`) → o yön ve metin durumu; `?not=yok` → not hiç yok (bugünkü akış);
+ * `?not=karpuz-uzun` (ya da `-sinir`) → o yön ve metin durumu; üçüncü parça `-paylasilmaz` → shareable: false; `?not=yok` → not hiç yok (bugünkü akış);
  * parametre yoksa DEMO_CLOSING_NOTE (Tatreez).
  */
 export function demoClosingNote(variant?: string): RawNote | null {
   if (!variant) return DEMO_CLOSING_NOTE;
   if (variant === 'yok') return null;
-  const [style, length = 'tam'] = variant.split('-');
+  const [style, length = 'tam', flag] = variant.split('-');
   const text = LENGTHS[length] ?? LENGTHS.tam;
-  return { enabled: true, ...text, style: NOTE_STYLES.includes(style as never) ? style : undefined };
+  const shareable = flag === 'paylasilmaz' ? false : undefined;
+  return { enabled: true, ...text, style: NOTE_STYLES.includes(style as never) ? style : undefined, shareable };
 }
