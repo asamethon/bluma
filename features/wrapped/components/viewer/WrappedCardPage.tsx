@@ -4,14 +4,18 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { WrappedTheme } from '../../theme';
+import type { WrappedClosingNote } from '../../types';
 import type { CardModel } from '../../utils/cardModel';
+import { ClosingNoteCard } from '../content/closingNote/ClosingNoteCard';
 import { WrappedContent } from '../content/WrappedContent';
 
 /** Tasarım çerçevesi 440pt; daha dar ekranlarda içerik orantılı küçülür. */
 export const contentScale = (width: number) => Math.min(1, width / 440);
 
-export function WrappedCardPage({ model, theme, reduceMotion, paused, onBack, onNext, onHold, onShare }: {
+export function WrappedCardPage({ model, note, theme, reduceMotion, paused, onBack, onNext, onHold, onShare }: {
   model: CardModel;
+  /** Kapanış notu kartı: model yerine dayanışma kartı çizilir; Paylaş yalnız `note.shareable` ise. */
+  note: WrappedClosingNote | null;
   theme: WrappedTheme;
   reduceMotion: boolean;
   paused: boolean;
@@ -28,9 +32,11 @@ export function WrappedCardPage({ model, theme, reduceMotion, paused, onBack, on
   return (
     <View style={[styles.page, { backgroundColor: theme.bg }]}>
       {/* Hareketi azalt: öğeler doğrudan, sayılar son değerinde. */}
-      <View style={[styles.content, { top: insets.top + 88, bottom: insets.bottom + 90, paddingHorizontal: 28 * s }]}>
-        <WrappedContent model={model} theme={theme} s={s} countUp={!reduceMotion} enter={!reduceMotion} />
-      </View>
+      {note ? null : (
+        <View style={[styles.content, { top: insets.top + 88, bottom: insets.bottom + 90, paddingHorizontal: 28 * s }]}>
+          <WrappedContent model={model} theme={theme} s={s} countUp={!reduceMotion} enter={!reduceMotion} />
+        </View>
+      )}
 
       {/* Sol %30 geri, sağ %70 ileri; basılı tutunca duraklar. */}
       <Pressable
@@ -52,14 +58,22 @@ export function WrappedCardPage({ model, theme, reduceMotion, paused, onBack, on
         </View>
       ) : null}
 
-      <Pressable
-        onPress={onShare}
-        accessibilityRole="button"
-        style={({ pressed }) => [styles.share, { bottom: insets.bottom + 14, backgroundColor: theme.button, opacity: pressed ? 0.7 : 1 }]}
-      >
-        <Ionicons name="share-outline" size={20} color={theme.buttonInk} />
-        <Text style={[styles.shareText, { color: theme.buttonInk }]}>{t('wrapped.viewer.share')}</Text>
-      </Pressable>
+      {/* Not kartı dokunma katmanının üstünde: yalnız düğmesi dokunuş alır. */}
+      {note ? <ClosingNoteCard note={note} theme={theme} reduceMotion={reduceMotion} /> : null}
+      {!note || note.shareable ? (
+        <Pressable
+          onPress={onShare}
+          accessibilityRole="button"
+          // Tatreez notunda düğme zemini saydam (kenarlıklı bağlantı düğmesi); Paylaş hafif dolgulu kalır.
+          style={({ pressed }) => [styles.share, {
+            bottom: insets.bottom + 14, opacity: pressed ? 0.7 : 1,
+            backgroundColor: theme.button === 'transparent' ? theme.track : theme.button,
+          }]}
+        >
+          <Ionicons name="share-outline" size={20} color={theme.buttonInk} />
+          <Text style={[styles.shareText, { color: theme.buttonInk }]}>{t('wrapped.viewer.share')}</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }

@@ -1,5 +1,6 @@
 import { toMillis } from '@/utils/time';
-import type { WrappedConfigDoc } from '../types';
+import type { WrappedClosingNote, WrappedConfigDoc } from '../types';
+import { parseClosingNote } from './closingNote';
 
 /** 20 Aralık 2026 00:00 – 16 Ocak 2027 00:00 (İstanbul). Config belgesi yoksa geçerli pencere. */
 export const DEFAULT_STARTS_AT = Date.UTC(2026, 11, 19, 21);
@@ -11,6 +12,8 @@ export interface WrappedWindow {
   endsAt: number;
   /** Pencereden bağımsız gören hesaplar; enabled=false onları da kapatır. */
   testers: string[];
+  /** Akışın sonundaki not; yoksa ya da geçersizse null (kart çıkmaz). */
+  closingNote: WrappedClosingNote | null;
 }
 
 /**
@@ -18,13 +21,14 @@ export interface WrappedWindow {
  * girilmiş Timestamp olabilir; okunamayan tarih varsayılana düşer.
  */
 export function parseWrappedConfig(data?: Record<string, unknown> | null): WrappedWindow {
-  if (!data) return { enabled: true, startsAt: DEFAULT_STARTS_AT, endsAt: DEFAULT_ENDS_AT, testers: [] };
+  if (!data) return { enabled: true, startsAt: DEFAULT_STARTS_AT, endsAt: DEFAULT_ENDS_AT, testers: [], closingNote: null };
   const testers = Array.isArray(data.testers) ? data.testers.filter((id): id is string => typeof id === 'string' && id.length > 0) : [];
   return {
     enabled: data.enabled === true,
     startsAt: toMillis(data.startsAt as WrappedConfigDoc['startsAt']) || DEFAULT_STARTS_AT,
     endsAt: toMillis(data.endsAt as WrappedConfigDoc['endsAt']) || DEFAULT_ENDS_AT,
     testers,
+    closingNote: parseClosingNote(data.closingNote),
   };
 }
 

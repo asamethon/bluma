@@ -1,4 +1,3 @@
-import i18n from '@/i18n';
 import { META_APP_ID } from '@/constants/config';
 import { shareToInstagramStory } from '@/modules/bluma-instagram-share';
 import { logger } from '@/utils/logger';
@@ -18,7 +17,7 @@ const STORY_COLORS = { topColor: '#121116', bottomColor: '#7057D9' } as const;
  * Dönüş: paylaşım tamamlandıysa (Instagram açıldı ya da sistem sayfasında
  * bir eylem seçildi) true; sayfa vazgeçilerek kapandıysa false.
  */
-export async function shareWrappedImage(target: WrappedShareTarget, imageUri: string, link: string): Promise<boolean> {
+export async function shareWrappedImage(target: WrappedShareTarget, imageUri: string, link: string, message: string): Promise<boolean> {
   const image = fileUrl(imageUri);
   if (target === 'instagram' && META_APP_ID && Platform.OS !== 'web') {
     try {
@@ -31,7 +30,7 @@ export async function shareWrappedImage(target: WrappedShareTarget, imageUri: st
   const result = await Share.open({
     url: image,
     type: 'image/png',
-    ...(target === 'save' ? {} : { message: i18n.t('wrapped.share.message', { url: link }) }),
+    ...(target === 'save' ? {} : { message }),
     failOnCancel: false,
     useInternalStorage: true,
   });

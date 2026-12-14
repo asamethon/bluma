@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { cancelAnimation, Easing, runOnJS, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
-/** Kart süresi (Instagram kası): 6 sn. */
-export const CARD_DURATION = 6000;
 
 /**
  * Görüntüleyicinin oynatma durumu. `index === count` kapanış ekranıdır.
@@ -10,7 +8,8 @@ export const CARD_DURATION = 6000;
  * Süre sayacı reanimated saatine bağlı tek dış kaynaktır; kart değişimi,
  * duraklatma ve geri/ileri olay işleyicilerinde olur.
  */
-export function useWrappedPlayback(count: number, planAutoAdvance: boolean, start = 0) {
+export function useWrappedPlayback(durations: (number | null)[], planAutoAdvance: boolean, start = 0) {
+  const count = durations.length;
   const reduceMotion = useReducedMotion();
   const autoAdvance = planAutoAdvance && !reduceMotion;
   const [index, setIndex] = useState(start);
@@ -18,6 +17,9 @@ export function useWrappedPlayback(count: number, planAutoAdvance: boolean, star
   const [holds, setHolds] = useState<Record<string, boolean>>({});
   const progress = useSharedValue(0);
   const held = Object.values(holds).some(Boolean);
+  const duration = index < count ? durations[index] : null;
+  /** Bu kart kendiliğinden ilerliyor mu (ilerleme çubuğu dolarak mı görünür). */
+  const timed = autoAdvance && duration !== null;
 
   const go = useCallback((next: number) => {
     cancelAnimation(progress);
@@ -31,13 +33,13 @@ export function useWrappedPlayback(count: number, planAutoAdvance: boolean, star
   }, [count, progress]);
 
   useEffect(() => {
-    if (!autoAdvance || held || index >= count) return;
-    const remaining = Math.max(0, 1 - progress.value) * CARD_DURATION;
+    if (!autoAdvance || held || duration === null) return;
+    const remaining = Math.max(0, 1 - progress.value) * duration;
     progress.value = withTiming(1, { duration: remaining, easing: Easing.linear }, finished => {
       if (finished) runOnJS(advance)();
     });
     return () => cancelAnimation(progress);
-  }, [advance, autoAdvance, count, held, index, progress]);
+  }, [advance, autoAdvance, count, duration, held, index, progress]);
 
   const hold = useCallback((reason: string, on: boolean) => {
     setHolds(current => (current[reason] === on ? current : { ...current, [reason]: on }));
@@ -48,6 +50,7 @@ export function useWrappedPlayback(count: number, planAutoAdvance: boolean, star
     closing: index >= count,
     progress,
     autoAdvance,
+    timed,
     reduceMotion,
     /** "Duraklatıldı" hapı: yalnız basılı tutunca (kısa dokunuşta yanıp sönmesin). */
     paused: !!holds.pill,

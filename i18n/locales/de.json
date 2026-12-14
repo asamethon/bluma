@@ -1438,7 +1438,8 @@
       "traces": "Bıraktığın iz",
       "writer": "Yazar olarak sen",
       "community": "Bluma'nın 2026'sı",
-      "reader": "Okur tipin"
+      "reader": "Okur tipin",
+      "note": "Abschlussnotiz"
     },
     "viewer": {
       "brand": "Bluma 2026",
@@ -1468,6 +1469,10 @@
       "emptyTitle": "2026'n bu yıl hazır değil",
       "emptySub": "Özetin henüz oluşmamış. Ana sayfaya dönüp okumaya devam edebilirsin.",
       "home": "Ana sayfaya dön"
+    },
+    "note": {
+      "cta": "Link öffnen",
+      "ctaHint": "Wird im Browser geöffnet"
     },
     "closing": {
       "title": "Bu senin 2026'ndı.",
@@ -1500,9 +1505,13 @@
       "save": "Kaydet",
       "more": "Diğer",
       "linkHint": "Bağlantın panoya kopyalanır. Instagram'da “Bağlantı” etiketine yapıştırman yeterli; Instagram uygulamaların bunu kendiliğinden eklemesine izin vermiyor.",
+      "noteLinkHint": "Der Spendenlink wird in die Zwischenablage kopiert. Füge ihn in deiner Story in den „Link“-Sticker ein; Instagram lässt Apps ihn nicht automatisch hinzufügen.",
       "copiedTitle": "Bağlantı panoya kopyalandı",
       "copiedSub": "Instagram açılıyor, “Bağlantı” etiketine yapıştır.",
+      "noteCopiedTitle": "Spendenlink kopiert",
+      "noteCopiedSub": "Füge ihn in deiner Story in den „Link“-Sticker ein.",
       "message": "Benim 2026'm Bluma'da: {{url}}",
+      "noteMessage": "Wenn du helfen möchtest: {{url}}",
       "failedTitle": "Paylaşılamadı",
       "failedMessage": "Görsel hazırlanamadı. Biraz sonra yeniden dene."
     },

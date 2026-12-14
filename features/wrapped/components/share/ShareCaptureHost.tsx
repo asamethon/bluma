@@ -13,7 +13,7 @@ export function ShareCaptureHost({ captureRef, card, username, hideAuthor }: {
   return (
     <View style={styles.host} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <View ref={captureRef} collapsable={false}>
-        <WrappedShareImage model={card.shareModel} theme={card.theme} username={username} hideAuthor={hideAuthor && card.id === 'author'} />
+        <WrappedShareImage model={card.shareModel} note={card.note} theme={card.theme} username={username} hideAuthor={hideAuthor && card.id === 'author'} />
       </View>
     </View>
   );

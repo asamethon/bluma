@@ -1,4 +1,4 @@
-import type { WrappedCard, WrappedCardId, WrappedCommunityDoc, WrappedPlan, WrappedUserDoc } from '../types';
+import type { WrappedCard, WrappedCardId, WrappedClosingNote, WrappedCommunityDoc, WrappedPlan, WrappedUserDoc } from '../types';
 
 /** Tasarım "Kart sırası ve durumlar": sıra sabit, kaynağı boş kart atlanır. */
 const ORDER: WrappedCardId[] = ['joined', 'founder', 'stories', 'genre', 'reader', 'author', 'traces', 'writer', 'community'];
@@ -29,15 +29,23 @@ function has(id: WrappedCardId, doc: WrappedUserDoc, community: WrappedCommunity
     case 'traces': return positive(doc.likesGiven) || positive(doc.commentsWritten);
     case 'writer': return !!doc.writer && doc.writer.publishedStories >= 1;
     case 'community': return !!community && community.members > 0;
+    // Not kartı veriden değil config'den gelir; sona selectCards ekler.
+    case 'note': return false;
   }
 }
 
-export function selectCards(doc: WrappedUserDoc, community: WrappedCommunityDoc | null): WrappedPlan {
+/**
+ * Kart planı. Geçerli kapanış notu varsa 'note' her zaman en sona eklenir; içerik
+ * kartı yoksa eklenmez (yalnız nottan oluşan akış açılmaz). Otomatik ilerleme
+ * eşiği içerik kartlarıyla hesaplanır: not, akışın bugünkü davranışını değiştirmez.
+ */
+export function selectCards(doc: WrappedUserDoc, community: WrappedCommunityDoc | null, note: WrappedClosingNote | null = null): WrappedPlan {
   const ids = ORDER.filter(id => has(id, doc, community));
   const cards: WrappedCard[] = ids.map((id, index) => ({ id, opener: index === 0 }));
+  if (note && cards.length > 0) cards.push({ id: 'note', opener: false });
   return {
     cards,
-    autoAdvance: cards.length > MANUAL_MAX_CARDS,
+    autoAdvance: ids.length > MANUAL_MAX_CARDS,
     followsOnTraces: !ids.includes('author') && ids.includes('traces') && positive(doc.followedAuthors),
     newcomer: doc.visitedStories <= NEWCOMER_MAX_STORIES,
   };

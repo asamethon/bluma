@@ -5,18 +5,19 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { WrappedColors } from '../../theme';
 
-/** "Bağlantı panoya kopyalandı": 2,5 sn görünür (UndoToast dili). */
-export function WrappedCopyToast({ visible }: { visible: boolean }) {
+/** "Bağlantı panoya kopyalandı": 2,5 sn görünür (UndoToast dili). Not kartında bağış bağlantısı metni. */
+export function WrappedCopyToast({ kind }: { kind: 'note' | 'bluma' | null }) {
   const { t } = useTranslation();
-  if (!visible) return null;
+  if (!kind) return null;
+  const prefix = kind === 'note' ? 'wrapped.share.noteCopied' : 'wrapped.share.copied';
   return (
     <Animated.View entering={FadeIn.duration(150)} exiting={FadeOut.duration(150)} style={styles.toast} accessibilityLiveRegion="polite">
       <View style={styles.check}>
         <Ionicons name="checkmark" size={15} color={WrappedColors.black} />
       </View>
       <View style={styles.texts}>
-        <Text style={styles.title}>{t('wrapped.share.copiedTitle')}</Text>
-        <Text style={styles.sub}>{t('wrapped.share.copiedSub')}</Text>
+        <Text style={styles.title}>{t(`${prefix}Title`)}</Text>
+        <Text style={styles.sub}>{t(`${prefix}Sub`)}</Text>
       </View>
     </Animated.View>
   );

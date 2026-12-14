@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { DeckCard } from '../../hooks/useWrappedDeck';
 import { useWrappedCardShare } from '../../hooks/useWrappedCardShare';
 import { WrappedColors } from '../../theme';
+import { shareLink } from '../../utils/noteShare';
 import { upperTr } from '../../utils/resolveCopy';
 import { ShareCaptureHost } from './ShareCaptureHost';
 import { WrappedCopyToast } from './WrappedCopyToast';
@@ -36,7 +37,7 @@ export function WrappedShareSheet({ deck, index, username, showAuthor, onShowAut
   const [bodyTop, setBodyTop] = useState(0);
   const shareToInstagram = () => {
     bodyRef.current?.measureInWindow((_x, y) => setBodyTop(y));
-    if (card) share.share('instagram', card.id);
+    if (card) share.share('instagram', card);
   };
   const card = index === null ? null : deck[index];
   const hideAuthor = !showAuthor && card?.id === 'author';
@@ -46,12 +47,12 @@ export function WrappedShareSheet({ deck, index, username, showAuthor, onShowAut
       {card ? (
         <View ref={bodyRef} style={styles.body}>
           <View style={[styles.toast, { top: insets.top + 59 - bodyTop }]} pointerEvents="none">
-            <WrappedCopyToast visible={share.toast} />
+            <WrappedCopyToast kind={share.toast} />
           </View>
           <View style={styles.preview}>
             <View style={styles.thumb} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               <View style={styles.thumbInner}>
-                <WrappedShareImage model={card.shareModel} theme={card.theme} username={username} hideAuthor={hideAuthor} />
+                <WrappedShareImage model={card.shareModel} note={card.note} theme={card.theme} username={username} hideAuthor={hideAuthor} />
               </View>
             </View>
             <View style={styles.previewText}>
@@ -92,7 +93,7 @@ export function WrappedShareSheet({ deck, index, username, showAuthor, onShowAut
             {(['save', 'more'] as const).map(target => (
               <Pressable
                 key={target}
-                onPress={() => card && share.share(target, card.id)}
+                onPress={() => card && share.share(target, card)}
                 disabled={!!share.busy}
                 style={({ pressed }) => [styles.secondary, { opacity: pressed || share.busy === target ? 0.6 : 1 }]}
               >
@@ -103,7 +104,7 @@ export function WrappedShareSheet({ deck, index, username, showAuthor, onShowAut
           </View>
           <View style={styles.callout}>
             <View style={styles.linkIcon}><Ionicons name="link" size={18} color={WrappedColors.purple} /></View>
-            <Text style={styles.calloutText}>{t('wrapped.share.linkHint')}</Text>
+            <Text style={styles.calloutText}>{t(shareLink(card, '').kind === 'note' ? 'wrapped.share.noteLinkHint' : 'wrapped.share.linkHint')}</Text>
           </View>
           <ShareCaptureHost captureRef={share.ref} card={card} username={username} hideAuthor={hideAuthor} />
         </View>

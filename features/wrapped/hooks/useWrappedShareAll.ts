@@ -8,7 +8,7 @@ import type { DeckCard } from './useWrappedDeck';
 import { nextFrames, useWrappedCapture } from './useWrappedCapture';
 
 /**
- * Kapanıştaki "Tümünü paylaş": kartları sırayla ekran dışında çizip PNG'ye
+ * Kapanıştaki "Tümünü paylaş" (not paylaşılabilirse son görsel o): kartları sırayla ekran dışında çizip PNG'ye
  * çevirir, hepsini tek sistem sayfasına verir. Yazar kartı o anki anahtarla.
  */
 export function useWrappedShareAll(deck: DeckCard[]) {
@@ -21,7 +21,8 @@ export function useWrappedShareAll(deck: DeckCard[]) {
     try {
       for (let i = 0; i < deck.length; i += 1) {
         setTarget(i);
-        await nextFrames();
+        // Not görseli metni ölçüp küçültür (useNoteFit): birkaç yerleşim turu bekler.
+        await nextFrames(deck[i].id === 'note' ? 6 : 1);
         uris.push(await capture());
       }
       setTarget(null);

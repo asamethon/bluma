@@ -3,7 +3,9 @@ import { Fonts } from '@/constants/tokens';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import type { WrappedTheme } from '../../theme';
+import type { WrappedClosingNote } from '../../types';
 import type { CardModel } from '../../utils/cardModel';
+import { NoteShareContent } from '../content/closingNote/NoteShareContent';
 import { upperTr } from '../../utils/resolveCopy';
 import { WrappedContent } from '../content/WrappedContent';
 
@@ -15,8 +17,10 @@ import { WrappedContent } from '../content/WrappedContent';
 export const SHARE_IMAGE = { width: 432, height: 768, exportWidth: 1080, exportHeight: 1920 } as const;
 const CONTENT_SCALE = 1;
 
-export function WrappedShareImage({ model, theme, username, hideAuthor }: {
+export function WrappedShareImage({ model, note = null, theme, username, hideAuthor }: {
   model: CardModel;
+  /** Kapanış notu kartı: içerik yerine yönün çizimi + metin (NoteShareContent). */
+  note?: WrappedClosingNote | null;
   theme: WrappedTheme;
   username: string;
   hideAuthor: boolean;
@@ -25,6 +29,7 @@ export function WrappedShareImage({ model, theme, username, hideAuthor }: {
   const frame = theme.light ? 'rgba(18,17,22,0.25)' : 'rgba(255,255,255,0.25)';
   return (
     <View style={[styles.root, { backgroundColor: theme.bg }]} collapsable={false}>
+      {note ? <NoteShareContent note={note} theme={theme} /> : null}
       <View style={[styles.frame, { borderColor: frame }]} />
       <View style={styles.header}>
         <View style={styles.brand}>
@@ -33,9 +38,11 @@ export function WrappedShareImage({ model, theme, username, hideAuthor }: {
         </View>
         <Text style={[styles.edition, { color: theme.sub }]}>{upperTr(t('wrapped.image.edition'))}</Text>
       </View>
-      <View style={styles.content}>
-        <WrappedContent model={model} theme={theme} s={CONTENT_SCALE} hideAuthor={hideAuthor} />
-      </View>
+      {note ? null : (
+        <View style={styles.content}>
+          <WrappedContent model={model} theme={theme} s={CONTENT_SCALE} hideAuthor={hideAuthor} />
+        </View>
+      )}
       <View style={styles.footer}>
         <Text numberOfLines={1} style={[styles.signature, { color: theme.ink }]}>{username ? `@${username}` : ''}</Text>
         <View style={styles.brand}>
