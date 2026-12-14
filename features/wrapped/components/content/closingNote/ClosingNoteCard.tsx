@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { useNoteFit } from '../../../hooks/useNoteFit';
 import { useNoteTimeline } from '../../../hooks/useNoteTimeline';
 import type { WrappedTheme } from '../../../theme';
 import type { WrappedClosingNote, WrappedNoteStyle } from '../../../types';
@@ -28,6 +29,7 @@ interface Region { top: number; bottom: number; center: boolean }
 export function ClosingNoteCard({ note, theme, reduceMotion }: { note: WrappedClosingNote; theme: WrappedTheme; reduceMotion: boolean }) {
   const frame = useNoteFrame();
   const { time, start } = useNoteTimeline(reduceMotion);
+  const { fit, onRegionLayout, onContentLayout } = useNoteFit();
   const compact = isCompactNote(note);
   const headline = isHeadlineNote(note);
   const region = REGIONS[note.style][compact ? 'compact' : 'full'];
@@ -44,12 +46,13 @@ export function ClosingNoteCard({ note, theme, reduceMotion }: { note: WrappedCl
       </View>
       <View
         pointerEvents="box-none"
+        onLayout={onRegionLayout}
         style={[styles.region, {
           top: frame.top(region.top), bottom: frame.bottom(region.bottom), left: 28 * frame.sw, right: 28 * frame.sw,
           justifyContent: region.center ? 'center' : 'flex-start',
         }]}
       >
-        <NoteText note={note} theme={theme} s={frame.sw} compact={compact} headline={headline} time={time} />
+        <NoteText note={note} theme={theme} s={frame.sw} fit={fit} compact={compact} headline={headline} time={time} onLayout={onContentLayout} />
       </View>
     </View>
   );

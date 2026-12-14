@@ -46,16 +46,11 @@ export const NOTE_TIMELINE_MS = 1400;
 export const easeOut = Easing.bezierFn(0, 0, 0.58, 1);
 /** Uçurtma süzülmesi: cubic-bezier(.2,.7,.2,1). */
 export const glide = Easing.bezierFn(0.2, 0.7, 0.2, 1);
-const linear = (t: number) => {
-  'worklet';
-  return t;
-};
-
 /** [delay, delay+duration] aralığında 0→1 (easing'li); dışında 0 ya da 1. */
-export function phase(time: SharedValue<number>, delay: number, duration: number, ease: (t: number) => number = linear) {
+export function phase(time: SharedValue<number>, delay: number, duration: number, ease?: (t: number) => number) {
   'worklet';
   const t = Math.min(1, Math.max(0, (time.value - delay) / duration));
-  return ease(t);
+  return ease ? ease(t) : t;
 }
 
 /** Tasarım renkleri: kırmızı ve yeşil yalnız çizimde, metinde asla. */

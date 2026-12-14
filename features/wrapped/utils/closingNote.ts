@@ -87,3 +87,16 @@ export const isShareableCard = (id: WrappedCardId) => id !== 'note';
 export function shareableCards<T extends { id: WrappedCardId }>(cards: T[]): T[] {
   return cards.filter(card => isShareableCard(card.id));
 }
+
+/** Yazı çarpanının alt sınırı: daha küçüğü okunmaz; 400 karakter sınırı buna göre seçildi. */
+export const MIN_NOTE_FIT = 0.6;
+
+/**
+ * Taşan metin için bir sonraki yazı çarpanı. Yazı küçüldükçe satır sayısı
+ * azalır, yükseklik en az doğrusal düşer; oranla çarpmak birkaç adımda sığdırır.
+ * Sığıyorsa çarpan aynı kalır (1 pt pay).
+ */
+export function nextNoteFit(fit: number, contentHeight: number, regionHeight: number): number {
+  if (contentHeight <= regionHeight + 1) return fit;
+  return Math.max(MIN_NOTE_FIT, fit * Math.max(0.85, (regionHeight / contentHeight) * 0.98));
+}

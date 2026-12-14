@@ -2,7 +2,7 @@ import { DEMO_CLOSING_NOTE, demoClosingNote } from '@/features/wrapped/demo/demo
 import type { WrappedCardId } from '@/features/wrapped/types';
 import { CARD_DURATION, cardDuration } from '@/features/wrapped/utils/cardDuration';
 import {
-  COMPACT_NOTE_HEIGHT, fullNoteHeight, isCompactNote, isHeadlineNote, isShareableCard, parseClosingNote, parseNoteStyle, shareableCards,
+  COMPACT_NOTE_HEIGHT, fullNoteHeight, isCompactNote, isHeadlineNote, isShareableCard, MIN_NOTE_FIT, nextNoteFit, parseClosingNote, parseNoteStyle, shareableCards,
 } from '@/features/wrapped/utils/closingNote';
 import { selectCards } from '@/features/wrapped/utils/selectCards';
 import { parseWrappedConfig } from '@/features/wrapped/utils/visibility';
@@ -143,6 +143,16 @@ describe('En uzun düzen eşiği (saf)', () => {
 
   it('en kötü durum (60 + 400 + düğme) her zaman küçük düzende', () => {
     expect(isCompactNote({ title: 'ş'.repeat(60), body: 'ş'.repeat(400), cta: { label: 'a'.repeat(30), url: 'https://x.org' } })).toBe(true);
+  });
+
+  it('taşma güvencesi: sığan metinde çarpan aynı, taşanda küçülür, alt sınırın altına inmez', () => {
+    expect(nextNoteFit(1, 400, 400)).toBe(1);
+    expect(nextNoteFit(1, 401, 400)).toBe(1);
+    const once = nextNoteFit(1, 460, 400);
+    expect(once).toBeLessThan(1);
+    expect(once).toBeGreaterThanOrEqual(0.85);
+    expect(nextNoteFit(1, 2000, 400)).toBe(0.85);
+    expect(nextNoteFit(0.62, 2000, 400)).toBe(MIN_NOTE_FIT);
   });
 
   it('başlıksız, düğmesiz, ≤60 karakter gövde tek başına başlık boyunda', () => {

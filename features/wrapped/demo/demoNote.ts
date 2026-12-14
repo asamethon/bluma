@@ -26,10 +26,16 @@ const LENGTHS: Record<string, Omit<RawNote, 'enabled' | 'style'>> = {
     title: "Filistin'i unutma: bu yıl da, gelecek yıl da yanlarındayız",
     body: "Bu yıl burada birlikte yüzlerce hikâye okuduk, binlerce bölümü paylaştık, birbirimizin satırlarına yorum bıraktık. Gazze'de ise nice çocuğun hikâyesi daha ilk sayfasında yarım kaldı; okuyamadıkları kitaplar, yazamadıkları defterler var. Onları unutmamak bizim elimizde. 2027'ye girerken bu hikâyeleri de yanımıza alalım, sesimizi ve desteğimizi onlardan esirgemeyelim. Küçük bir adım da anlam taşır.",
   },
+  /** Sınır testi: en geniş harflerle 60 karakter başlık + 400 karakter gövde + düğme. */
+  sinir: {
+    ...CTA,
+    title: ('MŞĞW ÖÇÜM ' as string).repeat(6),
+    body: ('Ğ'.repeat(9) + ' ').repeat(40),
+  },
 };
 
 /**
- * `?not=karpuz-uzun` → o yön ve metin durumu; `?not=yok` → not hiç yok (bugünkü akış);
+ * `?not=karpuz-uzun` (ya da `-sinir`) → o yön ve metin durumu; `?not=yok` → not hiç yok (bugünkü akış);
  * parametre yoksa DEMO_CLOSING_NOTE (Tatreez).
  */
 export function demoClosingNote(variant?: string): RawNote | null {
