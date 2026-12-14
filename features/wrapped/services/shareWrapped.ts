@@ -1,7 +1,6 @@
 import { META_APP_ID } from '@/constants/config';
 import { shareToInstagramStory } from '@/modules/bluma-instagram-share';
 import { logger } from '@/utils/logger';
-import { withTimeout } from '@/utils/withTimeout';
 import { Clipboard, Linking, Platform } from 'react-native';
 import Share, { Social } from 'react-native-share';
 
@@ -10,8 +9,6 @@ export type WrappedShareTarget = 'instagram' | 'save' | 'more';
 const fileUrl = (uri: string) => (uri.startsWith('file://') ? uri : `file://${uri}`);
 const STORY_COLORS = { topColor: '#121116', bottomColor: '#7057D9' } as const;
 const STORY_SCHEME = 'instagram-stories://share';
-/** Instagram yüklüyken Story düzenleyicisi bu sürede açılır; geçerse takılmış sayarız. */
-const IG_TIMEOUT_MS = 4000;
 
 /**
  * Lansman ve 1K paylaşımıyla aynı yol: Story düzenleyicisi doğrudan açılır,
@@ -50,17 +47,13 @@ export async function shareWrappedImages(imageUris: string[]): Promise<boolean> 
 
 /**
  * iOS: Instagram yüklü değilse native modüle hiç girilmez (şema
- * LSApplicationQueriesSchemes'te, canOpenURL güvenilir). Modül çağrısı da süreyle
- * sınırlı: bir gün başka bir nedenle takılırsa düğme "Instagram açılıyor…"da
- * kalmaz, sistem paylaşım sayfasına düşülür.
+ * LSApplicationQueriesSchemes'te, canOpenURL güvenilir); doğrudan sistem
+ * paylaşım sayfasına düşülür.
  */
 async function openInstagramStoryIos(image: string, link: string): Promise<boolean> {
-  const installed = await withTimeout(Linking.canOpenURL(STORY_SCHEME).catch(() => false), IG_TIMEOUT_MS, false);
+  const installed = await Linking.canOpenURL(STORY_SCHEME).catch(() => false);
   if (!installed) return false;
-  const story = shareToInstagramStory({ imageUri: image, link, appId: META_APP_ID, ...STORY_COLORS });
-  const result = await withTimeout<boolean | null>(story, IG_TIMEOUT_MS, null);
-  if (result === null) logger.warn('Instagram Story modülü yanıt vermedi (Wrapped); sistem sayfasına düşülüyor');
-  return result === true;
+  return shareToInstagramStory({ imageUri: image, link, appId: META_APP_ID, ...STORY_COLORS });
 }
 
 async function openInstagramStory(image: string, link: string): Promise<boolean> {
