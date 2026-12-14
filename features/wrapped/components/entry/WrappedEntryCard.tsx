@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useWrappedEntry } from '../../hooks/useWrappedEntry';
 import { upperTr } from '../../utils/resolveCopy';
 import { WrappedColors } from '../../theme';
+import { WrappedToast } from '../WrappedToast';
 import { WrappedGuestGate } from './WrappedGuestGate';
 
 /** Sağdaki küçük kapak yığını: mavi, bal, gül (40×64, ±10°). */
@@ -17,12 +18,16 @@ const MINI = [
 
 /**
  * Ana sayfa "Senin 2026'n hazır" kartı. Üyeye özet hazırsa, misafire pencere
- * açıkken görünür; "×" bu sezon gizler. Görünmüyorsa hiçbir şey çizmez.
+ * açıkken görünür; "×" bu sezon gizler (üyeye "Profil'inde bulabilirsin" notu
+ * düşer: giriş Profil'de kalır). Görünmüyorsa hiçbir şey çizmez.
  */
 export function WrappedEntryCard() {
   const { t } = useTranslation();
   const entry = useWrappedEntry();
-  if (!entry.visible) return null;
+  if (!entry.visible) {
+    // "×"tan sonra kartın yerinde kısa not; süre dolunca hiçbir şey çizilmez.
+    return entry.hint ? <WrappedToast icon="person-outline" title={t('wrapped.entry.movedToProfile')} style={styles.hint} /> : null;
+  }
 
   const title = t(entry.guest ? 'wrapped.entry.guestTitle' : 'wrapped.entry.title');
   const sub = entry.guest
@@ -69,6 +74,7 @@ const styles = StyleSheet.create({
   eyebrow: { fontFamily: Fonts.sansSemiBold, fontSize: 11, lineHeight: 16, letterSpacing: 1.6, color: 'rgba(255,255,255,0.72)' },
   title: { fontFamily: Fonts.serifSemiBold, fontSize: 22, lineHeight: 29, color: '#FFFFFF' },
   sub: { fontFamily: Fonts.sans, fontSize: 13, lineHeight: 18, color: 'rgba(255,255,255,0.72)' },
+  hint: { alignSelf: 'center', marginTop: 24, marginHorizontal: 20 },
   stack: { width: 78, height: 88 },
   mini: { position: 'absolute', width: 40, height: 64, borderRadius: 6 },
   close: {
