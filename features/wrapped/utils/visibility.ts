@@ -45,3 +45,30 @@ export function isWrappedVisible(window: WrappedWindow, now: number, language: s
   if (uid && window.testers.includes(uid)) return true;
   return now >= window.startsAt && now < window.endsAt;
 }
+
+/**
+ * Üyenin giriş noktaları (Profil satırı, Ana Sayfa kartının üye hâli): üye
+ * (misafir değil, uid var), kart planı dolu özet var ve isWrappedVisible.
+ * Ana Sayfa'daki "×" bayrağını bilerek almaz: Profil girişi sezon boyunca durur.
+ */
+export function isMemberEntryVisible(input: {
+  guest: boolean;
+  uid: string | null;
+  cardCount: number;
+  window: WrappedWindow | null;
+  now: number;
+  language: string;
+}): boolean {
+  const { guest, uid, cardCount, window, now, language } = input;
+  if (guest || !uid || cardCount === 0 || !window) return false;
+  return isWrappedVisible(window, now, language, uid);
+}
+
+/**
+ * Ana Sayfa kartı: "×" bayrağı okunmuş ve kapalı (null = henüz okunmadı),
+ * misafirde yalnız pencere, üyede isMemberEntryVisible.
+ */
+export function isHomeEntryVisible(input: { hidden: boolean | null; guest: boolean; guestWindowOpen: boolean; memberVisible: boolean }): boolean {
+  if (input.hidden !== false) return false;
+  return input.guest ? input.guestWindowOpen : input.memberVisible;
+}
