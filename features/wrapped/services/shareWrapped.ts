@@ -1,13 +1,14 @@
 import { META_APP_ID } from '@/constants/config';
 import { shareToInstagramStory } from '@/modules/bluma-instagram-share';
 import { logger } from '@/utils/logger';
-import { Clipboard, Platform } from 'react-native';
+import { Clipboard, Linking, Platform } from 'react-native';
 import Share, { Social } from 'react-native-share';
 
 export type WrappedShareTarget = 'instagram' | 'save' | 'more';
 
 const fileUrl = (uri: string) => (uri.startsWith('file://') ? uri : `file://${uri}`);
 const STORY_COLORS = { topColor: '#121116', bottomColor: '#7057D9' } as const;
+const STORY_SCHEME = 'instagram-stories://share';
 
 /**
  * Lansman ve 1K paylaşımıyla aynı yol: Story düzenleyicisi doğrudan açılır,
@@ -44,11 +45,20 @@ export async function shareWrappedImages(imageUris: string[]): Promise<boolean> 
   return result.success !== false;
 }
 
+/**
+ * iOS: Instagram yüklü değilse native modüle hiç girilmez (şema
+ * LSApplicationQueriesSchemes'te, canOpenURL güvenilir); doğrudan sistem
+ * paylaşım sayfasına düşülür.
+ */
+async function openInstagramStoryIos(image: string, link: string): Promise<boolean> {
+  const installed = await Linking.canOpenURL(STORY_SCHEME).catch(() => false);
+  if (!installed) return false;
+  return shareToInstagramStory({ imageUri: image, link, appId: META_APP_ID, ...STORY_COLORS });
+}
+
 async function openInstagramStory(image: string, link: string): Promise<boolean> {
   try {
-    if (Platform.OS === 'ios') {
-      return await shareToInstagramStory({ imageUri: image, link, appId: META_APP_ID, ...STORY_COLORS });
-    }
+    if (Platform.OS === 'ios') return await openInstagramStoryIos(image, link);
     await Share.shareSingle({
       social: Social.InstagramStories,
       appId: META_APP_ID,

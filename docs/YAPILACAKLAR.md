@@ -235,6 +235,10 @@ Bilinçli olarak bu sıranın dışında: destek aboneliği, premium üyelik, co
 | 6 | İçerik taşıma akışı (2.6) + bölüm etkileşimi (2.3) + yazar avı başlangıcı (4.1) |
 | Sürekli | Analitik panelini haftalık oku (3.2); 3-6 ay sonra FAZ 5 eşiğini değerlendir |
 
+## 21 Aralık sonrası
+
+- **Açık paylaşım alt sayfası + derin bağlantı → dokunuşlar ölüyor (iOS).** Wrapped'ta Paylaş alt sayfası (ya da üstündeki sistem paylaşım sayfası) açıkken bir derin bağlantı (`bluma://wrapped?...`) gelince görüntüleyici yeniden kuruluyor, Modal'ın sunduğu denetleyici boş bir `UIView` ile pencerede kalıyor ve bütün dokunuşları yutuyor (ana ve JS iş parçacığı boşta; donma değil). Simülatörde test sırasında görüldü (PR #62). Push bildirimine dokunarak da olabilir mi, doğrulanmadı. Bakılacak: derin bağlantı/bildirim gelince alt sayfayı önce kapatmak ya da görüntüleyici `key`'i değişirken Modal'ı temiz kapatmak.
+
 ## Yapılacaklar-DIŞI (bilinçli erteleme)
 - Abonelik / premium üyelik / coin-bölüm kilidi (ürün kararı 31 Eki 2026: olmayacak — bkz. FAZ 5)
 - Reklam SDK'sı eklemek (eşik var — FAZ 5)
