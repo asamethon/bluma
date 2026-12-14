@@ -1,7 +1,8 @@
 import { BloomMark } from '@/components/ui';
 import { Fonts } from '@/constants/tokens';
 import { Ionicons } from '@expo/vector-icons';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { CardText } from './CardText';
 import type { WrappedTheme } from '../../theme';
 import { WrappedColors } from '../../theme';
 import { useCountUp } from '../../hooks/useCountUp';
@@ -34,12 +35,12 @@ const cssLine = (fontSize: number) => ({
 
 export function Eyebrow({ text, badge, theme, s, center }: PartProps & { text: string; badge?: boolean }) {
   const label = (
-    <Text style={{
+    <CardText style={{
       fontFamily: Fonts.sansSemiBold, fontSize: 12 * s, lineHeight: 16 * s, letterSpacing: 1.6 * s,
       color: theme.sub, textAlign: center ? 'center' : 'left',
     }}>
       {upperTr(text)}
-    </Text>
+    </CardText>
   );
   if (!badge) return label;
   return (
@@ -57,7 +58,7 @@ export function BigNumber({ value, prefix, size, accent, unit, unitIcon, theme, 
   const shown = useCountUp(value);
   return (
     <View>
-      <Text
+      <CardText
         numberOfLines={1}
         adjustsFontSizeToFit
         style={{
@@ -65,17 +66,17 @@ export function BigNumber({ value, prefix, size, accent, unit, unitIcon, theme, 
           color: accent ? theme.accent : theme.ink, marginLeft: -0.03 * fontSize, fontVariant: ['tabular-nums'],
         }}
       >
-        {prefix ? <Text style={{ color: theme.mark }}>{prefix}</Text> : null}
+        {prefix ? <CardText style={{ color: theme.mark }}>{prefix}</CardText> : null}
         {shown}
-      </Text>
+      </CardText>
       {unit ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * s, marginTop: unitIcon ? -6 * s : 0 }}>
           {unitIcon ? (
             <Ionicons name={unitIcon === 'heart' ? 'heart-outline' : 'chatbox-outline'} size={24 * s} color={WrappedColors.rose} />
           ) : null}
-          <Text style={{ fontFamily: Fonts.serifSemiBold, fontSize: (unitIcon ? 28 : 30) * s, lineHeight: (unitIcon ? 28 : 30) * s * 1.3, color: theme.ink }}>
+          <CardText style={{ fontFamily: Fonts.serifSemiBold, fontSize: (unitIcon ? 28 : 30) * s, lineHeight: (unitIcon ? 28 : 30) * s * 1.3, color: theme.ink }}>
             {unit}
-          </Text>
+          </CardText>
         </View>
       ) : null}
     </View>
@@ -86,40 +87,40 @@ export function Title({ text, size, theme, s, center }: PartProps & { text: stri
   // Tür adı gibi tek kelimelik dev başlıklar satıra sığacak kadar küçülür.
   if (size >= 80) {
     return (
-      <Text
+      <CardText
         numberOfLines={1}
         adjustsFontSizeToFit
         style={{ ...cssLine(size * s), fontFamily: Fonts.serifSemiBold, fontSize: size * s, letterSpacing: -2 * s, color: theme.ink, textAlign: center ? 'center' : 'left' }}
       >
         {text}
-      </Text>
+      </CardText>
     );
   }
   return (
-    <Text style={{
+    <CardText style={{
       fontFamily: Fonts.serifSemiBold, fontSize: size * s, lineHeight: size * s * 1.3,
       color: theme.ink, textAlign: center ? 'center' : 'left',
     }}>
       {text}
-    </Text>
+    </CardText>
   );
 }
 
 export function Body({ text, size, theme, s, center }: PartProps & { text: string; size: number }) {
   return (
-    <Text style={{
+    <CardText style={{
       fontFamily: Fonts.sans, fontSize: size * s, lineHeight: size * s * 1.45, color: theme.sub,
       maxWidth: 360 * s, textAlign: center ? 'center' : 'left', alignSelf: center ? 'center' : 'flex-start',
     }}>
       {text}
-    </Text>
+    </CardText>
   );
 }
 
 function StatValue({ value, size, accent, theme, s }: PartProps & { value: string; size: number; accent?: boolean }) {
   const shown = useCountUp(value);
   return (
-    <Text
+    <CardText
       numberOfLines={1}
       adjustsFontSizeToFit
       style={{
@@ -128,7 +129,7 @@ function StatValue({ value, size, accent, theme, s }: PartProps & { value: strin
       }}
     >
       {shown}
-    </Text>
+    </CardText>
   );
 }
 
@@ -140,12 +141,12 @@ export function Stats({ items, size, theme, s, center }: PartProps & {
       {items.map(item => (
         <View key={item.label} style={{ alignItems: center ? 'center' : 'flex-start', flexShrink: 1 }}>
           <StatValue value={item.value} size={size} accent={item.accent} theme={theme} s={s} />
-          <Text style={{
+          <CardText style={{
             fontFamily: Fonts.sansSemiBold, fontSize: 13 * s, lineHeight: 18 * s, letterSpacing: 1.2 * s,
             color: theme.sub, marginTop: 4 * s,
           }}>
             {upperTr(item.label)}
-          </Text>
+          </CardText>
         </View>
       ))}
     </View>

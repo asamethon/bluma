@@ -2,7 +2,8 @@ import { Fonts } from '@/constants/tokens';
 import { logger } from '@/utils/logger';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { type LayoutChangeEvent, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { type LayoutChangeEvent, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { CardText } from '../CardText';
 import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import type { WrappedTheme } from '../../../theme';
 import type { WrappedClosingNote } from '../../../types';
@@ -42,18 +43,18 @@ export function NoteText({ note, theme, s, fit, compact, headline, time, onLayou
   if (headline) {
     return (
       <Animated.View pointerEvents="box-none" style={[styles.block, enter]} onLayout={onLayout}>
-        <Text style={[styles.title, { fontSize: SIZES.headline * s * fit, lineHeight: SIZES.headline * s * fit * 1.3, color: theme.ink }]}>{note.body}</Text>
+        <CardText style={[styles.title, { fontSize: SIZES.headline * s * fit, lineHeight: SIZES.headline * s * fit * 1.3, color: theme.ink }]}>{note.body}</CardText>
       </Animated.View>
     );
   }
   return (
     <Animated.View pointerEvents="box-none" style={[styles.block, { gap: 14 * s * fit }, enter]} onLayout={onLayout}>
       {note.title ? (
-        <Text accessibilityRole="header" style={[styles.title, { fontSize: size.title * s * fit, lineHeight: size.title * s * fit * 1.3, maxWidth: 384 * s, color: theme.ink }]}>
+        <CardText accessibilityRole="header" style={[styles.title, { fontSize: size.title * s * fit, lineHeight: size.title * s * fit * 1.3, maxWidth: 384 * s, color: theme.ink }]}>
           {note.title}
-        </Text>
+        </CardText>
       ) : null}
-      <Text style={[styles.body, { fontSize: size.body * s * fit, lineHeight: size.body * s * fit * 1.5, maxWidth: 384 * s, color: theme.sub }]}>{note.body}</Text>
+      <CardText style={[styles.body, { fontSize: size.body * s * fit, lineHeight: size.body * s * fit * 1.5, maxWidth: 384 * s, color: theme.sub }]}>{note.body}</CardText>
       {cta ? (
         <View pointerEvents="box-none" style={[styles.ctaWrap, { gap: 8 * s, marginTop: 8 * s }]}>
           <Pressable
@@ -65,14 +66,14 @@ export function NoteText({ note, theme, s, fit, compact, headline, time, onLayou
               borderWidth: theme.light ? 1.5 : 0, borderColor: theme.ink, opacity: pressed ? 0.7 : 1,
             }]}
           >
-            <Text numberOfLines={1} style={[styles.ctaText, { fontSize: 15 * s, lineHeight: 20 * s, color: theme.buttonInk }]}>
+            <CardText numberOfLines={1} style={[styles.ctaText, { fontSize: 15 * s, lineHeight: 20 * s, color: theme.buttonInk }]}>
               {cta.label ?? t('wrapped.note.cta')}
-            </Text>
+            </CardText>
             <Ionicons name="arrow-up-outline" size={18 * s} color={theme.buttonInk} style={styles.arrow} />
           </Pressable>
-          <Text style={[styles.caption, { fontSize: 12 * s, lineHeight: 16 * s, color: theme.sub }]} importantForAccessibility="no" accessibilityElementsHidden>
+          <CardText style={[styles.caption, { fontSize: 12 * s, lineHeight: 16 * s, color: theme.sub }]} importantForAccessibility="no" accessibilityElementsHidden>
             {t('wrapped.note.ctaHint')}
-          </Text>
+          </CardText>
         </View>
       ) : null}
     </Animated.View>
