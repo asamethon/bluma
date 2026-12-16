@@ -8,9 +8,12 @@
 //              ve günlükte ALARM, sonra durur. Yazar zamanı değiştirirse sayaç sıfırlanır.
 // `scheduledPublish` bayrağı kapalıyken hiçbir şey yayınlanmaz (acil kapatma: jobs.js).
 // Bildirim await edilmez; hata günlüğe düşer. Günlüğe kullanıcı kimliği yazılmaz.
+// Yazarın "Şimdi yayınla"sı da aynı transaction ve duyurudan geçer (publishScheduledNow): Hatırlat
+// diyene tek chapter_reminder, susturana hiçbir şey; istemci o yolda kendi duyurusunu yapmaz.
 import { announceScheduledChapter } from './chapterAnnounce.js';
+import { HttpError } from './createPost.js';
 import { readerNotice } from './readerNotices.js';
-import { PermanentFailure, publishScheduledChapter } from './scheduledChapterWrite.js';
+import { NotAuthor, PermanentFailure, publishScheduledChapter } from './scheduledChapterWrite.js';
 
 const MAX_ATTEMPTS = 3;
 const BATCH = 20;
@@ -71,15 +74,40 @@ async function notifyFailure(pool, notifier, item, attempts) {
   notifier.readerNotices([notice]).catch(error => console.error('[schedule] bildirim yazılamadı:', error.message));
 }
 
+/** Hatırlat diyenler yayında chapter_reminder alır (sync → releaseChapter); duyurudan çıkarılmaları
+ * için yayından ÖNCE okunur (sync satırları siler). */
+async function remindedUsers(pool, chapterId) {
+  const { rows } = await pool.query(
+    `SELECT user_id FROM chapter_watchers WHERE chapter_id = $1 AND reason = 'reminder'`, [chapterId]);
+  return rows.map(row => row.user_id);
+}
+
+/**
+ * Dakikalık iş ile "Şimdi yayınla"nın ortak yolu: transaction (scheduledChapterWrite.js), yayınlandıysa
+ * `scheduled_releases` kaydı ve sunucu duyurusu (await edilmez). Transaction hatası fırlatılır.
+ * options: publishScheduledChapter'a giden { immediate, authorId }.
+ */
+async function publishAndAnnounce(context, storyId, chapterId, options = {}) {
+  const { pool, firestore } = context;
+  const reminded = await remindedUsers(pool, chapterId);
+  const result = await publishScheduledChapter(firestore, storyId, chapterId, options);
+  if (result.status !== 'published') return result;
+  await record(pool, { chapter_id: chapterId, story_id: storyId, publish_at: result.publishAt,
+    premiere: result.premiere }, 'published');
+  console.log(`[schedule] ${storyId}/${chapterId} yayında (bölüm ${result.number}${result.premiere ? ', prömiyer' : ''})`);
+  void announceScheduledChapter(context, {
+    storyId, chapterId, authorId: result.authorId, storyTitle: result.storyTitle,
+    chapterNumber: result.number, exclude: reminded,
+    premiere: result.premiere && context.flags?.premiere === true,
+  }).catch(error => console.error('[schedule] duyuru yazılamadı:', error.message));
+  return result;
+}
+
 async function publishOne(context, item) {
-  const { pool, firestore, notifier } = context;
-  // Hatırlat diyenler yayında chapter_reminder alır (sync → releaseChapter); duyurudan çıkarılmaları
-  // için yayından ÖNCE okunur (sync satırları siler).
-  const { rows: reminded } = await pool.query(
-    `SELECT user_id FROM chapter_watchers WHERE chapter_id = $1 AND reason = 'reminder'`, [item.chapter_id]);
+  const { pool, notifier } = context;
   let result;
   try {
-    result = await publishScheduledChapter(firestore, item.story_id, item.chapter_id);
+    result = await publishAndAnnounce(context, item.story_id, item.chapter_id);
   } catch (error) {
     const permanent = error instanceof PermanentFailure;
     let attempts = await record(pool, item, 'failed', error.message.slice(0, 200));
@@ -91,19 +119,34 @@ async function publishOne(context, item) {
     if (attempts === MAX_ATTEMPTS) await notifyFailure(pool, notifier, item, attempts);
     return 'failed';
   }
-  if (result.status === 'waiting') return 'waiting';
-  await record(pool, item, result.status, result.detail);
-  if (result.status !== 'published') {
+  if (result.status === 'skipped') {
+    await record(pool, item, 'skipped', result.detail);
     console.log(`[schedule] ${item.story_id}/${item.chapter_id} atlandı: ${result.detail}`);
-    return result.status;
   }
-  console.log(`[schedule] ${item.story_id}/${item.chapter_id} yayında (bölüm ${result.number}${result.premiere ? ', prömiyer' : ''})`);
-  void announceScheduledChapter(context, {
-    storyId: item.story_id, chapterId: item.chapter_id, authorId: result.authorId, storyTitle: result.storyTitle,
-    chapterNumber: result.number, exclude: reminded.map(row => row.user_id),
-    premiere: result.premiere && context.flags?.premiere === true,
-  }).catch(error => console.error('[schedule] duyuru yazılamadı:', error.message));
-  return 'published';
+  return result.status;
+}
+
+const NOW_ERRORS = { story_missing: [404, 'story_not_found'], plan_changed: [409, 'not_scheduled'],
+  scheduled_missing: [409, 'not_scheduled'], not_published: [409, 'story_not_published'] };
+
+/**
+ * "Şimdi yayınla" (POST /v1/scheduled/:chapterId/publish-now): yalnız yazar, plan zamanı beklenmez.
+ * Aynı bölüm zaten yayındaysa (çift çağrı, dakikalık iş önce davrandı) yeniden yayın ve duyuru yok.
+ * Dönen: { status: 'published' | 'already_published', chapterNumber? }. Hatalar HttpError.
+ */
+export async function publishScheduledNow(context, uid, storyId, chapterId) {
+  let result;
+  try {
+    result = await publishAndAnnounce(context, storyId, chapterId, { immediate: true, authorId: uid });
+  } catch (error) {
+    if (error instanceof NotAuthor) throw new HttpError(403, 'not_author');
+    if (error instanceof PermanentFailure) throw new HttpError(409, error.message);
+    throw error;
+  }
+  if (result.status === 'published') return { status: 'published', chapterNumber: result.number };
+  if (result.detail === 'already_published') return { status: 'already_published' };
+  const [status, code] = NOW_ERRORS[result.detail] ?? [409, 'not_scheduled'];
+  throw new HttpError(status, code);
 }
 
 /**

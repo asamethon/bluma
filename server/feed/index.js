@@ -41,6 +41,7 @@ const app = createApp({
   mediaOrigin: process.env.MEDIA_ORIGIN || undefined,
   notifier: firestoreNotifier,
   songs,
+  firestore: adminFirestore,
 });
 
 startJobs({ pool, notifier: firestoreNotifier, songs: matcher, youtubeEnabled: youtube.enabled });

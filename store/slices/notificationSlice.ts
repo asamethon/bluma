@@ -1,9 +1,12 @@
+import { unreadNotificationCount, visibleNotifications } from '@/features/notifications/utils/mutedNotifications';
 import { Notification, NotificationSettings, PushPermission, PushPromptReason } from '@/types';
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSelector, createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface NotificationState {
+  /** Firestore'daki son 50 bildirim, süzülmemiş. Liste ve rozet aşağıdaki seçicilerden okunur. */
   notifications: Notification[];
-  unreadCount: number;
+  /** Bildirimleri kapatılan hikâyeler (`users/{uid}/storyMutes`, canlı). */
+  mutedStoryIds: string[];
   isLoading: boolean;
   settings: NotificationSettings | null;
   /** `null` = henüz okunmadı (şerit o sırada gösterilmez). */
@@ -17,7 +20,7 @@ interface NotificationState {
 
 const initialState: NotificationState = {
   notifications: [],
-  unreadCount: 0,
+  mutedStoryIds: [],
   isLoading: true,
   settings: null,
   pushPermission: null,
@@ -33,6 +36,16 @@ const notificationSlice = createSlice({
     },
   },
 });
+
+type Root = { notification: NotificationState };
+const rawNotifications = (state: Root) => state.notification.notifications;
+const mutedStories = (state: Root) => state.notification.mutedStoryIds;
+
+/** Listede görünenler: susturulan hikâyelerin duyuruları çıkar (utils/mutedNotifications). */
+export const selectVisibleNotifications = createSelector([rawNotifications, mutedStories], visibleNotifications);
+
+/** Okunmamış rozeti; listeyle aynı süzgeçten geçer. */
+export const selectUnreadNotificationCount = createSelector([rawNotifications, mutedStories], unreadNotificationCount);
 
 export const { patchNotification } = notificationSlice.actions;
 export default notificationSlice.reducer;

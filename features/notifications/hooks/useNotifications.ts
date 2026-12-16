@@ -1,6 +1,7 @@
 import { useFollowRequests } from '@/features/social/hooks/useFollowRequests';
 import { useAppSelector } from '@/store/hooks';
 import { notificationActions } from '@/store/notificationStore';
+import { selectUnreadNotificationCount, selectVisibleNotifications } from '@/store/slices/notificationSlice';
 import type { Notification } from '@/types';
 import { notificationTarget } from '../utils/notificationTarget';
 import { localizeNotification } from '../utils/localizeNotification';
@@ -12,9 +13,9 @@ export function useNotifications() {
   const router = useRouter();
   const currentUser = useAppSelector(state => state.auth.user);
   const isGuest = useAppSelector(state => state.auth.isGuest);
-  const notifications = useAppSelector(state => state.notification.notifications);
+  const notifications = useAppSelector(selectVisibleNotifications);
   const isLoading = useAppSelector(state => state.notification.isLoading);
-  const unreadCount = useAppSelector(state => state.notification.unreadCount);
+  const unreadCount = useAppSelector(selectUnreadNotificationCount);
   const { requests } = useFollowRequests();
   const userId = currentUser?.id;
 

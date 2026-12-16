@@ -26,7 +26,7 @@ const DISABLED_SONGS = { enabled: false };
 
 export function createApp({
   pool, verifyClaims, flags = {}, mediaOrigin = DEFAULT_MEDIA_ORIGIN, limitScale = 1, notifier = noopNotifier,
-  songs = DISABLED_SONGS,
+  songs = DISABLED_SONGS, firestore,
 }) {
   const auth = createAuth(verifyClaims);
   const limits = createLimits(limitScale);
@@ -61,7 +61,7 @@ export function createApp({
   app.use('/v1', feedRoutes(pool, auth));
   app.use('/v1', actionRoutes(pool, auth, limits, { mediaOrigin, notifier }));
   app.use('/v1', readerRoutes(pool, auth, limits, { songs, presenceCounts: createPresenceCounter() }));
-  app.use('/v1', authorRoutes(pool, auth, limits, { flags }));
+  app.use('/v1', authorRoutes(pool, auth, limits, { flags, firestore, notifier }));
   app.use('/v1', premiereRoutes(pool, auth, limits, { flags }));
   app.use('/v1', questionRoutes(pool, auth, limits, { flags, notifier }));
   app.use('/v1', loyalRoutes(pool, auth, { flags }));

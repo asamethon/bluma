@@ -222,6 +222,7 @@ bölüm" = hikâye aynasının `chapter_ids` listesinde.
 |---|---|---|
 | `POST /v1/chapters/:chapterId/finish` `{ "storyId" }` | giriş | `{ "finishCount" }`. Okuyucu bölüm sonuna gelince (ChapterEnd görünür) bir kez, beklenmeden. Yalnız yayındaki bölüm (`404 chapter_not_found`). Yeniden okuma 6 saatte en çok +1 sayılır; yazarın kendi bölümü kaydedilmez (`finishCount: 0`). `react` hız sınırı. `premiere` bayrağı açıkken ve bölümün prömiyer penceresindeyse ilk 50'ye `"firstReaderRank": 1-50` (aynı kişi tekrar çağırırsa aynı sıra; 51. ve sonrası alanı almaz). |
 | `GET /v1/stories/:storyId/soundtrack` | misafir | `{ "songs": [{ "chapterId", "number", "song": { "trackId", "title", "artist", "artworkUrl", "durationMs", "appleMusicUrl", "storefront" } }] }` yalnız yayındaki bölümler, sırayla. Kaynak `chapterExtras` aynası (sync); bozuk şarkı yansımaz. |
+| `POST /v1/scheduled/:chapterId/publish-now` `{ "storyId" }` | yazar | "Şimdi yayınla" (planlı bölüm menüsü, 4.7 düzeltmesi): dakikalık işin transaction'ı plan zamanı beklenmeden, aynı duyuruyla (Hatırlat diyene tek `chapter_reminder`, takipçi/okura `new_chapter` ya da `premiere_started`, susturana yok; prömiyerse oda sync'te açılır). `{ "status": "published", "chapterNumber" }`; bölüm zaten yayındaysa (çift çağrı, iş önce davrandı) `{ "status": "already_published" }`, yeniden yayın ve duyuru yok. Başkasının hikâyesi `403 not_author`, hikâye yok `404 story_not_found`, plan yok `409 not_scheduled`, hikâye yayında değil `409 story_not_published`. `scheduledPublish` bayrağı kapalıyken `404`. `react` hız sınırı. İstemci bu yolda `announceStory` çağırmaz. |
 | `PUT /v1/chapters/:chapterId/poll` | yazar | Faz 3 ucu + `"revealNext": boolean` (varsayılan `true`, "Sonucu sonraki bölümde açıkla"). Açıkken oy veren otomatik "Haber ver" listesine girer. Anket görünümünde `"revealNext"`. Bölüm yayındaysa her değişiklik `409 poll_locked` (editör seçenekleri ve soruyu kilitli gösterir). `DELETE` serbest (bölüm silinirken editör siler). |
 
 **Planlı yayın (sunucu, `scheduledPublish` bayrağı).** İstemci (PR 4.1/4.7) planlanan bölümü
@@ -241,6 +242,10 @@ hatırlatmaları o yayında tüketilmez.
 | `new_chapter` (sunucu) | Planlı yayında takipçiler + `views.count ≥ 2` okurlar (en çok 500); Hatırlat diyenler, hikâyeyi susturanlar (`users/{uid}/storyMutes/{storyId}`), yazarla engelliler çıkar. Hemen yayında duyuruyu istemci yapar (değişmedi). | `newChapter_<bölüm>_<alıcı>` | `notifications.newChapterTitle`, `notifications.newChapterMessageNumbered` (istemcide var) · `{ author, story, chapter }`; `data: { storyId, storyTitle, chapterId, chapterNumber }` |
 | `chapter_postponed` | Plan iptal edildi (sayı artmadan `nextChapter` kalktı): Hatırlat diyenler; satırları silinir. Susturma süzmez (kişinin kendi Hatırlat'ı). | `chapterPostponed_<bölüm>-<planSaniye>_<alıcı>` | `notifications.chapterPostponedTitle`, `notifications.chapterPostponedMessage` · `{ story }` |
 | `schedule_failed` | Yazara: planlı bölüm 3 denemede yayınlanamadı (bölüm planlı kalır; Stüdyo'dan "Şimdi yayınla"). | `scheduleFailed_<bölüm>-<planSaniye>_<yazar>` | `notifications.scheduleFailedTitle`, `notifications.scheduleFailedMessage` · `{ story }` |
+
+Uygulama içi bildirim listesi ve okunmamış rozeti, kişinin `storyMutes` kayıtlarındaki hikâyelerin
+`new_chapter`, `premiere_started` ve `chapter_postponed` bildirimlerini göstermez (karar §12-11; istemci süzgeci
+`features/notifications/utils/mutedNotifications.ts`). `chapter_reminder` ve `poll_result` susmaz.
 
 Bu üç önek (`newChapter_`, `chapterPostponed_`, `scheduleFailed_`) `chapterReminder_`/`pollResult_` gibi
 istemciye kapalı olmalı (`firestore.rules`, PR 4.1). İstemci metinleri PR 4.7'de.

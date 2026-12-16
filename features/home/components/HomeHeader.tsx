@@ -4,6 +4,7 @@ import { useGuestGate } from '@/contexts/GuestContext';
 import { useFlag } from '@/features/flags/hooks/useFlag';
 import type { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { useAppSelector } from '@/store/hooks';
+import { selectUnreadNotificationCount } from '@/store/slices/notificationSlice';
 import type { User } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -38,7 +39,7 @@ export function HomeHeader(props: Props) {
   const { top } = useSafeAreaInsets();
   const router = useRouter();
   const { startAuth } = useGuestGate();
-  const unreadNotifications = useAppSelector(state => state.notification.unreadCount);
+  const unreadNotifications = useAppSelector(selectUnreadNotificationCount);
   const unreadMessages = useAppSelector(state => (
     state.messaging.threads.reduce((total, thread) => total + (thread.unread || 0), 0)
   ));

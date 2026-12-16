@@ -36,7 +36,7 @@ export function SchedulePickerFields({ choice, onOther }: Props) {
           // Gün, akşam saatlerinden en az biri pencereye giriyorsa seçilebilir.
           const usable = choice.hours.some(hour => open(atLocalTime(day, hour))) || (index === 0 && choice.testChip);
           return usable ? (
-            <Chip key={day} label={copy.dayChip(day, index)} active={day === selectedDay && choice.picker === 'chip'}
+            <Chip key={day} label={copy.dayChip(day, index)} active={day === selectedDay && choice.picker !== 'other'}
               onPress={() => choice.pickDay(day)} />
           ) : null;
         })}
@@ -47,7 +47,7 @@ export function SchedulePickerFields({ choice, onOther }: Props) {
           <Chip key={hour} label={`${String(hour).padStart(2, '0')}:00`} active={choice.hourSelected(hour)}
             onPress={() => choice.pickHour(hour, dayFor)} />
         ) : null))}
-        {choice.testChip ? <Chip label="+2 dk" onPress={choice.pickTest} /> : null}
+        {choice.testChip ? <Chip label="+2 dk" active={choice.picker === 'test'} onPress={choice.pickTest} /> : null}
         {showOther ? <Chip label={t('studio.schedule.other')} active={choice.picker === 'other'} onPress={onOther} /> : null}
       </ScrollView>
       {choice.publishAt !== null ? (

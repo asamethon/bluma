@@ -390,7 +390,7 @@ satırı yazılmadan önce. Firestore'a taşınmış prömiyer mesajları zaten 
 |---|---|---|
 | Zamanı değiştir | `scheduledChapters.publishAt` + `nextChapter.publishAt` (batch) | ayna güncellenir; Hatırlat satırları kalır (aynı `chapterId`) |
 | Prömiyeri aç/kapa | iki dokümanda `premiere` | aynı |
-| Şimdi yayınla | bugünkü `publishChapterDraft`, taslağa planlı bölüm eklenerek; aynı transaction'da `nextChapter: null` ve `scheduledChapters` silinir | sync `new_chapter` → `releaseChapter`; istemci `announceStory` (bugünkü yol). Prömiyer açıksa oda bu andan başlar (`premieres` satırını sync açar: `nextChapter.premiere` true iken sayı arttıysa) |
+| Şimdi yayınla | `POST /v1/scheduled/:chapterId/publish-now` (4.7 düzeltmesi; istemci duyurusu YOK) | dakikalık işin transaction'ı ve `chapterAnnounce`'u, plan zamanı beklenmeden: Hatırlat diyene tek `chapter_reminder`, susturana yok. Prömiyer açıksa oda bu andan başlar (`premieres` satırını sync açar: `nextChapter.premiere` true iken sayı arttıysa). Editörde açık planlı bölümün "Şimdi yayınla"sı hâlâ istemci yolu (`publishScheduledNow`) |
 | Planı iptal et | `scheduledChapters` → `draftChapters` sonuna geri; `nextChapter: null` | sync: `next_chapter_id` boşaldı, sayı artmadı → `chapter_postponed` bildirimi Hatırlat diyenlere, satırlar silinir |
 
 Yarış: sunucu işi ile "Şimdi yayınla"/"İptal" aynı saniyede olursa ikisi de transaction'da
