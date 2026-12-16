@@ -4,6 +4,8 @@ import { useAppSelector } from '@/store/hooks';
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { usePremiereEvent } from '@/features/premiere/hooks/usePremiereEvent';
+import { AskAuthorLink } from '@/features/questions/components/AskAuthorLink';
+import { QuestionBlock } from '@/features/questions/components/QuestionBlock';
 import { PostMoreButton } from '@/features/safety/components/PostMoreButton';
 import { trackFeedPostOpen } from '../../services/feedEvents';
 import { SpoilerGate } from '../spoiler/SpoilerGate';
@@ -43,7 +45,9 @@ export const PostCard = memo(function PostCard({ postId }: { postId: string }) {
         </View>
         {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
         <SpoilerGate postId={post.id}>
+          {post.question ? <QuestionBlock question={post.question} /> : null}
           {post.body ? <PostBody body={post.body} mentions={post.mentions} /> : null}
+          {post.question ? <AskAuthorLink author={post.author} /> : null}
           <PostAttachments post={post} premiere={premiere} />
           {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
         </SpoilerGate>

@@ -868,7 +868,14 @@
     "chapterPostponedTitle": "Un capítulo que esperabas se aplazó",
     "chapterPostponedMessage": "{{story}}: El autor canceló la programación de este capítulo. La nueva hora aparecerá en la página de la historia.",
     "scheduleFailedTitle": "No se pudo publicar el capítulo programado",
-    "scheduleFailedMessage": "{{story}}: Tu capítulo programado no se publicó a tiempo. Puedes publicarlo ahora desde el Estudio."
+    "scheduleFailedMessage": "{{story}}: Tu capítulo programado no se publicó a tiempo. Puedes publicarlo ahora desde el Estudio.",
+    "questionReceivedTitle": "Nueva pregunta",
+    "questionReceivedNamedMessage": "{{name}} te hizo una pregunta.",
+    "questionReceivedMessage": "Alguien te hizo una pregunta.",
+    "questionsDigestTitle": "Tienes preguntas nuevas",
+    "questionsDigestMessage": "Hoy llegaron {{count}} preguntas más. Échales un vistazo.",
+    "questionAnsweredTitle": "Respondieron tu pregunta",
+    "questionAnsweredMessage": "{{name}} respondió tu pregunta."
   },
   "comments": {
     "writeOrAttach": "Escribe un comentario o adjunta una imagen.",
@@ -2132,6 +2139,111 @@
       "started": "Estreno en marcha",
       "hint": "{{story}} · quienes terminan se unen al chat del estreno",
       "open": "Abrir el chat del estreno"
+    }
+  },
+  "questions": {
+    "entry": {
+      "title": "Pregúntale a {{nameTo}}",
+      "answered_one": "Respondió {{count}} pregunta",
+      "answered_other": "Respondió {{count}} preguntas",
+      "first": "Haz la primera pregunta",
+      "anonymous": "puedes preguntar de forma anónima",
+      "cta": "Preguntar"
+    },
+    "entryOwn": {
+      "title": "Preguntas",
+      "pending_one": "{{count}} pregunta espera respuesta",
+      "pending_other": "{{count}} preguntas esperan respuesta",
+      "none": "No hay preguntas pendientes",
+      "menu_one": "Preguntas · {{count}} pendiente",
+      "menu_other": "Preguntas · {{count}} pendientes"
+    },
+    "ask": {
+      "title": "Pregúntale a {{nameTo}}",
+      "placeholder": "Escribe tu pregunta…",
+      "hideName": "Ocultar mi nombre",
+      "hideNameHint": "{{name}} no verá tu nombre.",
+      "honesty": "Seamos sinceros: Bluma sabe quién preguntó. Solo lo usamos ante infracciones de las normas o por obligación legal, y nunca se lo mostramos a {{nameTo}}.",
+      "named": "{{name}} verá tu nombre con la pregunta.",
+      "unanswered": "Si no se responde, no aparece en ningún sitio.",
+      "send": "Enviar",
+      "errors": {
+        "rate_limited": "Ya hiciste suficientes preguntas hoy. Inténtalo mañana.",
+        "duplicate_question": "Ya hiciste esta pregunta.",
+        "links_not_allowed": "Las preguntas no pueden incluir enlaces.",
+        "too_long": "Las preguntas pueden tener hasta 300 caracteres.",
+        "empty_body": "Primero escribe tu pregunta.",
+        "questions_closed": "Este buzón de preguntas está cerrado ahora.",
+        "followers_only": "Solo sus seguidores pueden hacerle preguntas.",
+        "anonymous_disabled": "Las preguntas anónimas están desactivadas. Puedes preguntar con tu nombre.",
+        "failed": "No se pudo enviar la pregunta. Revisa tu conexión."
+      }
+    },
+    "sent": {
+      "title": "Tu pregunta le llegó a {{nameTo}}",
+      "body": "Te avisaremos si responde. La pregunta y respuesta aparecerán en el Feed y en el perfil de {{nameOf}}.",
+      "done": "Aceptar"
+    },
+    "block": {
+      "anonymous": "Un lector anónimo preguntó",
+      "named": "{{name}} preguntó",
+      "askToo": "Pregúntale tú también a {{nameTo}}"
+    },
+    "inbox": {
+      "title": "Preguntas",
+      "subtitle": "Solo tú ves las que no has respondido",
+      "pendingTab": "Pendientes",
+      "answeredTab": "Respondidas",
+      "anonymous": "Lector anónimo",
+      "answer": "Responder",
+      "delete": "Eliminar",
+      "share": "Compartir",
+      "open": "Abrir publicación",
+      "report": "Denunciar",
+      "block": "Bloquear",
+      "deleteTitle": "¿Eliminar la pregunta?",
+      "deleteMessage": "No se avisará a quien preguntó. No se puede deshacer.",
+      "deleteFailed": "No se pudo eliminar la pregunta.",
+      "blockTitle": "¿Bloquear a {{name}}?",
+      "blockMessage": "No podrá hacerte preguntas y no verás sus publicaciones. Puedes desbloquearlo desde su perfil.",
+      "error": "No se pudieron cargar las preguntas. Desliza hacia abajo para reintentar.",
+      "empty": {
+        "pending": "No hay preguntas pendientes",
+        "pendingHint": "Aquí llegan las preguntas de “Preguntar” en tu perfil.",
+        "answered": "Aún no respondiste ninguna pregunta",
+        "answeredHint": "Tus respuestas aparecen como tarjetas de preguntas y respuestas en el Feed y en Publicaciones."
+      }
+    },
+    "answer": {
+      "title": "Responder la pregunta",
+      "placeholder": "Escribe tu respuesta…",
+      "note": "Aparece como tarjeta de preguntas y respuestas en el Feed y en la pestaña Publicaciones de tu perfil. Quien preguntó recibe un aviso; si ocultó su nombre, sigue oculto.",
+      "missing": "Esta pregunta ya no existe.",
+      "errors": {
+        "question_not_found": "Esta pregunta ya no existe.",
+        "already_answered": "Ya respondiste esta pregunta.",
+        "too_long": "Las respuestas pueden tener hasta 500 caracteres.",
+        "empty_body": "Primero escribe tu respuesta.",
+        "failed": "No se pudo enviar la respuesta."
+      }
+    },
+    "settings": {
+      "title": "Buzón de preguntas",
+      "enabled": "Buzón de preguntas",
+      "enabledHint": "“Preguntar” aparece en tu perfil",
+      "allowAnonymous": "Aceptar preguntas anónimas",
+      "allowAnonymousHint": "Si está desactivado, todos preguntan con su nombre",
+      "followersOnly": "Solo mis seguidores pueden preguntar",
+      "followersOnlyHint": "Si está desactivado, cualquiera puede preguntar",
+      "note": "Las personas que bloqueaste no pueden enviar preguntas. Las preguntas que denuncias se revisan; quien preguntó no lo sabe.",
+      "failed": "No se pudo guardar el ajuste."
+    },
+    "report": {
+      "title": "Denunciar pregunta",
+      "subtitle": "Quien preguntó no lo sabrá.",
+      "doneTitle": "Gracias",
+      "doneMessage": "Revisaremos esta pregunta.",
+      "failed": "No se pudo enviar la denuncia."
     }
   }
 }

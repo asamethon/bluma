@@ -868,7 +868,14 @@
     "chapterPostponedTitle": "Ein erwartetes Kapitel wurde verschoben",
     "chapterPostponedMessage": "{{story}}: Die Planung dieses Kapitels wurde abgebrochen. Der neue Termin erscheint auf der Geschichtsseite.",
     "scheduleFailedTitle": "Geplantes Kapitel konnte nicht erscheinen",
-    "scheduleFailedMessage": "{{story}}: Dein geplantes Kapitel ist nicht rechtzeitig erschienen. Du kannst es jetzt im Studio veröffentlichen."
+    "scheduleFailedMessage": "{{story}}: Dein geplantes Kapitel ist nicht rechtzeitig erschienen. Du kannst es jetzt im Studio veröffentlichen.",
+    "questionReceivedTitle": "Neue Frage",
+    "questionReceivedNamedMessage": "{{name}} hat dir eine Frage gestellt.",
+    "questionReceivedMessage": "Jemand hat dir eine Frage gestellt.",
+    "questionsDigestTitle": "Du hast neue Fragen",
+    "questionsDigestMessage": "Heute kamen {{count}} weitere Fragen. Schau sie dir an.",
+    "questionAnsweredTitle": "Deine Frage wurde beantwortet",
+    "questionAnsweredMessage": "{{name}} hat deine Frage beantwortet."
   },
   "comments": {
     "writeOrAttach": "Bitte schreibe einen Kommentar oder füge ein Bild an.",
@@ -2132,6 +2139,111 @@
       "started": "Premiere gestartet",
       "hint": "{{story}} · Wer fertig ist, kommt in den Premieren-Chat",
       "open": "Premieren-Chat öffnen"
+    }
+  },
+  "questions": {
+    "entry": {
+      "title": "Stell {{nameTo}} eine Frage",
+      "answered_one": "Hat {{count}} Frage beantwortet",
+      "answered_other": "Hat {{count}} Fragen beantwortet",
+      "first": "Stell die erste Frage",
+      "anonymous": "anonym möglich",
+      "cta": "Fragen"
+    },
+    "entryOwn": {
+      "title": "Fragen",
+      "pending_one": "{{count}} Frage wartet auf Antwort",
+      "pending_other": "{{count}} Fragen warten auf Antwort",
+      "none": "Keine offenen Fragen",
+      "menu_one": "Fragen · {{count}} offen",
+      "menu_other": "Fragen · {{count}} offen"
+    },
+    "ask": {
+      "title": "Stell {{nameTo}} eine Frage",
+      "placeholder": "Schreib deine Frage…",
+      "hideName": "Meinen Namen verbergen",
+      "hideNameHint": "{{name}} sieht deinen Namen nicht.",
+      "honesty": "Ehrlich gesagt: Bluma weiß, wer gefragt hat. Wir nutzen das nur bei Regelverstößen und wenn das Gesetz es verlangt – {{nameTo}} zeigen wir es nie.",
+      "named": "{{name}} sieht deinen Namen bei der Frage.",
+      "unanswered": "Unbeantwortet erscheint sie nirgends.",
+      "send": "Senden",
+      "errors": {
+        "rate_limited": "Du hast heute genug Fragen gestellt. Versuch es morgen wieder.",
+        "duplicate_question": "Diese Frage hast du schon gestellt.",
+        "links_not_allowed": "Fragen dürfen keine Links enthalten.",
+        "too_long": "Fragen dürfen höchstens 300 Zeichen lang sein.",
+        "empty_body": "Schreib zuerst deine Frage.",
+        "questions_closed": "Dieser Fragekasten ist gerade geschlossen.",
+        "followers_only": "Nur Follower können dieser Person Fragen stellen.",
+        "anonymous_disabled": "Anonyme Fragen sind ausgeschaltet. Du kannst mit deinem Namen fragen.",
+        "failed": "Frage konnte nicht gesendet werden. Prüf deine Verbindung."
+      }
+    },
+    "sent": {
+      "title": "{{nameTo}} hat deine Frage erhalten",
+      "body": "Wir sagen dir Bescheid, wenn geantwortet wird. Das Q&A erscheint im Feed und im Profil von {{nameOf}}.",
+      "done": "OK"
+    },
+    "block": {
+      "anonymous": "Eine anonyme Person fragte",
+      "named": "{{name}} fragte",
+      "askToo": "Frag {{nameTo}} auch"
+    },
+    "inbox": {
+      "title": "Fragen",
+      "subtitle": "Unbeantwortete Fragen siehst nur du",
+      "pendingTab": "Offen",
+      "answeredTab": "Beantwortet",
+      "anonymous": "Anonyme Person",
+      "answer": "Antworten",
+      "delete": "Löschen",
+      "share": "Teilen",
+      "open": "Beitrag öffnen",
+      "report": "Melden",
+      "block": "Blockieren",
+      "deleteTitle": "Frage löschen?",
+      "deleteMessage": "Die fragende Person wird nicht benachrichtigt. Das lässt sich nicht rückgängig machen.",
+      "deleteFailed": "Frage konnte nicht gelöscht werden.",
+      "blockTitle": "{{name}} blockieren?",
+      "blockMessage": "Die Person kann dir keine Fragen mehr stellen und du siehst ihre Beiträge nicht. Aufheben kannst du das im Profil.",
+      "error": "Fragen konnten nicht geladen werden. Zum Aktualisieren nach unten ziehen.",
+      "empty": {
+        "pending": "Keine offenen Fragen",
+        "pendingHint": "Fragen über „Fragen“ in deinem Profil landen hier.",
+        "answered": "Noch keine Fragen beantwortet",
+        "answeredHint": "Antworten erscheinen als Q&A-Karte im Feed und unter Beiträge in deinem Profil."
+      }
+    },
+    "answer": {
+      "title": "Frage beantworten",
+      "placeholder": "Schreib deine Antwort…",
+      "note": "Erscheint als Q&A-Karte im Feed und unter Beiträge in deinem Profil. Die fragende Person wird benachrichtigt; ein verborgener Name bleibt verborgen.",
+      "missing": "Diese Frage gibt es nicht mehr.",
+      "errors": {
+        "question_not_found": "Diese Frage gibt es nicht mehr.",
+        "already_answered": "Du hast diese Frage schon beantwortet.",
+        "too_long": "Antworten dürfen höchstens 500 Zeichen lang sein.",
+        "empty_body": "Schreib zuerst deine Antwort.",
+        "failed": "Antwort konnte nicht gesendet werden."
+      }
+    },
+    "settings": {
+      "title": "Fragekasten",
+      "enabled": "Fragekasten",
+      "enabledHint": "„Fragen“ erscheint in deinem Profil",
+      "allowAnonymous": "Anonyme Fragen annehmen",
+      "allowAnonymousHint": "Aus: alle fragen mit Namen",
+      "followersOnly": "Nur meine Follower dürfen fragen",
+      "followersOnlyHint": "Aus: alle dürfen fragen",
+      "note": "Blockierte Personen können keine Fragen senden. Gemeldete Fragen werden geprüft; die fragende Person erfährt es nicht.",
+      "failed": "Einstellung konnte nicht gespeichert werden."
+    },
+    "report": {
+      "title": "Frage melden",
+      "subtitle": "Die fragende Person erfährt es nicht.",
+      "doneTitle": "Danke",
+      "doneMessage": "Wir prüfen diese Frage.",
+      "failed": "Meldung konnte nicht gesendet werden."
     }
   }
 }

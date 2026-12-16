@@ -8,6 +8,7 @@ import { CARD_PALETTES } from '../palette';
 import { captureCard } from '../services/captureCard';
 import { saveCard } from '../services/saveCard';
 import { shareCard } from '../services/shareCard';
+import { trackShareCard } from '../services/shareEvents';
 import type { CardFormat, CardSpec, ShareTarget } from '../types';
 import { cardBackground, cardLink } from '../utils/cardSpec';
 
@@ -50,12 +51,16 @@ export function useShareCard(spec: CardSpec | null) {
       await nextFrames();
       const imageUri = await captureCard(cardRef, selected);
       if (action === 'save') {
-        if (await saveCard(imageUri) === 'saved') Alert.alert(i18n.t('shareCards.saved'));
+        if (await saveCard(imageUri) === 'saved') {
+          trackShareCard(spec.kind, action);
+          Alert.alert(i18n.t('shareCards.saved'));
+        }
         return;
       }
       const url = cardLink(spec);
       const palette = CARD_PALETTES[cardBackground(spec)];
       await shareCard({ target: action, imageUri, url, ...shareText(spec, url), backdrop: { top: palette.bg, bottom: palette.bg } });
+      trackShareCard(spec.kind, action);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       if (!/cancel|dismiss/i.test(message)) {

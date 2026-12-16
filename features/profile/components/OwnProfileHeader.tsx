@@ -1,6 +1,7 @@
 import { selectChallengeXp } from '@/store/slices/challengeSlice';
 import { Button, IconButton } from '@/components/ui';
 import { RANKS, getRankIndex } from '@/features/challenges/definitions';
+import { OwnProfileQuestionsMenu } from '@/features/questions/components/OwnProfileQuestionsMenu';
 import { useAppSelector } from '@/store/hooks';
 import type { Ionicons } from '@expo/vector-icons';
 import type { Story, User } from '@/types';
@@ -66,6 +67,10 @@ export function OwnProfileHeader({ user, stories, topInset, onShare }: Props) {
         }
         actions={
           <View style={[styles.heroActions, styles.heroActionsEnd]}>
+            <OwnProfileQuestionsMenu
+              color={onCover ? '#FFFFFF' : undefined}
+              glassColorScheme={onCover ? 'dark' : undefined}
+            />
             <IconButton
               icon="settings-outline"
               variant="sunk"

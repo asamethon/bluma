@@ -890,7 +890,14 @@
     "chapterPostponedTitle": "A chapter you were waiting for was postponed",
     "chapterPostponedMessage": "{{story}}: The author canceled this chapter’s schedule. The new time will show on the story page.",
     "scheduleFailedTitle": "Scheduled chapter couldn’t be published",
-    "scheduleFailedMessage": "{{story}}: Your scheduled chapter wasn’t published on time. You can publish it now from Studio."
+    "scheduleFailedMessage": "{{story}}: Your scheduled chapter wasn’t published on time. You can publish it now from Studio.",
+    "questionReceivedTitle": "New question",
+    "questionReceivedNamedMessage": "{{name}} asked you a question.",
+    "questionReceivedMessage": "Someone asked you a question.",
+    "questionsDigestTitle": "You have new questions",
+    "questionsDigestMessage": "{{count}} more questions came in today. Take a look.",
+    "questionAnsweredTitle": "Your question was answered",
+    "questionAnsweredMessage": "{{name}} answered your question."
   },
   "comments": {
     "writeOrAttach": "Please write a comment or attach an image.",
@@ -2132,6 +2139,111 @@
       "started": "Premiere started",
       "hint": "{{story}} · readers who finish join the premiere chat",
       "open": "Open the premiere chat"
+    }
+  },
+  "questions": {
+    "entry": {
+      "title": "Ask {{nameTo}} a question",
+      "answered_one": "Answered {{count}} question",
+      "answered_other": "Answered {{count}} questions",
+      "first": "Be the first to ask",
+      "anonymous": "you can ask anonymously",
+      "cta": "Ask"
+    },
+    "entryOwn": {
+      "title": "Questions",
+      "pending_one": "{{count}} question waiting for an answer",
+      "pending_other": "{{count}} questions waiting for an answer",
+      "none": "No questions waiting",
+      "menu_one": "Questions · {{count}} waiting",
+      "menu_other": "Questions · {{count}} waiting"
+    },
+    "ask": {
+      "title": "Ask {{nameTo}} a question",
+      "placeholder": "Write your question…",
+      "hideName": "Hide my name",
+      "hideNameHint": "{{name}} won’t see your name.",
+      "honesty": "To be honest: Bluma knows who asked. We only use this for rule violations and when legally required, and we never show it to {{nameTo}}.",
+      "named": "{{name}} will see your name with the question.",
+      "unanswered": "If it isn’t answered, it doesn’t appear anywhere.",
+      "send": "Send",
+      "errors": {
+        "rate_limited": "You’ve asked enough questions for today. Try again tomorrow.",
+        "duplicate_question": "You’ve already asked this question.",
+        "links_not_allowed": "Questions can’t include links.",
+        "too_long": "Questions can be up to 300 characters.",
+        "empty_body": "Write your question first.",
+        "questions_closed": "This question box is closed right now.",
+        "followers_only": "Only followers can ask this writer questions.",
+        "anonymous_disabled": "The writer turned off anonymous questions. You can ask with your name.",
+        "failed": "Couldn’t send your question. Check your connection and try again."
+      }
+    },
+    "sent": {
+      "title": "{{nameTo}} got your question",
+      "body": "We’ll let you know if they answer. The Q&A appears in the Feed and on {{nameOf}}’s profile.",
+      "done": "OK"
+    },
+    "block": {
+      "anonymous": "An anonymous reader asked",
+      "named": "{{name}} asked",
+      "askToo": "Ask {{nameTo}} too"
+    },
+    "inbox": {
+      "title": "Questions",
+      "subtitle": "Only you can see the ones you haven’t answered",
+      "pendingTab": "Waiting",
+      "answeredTab": "Answered",
+      "anonymous": "Anonymous reader",
+      "answer": "Answer",
+      "delete": "Delete",
+      "share": "Share",
+      "open": "Open post",
+      "report": "Report",
+      "block": "Block",
+      "deleteTitle": "Delete this question?",
+      "deleteMessage": "The person who asked won’t be notified. This can’t be undone.",
+      "deleteFailed": "Couldn’t delete the question. Try again.",
+      "blockTitle": "Block {{name}}?",
+      "blockMessage": "They won’t be able to ask you questions and you won’t see their posts. You can unblock them from their profile.",
+      "error": "Couldn’t load questions. Pull down to try again.",
+      "empty": {
+        "pending": "No questions waiting",
+        "pendingHint": "Questions from “Ask” on your profile collect here.",
+        "answered": "You haven’t answered any questions yet",
+        "answeredHint": "Your answers appear as Q&A cards in the Feed and in your profile’s Posts tab."
+      }
+    },
+    "answer": {
+      "title": "Answer the question",
+      "placeholder": "Write your answer…",
+      "note": "Appears as a Q&A card in the Feed and in your profile’s Posts tab. The person who asked gets a notification; if their name was hidden, it stays hidden.",
+      "missing": "This question no longer exists.",
+      "errors": {
+        "question_not_found": "This question no longer exists.",
+        "already_answered": "You’ve already answered this question.",
+        "too_long": "Answers can be up to 500 characters.",
+        "empty_body": "Write your answer first.",
+        "failed": "Couldn’t send your answer. Try again."
+      }
+    },
+    "settings": {
+      "title": "Question box",
+      "enabled": "Question box",
+      "enabledHint": "“Ask” appears on your profile",
+      "allowAnonymous": "Accept anonymous questions",
+      "allowAnonymousHint": "When off, everyone asks with their name",
+      "followersOnly": "Only my followers can ask",
+      "followersOnlyHint": "When off, anyone can ask",
+      "note": "People you’ve blocked can’t send questions. Questions you report are reviewed; the person who asked isn’t told.",
+      "failed": "Couldn’t save the setting. Try again."
+    },
+    "report": {
+      "title": "Report question",
+      "subtitle": "The person who asked won’t know.",
+      "doneTitle": "Thanks",
+      "doneMessage": "We’ll review this question.",
+      "failed": "Couldn’t send the report. Try again."
     }
   }
 }

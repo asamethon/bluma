@@ -13,9 +13,10 @@ import { avatarTint } from '../../utils/feedFormat';
  * @anma renklenir: biçimli metin altta çizilir, saydam TextInput üstte durur
  * (çocuklu TextInput yapıştırmada ve yükseklikte güvenilmez).
  * Ekler (bölüm çipi, anket, medya) `children` ile metnin altına dizilir.
+ * `showVisibility` false: görünürlük satırı yok (Soru yanıtla, tasarımda yok).
  */
-export function ComposeBody({ body, onChange, placeholder, onSelectionChange, selection, children }: {
-  body: string; onChange: (text: string) => void; placeholder: string; children?: ReactNode;
+export function ComposeBody({ body, onChange, placeholder, onSelectionChange, selection, children, showVisibility = true }: {
+  body: string; onChange: (text: string) => void; placeholder: string; children?: ReactNode; showVisibility?: boolean;
 } & Pick<TextInputProps, 'onSelectionChange' | 'selection'>) {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -27,9 +28,11 @@ export function ComposeBody({ body, onChange, placeholder, onSelectionChange, se
     <View style={styles.root}>
       <Avatar uri={photo} name={name} size={40} tint={avatarTint(userId)} />
       <View style={styles.column}>
-        <Text variant="label" tone="textSecondary">
-          {t(isPrivate ? 'feed.compose.visibilityFollowers' : 'feed.compose.visibilityEveryone')}
-        </Text>
+        {showVisibility && (
+          <Text variant="label" tone="textSecondary">
+            {t(isPrivate ? 'feed.compose.visibilityFollowers' : 'feed.compose.visibilityEveryone')}
+          </Text>
+        )}
         <View>
           {/* Görünen katman: yüksekliği o belirler. Etiketler yalnız renklenir; kalın yazı imleci kaydırırdı. */}
           <Text style={[styles.input, { color: colors.text }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">

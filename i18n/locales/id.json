@@ -868,7 +868,14 @@
     "chapterPostponedTitle": "Bab yang kamu tunggu ditunda",
     "chapterPostponedMessage": "{{story}}: Penulis membatalkan jadwal bab ini. Waktu barunya akan muncul di halaman cerita.",
     "scheduleFailedTitle": "Bab terjadwal gagal terbit",
-    "scheduleFailedMessage": "{{story}}: Bab yang kamu jadwalkan tidak terbit tepat waktu. Kamu bisa menerbitkannya sekarang dari Studio."
+    "scheduleFailedMessage": "{{story}}: Bab yang kamu jadwalkan tidak terbit tepat waktu. Kamu bisa menerbitkannya sekarang dari Studio.",
+    "questionReceivedTitle": "Pertanyaan baru",
+    "questionReceivedNamedMessage": "{{name}} mengajukan pertanyaan kepadamu.",
+    "questionReceivedMessage": "Seseorang mengajukan pertanyaan kepadamu.",
+    "questionsDigestTitle": "Ada pertanyaan baru",
+    "questionsDigestMessage": "Hari ini masuk {{count}} pertanyaan lagi. Coba lihat.",
+    "questionAnsweredTitle": "Pertanyaanmu dijawab",
+    "questionAnsweredMessage": "{{name}} menjawab pertanyaanmu."
   },
   "comments": {
     "writeOrAttach": "Silakan tulis komentar atau lampirkan gambar.",
@@ -2131,6 +2138,111 @@
       "started": "Premiere dimulai",
       "hint": "{{story}} · yang selesai membaca bisa ikut obrolan premiere",
       "open": "Buka obrolan premiere"
+    }
+  },
+  "questions": {
+    "entry": {
+      "title": "Tanya {{nameTo}}",
+      "answered_one": "Menjawab {{count}} pertanyaan",
+      "answered_other": "Menjawab {{count}} pertanyaan",
+      "first": "Jadilah penanya pertama",
+      "anonymous": "bisa bertanya secara anonim",
+      "cta": "Tanya"
+    },
+    "entryOwn": {
+      "title": "Pertanyaan masuk",
+      "pending_one": "{{count}} pertanyaan menunggu jawaban",
+      "pending_other": "{{count}} pertanyaan menunggu jawaban",
+      "none": "Tidak ada pertanyaan yang menunggu",
+      "menu_one": "Pertanyaan masuk · {{count}} menunggu",
+      "menu_other": "Pertanyaan masuk · {{count}} menunggu"
+    },
+    "ask": {
+      "title": "Tanya {{nameTo}}",
+      "placeholder": "Tulis pertanyaanmu…",
+      "hideName": "Sembunyikan namaku",
+      "hideNameHint": "{{name}} tidak akan melihat namamu.",
+      "honesty": "Jujur saja: Bluma tahu siapa yang bertanya. Kami hanya memakainya untuk pelanggaran aturan dan bila diwajibkan hukum, dan tidak pernah menunjukkannya kepada {{nameTo}}.",
+      "named": "{{name}} akan melihat namamu bersama pertanyaan.",
+      "unanswered": "Jika tidak dijawab, pertanyaan tidak muncul di mana pun.",
+      "send": "Kirim",
+      "errors": {
+        "rate_limited": "Kamu sudah cukup banyak bertanya hari ini. Coba lagi besok.",
+        "duplicate_question": "Kamu sudah menanyakan ini.",
+        "links_not_allowed": "Pertanyaan tidak boleh berisi tautan.",
+        "too_long": "Pertanyaan maksimal 300 karakter.",
+        "empty_body": "Tulis pertanyaanmu dulu.",
+        "questions_closed": "Kotak pertanyaan ini sedang ditutup.",
+        "followers_only": "Hanya pengikut yang bisa bertanya kepada penulis ini.",
+        "anonymous_disabled": "Penulis menonaktifkan pertanyaan anonim. Kamu bisa bertanya dengan namamu.",
+        "failed": "Pertanyaan gagal dikirim. Periksa koneksimu."
+      }
+    },
+    "sent": {
+      "title": "Pertanyaanmu sampai ke {{nameTo}}",
+      "body": "Kami akan memberi tahu jika dijawab. Tanya-jawabnya muncul di Feed dan profil {{nameOf}}.",
+      "done": "Oke"
+    },
+    "block": {
+      "anonymous": "Pembaca anonim bertanya",
+      "named": "{{name}} bertanya",
+      "askToo": "Tanya {{nameTo}} juga"
+    },
+    "inbox": {
+      "title": "Pertanyaan masuk",
+      "subtitle": "Yang belum kamu jawab hanya terlihat olehmu",
+      "pendingTab": "Menunggu",
+      "answeredTab": "Dijawab",
+      "anonymous": "Pembaca anonim",
+      "answer": "Jawab",
+      "delete": "Hapus",
+      "share": "Bagikan",
+      "open": "Buka postingan",
+      "report": "Laporkan",
+      "block": "Blokir",
+      "deleteTitle": "Hapus pertanyaan?",
+      "deleteMessage": "Penanya tidak akan diberi tahu. Ini tidak bisa dibatalkan.",
+      "deleteFailed": "Pertanyaan gagal dihapus.",
+      "blockTitle": "Blokir {{name}}?",
+      "blockMessage": "Dia tidak bisa bertanya kepadamu dan kamu tidak akan melihat postingannya. Kamu bisa membuka blokir dari profilnya.",
+      "error": "Pertanyaan gagal dimuat. Tarik ke bawah untuk mencoba lagi.",
+      "empty": {
+        "pending": "Tidak ada pertanyaan yang menunggu",
+        "pendingHint": "Pertanyaan dari “Tanya” di profilmu terkumpul di sini.",
+        "answered": "Belum ada pertanyaan yang kamu jawab",
+        "answeredHint": "Jawabanmu muncul sebagai kartu tanya-jawab di Feed dan tab Postingan profilmu."
+      }
+    },
+    "answer": {
+      "title": "Jawab pertanyaan",
+      "placeholder": "Tulis jawabanmu…",
+      "note": "Muncul sebagai kartu tanya-jawab di Feed dan tab Postingan profilmu. Penanya mendapat notifikasi; jika namanya disembunyikan, tetap tersembunyi.",
+      "missing": "Pertanyaan ini sudah tidak ada.",
+      "errors": {
+        "question_not_found": "Pertanyaan ini sudah tidak ada.",
+        "already_answered": "Kamu sudah menjawab pertanyaan ini.",
+        "too_long": "Jawaban maksimal 500 karakter.",
+        "empty_body": "Tulis jawabanmu dulu.",
+        "failed": "Jawaban gagal dikirim."
+      }
+    },
+    "settings": {
+      "title": "Kotak pertanyaan",
+      "enabled": "Kotak pertanyaan",
+      "enabledHint": "“Tanya” muncul di profilmu",
+      "allowAnonymous": "Terima pertanyaan anonim",
+      "allowAnonymousHint": "Jika mati, semua bertanya dengan nama",
+      "followersOnly": "Hanya pengikutku yang bisa bertanya",
+      "followersOnlyHint": "Jika mati, siapa pun bisa bertanya",
+      "note": "Orang yang kamu blokir tidak bisa mengirim pertanyaan. Pertanyaan yang kamu laporkan akan ditinjau; penanya tidak diberi tahu.",
+      "failed": "Pengaturan gagal disimpan."
+    },
+    "report": {
+      "title": "Laporkan pertanyaan",
+      "subtitle": "Penanya tidak akan tahu.",
+      "doneTitle": "Terima kasih",
+      "doneMessage": "Kami akan meninjau pertanyaan ini.",
+      "failed": "Laporan gagal dikirim."
     }
   }
 }

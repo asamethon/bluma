@@ -83,6 +83,8 @@ export interface Post {
   theory: boolean;
   authorLiked: boolean;
   quotedPost: Post | UnavailablePost | null;
+  /** Yazara Sor yanıtı (PR 4.10): QuestionBlock. Anonimde `asker` null. Eski sunucuda alan yok. */
+  question?: PostQuestion | null;
   parentId: string | null;
   rootId: string | null;
   depth: number;
@@ -91,6 +93,13 @@ export interface Post {
   counts: { likes: number; replies: number; reposts: number; quotes: number };
   viewer: { liked: boolean; reposted: boolean };
   createdAt: string;
+}
+
+export interface PostQuestion {
+  id: string;
+  body: string;
+  anonymous: boolean;
+  asker: FeedUser | null;
 }
 
 export interface BoardPost {

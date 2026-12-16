@@ -1,5 +1,6 @@
 import { Text } from '@/components/ui';
 import { Motion, alpha, useTheme } from '@/constants/theme';
+import { InboxEntryBanner } from '@/features/questions/components/InboxEntryBanner';
 import { studioHubStyles as styles } from '@/features/story/styles/studioHubStyles';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +18,8 @@ export function StudioHubHeader({ topInset, hasStories, onNewStory, onImportStor
         <Text variant="display" numberOfLines={2}>{t('studio.hubTitle')}</Text>
         <Text variant="body" tone="textSecondary">{t('studio.hubSubtitle')}</Text>
       </View>
+      {/* Yazara Sor (PR 4.10): yalnız bayrak açıkken. */}
+      <InboxEntryBanner />
 
       <Pressable
         onPress={onNewStory}

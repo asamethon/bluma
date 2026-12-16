@@ -60,6 +60,10 @@ export function notificationTarget(input: {
       storyId: data.storyId, storyTitle, chapterNumber: chapterNumber > 0 ? chapterNumber : undefined,
     }, type === 'premiere_started' ? 'room' : 'summary'));
   }
+  // Yazara Sor (PR 4.10): yazar Gelen sorular'a (özet de); soran yanıt gönderisine.
+  if (type === 'question_received') return route('/questions');
+  const answerPost = segment(data?.postId);
+  if (type === 'question_answered') return route(answerPost ? `/post/${answerPost}` : '/notifications');
   // Okuyucu bildirimleri (Akış servisi, PR 3.13): hatırlatılan yeni bölüm ya da anketin bölümü.
   if (story && (type === 'chapter_reminder' || type === 'poll_result')) {
     return route(data?.chapterNumber !== undefined ? `/story/${story}?chapter=${newChapterIndex}` : `/story/${story}/preview`);
