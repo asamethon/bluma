@@ -2162,7 +2162,7 @@
       "placeholder": "写下你的问题…",
       "hideName": "隐藏我的名字",
       "hideNameHint": "{{name}}不会看到你的名字。",
-      "honesty": "坦白说：Bluma 知道是谁提的问。我们只在违反规则或法律要求时使用这一信息，绝不会向{{nameTo}}展示。",
+      "anonymousNote": "{{name}}不会知道你是谁。",
       "named": "{{name}}会看到你的名字和问题。",
       "unanswered": "如果没有被回答，问题不会出现在任何地方。",
       "send": "发送",

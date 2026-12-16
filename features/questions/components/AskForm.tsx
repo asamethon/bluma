@@ -13,7 +13,7 @@ type Props = {
   allowAnonymous: boolean;
 };
 
-/** Metin kutusu + sayaç, "Adımı gizle" ve dürüstlük notu (tasarım: Yazara-Sor-Sheet). */
+/** Metin kutusu + sayaç, "Adımı gizle" ve açıkken "… kim olduğunu görmez." notu (tasarım: Yazara-Sor-Sheet). */
 export function AskForm({ ask, names, allowAnonymous }: Props) {
   const { colors, borders } = useTheme();
   const { t } = useTranslation();
@@ -54,10 +54,9 @@ export function AskForm({ ask, names, allowAnonymous }: Props) {
             </View>
             <Switch checked={ask.anonymous} onChange={ask.setAnonymous} />
           </View>
-          <View style={[styles.honesty, { backgroundColor: colors.surfaceVariant }]}>
-            <Ionicons name="shield-checkmark-outline" size={14} color={colors.textSecondary} style={styles.shield} />
-            <Text variant="caption" tone="textSecondary" style={styles.flex}>{t('questions.ask.honesty', names)}</Text>
-          </View>
+          {ask.anonymous ? (
+            <Text variant="caption" tone="textSecondary">{t('questions.ask.anonymousNote', names)}</Text>
+          ) : null}
         </>
       ) : (
         <Text variant="caption" tone="textSecondary">{t('questions.ask.named', names)}</Text>
@@ -76,6 +75,4 @@ const styles = StyleSheet.create({
   count: { alignSelf: 'flex-end', marginTop: Spacing.xs },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingTop: Spacing.md },
   flex: { flex: 1 },
-  honesty: { flexDirection: 'row', gap: Spacing.sm, padding: Spacing.md, borderRadius: Radius.md },
-  shield: { marginTop: 1 },
 });

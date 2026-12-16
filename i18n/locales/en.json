@@ -2163,7 +2163,7 @@
       "placeholder": "Write your question…",
       "hideName": "Hide my name",
       "hideNameHint": "{{name}} won’t see your name.",
-      "honesty": "To be honest: Bluma knows who asked. We only use this for rule violations and when legally required, and we never show it to {{nameTo}}.",
+      "anonymousNote": "{{name}} won’t see who you are.",
       "named": "{{name}} will see your name with the question.",
       "unanswered": "If it isn’t answered, it doesn’t appear anywhere.",
       "send": "Send",

@@ -24,7 +24,7 @@ export function PublishImprint({ c, storyTitle, cover, category }: Props) {
       <CoverThumb coverImage={cover ?? undefined} category={category} width={40} />
       <View style={styles.copy}>
         <Text variant="bodyStrong" numberOfLines={1}>
-          {t('studio.publishSheet.imprint', { number: c.index + 1, title: c.cur?.title ?? '' })}
+          {t('studio.publishSheet.imprint', { number: c.number, title: c.cur?.title ?? '' })}
         </Text>
         <Text variant="caption" tone="textSecondary" numberOfLines={1}>{meta}</Text>
       </View>
