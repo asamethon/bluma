@@ -119,3 +119,26 @@ export function insertChapter(chapters: StudioChapter[], chapter: StudioChapter)
   const index = last?.schedule ? chapters.length - 1 : chapters.length;
   return { chapters: [...chapters.slice(0, index), chapter, ...chapters.slice(index)], index };
 }
+
+/**
+ * Planlı bölüm sunucuda "Şimdi yayınla" ile yayına girdi: editörde `schedule` işareti kalkar ve bölüm
+ * yayındakilerin hemen arkasına taşınır (sunucunun taslağa yazdığı sıra, server/feed
+ * scheduledChapterWrite.js `draftWith`). Taslaktaki diğer bölümler yerinde kalır. Dönen `published`
+ * yeni yayın listesi, `index` açık bölümün yeni yeri.
+ */
+export function withScheduledPublished(chapters: StudioChapter[], published: StudioChapter[], chapterId: string,
+  openId: string | undefined) {
+  const planned = chapters.find(chapter => chapter.id === chapterId);
+  if (!planned) return null;
+  const plain = { id: planned.id, title: planned.title, content: planned.content };
+  const live = new Set(published.map(chapter => chapter.id));
+  const rest = chapters.filter(chapter => chapter.id !== chapterId);
+  let at = 0;
+  rest.forEach((chapter, index) => { if (live.has(chapter.id)) at = index + 1; });
+  const next = [...rest.slice(0, at), plain, ...rest.slice(at)];
+  return {
+    chapters: next,
+    published: [...published.filter(chapter => chapter.id !== chapterId), plain],
+    index: Math.max(0, next.findIndex(chapter => chapter.id === openId)),
+  };
+}

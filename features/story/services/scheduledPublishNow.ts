@@ -1,8 +1,11 @@
+import { assertEmailVerified } from '@/features/auth/services/emailVerification';
 import { FeedApiError } from '@/features/feed/services/feedHttp';
 import i18n from '@/i18n';
 import { store } from '@/store';
 import { logger } from '@/utils/logger';
+import type { StudioChapter } from '../utils/chapterContent';
 import { refreshAuthorStory } from './authorStoryRefresh';
+import { persistChapterDraft } from './chapterDraftStorage';
 import { queueChapterWrite } from './chapterWriteQueue';
 import { readerRequest } from './readerApi';
 import { readScheduledChapter, rememberScheduled } from './scheduledChapterReads';
@@ -20,21 +23,32 @@ export function publishNowErrorKey(error: unknown): string {
   return 'studio.publishError';
 }
 
+/** Yayına girecek planlı bölüm: editörden gelince önce taslak kaydedilir (son metin planlı dokümana). */
+async function plannedChapter(storyId: string, chapters?: StudioChapter[]) {
+  if (!chapters) return readScheduledChapter(storyId);
+  const split = await persistChapterDraft(storyId, chapters);
+  return split.planned && { ...split.planned, content: split.scheduled?.content ?? split.planned.content };
+}
+
 /**
- * Planlı bölüm menüsünün "Şimdi yayınla"sı (docs/V4-FAZ4-PLANI.md §3): yayını sunucu
- * yapar (`POST /v1/scheduled/:chapterId/publish-now`), dakikalık işin transaction'ı ve
- * duyurusuyla. Hatırlat diyene tek `chapter_reminder`, susturana bildirim yok; bu yolda
- * istemci `announceStory` ÇAĞIRMAZ. Bekleyen otomatik kayıtlar önce biter (aynı kuyruk),
- * ki planlı bölümün son metni yayına girsin.
+ * Planlı bölümün "Şimdi yayınla"sı (Stüdyo menüsü ve editördeki PublishSheet; docs/V4-FAZ4-PLANI.md §3):
+ * yayını sunucu yapar (`POST /v1/scheduled/:chapterId/publish-now`), dakikalık işin transaction'ı ve
+ * duyurusuyla. Hatırlat diyene tek `chapter_reminder`, susturana bildirim yok; bu yolda istemci
+ * `announceStory` ÇAĞIRMAZ. Yalnız planlı bölüm yayına girer (yayındakilerin hemen arkasına); taslaktaki
+ * diğer değişiklikler taslakta kalır. Bekleyen otomatik kayıtlar önce biter (aynı kuyruk).
+ * `chapters`: editördeki bölümler (verilirse önce kaydedilir).
  */
-export function publishScheduledOnServer(storyId: string): Promise<ScheduleResult> {
+export function publishScheduledOnServer(storyId: string, chapters?: StudioChapter[]): Promise<ScheduleResult> {
   if (!store.getState().auth.user?.id) {
     return Promise.resolve({ success: false, error: i18n.t('studio.publishLoginRequired') });
   }
   return queueChapterWrite(storyId, async (): Promise<ScheduleResult> => {
     try {
-      const planned = await readScheduledChapter(storyId);
+      const planned = await plannedChapter(storyId, chapters);
       if (!planned) return { success: false, error: i18n.t('studio.scheduleAlreadyPublished') };
+      if (!planned.content.trim()) return { success: false, error: i18n.t('studio.publishEmptyChapters') };
+      const verified = await assertEmailVerified();
+      if (!verified.ok) return { success: false, error: verified.error ?? i18n.t('studio.publishError') };
       const result = await readerRequest<PublishNowResponse>('POST',
         `/v1/scheduled/${encodeURIComponent(planned.chapterId)}/publish-now`, { body: { storyId }, auth: 'required' });
       rememberScheduled(storyId, null);

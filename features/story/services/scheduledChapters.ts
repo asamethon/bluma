@@ -11,7 +11,6 @@ import { nextChapterOf, publishTimeError, scheduleBlocker, scheduledBody,
 import { loadChapterDraft } from './chapterDraftStorage';
 import { deleteChapterExtras } from './chapterExtrasWrites';
 import { chapterMetadata } from './chapterMetadata';
-import { publishChapterDraft } from './chapterPublication';
 import { queueChapterWrite } from './chapterWriteQueue';
 import { chapterCollection, writeChapterSnapshot } from './chapterWrites';
 import { readScheduledChapter, rememberScheduled, scheduledRef } from './scheduledChapterReads';
@@ -144,9 +143,3 @@ export const cancelScheduledChapter = (storyId: string) => closePlan(storyId, tr
 
 /** Editörde planlı bölüm silinince: plan kapanır, bölüm taslağa dönmez, ekleri silinir. */
 export const discardScheduledChapter = (storyId: string) => closePlan(storyId, false);
-
-/** "Şimdi yayınla": bugünkü yayın, taslağa planlı bölüm eklenerek (bkz. publishChapterDraft). */
-export function publishScheduledNow(storyId: string, chapters: StudioChapter[]): Promise<ScheduleResult> {
-  return queueChapterWrite(storyId, () => publishChapterDraft(storyId, chapters, { withScheduled: true }))
-    .then(result => (result.success ? { success: true as const } : { success: false as const, error: result.error ?? '' }));
-}

@@ -1,6 +1,6 @@
 import {
   insertChapter, MAX_SCHEDULE_LEAD_MS, mergeScheduled, nextChapterOf, parseScheduledChapter, publishTimeError,
-  scheduleBlocker, scheduledBody, scheduledEdited, splitScheduled,
+  scheduleBlocker, scheduledBody, scheduledEdited, splitScheduled, withScheduledPublished,
 } from '@/features/story/utils/scheduledDraft';
 
 const one = { id: 'one', title: 'Bir', content: 'Yayındaki metin' };
@@ -111,4 +111,17 @@ it('yeni bölüm planlı bölümün önüne eklenir', () => {
   expect(insertChapter([one, plannedRow], two)).toEqual({ chapters: [one, two, plannedRow], index: 1 });
   expect(insertChapter([one], two)).toEqual({ chapters: [one, two], index: 1 });
   expect(insertChapter([], two)).toEqual({ chapters: [two], index: 0 });
+});
+
+describe('withScheduledPublished', () => {
+  it('planlı bölüm yayındakilerin arkasına girer, işareti kalkar; taslak bölüm yerinde kalır', () => {
+    const next = withScheduledPublished([one, two, plannedRow], [one], 'three', 'three');
+    expect(next?.chapters).toEqual([one, { id: 'three', title: 'Üç', content: 'Planlı metin' }, two]);
+    expect(next?.published.map(chapter => chapter.id)).toEqual(['one', 'three']);
+    expect(next?.index).toBe(1);
+  });
+  it('yayında bölüm yoksa başa; planlı bölüm bulunamazsa null', () => {
+    expect(withScheduledPublished([plannedRow], [], 'three', 'three')?.chapters.map(chapter => chapter.id)).toEqual(['three']);
+    expect(withScheduledPublished([one], [one], 'three', 'one')).toBeNull();
+  });
 });

@@ -9,7 +9,7 @@ import { Alert, Keyboard } from 'react-native';
 import { trackChapterPublish, trackPublishSheetOpen } from '../services/authorEvents';
 import { publishDraft } from '../services/chapterDraft';
 import { applyStoryInfoFix, type StoryInfoFix } from '../services/publishStoryInfo';
-import { publishScheduledNow } from '../services/scheduledChapters';
+import { publishScheduledOnServer } from '../services/scheduledPublishNow';
 import type { ChapterSchedule, StudioChapter } from '../utils/chapterContent';
 import { needsStoryInfo, titleMissing, type PublishPhase } from '../utils/publishSheet';
 import { useComposerSchedule } from './useComposerSchedule';
@@ -25,6 +25,8 @@ type Params = {
   /** Yayınlanan (editörde açık) bölümün ek sayısı, analitik için. */
   attachments: number;
   onPublished: (chapters: StudioChapter[]) => void;
+  /** Planlı bölüm sunucuda yayına girdi ("Şimdi yayınla"). */
+  onScheduledPublished: (chapterId: string) => void;
   onScheduled: (chapterId: string, schedule: ChapterSchedule | null) => void;
 };
 
@@ -79,7 +81,8 @@ export function useComposerPublish(params: Params) {
     setPublishing(true);
     const chapters = params.chapters;
     const fixed = fix ? await applyStoryInfoFix(params.storyId, fix).catch(() => ({ success: false, error: undefined })) : { success: true };
-    const write = planned ? publishScheduledNow : publishDraft;
+    // Planlı bölüm: yayın ve duyuru sunucuda (Hatırlat diyene tek bildirim), istemci duyurusu yok.
+    const write = planned ? publishScheduledOnServer : publishDraft;
     const result = fixed.success
       ? await write(params.storyId, chapters).catch(() => ({ success: false, error: i18n.t('studio.publishFailed') }))
       : { success: false, error: fixed.error || i18n.t('story.updateFailed') };
@@ -92,11 +95,9 @@ export function useComposerPublish(params: Params) {
     const authorId = params.story?.authorId;
     if (firstPublish && authorId) challengeActions.trackAction(authorId, 'storiesPublished').catch(() => {});
     trackChapterPublish(params.attachments, planned ? 'now_from_schedule' : 'now', !!planned?.premiere);
-    // Planlı bölüm artık yayında: durum bilgisi kalkar, yayın listesine girer.
-    const published = planned
-      ? chapters.map(({ id, title, content }) => ({ id, title, content })) : chapters;
-    if (planned && params.current) params.onScheduled(params.current.id, null);
-    params.onPublished(published);
+    // Planlı bölüm artık yayında: işareti kalkar, yayındakilerin arkasına girer.
+    if (planned && params.current) params.onScheduledPublished(params.current.id);
+    else params.onPublished(chapters);
 
     if (sheetEnabled) return setPhase('done');
     Alert.alert(i18n.t('studio.publishedTitle'), i18n.t('studio.publishedMessage'), [
