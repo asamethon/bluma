@@ -1,5 +1,5 @@
 import {
-  insertChapter, MAX_SCHEDULE_LEAD_MS, mergeScheduled, nextChapterOf, parseScheduledChapter, publishTimeError,
+  imprintNumber, insertChapter, MAX_SCHEDULE_LEAD_MS, mergeScheduled, nextChapterOf, parseScheduledChapter, publishTimeError,
   scheduleBlocker, scheduledBody, scheduledEdited, splitScheduled, withScheduledPublished,
 } from '@/features/story/utils/scheduledDraft';
 
@@ -123,5 +123,14 @@ describe('withScheduledPublished', () => {
   it('yayında bölüm yoksa başa; planlı bölüm bulunamazsa null', () => {
     expect(withScheduledPublished([plannedRow], [], 'three', 'three')?.chapters.map(chapter => chapter.id)).toEqual(['three']);
     expect(withScheduledPublished([one], [one], 'three', 'one')).toBeNull();
+  });
+});
+
+describe('imprintNumber', () => {
+  it('taslak bölümde editördeki yer', () => {
+    expect(imprintNumber([one, two, plannedRow], 1, [one])).toBe(2);
+  });
+  it('planlı bölüm, önündeki yeni taslak bölüme rağmen yayındakilerin arkasından sayılır', () => {
+    expect(imprintNumber([one, two, plannedRow], 2, [one])).toBe(2);
   });
 });

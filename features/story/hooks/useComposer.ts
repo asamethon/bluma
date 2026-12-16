@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useReducer } from 'react';
+import { imprintNumber } from '../utils/scheduledDraft';
 import { charCount, readingMinutes, wordCount } from '../utils/textStats';
 import { useChapterAttachments } from './useChapterAttachments';
 import { useComposerDocument } from './useComposerDocument';
@@ -45,6 +46,8 @@ export function useComposer(id: string, chParam?: string) {
     loading: doc.loading,
     chapters: doc.chapters,
     index: doc.index,
+    /** Yayın künyesindeki "N. Bölüm" (planlı bölümde yayındakilerin arkası). */
+    number: imprintNumber(doc.chapters, doc.index, doc.publishedChapters),
     cur,
     isPublished: doc.isPublished,
     hasUnpublishedChanges: doc.hasUnpublishedChanges,
