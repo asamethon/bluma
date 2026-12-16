@@ -2163,7 +2163,7 @@
       "placeholder": "Escreva a sua pergunta…",
       "hideName": "Ocultar o meu nome",
       "hideNameHint": "{{name}} não verá o seu nome.",
-      "honesty": "Para ser honesto: a Bluma sabe quem perguntou. Só usamos isso em violações das regras e quando a lei exige, e nunca mostramos a {{nameTo}}.",
+      "anonymousNote": "{{name}} não verá quem é.",
       "named": "{{name}} verá o seu nome com a pergunta.",
       "unanswered": "Se não for respondida, não aparece em lado nenhum.",
       "send": "Enviar",
