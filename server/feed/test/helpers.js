@@ -48,8 +48,9 @@ export async function startApp(pool, { notifier, songs, limitScale = 1000, flags
 
 export const seed = {
   user: (db, id, extra = {}) => db.query(
-    'INSERT INTO users (id, username, display_name, private_account, created_at) VALUES ($1, $2, $3, $4, now())',
-    [id, extra.username ?? id, extra.displayName ?? id.toUpperCase(), extra.private ?? false]),
+    `INSERT INTO users (id, username, display_name, private_account, show_in_loyal_readers, created_at)
+     VALUES ($1, $2, $3, $4, $5, now())`,
+    [id, extra.username ?? id, extra.displayName ?? id.toUpperCase(), extra.private ?? false, extra.loyalVisible ?? true]),
   follow: (db, follower, followee) => db.query('INSERT INTO follows (follower_id, followee_id) VALUES ($1, $2)', [follower, followee]),
   block: (db, blocker, blocked) => db.query('INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1, $2)', [blocker, blocked]),
   story: (db, id, author, extra = {}) => db.query(

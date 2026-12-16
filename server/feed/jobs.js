@@ -11,7 +11,11 @@
 // Aynı turda prömiyer kapanışı ve taşıması (services/premiereClose.js, PR 4.8): bayraktan
 // bağımsız koşar (bayrak kapalıyken mesaj yazılamadığı için taşınacak bir şey de olmaz);
 // yazara özet bildirimi yalnız `premiere` bayrağı açıkken.
+// Gecelik iş (PR 4.11, 03:30 İstanbul): Sadık Okurlar (services/loyalRanking.js). Liste bayraktan
+// bağımsız hesaplanır; `loyal_reader` bildirimi yalnız `loyalReaders` bayrağı açıkken ve dolum
+// gecesi değilken. Elle koşu: scripts/loyal-night.js.
 import { closeExpiredPolls } from './services/chapterRelease.js';
+import { runLoyalNight } from './services/loyalRanking.js';
 import { closeDuePremieres } from './services/premiereClose.js';
 import { cleanupQuestions } from './services/questionAdmin.js';
 import { publishDueChapters } from './services/scheduledPublish.js';
@@ -91,4 +95,32 @@ export function startMinuteJobs(context) {
   };
   const timer = setInterval(() => void tick(), MINUTE);
   timer.unref();
+}
+
+/** İstanbul saatiyle (UTC+3, yaz saati yok) bir sonraki hh:mm'ye kalan ms. */
+export function msUntilIstanbul(hour, minute, now = new Date()) {
+  const target = new Date(now);
+  target.setUTCHours((hour - 3 + 24) % 24, minute, 0, 0);
+  if (target <= now) target.setUTCDate(target.getUTCDate() + 1);
+  return target - now;
+}
+
+export async function runNightly(context) {
+  try {
+    const result = await runLoyalNight(context);
+    if (result) console.log(`[jobs] loyal: ${JSON.stringify(result)}`);
+    return result;
+  } catch (error) {
+    console.error('[jobs] loyal başarısız:', error.message);
+    return null;
+  }
+}
+
+/** Her gece 03:30 (İstanbul). Yeniden başlatmada sayaç baştan kurulur; kaçan gece telafi edilmez. */
+export function startNightlyJobs(context) {
+  const schedule = () => {
+    const timer = setTimeout(() => void runNightly(context).finally(schedule), msUntilIstanbul(3, 30));
+    timer.unref();
+  };
+  schedule();
 }

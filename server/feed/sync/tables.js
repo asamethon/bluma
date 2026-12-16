@@ -4,7 +4,7 @@ import { withTransaction } from '../db.js';
 
 const TABLES = {
   users: { keys: ['id'], columns: ['id', 'username', 'display_name', 'profile_image', 'private_account',
-    'discoverable', 'board_posts', 'created_at'] },
+    'discoverable', 'board_posts', 'show_in_loyal_readers', 'created_at'] },
   follows: { keys: ['follower_id', 'followee_id'], columns: ['follower_id', 'followee_id', 'created_at'] },
   blocks: { keys: ['blocker_id', 'blocked_id'], columns: ['blocker_id', 'blocked_id', 'created_at'] },
   conversations: { keys: ['id'], columns: ['id', 'author_id', 'board_owner_id', 'title', 'content', 'image',

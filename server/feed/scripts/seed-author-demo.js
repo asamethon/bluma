@@ -6,7 +6,7 @@
 //     node scripts/seed-author-demo.js --story <id> [--plan <dakika>] [--no-premiere] [--room open|closed|none]
 //
 // Postgres: bölüm bitişleri (demo okurlar, yeniden okumalar), soundtrack (chapter_extras_mirror),
-// bir susturma, Sadık Okur sırası ve rozetleri (gecelik iş PR 4.11'de; burada elle).
+// bir susturma, Sadık Okur sırası ve rozetleri (PR 4.11'in gecelik sıralamasıyla, yalnız bu hikâye).
 // --room (PR 4.8, varsayılan open): son bölüme sahte prömiyer odası, 60 mesaj, 50+ bitiş, İlk
 // okurlar (scripts/premiereDemo.js). `closed`: süresi dolmuş oda (dakikalık kapanış işi denemesi).
 // Yazara Sor (PR 4.10): yazara 4 bekleyen + 2 yanıtlanmış soru (scripts/questionsDemo.js).
@@ -14,6 +14,7 @@
 // (scheduledChapters + nextChapter) yazar; sync çalışıyorsa ayna, `scheduledPublish` bayrağı açık
 // API'de dakikalık iş yayınlar. Emülatör adresi yoksa Firestore'a hiç dokunulmaz (canlıya yazmaz).
 import pg from 'pg';
+import { refreshLoyalReaders } from '../services/loyalRanking.js';
 import { DEMO_USERS } from './demoContent.js';
 import { assertLocalDevDb } from './localDb.js';
 import { seedPremiere } from './premiereDemo.js';
@@ -71,19 +72,14 @@ async function seedPostgres(client, story, room) {
   if (readers.length) {
     await client.query('INSERT INTO story_mutes (story_id, user_id) VALUES ($1, $2)', [story.id, readers.at(-1)]);
   }
-  for (const [index, userId] of readers.slice(0, 5).entries()) {
-    const read = Math.max(1, chapters.length - index);
-    await client.query(
-      `INSERT INTO loyal_readers (story_id, user_id, rank, chapters, rereads) VALUES ($1, $2, $3, $4, $5)`,
-      [story.id, userId, index + 1, read, index % 3 === 0 ? read : 0]);
-    await client.query(
-      `INSERT INTO reader_badges (user_id, kind, story_id, rank) VALUES ($1, 'loyal_reader', $2, $3)`,
-      [userId, story.id, index + 1]);
-  }
+  // Sadık Okurlar: gecelik işin kendisiyle (PR 4.11), yalnız bu hikâye; demo girişleri duyurulmuş
+  // sayılır (sonraki gece demo okurlara bildirim gitmesin).
+  const loyal = await refreshLoyalReaders(client, [story.id]);
+  await client.query('UPDATE loyal_readers SET announced = true WHERE story_id = $1', [story.id]);
   const premiere = room === 'none' ? null : await seedPremiere(client, story, { closed: room === 'closed' });
   const questions = await seedQuestions(client, story);
   await client.query('COMMIT');
-  return { finishes, readers: readers.length, premiere, questions };
+  return { finishes, readers: readers.length, loyal: loyal.listed, premiere, questions };
 }
 
 /** Emülatörde planlı bölüm: scheduledChapters/{id} + stories.nextChapter (4.1 istemcisinin batch'i). */
@@ -121,7 +117,7 @@ async function main() {
     if (!story.chapter_ids.length) throw new Error('Hikâyenin kalıcı bölüm kimliği (chapter_ids) yok.');
     const result = await seedPostgres(client, story, opts.room);
     console.log(`Yazar demo verisi: ${story.id} · ${result.finishes} bitiş (${result.readers} okur), soundtrack,`
-      + ' 1 susturma, 5 Sadık Okur');
+      + ` 1 susturma, ${result.loyal} Sadık Okur (gecelik işle; en az 3 bölüm bitiren)`);
     if (result.premiere) {
       const room = result.premiere;
       console.log(`  Prömiyer odası ${room.chapterId} (${room.closed ? 'süresi dolmuş' : 'açık'}): ${room.finishes} bitiş,`

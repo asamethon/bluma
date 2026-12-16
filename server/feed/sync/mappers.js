@@ -31,6 +31,8 @@ export function userRow(doc) {
     private_account: privacy.privateAccount === true,
     discoverable: privacy.discoverable !== false,
     board_posts: BOARD_POLICIES.has(privacy.boardPosts) ? privacy.boardPosts : 'everyone',
+    // Ayarlar › Gizlilik › "Sadık Okur listelerinde görün" (PR 4.11); alan yoksa açık.
+    show_in_loyal_readers: data.showInLoyalReaders !== false,
     created_at: toDate(data.createdAt) ?? toDate(doc.createTime),
   };
 }
