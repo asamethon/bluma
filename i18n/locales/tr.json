@@ -2162,7 +2162,6 @@
       "placeholder": "Sorunu yaz…",
       "hideName": "Adımı gizle",
       "hideNameHint": "{{name}} adını görmez.",
-      "anonymousNote": "{{name}} kim olduğunu görmez.",
       "named": "{{name}} sorunu adınla görür.",
       "unanswered": "Yanıtlanmazsa hiçbir yerde görünmez.",
       "send": "Gönder",

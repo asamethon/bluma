@@ -2162,7 +2162,6 @@
       "placeholder": "질문을 써 주세요…",
       "hideName": "내 이름 숨기기",
       "hideNameHint": "{{name}}님은 내 이름을 볼 수 없어요.",
-      "anonymousNote": "{{name}}님은 내가 누군지 알 수 없어요.",
       "named": "{{name}}님은 질문과 함께 내 이름을 보게 돼요.",
       "unanswered": "답변이 없으면 어디에도 표시되지 않아요.",
       "send": "보내기",

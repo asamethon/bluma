@@ -77,6 +77,31 @@ export async function markAllAsRead(userId: string) {
   }
 }
 
+/** Verilen bildirimleri okundu yapar: store'da hemen, Firestore'da tek batch'te. */
+export async function markNotificationsRead(ids: readonly string[]) {
+  if (!ids.length) return;
+  const set = new Set(ids);
+  const current = store.getState().notification.notifications;
+  store.dispatch(patchNotification({
+    notifications: current.map(item => (set.has(item.id) ? { ...item, isRead: true } : item)),
+  }));
+  try {
+    const db = getFirestore();
+    const batch = writeBatch(db);
+    ids.forEach(id => batch.update(doc(db, 'notifications', id), { isRead: true, updatedAt: serverTimestamp() }));
+    await batch.commit();
+  } catch (error) {
+    logger.error('Mark notifications as read error:', error);
+  }
+}
+
+/** Kullanıcının okunmamış bildirimleri (markAllAsRead ile aynı sorgu). */
+export async function loadUnreadNotifications(userId: string) {
+  const db = getFirestore();
+  const snapshot = await getDocs(query(collection(db, 'notifications'), where('userId', '==', userId), where('isRead', '==', false)));
+  return snapshot.docs.map(item => ({ ...(item.data() as Omit<Notification, 'id'>), id: item.id }));
+}
+
 export async function deleteNotification(notificationId: string) {
   try {
     await deleteDoc(doc(getFirestore(), 'notifications', notificationId));

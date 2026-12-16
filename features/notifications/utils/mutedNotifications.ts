@@ -1,4 +1,5 @@
 import type { Notification } from '@/types';
+import { toMillis } from '@/utils/time';
 
 type NotificationType = Notification['type'];
 
@@ -27,4 +28,20 @@ export function visibleNotifications(items: Notification[], mutedStoryIds: reado
 /** Okunmamış rozeti: yalnız görünen bildirimler sayılır. */
 export function unreadNotificationCount(items: Notification[], mutedStoryIds: readonly string[]): number {
   return visibleNotifications(items, mutedStoryIds).filter(item => !item.isRead).length;
+}
+
+type Candidate = Pick<Notification, 'id' | 'type' | 'isRead' | 'data'> & { createdAt?: unknown };
+
+/**
+ * Susturma kalkarken okundu işaretlenecekler: o hikâyenin susturulan türlerinden,
+ * okunmamış ve susturma süresince (`mutedAt` sonrası) gelenler. Listede kalırlar ama
+ * rozeti artırmazlar. Zamanı henüz yazılmamış (bekleyen) kayıt yeni sayılır;
+ * `mutedAt` bilinmiyorsa (0) bu türlerin okunmamışlarının hepsi.
+ */
+export function mutedPeriodUnread(items: readonly Candidate[], storyId: string, mutedAt: number): string[] {
+  return items.filter(item => {
+    if (item.isRead || item.data?.storyId !== storyId || !MUTED_NOTIFICATION_TYPES.has(item.type)) return false;
+    const created = toMillis(item.createdAt);
+    return !created || created >= mutedAt;
+  }).map(item => item.id);
 }
