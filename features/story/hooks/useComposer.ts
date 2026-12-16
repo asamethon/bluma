@@ -47,7 +47,7 @@ export function useComposer(id: string, chParam?: string) {
     chapters: doc.chapters,
     index: doc.index,
     /** Yayın künyesindeki "N. Bölüm" (planlı bölümde yayındakilerin arkası). */
-    number: imprintNumber(doc.chapters, doc.index, doc.publishedChapters),
+    number: imprintNumber(doc.chapters, doc.index, doc.publishedChapters, publishSheet.schedule.tab === 'schedule'),
     cur,
     isPublished: doc.isPublished,
     hasUnpublishedChanges: doc.hasUnpublishedChanges,

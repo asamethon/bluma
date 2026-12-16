@@ -133,4 +133,8 @@ describe('imprintNumber', () => {
   it('planlı bölüm, önündeki yeni taslak bölüme rağmen yayındakilerin arkasından sayılır', () => {
     expect(imprintNumber([one, two, plannedRow], 2, [one])).toBe(2);
   });
+  it('Planla sekmesinde planlanacak son bölüm de yayındakilerin arkasından', () => {
+    expect(imprintNumber([one, two, { ...plannedRow, schedule: undefined }], 2, [one], true)).toBe(2);
+    expect(imprintNumber([one, two, { ...plannedRow, schedule: undefined }], 2, [one])).toBe(3);
+  });
 });

@@ -53,6 +53,14 @@ it('planla: planlı doküman yazılır, bölüm taslaktan çıkar, nextChapter d
   expect(await loadAllChapters('story')).toEqual([first]);
 });
 
+it('önünde yayınlanmamış taslak bölüm varken nextChapter numarası yayındakilerin arkası', async () => {
+  await publishDraft('story', [first]);
+  await saveDraft('story', [first, second, third]);
+  expect(await scheduleChapter('story', [first, second, third], 'three', { publishAt: at(), premiere: false }))
+    .toEqual({ success: true });
+  expect(story().nextChapter).toMatchObject({ chapterId: 'three', number: 2 });
+});
+
 it('ilk bölüm, yayındaki bölüm, ikinci plan ve yakın zaman reddedilir', async () => {
   expect((await scheduleChapter('story', [first], 'one', { publishAt: at(), premiere: false })).success).toBe(false);
   await publishDraft('story', [first]);

@@ -69,7 +69,9 @@ export function scheduleChapter(storyId: string, chapters: StudioChapter[], chap
     writeChapterSnapshot(batch, draftRef, draft, existing);
     batch.set(doc(draftRef, '_meta'), { ...chapterMetadata(draft), updatedAt: serverTimestamp() });
     batch.update(storyRef(storyId), {
-      nextChapter: { ...nextChapterOf(chapter, draft.length + 1, schedule), publishAt },
+      // Sunucu bölümü yayındakilerin arkasına yazar (draftWith): numara taslaktaki yer değil, yayındaki sayı + 1.
+      nextChapter: { ...nextChapterOf(chapter, (data.chapterIds?.length ?? data.chaptersCount ?? draft.length) + 1, schedule),
+        publishAt },
     });
     await batch.commit();
     const user = ownerId();

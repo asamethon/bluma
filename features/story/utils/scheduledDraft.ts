@@ -114,13 +114,14 @@ export function nextChapterOf(chapter: Pick<StudioChapter, 'id' | 'title'>, numb
 }
 
 /**
- * Yayın sayfası künyesindeki bölüm numarası. Planlı bölüm editörde sonda durur ama sunucu onu
- * yayındakilerin hemen arkasına yazar (`draftWith`); numarası taslaktaki yeri değil, yayındaki
- * bölüm sayısı + 1'dir (okurun geri sayımındaki "Bölüm N" ile aynı).
+ * Yayın sayfası künyesindeki bölüm numarası. Planlı (ya da Planla sekmesinde planlanmakta olan)
+ * bölüm editörde sonda durur ama sunucu onu yayındakilerin hemen arkasına yazar (`draftWith`);
+ * numarası taslaktaki yeri değil, yayındaki bölüm sayısı + 1'dir (okurun geri sayımındaki "Bölüm N").
  */
-export function imprintNumber(chapters: StudioChapter[], index: number, published: Pick<StudioChapter, 'id'>[]) {
+export function imprintNumber(chapters: StudioChapter[], index: number, published: Pick<StudioChapter, 'id'>[],
+  planning = false) {
   const chapter = chapters[index];
-  if (!chapter?.schedule) return index + 1;
+  if (!chapter || (!chapter.schedule && !planning)) return index + 1;
   return published.filter(item => item.id !== chapter.id).length + 1;
 }
 
