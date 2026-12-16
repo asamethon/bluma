@@ -1,7 +1,8 @@
 import { useAuthorSchedule } from '@/features/story/hooks/useAuthorSchedule';
 import {
-  cancelScheduledChapter, publishScheduledNow, scheduleChapter, setScheduledPremiere, type ScheduleResult,
+  cancelScheduledChapter, scheduleChapter, setScheduledPremiere, type ScheduleResult,
 } from '@/features/story/services/scheduledChapters';
+import { publishScheduledOnServer } from '@/features/story/services/scheduledPublishNow';
 import { openStory } from '@/features/story/services/storyDraft';
 import { loadStoryMute, setStoryMute } from '@/features/story/services/storyMutes';
 import { scheduleBlocker } from '@/features/story/utils/scheduledDraft';
@@ -52,10 +53,8 @@ export function useScheduleTest() {
       { minLeadMs: 4 * MINUTE_MS });
   });
 
-  const publishNow = () => run('Şimdi yayınla', async id => {
-    const opened = await openStory(id);
-    return opened ? publishScheduledNow(id, opened.chapters) : { success: false, error: 'Hikâye açılamadı' };
-  });
+  // Stüdyo menüsüyle aynı yol: sunucu yayınlar ve duyurur.
+  const publishNow = () => run('Şimdi yayınla', publishScheduledOnServer);
 
   return {
     stories: published,

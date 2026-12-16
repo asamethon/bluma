@@ -7,7 +7,8 @@ import {
   defaultPublishAt, inWindow, isHourSelected, orderedHours, withDay, withHour,
 } from '../utils/scheduleChoice';
 
-export type SchedulePicker = 'chip' | 'other';
+/** Seçimin kaynağı: gün/saat çipleri, iç build'lerin "+2 dk" çipi ya da sistem seçicisi ("Başka"). */
+export type SchedulePicker = 'chip' | 'test' | 'other';
 
 type State = {
   /** Açılış (ya da son dokunuş) anı: çiplerin uygunluğu buna göre. */
@@ -63,7 +64,7 @@ export function useScheduleChoice() {
       pick(withHour(state.publishAt ?? dayStart, hour));
     },
     /** Yalnız iç build'ler: şimdi + 2 dk (uçtan uca deneme). */
-    pickTest: () => pick(Date.now() + TEST_SCHEDULE_LEAD_MS),
+    pickTest: () => pick(Date.now() + TEST_SCHEDULE_LEAD_MS, 'test'),
     /** "Başka": sistem tarih/saat seçicisinden (28 Aralık binary'si, PR 4.0n). */
     pickOther: (publishAt: number) => pick(publishAt, 'other'),
     hourSelected: (hour: number) => state.publishAt !== null && isHourSelected(state.publishAt, hour),

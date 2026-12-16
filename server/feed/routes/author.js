@@ -3,6 +3,7 @@
 import { Router } from 'express';
 import { BadRequest } from '../lib/cursor.js';
 import { recordFinish, soundtrack } from '../services/authorReads.js';
+import { publishScheduledNow } from '../services/scheduledPublish.js';
 import { handle } from './handle.js';
 
 export const idParam = value => {
@@ -11,8 +12,17 @@ export const idParam = value => {
   return id;
 };
 
-export function authorRoutes(pool, { requireUser, optionalUser }, limits, { flags = {} } = {}) {
+/**
+ * context: { flags, firestore (Admin Firestore'u döndüren fonksiyon), notifier }. "Şimdi yayınla"
+ * `scheduledPublish` bayrağının arkasında: kapalıyken 404 (dakikalık işle aynı acil kapatma).
+ */
+export function authorRoutes(pool, { requireUser, optionalUser }, limits, { flags = {}, firestore, notifier } = {}) {
   const router = Router();
+  const scheduled = (_req, res, next) => (flags.scheduledPublish === true && firestore
+    ? next() : res.status(404).json({ error: 'not_found' }));
+
+  router.post('/scheduled/:chapterId/publish-now', scheduled, requireUser, limits.react, handle(req => publishScheduledNow(
+    { pool, firestore: firestore(), notifier, flags }, req.uid, idParam(req.body?.storyId), idParam(req.params.chapterId))));
 
   router.post('/chapters/:chapterId/finish', requireUser, limits.react, handle(req => recordFinish(
     pool, req.uid, idParam(req.params.chapterId), idParam(req.body?.storyId), { premiere: flags.premiere === true })));

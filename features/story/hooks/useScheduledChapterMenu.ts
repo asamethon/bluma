@@ -5,9 +5,9 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 import { trackChapterPublish, trackPublishSheetOpen, trackScheduleChange } from '../services/authorEvents';
 import {
-  cancelScheduledChapter, publishScheduledNow, rescheduleChapter, setScheduledPremiere, type ScheduleResult,
+  cancelScheduledChapter, rescheduleChapter, setScheduledPremiere, type ScheduleResult,
 } from '../services/scheduledChapters';
-import { openStory } from '../services/storyDraft';
+import { publishScheduledOnServer } from '../services/scheduledPublishNow';
 import { useAuthorSchedule } from './useAuthorSchedule';
 import { useScheduleChoice } from './useScheduleChoice';
 
@@ -87,10 +87,8 @@ export function useScheduledChapterMenu(storyId: string | null, onClose: () => v
         .finally(() => setPremiere(null));
     },
     publishNow: () => confirm('studio.scheduleMenu.publishNowConfirm', 'studio.scheduleMenu.publishNow', false, () => {
-      void run(async id => {
-        const opened = await openStory(id);
-        return opened ? publishScheduledNow(id, opened.chapters) : { success: false, error: i18n.t('story.notFound') };
-      }, () => {
+      // Yayın ve duyuru sunucuda (Hatırlat diyene tek bildirim); istemci duyurusu yok.
+      void run(publishScheduledOnServer, () => {
         trackChapterPublish(0, 'now_from_schedule', !!scheduled?.premiere);
         close();
       });

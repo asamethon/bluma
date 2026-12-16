@@ -35,6 +35,7 @@ export function useComposer(id: string, chParam?: string) {
     isPublished: doc.isPublished,
     attachments: attachments.visible ? attachments.count : 0,
     onPublished: doc.markPublished,
+    onScheduledPublished: doc.markScheduledPublished,
     onScheduled: doc.markScheduled,
   });
 

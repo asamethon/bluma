@@ -35,7 +35,7 @@ export function trackChapterPublish(attachments: number, mode: ChapterPublishMod
 }
 
 /** `chapter_schedule`: bölüm planlandı (yalnız ilk kurulum; değişiklik `chapter_schedule_change`). */
-export function trackChapterSchedule(leadHours: number, premiere: boolean, picker: 'chip' | 'other') {
+export function trackChapterSchedule(leadHours: number, premiere: boolean, picker: 'chip' | 'test' | 'other') {
   log('chapter_schedule', { lead_hours: leadHours, premiere: premiere ? 1 : 0, picker });
 }
 

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import { Alert } from 'react-native';
 import { newChapter, openStory } from '../services/storyDraft';
 import type { ChapterSchedule, StudioChapter } from '../utils/chapterContent';
-import { insertChapter } from '../utils/scheduledDraft';
+import { insertChapter, withScheduledPublished } from '../utils/scheduledDraft';
 import { useChapterAutosave } from './useChapterAutosave';
 import { useChapterEditor } from './useChapterEditor';
 import { useMediaInsert } from './useMediaInsert';
@@ -110,6 +110,14 @@ export function useComposerDocument(storyId: string, chapterParam?: string) {
       // Yayın kimlik listesini yazdı; ekler (anket kilidi) yeniden okumadan bunu görür.
       const story = state.story && { ...state.story, chapterIds: published.map(chapter => chapter.id) };
       patch({ isPublished: true, publishedChapters: published, story });
+    },
+    /** Planlı bölüm sunucuda yayına girdi ("Şimdi yayınla"); diğer taslak değişiklikleri taslakta kalır. */
+    markScheduledPublished: (chapterId: string) => {
+      const next = withScheduledPublished(state.chapters, state.publishedChapters, chapterId,
+        state.chapters[state.index]?.id);
+      if (!next) return;
+      const story = state.story && { ...state.story, chapterIds: next.published.map(chapter => chapter.id) };
+      patch({ chapters: next.chapters, index: next.index, isPublished: true, publishedChapters: next.published, story });
     },
     /** Plan kuruldu/değişti (`schedule`) ya da kalktı (`null`); yazım servisler tarafından yapıldı. */
     markScheduled: (chapterId: string, schedule: ChapterSchedule | null) => patch({

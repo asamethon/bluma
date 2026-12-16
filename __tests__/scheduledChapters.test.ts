@@ -2,7 +2,7 @@ import { publishDraft, saveDraft } from '@/features/story/services/chapterDraft'
 import { loadChapterDraft } from '@/features/story/services/chapterDraftStorage';
 import { loadAllChapters } from '@/features/story/services/chapters';
 import {
-  cancelScheduledChapter, discardScheduledChapter, publishScheduledNow, rescheduleChapter, scheduleChapter,
+  cancelScheduledChapter, discardScheduledChapter, rescheduleChapter, scheduleChapter,
   setScheduledPremiere,
 } from '@/features/story/services/scheduledChapters';
 import { openStory } from '@/features/story/services/storyDraft';
@@ -113,18 +113,6 @@ it('planlı bölümü silmek planı kapatır, bölüm taslağa dönmez', async (
   expect(story().nextChapter).toBeNull();
   await Promise.resolve();
   expect(documents.has('stories/story/chapterExtras/two')).toBe(false);
-});
-
-it('şimdi yayınla: planlı bölüm aynı transaction\'da yayına, taslağa girer; plan kapanır', async () => {
-  await scheduleSecond();
-  const chapters = [first, { ...second, schedule: { publishAt: at(), premiere: true } }];
-  expect(await publishScheduledNow('story', chapters)).toEqual({ success: true });
-  expect(await loadAllChapters('story')).toEqual([first, second]);
-  expect(await draftTitles()).toEqual([first.title, second.title]);
-  expect(plannedDoc()).toBeUndefined();
-  expect(story()).toMatchObject({ nextChapter: null, chaptersCount: 2, chapterIds: ['one', 'two'] });
-  expect(notificationActions.announceStory).toHaveBeenCalledWith('writer', 'Yazar', 'story', 'Test hikâyesi', 'new_chapter', 2);
-  expect(await publishScheduledNow('story', chapters)).toEqual({ success: false, error: 'studio.scheduleAlreadyPublished' });
 });
 
 it('zamanı ve prömiyeri değiştirmek iki dokümanı birlikte günceller', async () => {

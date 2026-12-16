@@ -14,6 +14,9 @@ import { chapterIdentityFields, chapterMetadata, chapterPublication, wordCount }
 /** Kalıcı hata: yeniden denemek işe yaramaz (eski içerik düzeni gibi). */
 export class PermanentFailure extends Error {}
 
+/** "Şimdi yayınla": hikâye başkasının (transaction içinde, Firestore'daki yazara bakılır). */
+export class NotAuthor extends Error {}
+
 const millis = value => (typeof value?.toMillis === 'function' ? value.toMillis()
   : value instanceof Date ? value.getTime() : null);
 
@@ -45,22 +48,29 @@ function chapterDoc(chapter, order) {
 }
 
 /**
- * Dönen: { status: 'published', number, title, premiere, authorId, storyTitle }
+ * Dönen: { status: 'published', number, title, premiere, publishAt, authorId, storyTitle }
  *      | { status: 'skipped', detail } | { status: 'waiting' }.
  * Geçici hatada fırlatır (yeniden denenir); kalıcı hatada PermanentFailure.
+ * options.immediate: "Şimdi yayınla", plan zamanı beklenmez. options.authorId: yalnız bu
+ * kullanıcının hikâyesi (değilse NotAuthor).
  */
-export async function publishScheduledChapter(firestore, storyId, chapterId, now = Date.now()) {
+export async function publishScheduledChapter(firestore, storyId, chapterId, { now = Date.now(), immediate = false,
+  authorId } = {}) {
   const storyRef = firestore.collection('stories').doc(storyId);
   const scheduledRef = storyRef.collection('scheduledChapters').doc(chapterId);
   return firestore.runTransaction(async tx => {
     const [storySnap, scheduledSnap] = await tx.getAll(storyRef, scheduledRef);
     if (!storySnap.exists) return { status: 'skipped', detail: 'story_missing' };
     const story = storySnap.data();
-    if (story.nextChapter?.chapterId !== chapterId) return { status: 'skipped', detail: 'plan_changed' };
+    if (authorId !== undefined && story.authorId !== authorId) throw new NotAuthor('not_author');
+    if (story.nextChapter?.chapterId !== chapterId) {
+      const live = Array.isArray(story.chapterIds) && story.chapterIds.includes(chapterId);
+      return { status: 'skipped', detail: live ? 'already_published' : 'plan_changed' };
+    }
     if (!scheduledSnap.exists) return { status: 'skipped', detail: 'scheduled_missing' };
     const scheduled = scheduledSnap.data();
     const due = Math.max(millis(story.nextChapter.publishAt) ?? Infinity, millis(scheduled.publishAt) ?? 0);
-    if (!(due <= now)) return { status: 'waiting' };
+    if (!immediate && !(due <= now)) return { status: 'waiting' };
     if (story.isPublished !== true || story.deletingAt) return { status: 'skipped', detail: 'not_published' };
     if (story.chaptersInSubcollection !== true) throw new PermanentFailure('legacy_content');
     if (typeof scheduled.content !== 'string' || !scheduled.content.trim()) throw new PermanentFailure('empty_content');
@@ -96,6 +106,7 @@ export async function publishScheduledChapter(firestore, storyId, chapterId, now
         { premiere: { startsAt: FieldValue.serverTimestamp() } }, { merge: true });
     }
     return { status: 'published', number: count + 1, title: chapter.title, premiere,
+      publishAt: new Date(millis(scheduled.publishAt) ?? millis(story.nextChapter.publishAt) ?? Date.now()),
       authorId: story.authorId, storyTitle: story.title ?? '' };
   });
 }

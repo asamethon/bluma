@@ -2,6 +2,7 @@ import { BloomMark, Button, IconButton, SegmentedControl, Text } from '@/compone
 import { Spacing, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
 import { useAppSelector } from '@/store/hooks';
+import { selectUnreadNotificationCount } from '@/store/slices/notificationSlice';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -22,7 +23,7 @@ export function FeedHeader({ tab, onTabChange }: Props) {
   const router = useRouter();
   const { startAuth } = useGuestGate();
   const isGuest = useAppSelector(s => s.auth.isGuest);
-  const unread = useAppSelector(s => s.notification.unreadCount);
+  const unread = useAppSelector(selectUnreadNotificationCount);
   const compact = useAppSelector(s => !!s.feed.scrolled[tab]);
 
   return (
