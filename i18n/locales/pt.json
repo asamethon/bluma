@@ -2163,7 +2163,6 @@
       "placeholder": "Escreva a sua pergunta…",
       "hideName": "Ocultar o meu nome",
       "hideNameHint": "{{name}} não verá o seu nome.",
-      "anonymousNote": "{{name}} não verá quem é.",
       "named": "{{name}} verá o seu nome com a pergunta.",
       "unanswered": "Se não for respondida, não aparece em lado nenhum.",
       "send": "Enviar",

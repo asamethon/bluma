@@ -1,6 +1,9 @@
+import { loadUnreadNotifications, markNotificationsRead } from '@/features/notifications/services/notificationRepository';
+import { mutedPeriodUnread } from '@/features/notifications/utils/mutedNotifications';
 import { store } from '@/store';
 import { setStoryMuted } from '@/store/slices/authorScheduleSlice';
 import { logger } from '@/utils/logger';
+import { toMillis } from '@/utils/time';
 import { deleteDoc, doc, getDoc, getFirestore, serverTimestamp, setDoc } from '@react-native-firebase/firestore';
 
 /**
@@ -33,11 +36,30 @@ export async function setStoryMute(storyId: string, muted: boolean): Promise<boo
   store.dispatch(setStoryMuted({ storyId, muted }));
   try {
     const ref = muteRef(userId, storyId);
-    await (muted ? setDoc(ref, { createdAt: serverTimestamp() }) : deleteDoc(ref));
+    if (muted) await setDoc(ref, { createdAt: serverTimestamp() });
+    else {
+      // Önce susturma süresinde gelenleri okundu yap, sonra kaydı sil: liste geri açılınca rozet sıçramaz.
+      await markMutedPeriodRead(userId, storyId, toMillis((await getDoc(ref)).data()?.createdAt));
+      await deleteDoc(ref);
+    }
     return true;
   } catch (error) {
     logger.warn('Story mute write failed:', error);
     store.dispatch(setStoryMuted({ storyId, muted: before }));
     return false;
+  }
+}
+
+/** Susturma kalkarken: o hikâyenin susturma süresince gelen bildirimleri okundu (listede kalırlar). */
+async function markMutedPeriodRead(userId: string, storyId: string, mutedAt: number) {
+  try {
+    const listed = store.getState().notification.notifications;
+    const ids = new Set([
+      ...mutedPeriodUnread(listed, storyId, mutedAt),
+      ...mutedPeriodUnread(await loadUnreadNotifications(userId), storyId, mutedAt),
+    ]);
+    await markNotificationsRead([...ids]);
+  } catch (error) {
+    logger.warn('Muted-period notifications not marked read:', error);
   }
 }

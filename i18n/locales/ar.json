@@ -2174,7 +2174,6 @@
       "placeholder": "اكتب سؤالك…",
       "hideName": "إخفاء اسمي",
       "hideNameHint": "لن يرى {{name}} اسمك.",
-      "anonymousNote": "لن يعرف {{name}} من أنت.",
       "named": "سيرى {{name}} اسمك مع السؤال.",
       "unanswered": "إن لم تتم الإجابة عنه فلن يظهر في أي مكان.",
       "send": "إرسال",

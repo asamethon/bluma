@@ -2162,7 +2162,6 @@
       "placeholder": "質問を書く…",
       "hideName": "名前を隠す",
       "hideNameHint": "{{name}}さんにはあなたの名前が表示されません。",
-      "anonymousNote": "{{name}}さんにはあなたが誰か分かりません。",
       "named": "{{name}}さんには質問とあなたの名前が表示されます。",
       "unanswered": "回答されなければ、どこにも表示されません。",
       "send": "送信",

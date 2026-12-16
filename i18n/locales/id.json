@@ -2162,7 +2162,6 @@
       "placeholder": "Tulis pertanyaanmu…",
       "hideName": "Sembunyikan namaku",
       "hideNameHint": "{{name}} tidak akan melihat namamu.",
-      "anonymousNote": "{{name}} tidak akan tahu siapa kamu.",
       "named": "{{name}} akan melihat namamu bersama pertanyaan.",
       "unanswered": "Jika tidak dijawab, pertanyaan tidak muncul di mana pun.",
       "send": "Kirim",

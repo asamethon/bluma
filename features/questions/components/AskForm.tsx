@@ -13,7 +13,7 @@ type Props = {
   allowAnonymous: boolean;
 };
 
-/** Metin kutusu + sayaç, "Adımı gizle" ve açıkken "… kim olduğunu görmez." notu (tasarım: Yazara-Sor-Sheet). */
+/** Metin kutusu + sayaç ve "Adımı gizle" (tasarım: Yazara-Sor-Sheet). */
 export function AskForm({ ask, names, allowAnonymous }: Props) {
   const { colors, borders } = useTheme();
   const { t } = useTranslation();
@@ -45,19 +45,14 @@ export function AskForm({ ask, names, allowAnonymous }: Props) {
       </View>
 
       {allowAnonymous ? (
-        <>
-          <View style={[styles.toggle, { borderTopColor: colors.divider, borderTopWidth: borders.hair }]}>
-            <Ionicons name="eye-off-outline" size={18} color={colors.textSecondary} />
-            <View style={styles.flex}>
-              <Text variant="bodyStrong">{t('questions.ask.hideName')}</Text>
-              <Text variant="caption" tone="textSecondary">{t('questions.ask.hideNameHint', names)}</Text>
-            </View>
-            <Switch checked={ask.anonymous} onChange={ask.setAnonymous} />
+        <View style={[styles.toggle, { borderTopColor: colors.divider, borderTopWidth: borders.hair }]}>
+          <Ionicons name="eye-off-outline" size={18} color={colors.textSecondary} />
+          <View style={styles.flex}>
+            <Text variant="bodyStrong">{t('questions.ask.hideName')}</Text>
+            <Text variant="caption" tone="textSecondary">{t('questions.ask.hideNameHint', names)}</Text>
           </View>
-          {ask.anonymous ? (
-            <Text variant="caption" tone="textSecondary">{t('questions.ask.anonymousNote', names)}</Text>
-          ) : null}
-        </>
+          <Switch checked={ask.anonymous} onChange={ask.setAnonymous} />
+        </View>
       ) : (
         <Text variant="caption" tone="textSecondary">{t('questions.ask.named', names)}</Text>
       )}
