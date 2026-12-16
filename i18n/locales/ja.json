@@ -868,7 +868,14 @@
     "chapterPostponedTitle": "待っていた章が延期されました",
     "chapterPostponedMessage": "{{story}}: 作者がこの章の予約を取り消しました。新しい日時は作品ページに表示されます。",
     "scheduleFailedTitle": "予約した章を公開できませんでした",
-    "scheduleFailedMessage": "{{story}}: 予約した章が時間どおりに公開されませんでした。スタジオから今すぐ公開できます。"
+    "scheduleFailedMessage": "{{story}}: 予約した章が時間どおりに公開されませんでした。スタジオから今すぐ公開できます。",
+    "questionReceivedTitle": "新しい質問",
+    "questionReceivedNamedMessage": "{{name}}さんから質問が届きました。",
+    "questionReceivedMessage": "質問が届きました。",
+    "questionsDigestTitle": "新しい質問があります",
+    "questionsDigestMessage": "今日はさらに{{count}}件の質問が届きました。確認しましょう。",
+    "questionAnsweredTitle": "質問に回答がありました",
+    "questionAnsweredMessage": "{{name}}さんがあなたの質問に回答しました。"
   },
   "comments": {
     "writeOrAttach": "コメントを入力するか、画像を添付してください。",
@@ -2131,6 +2138,111 @@
       "started": "プレミア開始",
       "hint": "{{story}} · 読み終えるとプレミアチャットに参加できます",
       "open": "プレミアチャットを開く"
+    }
+  },
+  "questions": {
+    "entry": {
+      "title": "{{nameTo}}さんに質問する",
+      "answered_one": "{{count}}件の質問に回答",
+      "answered_other": "{{count}}件の質問に回答",
+      "first": "最初の質問をしよう",
+      "anonymous": "匿名で質問できます",
+      "cta": "質問"
+    },
+    "entryOwn": {
+      "title": "届いた質問",
+      "pending_one": "{{count}}件の質問が回答待ち",
+      "pending_other": "{{count}}件の質問が回答待ち",
+      "none": "回答待ちの質問はありません",
+      "menu_one": "届いた質問 · {{count}}件回答待ち",
+      "menu_other": "届いた質問 · {{count}}件回答待ち"
+    },
+    "ask": {
+      "title": "{{nameTo}}さんに質問する",
+      "placeholder": "質問を書く…",
+      "hideName": "名前を隠す",
+      "hideNameHint": "{{name}}さんにはあなたの名前が表示されません。",
+      "honesty": "正直にお伝えします：Blumaは誰が質問したかを把握しています。ルール違反や法的に必要な場合にのみ使用し、{{nameTo}}さんに見せることはありません。",
+      "named": "{{name}}さんには質問とあなたの名前が表示されます。",
+      "unanswered": "回答されなければ、どこにも表示されません。",
+      "send": "送信",
+      "errors": {
+        "rate_limited": "今日はもう十分に質問しました。明日また試してください。",
+        "duplicate_question": "この質問はすでに送っています。",
+        "links_not_allowed": "質問にリンクは含められません。",
+        "too_long": "質問は300文字までです。",
+        "empty_body": "まず質問を書いてください。",
+        "questions_closed": "この質問箱は現在閉じています。",
+        "followers_only": "この作者にはフォロワーのみ質問できます。",
+        "anonymous_disabled": "作者は匿名の質問をオフにしています。名前を出して質問できます。",
+        "failed": "質問を送信できませんでした。接続を確認してください。"
+      }
+    },
+    "sent": {
+      "title": "質問が{{nameTo}}さんに届きました",
+      "body": "回答があればお知らせします。Q&Aはフィードと{{nameOf}}さんのプロフィールに表示されます。",
+      "done": "OK"
+    },
+    "block": {
+      "anonymous": "匿名の読者からの質問",
+      "named": "{{name}}さんからの質問",
+      "askToo": "あなたも{{nameTo}}さんに質問する"
+    },
+    "inbox": {
+      "title": "届いた質問",
+      "subtitle": "未回答の質問はあなたにだけ表示されます",
+      "pendingTab": "回答待ち",
+      "answeredTab": "回答済み",
+      "anonymous": "匿名の読者",
+      "answer": "回答する",
+      "delete": "削除",
+      "share": "シェア",
+      "open": "投稿を開く",
+      "report": "報告",
+      "block": "ブロック",
+      "deleteTitle": "質問を削除しますか？",
+      "deleteMessage": "質問者には通知されません。元に戻せません。",
+      "deleteFailed": "質問を削除できませんでした。",
+      "blockTitle": "{{name}}さんをブロックしますか？",
+      "blockMessage": "あなたに質問できなくなり、あなたにもその人の投稿が表示されなくなります。プロフィールから解除できます。",
+      "error": "質問を読み込めませんでした。下に引いて再試行してください。",
+      "empty": {
+        "pending": "回答待ちの質問はありません",
+        "pendingHint": "プロフィールの「質問」から届いた質問がここに集まります。",
+        "answered": "まだ質問に回答していません",
+        "answeredHint": "回答はフィードとプロフィールの投稿タブにQ&Aカードとして表示されます。"
+      }
+    },
+    "answer": {
+      "title": "質問に回答",
+      "placeholder": "回答を書く…",
+      "note": "フィードとプロフィールの投稿タブにQ&Aカードとして表示されます。質問者に通知が届きます。名前を隠した質問者は隠されたままです。",
+      "missing": "この質問はもうありません。",
+      "errors": {
+        "question_not_found": "この質問はもうありません。",
+        "already_answered": "この質問にはすでに回答しています。",
+        "too_long": "回答は500文字までです。",
+        "empty_body": "まず回答を書いてください。",
+        "failed": "回答を送信できませんでした。"
+      }
+    },
+    "settings": {
+      "title": "質問箱",
+      "enabled": "質問箱",
+      "enabledHint": "プロフィールに「質問」が表示されます",
+      "allowAnonymous": "匿名の質問を受け付ける",
+      "allowAnonymousHint": "オフの場合、全員が名前を出して質問します",
+      "followersOnly": "フォロワーのみ質問できる",
+      "followersOnlyHint": "オフの場合、誰でも質問できます",
+      "note": "ブロックした人は質問を送れません。報告した質問は確認されますが、質問者には知らされません。",
+      "failed": "設定を保存できませんでした。"
+    },
+    "report": {
+      "title": "質問を報告",
+      "subtitle": "質問者には知らされません。",
+      "doneTitle": "ありがとうございます",
+      "doneMessage": "この質問を確認します。",
+      "failed": "報告を送信できませんでした。"
     }
   }
 }

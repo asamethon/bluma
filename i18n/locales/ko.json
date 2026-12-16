@@ -868,7 +868,14 @@
     "chapterPostponedTitle": "기다리던 챕터가 연기되었어요",
     "chapterPostponedMessage": "{{story}}: 작가가 이 챕터의 예약을 취소했어요. 새 시간은 작품 페이지에 표시됩니다.",
     "scheduleFailedTitle": "예약한 챕터를 공개하지 못했어요",
-    "scheduleFailedMessage": "{{story}}: 예약한 챕터가 제시간에 공개되지 않았어요. 스튜디오에서 지금 공개할 수 있어요."
+    "scheduleFailedMessage": "{{story}}: 예약한 챕터가 제시간에 공개되지 않았어요. 스튜디오에서 지금 공개할 수 있어요.",
+    "questionReceivedTitle": "새 질문",
+    "questionReceivedNamedMessage": "{{name}}님이 질문을 보냈어요.",
+    "questionReceivedMessage": "누군가 질문을 보냈어요.",
+    "questionsDigestTitle": "새 질문이 있어요",
+    "questionsDigestMessage": "오늘 질문 {{count}}개가 더 도착했어요. 확인해 보세요.",
+    "questionAnsweredTitle": "질문에 답변이 달렸어요",
+    "questionAnsweredMessage": "{{name}}님이 내 질문에 답변했어요."
   },
   "comments": {
     "writeOrAttach": "댓글을 작성하거나 이미지를 첨부해주세요.",
@@ -2131,6 +2138,111 @@
       "started": "프리미어 시작",
       "hint": "{{story}} · 다 읽으면 프리미어 채팅에 참여해요",
       "open": "프리미어 채팅 열기"
+    }
+  },
+  "questions": {
+    "entry": {
+      "title": "{{nameTo}}님에게 질문하기",
+      "answered_one": "질문 {{count}}개에 답변",
+      "answered_other": "질문 {{count}}개에 답변",
+      "first": "첫 질문을 남겨 보세요",
+      "anonymous": "익명으로 질문 가능",
+      "cta": "질문"
+    },
+    "entryOwn": {
+      "title": "받은 질문",
+      "pending_one": "답변을 기다리는 질문 {{count}}개",
+      "pending_other": "답변을 기다리는 질문 {{count}}개",
+      "none": "답변을 기다리는 질문이 없어요",
+      "menu_one": "받은 질문 · {{count}}개 대기 중",
+      "menu_other": "받은 질문 · {{count}}개 대기 중"
+    },
+    "ask": {
+      "title": "{{nameTo}}님에게 질문하기",
+      "placeholder": "질문을 써 주세요…",
+      "hideName": "내 이름 숨기기",
+      "hideNameHint": "{{name}}님은 내 이름을 볼 수 없어요.",
+      "honesty": "솔직하게 말씀드려요: Bluma는 누가 질문했는지 알고 있어요. 규칙 위반이나 법적 요구가 있을 때만 사용하며, {{nameTo}}님에게는 절대 보여 주지 않아요.",
+      "named": "{{name}}님은 질문과 함께 내 이름을 보게 돼요.",
+      "unanswered": "답변이 없으면 어디에도 표시되지 않아요.",
+      "send": "보내기",
+      "errors": {
+        "rate_limited": "오늘은 질문을 충분히 했어요. 내일 다시 시도해 주세요.",
+        "duplicate_question": "이미 보낸 질문이에요.",
+        "links_not_allowed": "질문에는 링크를 넣을 수 없어요.",
+        "too_long": "질문은 300자까지 쓸 수 있어요.",
+        "empty_body": "먼저 질문을 써 주세요.",
+        "questions_closed": "지금은 이 질문함이 닫혀 있어요.",
+        "followers_only": "이 작가에게는 팔로워만 질문할 수 있어요.",
+        "anonymous_disabled": "작가가 익명 질문을 꺼 두었어요. 이름으로 질문할 수 있어요.",
+        "failed": "질문을 보내지 못했어요. 연결을 확인해 주세요."
+      }
+    },
+    "sent": {
+      "title": "질문이 {{nameTo}}님에게 전달됐어요",
+      "body": "답변이 오면 알려 드릴게요. Q&A는 피드와 {{nameOf}}님의 프로필에 표시돼요.",
+      "done": "확인"
+    },
+    "block": {
+      "anonymous": "익명 독자의 질문",
+      "named": "{{name}}님의 질문",
+      "askToo": "나도 {{nameTo}}님에게 질문하기"
+    },
+    "inbox": {
+      "title": "받은 질문",
+      "subtitle": "답변하지 않은 질문은 나만 볼 수 있어요",
+      "pendingTab": "답변 대기",
+      "answeredTab": "답변 완료",
+      "anonymous": "익명 독자",
+      "answer": "답변하기",
+      "delete": "삭제",
+      "share": "공유",
+      "open": "게시물 열기",
+      "report": "신고",
+      "block": "차단",
+      "deleteTitle": "질문을 삭제할까요?",
+      "deleteMessage": "질문한 사람에게 알리지 않아요. 되돌릴 수 없어요.",
+      "deleteFailed": "질문을 삭제하지 못했어요.",
+      "blockTitle": "{{name}}님을 차단할까요?",
+      "blockMessage": "나에게 질문할 수 없고, 나도 그 사람의 게시물을 보지 않게 돼요. 프로필에서 차단을 해제할 수 있어요.",
+      "error": "질문을 불러오지 못했어요. 아래로 당겨 다시 시도해 주세요.",
+      "empty": {
+        "pending": "답변을 기다리는 질문이 없어요",
+        "pendingHint": "프로필의 ‘질문’으로 받은 질문이 여기에 모여요.",
+        "answered": "아직 답변한 질문이 없어요",
+        "answeredHint": "답변은 피드와 프로필의 게시물 탭에 Q&A 카드로 표시돼요."
+      }
+    },
+    "answer": {
+      "title": "질문에 답변하기",
+      "placeholder": "답변을 써 주세요…",
+      "note": "피드와 프로필의 게시물 탭에 Q&A 카드로 표시돼요. 질문한 사람에게 알림이 가며, 이름을 숨긴 경우 계속 숨겨져요.",
+      "missing": "이 질문은 더 이상 없어요.",
+      "errors": {
+        "question_not_found": "이 질문은 더 이상 없어요.",
+        "already_answered": "이미 답변한 질문이에요.",
+        "too_long": "답변은 500자까지 쓸 수 있어요.",
+        "empty_body": "먼저 답변을 써 주세요.",
+        "failed": "답변을 보내지 못했어요."
+      }
+    },
+    "settings": {
+      "title": "질문함",
+      "enabled": "질문함",
+      "enabledHint": "프로필에 ‘질문’이 표시돼요",
+      "allowAnonymous": "익명 질문 받기",
+      "allowAnonymousHint": "끄면 모두 이름으로 질문해요",
+      "followersOnly": "내 팔로워만 질문 가능",
+      "followersOnlyHint": "끄면 누구나 질문할 수 있어요",
+      "note": "차단한 사람은 질문을 보낼 수 없어요. 신고한 질문은 검토되며, 질문한 사람은 알 수 없어요.",
+      "failed": "설정을 저장하지 못했어요."
+    },
+    "report": {
+      "title": "질문 신고",
+      "subtitle": "질문한 사람은 알 수 없어요.",
+      "doneTitle": "감사합니다",
+      "doneMessage": "이 질문을 검토할게요.",
+      "failed": "신고를 보내지 못했어요."
     }
   }
 }

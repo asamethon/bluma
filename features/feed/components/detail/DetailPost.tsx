@@ -1,5 +1,7 @@
 import { Avatar, Divider, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { AskAuthorLink } from '@/features/questions/components/AskAuthorLink';
+import { QuestionBlock } from '@/features/questions/components/QuestionBlock';
 import { FollowButton } from '@/features/social/components/FollowButton';
 import { PostMoreButton } from '@/features/safety/components/PostMoreButton';
 import { useAppSelector } from '@/store/hooks';
@@ -38,7 +40,9 @@ export function DetailPost({ postId }: { postId: string }) {
       </View>
       {post.chapterLink ? <ChapterLinkRow link={post.chapterLink} theory={post.theory} /> : null}
       <SpoilerGate postId={post.id}>
+        {post.question ? <QuestionBlock question={post.question} /> : null}
         {post.body ? <PostBody body={post.body} mentions={post.mentions} full /> : null}
+        {post.question ? <AskAuthorLink author={post.author} /> : null}
         <PostAttachments post={post} />
         {post.theory && post.authorLiked ? <AuthorLikedMark author={storyAuthor} /> : null}
       </SpoilerGate>

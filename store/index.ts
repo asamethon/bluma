@@ -17,6 +17,7 @@ import notificationReducer from './slices/notificationSlice';
 import preferencesReducer from './slices/preferencesSlice';
 import premiereReducer from './slices/premiereSlice';
 import presenceReducer from './slices/presenceSlice';
+import questionsReducer from './slices/questionsSlice';
 import privacyReducer from './slices/privacySlice';
 import readerAudioReducer from './slices/readerAudioSlice';
 import readerExtrasReducer from './slices/readerExtrasSlice';
@@ -37,6 +38,7 @@ export const store = configureStore({
     preferences: preferencesReducer,
     premiere: premiereReducer,
     presence: presenceReducer,
+    questions: questionsReducer,
     readingList: readingListReducer,
     readerExtras: readerExtrasReducer,
     readerSelection: readerSelectionReducer,

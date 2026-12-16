@@ -1,5 +1,6 @@
 import { Switch, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { questionActions } from '@/features/questions/services/questionActions';
 import { hasDateTimePicker, hasMediaLibrary, nativeComponentProbe } from '@/lib/nativeCapabilities';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setAuthorDemo } from '@/store/slices/authorScheduleSlice';
@@ -19,10 +20,17 @@ export function AuthorDemoPanel() {
           <Text variant="label">Yazar demo verisi</Text>
           <Text variant="caption" tone="textSecondary">
             Açıkken her hikâyede sahte planlı bölüm (“Üçüncü Durak”, 2 gün sonra, prömiyer) ve “42 kişi bekliyor”
-            görünür. Firestore’a bir şey yazılmaz; uygulama kapanınca kapanır.
+            görünür. Yazara Sor da sunucusuz çalışır: her profilde açık soru kutusu, Gelen sorular’da 6 soru,
+            Akış’ta Mert’in iki Soru-Cevap’ı. Firestore’a bir şey yazılmaz; uygulama kapanınca kapanır.
           </Text>
         </View>
-        <Switch checked={since != null} onChange={value => dispatch(setAuthorDemo(value ? Date.now() : null))} />
+        <Switch
+          checked={since != null}
+          onChange={value => {
+            dispatch(setAuthorDemo(value ? Date.now() : null));
+            if (value) questionActions.seedDemoFeed();
+          }}
+        />
       </View>
       <StatusLine label="Tarih seçici (datetimepicker)" value={present(hasDateTimePicker())} />
       <StatusLine label="Galeriye kaydet (media-library)" value={present(hasMediaLibrary())} />

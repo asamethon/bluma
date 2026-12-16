@@ -20,6 +20,9 @@ type NotificationType =
   | 'premiere_started'
   | 'premiere_summary'
   | 'poll_result'
+  // Yazara Sor (Akış servisi, PR 4.10): yazara yeni soru (gönderen kimliği YOK) · sorana yanıt.
+  | 'question_received'
+  | 'question_answered'
   // Planlı yayın (Akış servisi, PR 4.2/4.7): plan iptal edildi · yazara plan yayınlanamadı.
   | 'chapter_postponed'
   | 'schedule_failed'
@@ -55,6 +58,11 @@ export interface Notification {
     chapterNumber?: string | number;
     /** Kalıcı bölüm kimliği (okuyucu bildirimleri). */
     chapterId?: string;
+    /** Yazara Sor (PR 4.10): soru; yanıtta Akış gönderisi; günlük özette `digest` + `count`. */
+    questionId?: string;
+    postId?: string;
+    digest?: boolean;
+    count?: number;
     authorId?: string;
     authorName?: string;
     boardOwnerId?: string;

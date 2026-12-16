@@ -1,5 +1,6 @@
 import { Button, IconButton } from '@/components/ui';
 import { PrivateProfileNotice } from '@/features/privacy/components/PrivateProfileNotice';
+import { QuestionBoxEntry } from '@/features/questions/components/QuestionBoxEntry';
 import type { User } from '@/types';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -124,6 +125,9 @@ export function UserProfileHeader(props: Props) {
           },
         ]}
       />
+
+      {/* Yazara Sor (PR 4.10): kutu kapalıysa hiç görünmez. */}
+      {!props.ownProfile && !props.accessLocked ? <QuestionBoxEntry userId={user.id} name={firstName} /> : null}
 
       {props.accessLocked && (
         <View style={styles.privateNotice}>

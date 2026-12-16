@@ -890,7 +890,14 @@
     "chapterPostponedTitle": "Beklediğin bölüm ertelendi",
     "chapterPostponedMessage": "{{story}}: Yazar bu bölümün planını iptal etti. Yeni zaman belli olunca hikâye sayfasında görünür.",
     "scheduleFailedTitle": "Planlı bölüm yayınlanamadı",
-    "scheduleFailedMessage": "{{story}}: Planladığın bölüm zamanında yayınlanamadı. Stüdyo’dan şimdi yayınlayabilirsin."
+    "scheduleFailedMessage": "{{story}}: Planladığın bölüm zamanında yayınlanamadı. Stüdyo’dan şimdi yayınlayabilirsin.",
+    "questionReceivedTitle": "Yeni bir soru",
+    "questionReceivedNamedMessage": "{{name}} sana bir soru sordu.",
+    "questionReceivedMessage": "Biri sana bir soru sordu.",
+    "questionsDigestTitle": "Yeni soruların var",
+    "questionsDigestMessage": "Bugün {{count}} yeni soru daha geldi. Gelen sorulara bak.",
+    "questionAnsweredTitle": "Sorun yanıtlandı",
+    "questionAnsweredMessage": "{{name}} soruna yanıt verdi."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",
@@ -2131,6 +2138,111 @@
       "started": "Prömiyer başladı",
       "hint": "{{story}} · bitirenler prömiyer sohbetine katılır",
       "open": "Prömiyer sohbetini aç"
+    }
+  },
+  "questions": {
+    "entry": {
+      "title": "{{nameTo}} soru sor",
+      "answered_one": "{{count}} soruyu yanıtladı",
+      "answered_other": "{{count}} soruyu yanıtladı",
+      "first": "İlk soruyu sen sor",
+      "anonymous": "anonim sorabilirsin",
+      "cta": "Sor"
+    },
+    "entryOwn": {
+      "title": "Gelen sorular",
+      "pending_one": "{{count}} soru yanıt bekliyor",
+      "pending_other": "{{count}} soru yanıt bekliyor",
+      "none": "Yanıt bekleyen soru yok",
+      "menu_one": "Gelen sorular · {{count}} yanıt bekliyor",
+      "menu_other": "Gelen sorular · {{count}} yanıt bekliyor"
+    },
+    "ask": {
+      "title": "{{nameTo}} soru sor",
+      "placeholder": "Sorunu yaz…",
+      "hideName": "Adımı gizle",
+      "hideNameHint": "{{name}} adını görmez.",
+      "honesty": "Dürüst olalım: Bluma kimin sorduğunu bilir. Bunu yalnızca kural ihlallerinde ve yasal bir zorunluluk olduğunda kullanırız; {{nameTo}} asla göstermeyiz.",
+      "named": "{{name}} sorunu adınla görür.",
+      "unanswered": "Yanıtlanmazsa hiçbir yerde görünmez.",
+      "send": "Gönder",
+      "errors": {
+        "rate_limited": "Bugün yeterince soru sordun. Yarın yeniden dene.",
+        "duplicate_question": "Bu soruyu zaten sordun.",
+        "links_not_allowed": "Soruya bağlantı ekleyemezsin.",
+        "too_long": "Soru en çok 300 karakter olabilir.",
+        "empty_body": "Önce sorunu yaz.",
+        "questions_closed": "Bu soru kutusu şu an kapalı.",
+        "followers_only": "Bu yazara yalnızca takipçileri soru sorabilir.",
+        "anonymous_disabled": "Yazar anonim soruları kapattı. Adınla sorabilirsin.",
+        "failed": "Soru gönderilemedi. Bağlantını kontrol edip yeniden dene."
+      }
+    },
+    "sent": {
+      "title": "Sorun {{nameTo}} ulaştı",
+      "body": "Yanıtlarsa sana haber vereceğiz. Soru-Cevap Akış’ta ve {{nameOf}} profilinde görünür.",
+      "done": "Tamam"
+    },
+    "block": {
+      "anonymous": "Anonim bir okur sordu",
+      "named": "{{name}} sordu",
+      "askToo": "Sen de {{nameTo}} sor"
+    },
+    "inbox": {
+      "title": "Gelen sorular",
+      "subtitle": "Yanıtlamadıkların yalnızca sana görünür",
+      "pendingTab": "Yanıt bekleyen",
+      "answeredTab": "Yanıtlanan",
+      "anonymous": "Anonim okur",
+      "answer": "Yanıtla",
+      "delete": "Sil",
+      "share": "Paylaş",
+      "open": "Gönderiyi aç",
+      "report": "Şikâyet et",
+      "block": "Engelle",
+      "deleteTitle": "Soru silinsin mi?",
+      "deleteMessage": "Soran kişiye haber verilmez. Bu işlem geri alınamaz.",
+      "deleteFailed": "Soru silinemedi. Yeniden dene.",
+      "blockTitle": "{{name}} engellensin mi?",
+      "blockMessage": "Sana soru soramaz, sen de onun gönderilerini görmezsin. Engeli profilinden kaldırabilirsin.",
+      "error": "Sorular yüklenemedi. Aşağı çekip yeniden dene.",
+      "empty": {
+        "pending": "Yanıt bekleyen soru yok",
+        "pendingHint": "Profilindeki “Soru sor”dan gelen sorular burada birikir.",
+        "answered": "Henüz soru yanıtlamadın",
+        "answeredHint": "Yanıtların Akış’ta ve profilinin Gönderiler sekmesinde Soru-Cevap kartı olarak görünür."
+      }
+    },
+    "answer": {
+      "title": "Soruyu yanıtla",
+      "placeholder": "Yanıtını yaz…",
+      "note": "Soru-Cevap kartı olarak Akış’ta ve profilinin Gönderiler sekmesinde görünür. Soran kişiye bildirim gider; adı gizliyse gizli kalır.",
+      "missing": "Bu soru artık yok.",
+      "errors": {
+        "question_not_found": "Bu soru artık yok.",
+        "already_answered": "Bu soruyu zaten yanıtladın.",
+        "too_long": "Yanıt en çok 500 karakter olabilir.",
+        "empty_body": "Önce yanıtını yaz.",
+        "failed": "Yanıt gönderilemedi. Yeniden dene."
+      }
+    },
+    "settings": {
+      "title": "Soru kutusu",
+      "enabled": "Soru kutusu",
+      "enabledHint": "Profilinde “Soru sor” görünür",
+      "allowAnonymous": "Anonim soruları kabul et",
+      "allowAnonymousHint": "Kapalıyken herkes adıyla sorar",
+      "followersOnly": "Yalnızca takipçilerim sorabilir",
+      "followersOnlyHint": "Kapalıyken herkes sorabilir",
+      "note": "Engellediğin kişiler soru gönderemez. Şikâyet ettiğin soru incelenir, soran kişi bilmez.",
+      "failed": "Ayar kaydedilemedi. Yeniden dene."
+    },
+    "report": {
+      "title": "Soruyu şikâyet et",
+      "subtitle": "Soran kişi bilmez.",
+      "doneTitle": "Teşekkürler",
+      "doneMessage": "Soruyu inceleyeceğiz.",
+      "failed": "Şikâyet gönderilemedi. Yeniden dene."
     }
   }
 }

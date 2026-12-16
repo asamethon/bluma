@@ -52,6 +52,17 @@ describe('notificationTarget', () => {
       .toEqual({ kind: 'route', value: '/(tabs)/write?scheduled=s%201' });
   });
 
+  it('Yazara Sor: yazar Gelen sorular\'a (özet de), soran yanıt gönderisine', () => {
+    expect(notificationTarget({ type: 'question_received', data: { questionId: '42' } }))
+      .toEqual({ kind: 'route', value: '/questions' });
+    expect(notificationTarget({ type: 'question_received', data: { digest: true, count: 4 } }))
+      .toEqual({ kind: 'route', value: '/questions' });
+    expect(notificationTarget({ type: 'question_answered', senderId: 'author', data: { questionId: '42', postId: 'p 9' } }))
+      .toEqual({ kind: 'route', value: '/post/p%209' });
+    expect(notificationTarget({ type: 'question_answered', data: { questionId: '42' } }))
+      .toEqual({ kind: 'route', value: '/notifications' });
+  });
+
   it('bozuk bölüm numarasını güvenli varsayılanla açar', () => {
     expect(notificationTarget({ type: 'new_chapter', data: { storyId: 's1', chapterNumber: 'x' } }))
       .toEqual({ kind: 'route', value: '/story/s1?chapter=0' });
