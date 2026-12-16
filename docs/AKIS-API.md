@@ -344,6 +344,38 @@ soruların gövdesi 30 gün sonra boşalır. Açık şikâyeti olan soru bekleni
 şikâyetleri ve ayarı gider; soranın yanıtsız soruları gider, yanıtlanmışlarda kimliği düşer (`asker_id` NULL,
 anonim) ki yazarın yanıtı kalsın.
 
+### Sadık Okurlar (Faz 4, PR 4.11)
+
+Plan: `docs/V4-FAZ4-PLANI.md` §6.5, §7, karar §12-5 ve §12-6; göç `008_loyal.sql`. Uçlar `loyalReaders`
+bayrağının arkasında: kapalıyken `404 loyal_readers_disabled`. Gecelik iş bayraktan bağımsız hesaplar.
+
+**Liste (gecelik, 03:30 İstanbul).** Hikâye başına ilk 5, `chapter_finishes`'tan; yalnız hikâyenin bugün
+yayındaki bölümleri sayılır. Sıra: farklı bitirilen bölüm ↓, toplam bitiş (yeniden okuma dahil) ↓, o sayıya erken
+ulaşan önce. Listeye girmek için en az 3 bölüm. Listede olmayanlar: yazar, yazarla arasında engel olan (iki yön),
+gizli hesaplar, "Sadık Okur listelerinde görün" kapalı olanlar (`users/{uid}.showInLoyalReaders == false`, sync
+aynası `users.show_in_loyal_readers`; alan yoksa açık). **Yetişkin hikâyede liste hiç hesaplanmaz.** Uç okuma
+anında da süzer (sonradan gizliye geçen / görünmeyi kapatan / izleyiciyle engelli olan gece beklenmeden düşer;
+sıra numaraları gecelik kalır, arada boşluk olabilir). Listeden düşenin rozeti profilde görünmez (iz
+`reader_badges`'da kalır).
+
+| Uç | Kimlik | Yanıt |
+|---|---|---|
+| `GET /v1/stories/:storyId/loyal-readers` | misafir | `{ "readers": [{ "user": UserRef, "rank", "chapters", "rereads" }], "me"? }`. `rereads` = toplam bitiş − bölüm. Yetişkin hikâyede `{ "readers": [] }`. `me` yalnız girişte ve izleyici sıralamadaysa (en az 1 bölüm bitirmiş, listeye girebilir biri) ve sırası ≤ 20 ise: `{ "rank", "toGo", "listed" }`. Listedeyse gecelik sıra, `toGo: 0`, `listed: true`. Değilse canlı sıra, `listed: false` ve `toGo`: listeye girmek için daha bitirilecek bölüm (en az 3 bölüm ve bugünkü 5.'yi geçmek; bu gece girecekse 0; kalan yayındaki bölüm yetmiyorsa `null`). `me` yoksa istemci "Okudukça listeye yaklaşırsın" der. `404 story_not_found` (yok, gizli, engel). |
+| `GET /v1/users/:userId/badges` | misafir | `{ "badges": [{ "kind": "loyal_reader"\|"first_reader", "story": { "id", "title", "coverImage" }, "chapterId"?, "rank" }] }` (en çok 50). `loyal_reader`: yalnız şu an listede olduğu hikâyeler, güncel sıra; kişi listelerde görünmeyi kapattıysa yok. `first_reader`: prömiyer İlk okurlarından (`chapterId` ile). Gizli/yetişkin hikâye ve izleyiciyle engelli yazarın hikâyesi yok. Gizli hesabı takip etmeyen ya da engelli izleyiciye `{ "badges": [] }`. |
+
+Yazar istatistikleri (Okunma · Farklı okur · Yorum) için yeni uç yok: sayılar Firestore hikâye dokümanından,
+"Sadık okurların" bu listeden gelir (plan §6.5).
+
+**Bildirim** (Firestore `notifications`, Admin SDK, Türkçe metin + `data.i18n`; istemci metinleri 4.11 istemci):
+
+| Tür | Kime | Kimlik | `data` · `data.i18n` |
+|---|---|---|---|
+| `loyal_reader` | Listeye yeni giren okura, okur + hikâye başına **tek** (düşüp yeniden giren ikinci kez almaz) | `loyalReader_<okur>_<hikâye>` | `{ storyId, storyTitle, rank }`, `senderId` = yazar · `notifications.loyalReaderTitle`, `notifications.loyalReaderMessage` `{ story, rank }` |
+
+Gönderilmez: bayrak kapalıyken girenler ve **dolum gecesi** (ilk koşu ve `backfill-finishes.js --yes`'ten sonraki
+koşu; `loyal_job_state.silent_next`). Bunlar duyurulmuş sayılır, sonradan da bildirim almaz. Yazım düşerse ertesi gece
+yeniden denenir. Önek istemciye kapalı (`firestore.rules`); test `scripts/tests/loyalPrefixes.rules.test.cjs`.
+
 ### Değişmeyenler
 
 `GET /health`, `GET /config`, `GET /v1/me`.

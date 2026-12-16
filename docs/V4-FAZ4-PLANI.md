@@ -650,7 +650,7 @@ iş (PR 4.14):
 
 **Her gün tek akşam penceresi** (karar 11 Ara): o gün birleşen sunucu göçü/deploy'u, Firestore kuralları ve OTA
 birlikte, tek seferde. Gün içinde deploy yok. Sıra hep: sunucu (göç + restart + `/health`) → kurallar → OTA.
-Göçler sırayla canlıya çıkar, atlama yok: 004 (Cuma, 4.2) → 005 (Cmt, 4.8) → 006 (`006_song_candidates`, şarkı yedeği, 12 Ara) → 007 (4.10 sunucu, `007_questions`).
+Göçler sırayla canlıya çıkar, atlama yok: 004 (Cuma, 4.2) → 005 (Cmt, 4.8) → 006 (`006_song_candidates`, şarkı yedeği, 12 Ara) → 007 (4.10 sunucu, `007_questions`) → 008 (4.11 sunucu, `008_loyal`).
 - 004 + planlı yayın işi (bayrak kapalı) + sync kaynakları: Cuma 11 Ara akşamı.
 - Firestore kuralları (4.1): Cuma 11 Ara akşamı, 4.1 birleşmişse; değilse ilk akşam.
 - `scheduledPublish` bayrağı ilk kez Pazar 13 Ara akşamı, 4.7 cihaz testinden sonra (test hesabıyla).
@@ -659,7 +659,7 @@ Göçler sırayla canlıya çıkar, atlama yok: 004 (Cuma, 4.2) → 005 (Cmt, 4.
 
 ### Samet'in deploy adımları (Claude hiçbirini çalıştırmaz)
 
-1. `server/feed/scripts/deploy.sh origin/v4/native` (rsync, `npm ci`, `node migrate.js` ile 004/005/006/007,
+1. `server/feed/scripts/deploy.sh origin/v4/native` (rsync, `npm ci`, `node migrate.js` ile 004/005/006/007/008,
    `systemctl restart bluma-feed-sync bluma-feed`) → `/health`.
 2. `firebase deploy --only firestore:rules`.
 3. (4.11 için, isteğe bağlı) Sadık Okur geçmişi: `server/feed/scripts/backfill-finishes.js --dry-run` →

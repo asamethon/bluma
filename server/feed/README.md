@@ -297,7 +297,8 @@ hatırlatma ve bekleyen sayısı, yayında/30 günde tek bildirim, şu an okuyor
 (yarıda kesilip sürdürme, silinen mesaj taşınmaz); şarkı bildirimi doğrulaması ve yeniden değerlendirme
 betiği; Yazara Sor: kutu varsayılanı, ayarlar, anonim izni, engel, yalnız takipçiler, hız/spam, gelen kutusu,
 yanıt (Akış/profil QuestionBlock), sil, şikâyet + admin, günlük özet, saklama, hesap silme, bildirimde gönderen
-kimliği yok (emülatörde de).
+kimliği yok (emülatörde de); Sadık Okur: gecelik sıralama, gizli/yetişkin/listelerde görünmeyen/engelli
+hariç, dolum gecesi bildirimsiz, giriş başına tek bildirim, uçlar, rozetler, hesap silme, geçmiş dolumu.
 
 ## Yerelde deneme
 
@@ -359,5 +360,13 @@ Yazara Sor (v4 Faz 4, PR 4.10, `007_questions.sql`): uçlar `/v1/users/:id/quest
 Admin: `/v1/admin/question-reports`, `/v1/admin/questions/:id/resolve`. Bildirimler (`question_received`, günlük özet,
 `question_answered`) Firestore'a Admin SDK'yla; yazara gidende gönderen kimliği yok. Saatlik iş 30 günlük saklamayı
 uygular. `seed-author-demo.js` yazara 4 bekleyen + 2 yanıtlanmış soru yazar (anonim izni açık).
+
+Sadık Okurlar (v4 Faz 4, PR 4.11, `008_loyal.sql`): gecelik iş API sürecinde her gece 03:30 (İstanbul;
+`services/loyalRanking.js`). Uçlar `/v1/stories/:id/loyal-readers`, `/v1/users/:id/badges`; yalnız
+`"loyalReaders":true` iken. `loyal_reader` bildirimi yalnız bayrak açıkken ve dolum gecesi değilken. Elle koşu
+(yerel): `DATABASE_URL=… node scripts/loyal-night.js` (`--notify`: emülatöre bildirim). `seed-author-demo.js`
+Sadık Okurları aynı sıralamayla yazar (en az 3 bölümlü hikâye gerekir: örn. `--story demo_sontren`).
+Geçmiş için bir kerelik tahmini dolum: `scripts/backfill-finishes.js --dry-run | --yes` (okuma ilerlemesinden;
+tekrar çalıştırılabilir, sonraki gece bildirimsiz).
 
 Uygulamayı yerel API'ye bağlamak: `EXPO_PUBLIC_FEED_API_URL=http://localhost:8790 npx expo start --dev-client`.

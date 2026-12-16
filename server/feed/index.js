@@ -3,7 +3,7 @@
 import { createApp } from './app.js';
 import { verifyFirebaseClaims } from './auth.js';
 import { createPool } from './db.js';
-import { startJobs, startMinuteJobs } from './jobs.js';
+import { startJobs, startMinuteJobs, startNightlyJobs } from './jobs.js';
 import { adminFirestore, firestoreNotifier } from './lib/firestoreNotifier.js';
 import { createYouTube, itunes } from './lib/musicApis.js';
 import { createSongMatcher } from './services/songMatch.js';
@@ -45,6 +45,7 @@ const app = createApp({
 
 startJobs({ pool, notifier: firestoreNotifier, songs: matcher, youtubeEnabled: youtube.enabled });
 startMinuteJobs({ pool, notifier: firestoreNotifier, firestore: adminFirestore, flags });
+startNightlyJobs({ pool, notifier: firestoreNotifier, flags });
 
 const server = app.listen(PORT, HOST, () => console.log(`Bluma Akış servisi ${HOST}:${PORT}`));
 
