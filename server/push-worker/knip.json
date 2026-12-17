@@ -12,7 +12,8 @@
     "assign-chapter-ids.js",
     "check-feed-health.js",
     "cron/alert.js",
-    "measure-paragraph-keys.js"
+    "measure-paragraph-keys.js",
+    "wrapped-2026.js"
   ],
   "project": [
     "**/*.js"

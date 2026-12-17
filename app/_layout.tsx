@@ -99,6 +99,7 @@ function RootLayoutInner() {
                       (gestureEnabled yalnız iOS). Paragraf yorumları okuyucunun içindeki sayfadır. */}
                   <Stack.Screen name="story/[id]" options={{ gestureEnabled: false }} />
                   <Stack.Screen name="story/[id]/comments" options={{ gestureEnabled: false }} />
+                  <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
                 </Stack>
                 <StatusBar style="auto" />
                 <AuthGateSheet />

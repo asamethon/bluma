@@ -15,10 +15,12 @@ import { CATEGORY_SORTS } from '../services/categoryRanking';
 import { useHomeFeed } from '../hooks/useHomeFeed';
 import { useHomeLiveReaders } from '../hooks/useHomeLiveReaders';
 import { useHomeSections } from '../hooks/useHomeSections';
+import { useShelfJump } from '../hooks/useShelfJump';
 import type { HomeSection } from '../services/homeSections';
 import { createHomeStyles } from '../styles/homeStyles';
 import { HomeEmptyState } from './HomeEmptyState';
 import { PushPermissionBanner } from '@/features/notifications/components/PushPermissionBanner';
+import { WrappedEntryCard } from '@/features/wrapped/components/entry/WrappedEntryCard';
 import { HomeHeader } from './HomeHeader';
 import { HomeSectionView } from './HomeSectionView';
 import { HomeStoryGridItem } from './HomeStoryGridItem';
@@ -39,6 +41,8 @@ const itemKey = (item: HomeListItem) => {
   if (item.kind === 'section') return item.section.rowKey;
   return item.kind === 'label' ? `label:${item.id}` : item.story.id;
 };
+/** Wrapped "Okumaya başla" gibi raf isteklerinin eşleştiği satır. */
+const shelfOf = (item: HomeListItem) => (item.kind === 'section' ? item.section.key : null);
 const itemType = (item: HomeListItem) => (item.kind === 'section' ? `section-${item.section.layout}` : item.kind);
 /** Bölüm ve ara başlık tablette de tam genişlik; ızgara yalnızca hikâye kartlarında. */
 const spanRows = (layout: { span?: number }, item: HomeListItem, _index: number, maxColumns: number) => {
@@ -73,6 +77,7 @@ export function HomeScreen() {
     home.rest.forEach((story, position) => rows.push({ kind: 'story', story, position }));
     return rows;
   }, [category.stories, home.rest, home.sections, t]);
+  const listRef = useShelfJump(items, shelfOf);
   const renderItem = useCallback<ListRenderItem<HomeListItem>>(({ item }) => {
     if (item.kind === 'section') return <HomeSectionView section={item.section} onSelectCategory={category.select} />;
     if (item.kind === 'label') {
@@ -96,6 +101,7 @@ export function HomeScreen() {
     <Screen edges={[]} style={styles.container}>
       <OfflineIndicator showWhenOnline />
       <FlashList
+        ref={listRef}
         /* Tür değişince liste BAŞTAN kurulur: aksi hâlde yeni türe, önceki
            listede kalınan kaydırma konumundan giriliyordu. */
         key={`grid-${numColumns}-${category.category ?? 'home'}`}
@@ -121,6 +127,7 @@ export function HomeScreen() {
               onSelectCategory={category.select}
             />
             {!category.category && <PushPermissionBanner snoozable />}
+            {!category.category && <WrappedEntryCard />}
             {category.category ? (
               <View style={styles.section}>
                 <SectionHeader title={selectedTitle || ''} />

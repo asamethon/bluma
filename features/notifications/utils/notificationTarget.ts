@@ -1,6 +1,7 @@
 import { premiereRoomPath } from '@/features/premiere/utils/routes';
 import { encodeCardSpec } from '@/features/sharecards/utils/cardSpec';
 import { milestoneSpecFromNotice } from '@/features/sharecards/utils/milestoneSpec';
+import { WRAPPED_PUSH_ROUTE, WRAPPED_ROUTE } from '@/features/wrapped/constants';
 import type { Notification } from '@/types';
 
 type NotificationData = Notification['data'] & { type?: string; senderId?: string };
@@ -91,7 +92,8 @@ export function notificationTarget(input: {
     if (typeof data?.url === 'string' && /^https?:\/\//i.test(data.url)) {
       return { kind: 'url', value: data.url };
     }
-    return route(internalRoute(data?.route) || '/notifications');
+    const announced = internalRoute(data?.route);
+    return route(announced === WRAPPED_PUSH_ROUTE ? WRAPPED_ROUTE : announced || '/notifications');
   }
   const explicit = internalRoute(data?.route);
   if (explicit) return route(explicit);

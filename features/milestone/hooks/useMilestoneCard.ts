@@ -1,5 +1,6 @@
 import i18n from '@/i18n';
 import { useAppSelector } from '@/store/hooks';
+import { captureSize } from '@/utils/captureSize';
 import { buildProfileShareUrl } from '@/utils/deepLinks';
 import { logger } from '@/utils/logger';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -30,7 +31,7 @@ export function useMilestoneCard() {
     if (!artworkRef.current || !userId || sharing) return;
     setSharing(target);
     try {
-      const imageUri = await captureRef(artworkRef, { format: 'png', result: 'tmpfile', ...MILESTONE_SIZE });
+      const imageUri = await captureRef(artworkRef, { format: 'png', result: 'tmpfile', ...captureSize(MILESTONE_SIZE) });
       await shareMilestone({ target, imageUri, link: buildProfileShareUrl(userId) });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
