@@ -10,7 +10,7 @@ import { getAnalytics, logEvent } from '@react-native-firebase/analytics';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { chapterIndexOf, resolveChapterId } from '../utils/chapterIdentity';
-import type { PendingScroll } from '../utils/scrollRestore';
+import { resumePlan, type PendingScroll } from '../utils/scrollRestore';
 import { buildReaderParagraphs, estimateReadingMinutes, splitStoryChapters } from '../utils/readerContent';
 
 type Params = {
@@ -76,17 +76,21 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
   }, [resetChapterCache, storyId]);
 
   useEffect(() => {
-    if (requestedChapter || isGuest || !story || resumedStoryId.current === storyId) return;
+    if (isGuest || !story || resumedStoryId.current === storyId) return;
     resumedStoryId.current = storyId;
+    const requested = requestedChapter ? parseInitialChapter(requestedChapter, isGuest) : null;
     void readingProgressActions.getReadingProgress(storyId).then(saved => {
       const maximum = (story.chapterTitles?.length || story.chaptersCount || 1) - 1;
       // Kimlikle kaydedilmişse bugünkü sırası bulunur (araya bölüm silinmiş olabilir).
       const byId = chapterIndexOf(story, saved?.chapterId ?? undefined);
-      const target = byId ?? (typeof saved?.chapterIndex === 'number'
+      const savedIndex = byId ?? (typeof saved?.chapterIndex === 'number'
         ? Math.max(0, Math.min(saved.chapterIndex, maximum))
         : null);
-      if (target !== null) setChapterIndex(target);
-      if (saved?.scrollRatio && target !== null) pendingScroll.current = { chapterIndex: target, ratio: saved.scrollRatio };
+      // ?chapter= ile gelindiyse bölüm zaten o; kayıt aynı bölümdeyse oranı da uygulanır.
+      const plan = resumePlan(saved, savedIndex, requested);
+      if (!plan) return;
+      if (requested === null) setChapterIndex(plan.chapterIndex);
+      if (plan.pending) pendingScroll.current = plan.pending;
     });
   }, [isGuest, requestedChapter, story, storyId]);
 
