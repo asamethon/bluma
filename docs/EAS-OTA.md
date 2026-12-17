@@ -190,15 +190,24 @@ operasyon kaydına ekleyin; yalnızca “son grup” ifadesine güvenmeyin.
 
 ## v4 4.0.0: mağazadan önce production OTA (Aralık 2026)
 
-v4 4.0.0 production build'leri alındı ama mağazada değil: iOS **4.0.0 (32)**,
-runtime `7e12ed6c2dde19f41cdfec3edbd626ad40b933a1`; Android **4.0.0 (25)**, runtime
-`3eaf249ea9c713fda91ef8b4ebe0f85fc051e56a` (commit `b062b3e`). Bu build'ler
-`production` kanalında; TestFlight'taki 4.0.0 production OTA'larını buradan alır.
+> **18 Aralık 2026 — 4.0.0 (32/25) kaydı geçersiz.** Güncelleme artık soğuk
+> açılışta native taraf tarafından yüklenir (bkz. "Güncellemenin uygulanması");
+> bu `app.json` değişikliği native, fingerprint'i değiştirdi. Sürüm 4.0.0 kalır,
+> yeni build'ler **iOS 4.0.0 (33)** ve **Android 4.0.0 (26)**, commit'in runtime'ı
+> iOS `303f4f8876649d3b3904d45ef16d5b9f507641ea`, Android
+> `b7ea766f26b01b51e3144950950997447eb9b8d9`. 32/25 kayıtları
+> `store-runtimes.json`'dan çıkarıldı (dökümleri `scripts/ota/fingerprints/`'te
+> duruyor); 33/26 alınınca aşağıdaki "1. Kayıt" yeniden yapılır. TestFlight
+> 4.0.0 (32) `v4/native`'den çıkan OTA'ları artık almaz; 33'e güncellenmeli.
+
+v4 4.0.0 production build'leri mağazada değil, TestFlight / iç testte:
+iOS **4.0.0 (33)**, Android **4.0.0 (26)** (runtime'lar yukarıda). Bu build'ler
+`production` kanalında; 4.0.0 production OTA'larını buradan alır.
 3.0.1'in production OTA'ları (iOS `0e6c0a0d…`, Android `6faea22a…`) aynı
 `production` dalında yaşar ve bu akıştan etkilenmez:
 
 - **Runtime ayrı.** Bir EAS Update yalnız aynı runtime'ı taşıyan build'e iner.
-  v4 paketi `7e12ed6c`/`3eaf249e` ile yüklenir; 3.0.1 binary'leri onu hiç görmez.
+  v4 paketi `303f4f88`/`b7ea766f` ile yüklenir; 3.0.1 binary'leri onu hiç görmez.
 - **Kayıt platform başına liste.** `scripts/ota/store-runtimes.json` 3.0.1 ve
   4.0.0'ı birlikte tutar. `publish --channel production-candidate` paketin
   fingerprint'ini listede arar; v4 dalından çıkan paket yalnız 4.0.0 ile eşleşir.
@@ -216,23 +225,28 @@ runtime `7e12ed6c2dde19f41cdfec3edbd626ad40b933a1`; Android **4.0.0 (25)**, runt
 fingerprint girdisi, betik eklemek runtime'ı kaydırır (denendi: iOS
 `7e12ed6c` → `2f6ca3ad`). Komut `node scripts/ota/release.cjs record-build`.
 
-### 1. Kayıt (bir kez; bu belgeyi getiren PR birleşince)
+### 1. Kayıt (her yeni 4.0.0 build'inden sonra bir kez)
 
-OTA klasöründe, `origin/v4/native` üstünde, temiz kurulumla:
+Build'ler bittikten sonra, OTA klasöründe, build'in commit'inde, temiz kurulumla.
+`--runtime` değerini EAS build sayfasından alın; beklenen iOS `303f4f88…`,
+Android `b7ea766f…`.
 
 ```bash
 cd ~/Desktop/fantasy/bluma-faz3 && git fetch origin && git checkout --detach origin/v4/native
 yarn install --frozen-lockfile && git status --porcelain   # çıktı boş olmalı
 # Kuru çalıştırma: yazmadan, kaydedilecek listeyi basar.
-node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (32)" --runtime 7e12ed6c2dde19f41cdfec3edbd626ad40b933a1 --dry-run
-node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (32)" --runtime 7e12ed6c2dde19f41cdfec3edbd626ad40b933a1
-node scripts/ota/release.cjs record-build --platform android --build "4.0.0 (25)" --runtime 3eaf249ea9c713fda91ef8b4ebe0f85fc051e56a
-node scripts/ota/release.cjs store-match --platform all   # "ios … 4.0.0 (32) ile aynı", "android … 4.0.0 (25) ile aynı"
-git switch -c v4/ota-kayit-4.0.0
+node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (33)" --runtime 303f4f8876649d3b3904d45ef16d5b9f507641ea --dry-run
+node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (33)" --runtime 303f4f8876649d3b3904d45ef16d5b9f507641ea
+node scripts/ota/release.cjs record-build --platform android --build "4.0.0 (26)" --runtime b7ea766f26b01b51e3144950950997447eb9b8d9
+node scripts/ota/release.cjs store-match --platform all   # "ios … 4.0.0 (33) ile aynı", "android … 4.0.0 (26) ile aynı"
+git switch -c v4/ota-kayit-4.0.0-33
 git add scripts/ota/store-runtimes.json scripts/ota/fingerprints
-git commit -m "chore(ota): v4 4.0.0 mağaza runtime kaydı (iOS 32, Android 25)"
-git push -u origin v4/ota-kayit-4.0.0 && gh pr create --base v4/native --fill
+git commit -m "chore(ota): v4 4.0.0 mağaza runtime kaydı (iOS 33, Android 26)"
+git push -u origin v4/ota-kayit-4.0.0-33 && gh pr create --base v4/native --fill
 ```
+
+Listede 4.0.0 için tek kayıt olmalı (`--store-build 4.0.0` tek eşleşme ister);
+32/25 kayıtları bu yüzden çıkarıldı.
 
 `--runtime` EAS'ın build için gösterdiği runtime'dır: bu commit'in fingerprint'i
 onunla başlamıyorsa kayıt yazılmaz (yanlış commit, kirli `node_modules`).
@@ -255,10 +269,27 @@ yarn ota:promote --group CANDIDATE_GROUP_UUID --store-build 4.0.0 --percentage 1
 ```
 
 Promote'un döndürdüğü production grup UUID'sini **v4'ün sağlam grubu** olarak
-ayrı yazın (3.0.1'inkiyle karıştırmayın). TestFlight 4.0.0 (32) ve Android
-4.0.0 (25), sonraki soğuk açılışta paketi alır. Mağaza yayınından (~22 Aralık)
+ayrı yazın (3.0.1'inkiyle karıştırmayın). TestFlight 4.0.0 (33) ve Android
+4.0.0 (26), sonraki soğuk açılışta paketi alır (splash'te ≤4 sn bekler; yetişmezse
+bir sonraki açılışta). Mağaza yayınından (~22 Aralık)
 sonra v4 yayınları da `--percentage 10` ile başlar ve `rollout --store-build
 4.0.0` ile artırılır.
+
+### 2b. TestFlight 4.0.0 (33) kontrolü (native açılış)
+
+1. 33'ü kur, bir kez aç-kapat (ilk açılış yalnız `bluma.ota.lastLaunchedUpdate` kaydı yapar).
+2. Görünür küçük bir değişiklikle aday yayınla + `promote` (yukarıdaki 2. adım).
+3. Uygulamayı app switcher'dan tamamen kapat, Wi-Fi'de aç: splash en fazla ~4 sn
+   kalmalı, uygulama **doğrudan yeni paketle** açılmalı; "Yeni sürüm yükleniyor"
+   yazısı ve ikinci splash olmamalı, çökme olmamalı.
+4. Sentry'de bu açılışın etiketi `ota.updateId` = yeni grup kimliği; Firebase
+   DebugView'de (ya da ertesi gün raporda) `ota_applied { source: native_launch, kind: update }`.
+5. Yavaş bağlantı: ikinci bir paket yayınla, Ayarlar › Geliştirici › Network Link
+   Conditioner "3G" ya da "Very Bad Network" ile aç: ~4 sn sonra eski paketle açılmalı;
+   uygulamayı kapatıp tekrar açınca yeni paket gelmeli.
+6. Uçak modunda aç: beklemeden açılmalı.
+7. 30 dk+ arka planda bekletip dön: ekran değişmemeli, reload olmamalı; sonraki
+   soğuk açılışta paket uygulanmalı.
 
 ### 3. Geri alma (yalnız 4.0.0)
 
@@ -266,8 +297,8 @@ sonra v4 yayınları da `--percentage 10` ile başlar ve `rollout --store-build
 # Önceki sağlam v4 grubu varsa ona dönün:
 yarn ota:rollback --group GOOD_V4_PRODUCTION_GROUP_UUID --store-build 4.0.0 --message "v4: geri alındı"
 # İlk v4 OTA'sıysa (sağlam grup yok) binary'deki pakete dönün, platform başına:
-yarn ota:embedded --platform ios --runtime 7e12ed6c2dde19f41cdfec3edbd626ad40b933a1 --message "v4: gömülü pakete dönüş"
-yarn ota:embedded --platform android --runtime 3eaf249ea9c713fda91ef8b4ebe0f85fc051e56a --message "v4: gömülü pakete dönüş"
+yarn ota:embedded --platform ios --runtime 303f4f8876649d3b3904d45ef16d5b9f507641ea --message "v4: gömülü pakete dönüş"
+yarn ota:embedded --platform android --runtime b7ea766f26b01b51e3144950950997447eb9b8d9 --message "v4: gömülü pakete dönüş"
 ```
 
 Bu komutlar yalnız 4.0.0 runtime'ına yazar; 3.0.1 kullanıcıları etkilenmez.
