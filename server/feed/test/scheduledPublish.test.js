@@ -154,6 +154,14 @@ describe('planlı yayın (Firestore emülatörü)', { skip: !HOST && 'FIRESTORE_
     assert.equal((await publishDueChapters(context())).failed, 0);
   });
 
+  it('izin listesi (4.12c): dakikalık iş prömiyer duyurusunu yalnız listedekine yazar', async () => {
+    await plant('s1');
+    const job = { pool, firestore: () => firestore, notifier, noticeAllowlist: ['takipci'] };
+    assert.equal((await runMinute({ ...job, flags: { scheduledPublish: true, premiere: true } })).published, 1);
+    await waitFor(() => sent.length > 0);
+    assert.deepEqual(sent.map(notice => [notice.doc.userId, notice.doc.type]), [['takipci', 'premiere_started']]);
+  });
+
   it('bayrak kapalıyken dakikalık iş hiçbir şey yayınlamaz; açılınca yayınlar', async () => {
     await plant('s8');
     const job = { pool, notifier, firestore: () => firestore };

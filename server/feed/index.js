@@ -28,7 +28,8 @@ const flags = (() => {
   }
 })();
 
-// Sadık Okur + dönüm noktası bildirimleri yalnız bu uid'lere (lib/noticeAllowlist.js). /config'e girmez.
+// Sadık Okur, dönüm noktası, prömiyer başladı ve yeni soru bildirimleri yalnız bu uid'lere
+// (lib/noticeAllowlist.js). /config'e girmez.
 const noticeAllowlist = parseAllowlist(process.env.NOTICE_ALLOWLIST);
 console.log(allowlistLogLine(noticeAllowlist));
 
@@ -47,6 +48,7 @@ const app = createApp({
   notifier: firestoreNotifier,
   songs,
   firestore: adminFirestore,
+  noticeAllowlist,
 });
 
 startJobs({ pool, notifier: firestoreNotifier, songs: matcher, youtubeEnabled: youtube.enabled });

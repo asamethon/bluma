@@ -445,8 +445,9 @@ Değiştirdikten sonra `systemctl daemon-reload && systemctl restart bluma-feed`
 Environment='NOTICE_ALLOWLIST=<UID1>,<UID2>'
 ```
 
-`loyal_reader` ve `milestone` bildirimleri yalnız bu uid'lere gider, diğerleri bekler (bkz.
-docs/V4-FAZ4-PLANI.md §12-13). `/config`'te görünmez; `journalctl -u bluma-feed` açılışta
+`loyal_reader` ve `milestone` bildirimleri yalnız bu uid'lere gider, diğerleri bekler;
+`premiere_started` ve `question_received` listede olmayana hiç yazılmaz (bkz. docs/V4-FAZ4-PLANI.md
+§12-13, §12-14). `/config`'te görünmez; `journalctl -u bluma-feed` açılışta
 `[notices] izin listesi: N uid` yazmalı.
 
 ### 8d. Geri alma

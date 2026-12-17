@@ -7,6 +7,7 @@
 // takipçiler" açık ve takip etmiyorsun. Engel, kapalı kutudan ayırt edilmez (questions_closed).
 import { withTransaction } from '../db.js';
 import { BadRequest } from '../lib/cursor.js';
+import { allowedRecipient } from '../lib/noticeAllowlist.js';
 import { questionReceivedNotice } from '../lib/questionNotices.js';
 import { follows, notBlocked } from '../lib/visibility.js';
 import { HttpError } from './createPost.js';
@@ -82,7 +83,8 @@ export function parseQuestion(input) {
   return { body, anonymous: input.anonymous === true };
 }
 
-export async function askQuestion(pool, notifier, viewer, recipient, input) {
+/** `noticeAllowlist` (PR 4.12c): alıcı listede değilse soru yazılır, bildirimi atlanır (bekletilmez). */
+export async function askQuestion(pool, notifier, viewer, recipient, input, { noticeAllowlist = null } = {}) {
   const { question, notice } = await withTransaction(pool, async tx => {
     // Aynı soranın eşzamanlı istekleri sırayla sayılsın (günlük sınır).
     await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`ask:${viewer}`]);
@@ -112,6 +114,7 @@ export async function askQuestion(pool, notifier, viewer, recipient, input) {
     };
   });
   // Bildirim yanıtı bekletmez; yazılamazsa soru geçerli kalır.
+  if (!allowedRecipient(noticeAllowlist, recipient)) return { question };
   notifier.questionNotices([notice])
     .catch(error => console.error('[questions] bildirim yazılamadı:', error.message));
   return { question };

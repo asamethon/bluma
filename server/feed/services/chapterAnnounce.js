@@ -9,6 +9,9 @@
 // Kimlik deterministik (newChapter_<chapterId>_<uid>): iş yeniden koşsa ikinci bildirim yok.
 // Prömiyerli bölümde (ve `premiere` bayrağı açıkken) tür `premiere_started` (PR 4.8): aynı
 // alıcılar, "Prömiyer başladı" metni, kimlik premiereStarted_<chapterId>_<uid>.
+// İzin listesi (PR 4.12c, context.noticeAllowlist): `premiere_started` yalnız listedekilere;
+// diğerlerine bu bölüm için bildirim hiç yazılmaz (bekletilmez). `new_chapter` süzülmez.
+import { allowedRecipient } from '../lib/noticeAllowlist.js';
 import { readerNotice } from './readerNotices.js';
 
 // features/notifications/utils/announcementRecipients.ts ile aynı.
@@ -51,10 +54,10 @@ async function excluded(pool, storyId, authorId) {
 }
 
 /**
- * context: { pool, firestore, notifier }; chapter: { storyId, chapterId, authorId, storyTitle,
+ * context: { pool, firestore, notifier, noticeAllowlist? }; chapter: { storyId, chapterId, authorId, storyTitle,
  * chapterNumber, exclude (Hatırlat diyenler), premiere }. Dönen: yazılmak istenen bildirim sayısı.
  */
-export async function announceScheduledChapter({ pool, firestore, notifier }, chapter) {
+export async function announceScheduledChapter({ pool, firestore, notifier, noticeAllowlist = null }, chapter) {
   const { storyId, chapterId, authorId, storyTitle, chapterNumber, exclude = [], premiere = false } = chapter;
   const [{ rows: followers }, readers, skip, { rows: [author] }] = await Promise.all([
     pool.query('SELECT follower_id FROM follows WHERE followee_id = $1', [authorId]),
@@ -64,7 +67,7 @@ export async function announceScheduledChapter({ pool, firestore, notifier }, ch
   ]);
   const drop = new Set([...exclude, ...skip]);
   const recipients = announcementRecipients(authorId, followers.map(row => row.follower_id), readers)
-    .filter(id => !drop.has(id));
+    .filter(id => !drop.has(id) && (!premiere || allowedRecipient(noticeAllowlist, id)));
   if (!recipients.length) return 0;
   const name = author?.display_name || author?.username || 'Takip ettiğin bir yazar';
   const notices = recipients.map(userId => readerNotice({
