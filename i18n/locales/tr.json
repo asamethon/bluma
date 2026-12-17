@@ -897,7 +897,13 @@
     "questionsDigestTitle": "Yeni soruların var",
     "questionsDigestMessage": "Bugün {{count}} yeni soru daha geldi. Gelen sorulara bak.",
     "questionAnsweredTitle": "Sorun yanıtlandı",
-    "questionAnsweredMessage": "{{name}} soruna yanıt verdi."
+    "questionAnsweredMessage": "{{name}} soruna yanıt verdi.",
+    "milestoneReadersTitle": "Hikâyen {{value, number}} okura ulaştı",
+    "milestoneReadersMessage": "\"{{story}}\" hikâyesini {{value, number}} farklı kişi okudu.",
+    "milestoneFollowersTitle": "İlk {{value, number}} takipçin",
+    "milestoneFollowersMessage": "Artık {{value, number}} kişi seni takip ediyor.",
+    "milestoneChaptersTitle": "{{value, number}}. bölümünü yayınladın",
+    "milestoneChaptersMessage": "\"{{story}}\" hikâyesinin {{value, number}}. bölümü yayında."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",

@@ -875,7 +875,13 @@
     "questionsDigestTitle": "你有新的问题",
     "questionsDigestMessage": "今天又收到 {{count}} 个问题，去看看吧。",
     "questionAnsweredTitle": "你的问题有了回答",
-    "questionAnsweredMessage": "{{name}}回答了你的问题。"
+    "questionAnsweredMessage": "{{name}}回答了你的问题。",
+    "milestoneReadersTitle": "你的故事已有 {{value, number}} 位读者",
+    "milestoneReadersMessage": "已有 {{value, number}} 位不同的读者读过《{{story}}》。",
+    "milestoneFollowersTitle": "你的前 {{value, number}} 位关注者",
+    "milestoneFollowersMessage": "现在有 {{value, number}} 人关注你。",
+    "milestoneChaptersTitle": "你发布了第 {{value, number}} 章",
+    "milestoneChaptersMessage": "《{{story}}》第 {{value, number}} 章已发布。"
   },
   "comments": {
     "writeOrAttach": "请写下评论或附加图片。",

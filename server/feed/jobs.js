@@ -14,8 +14,11 @@
 // Gecelik iş (PR 4.11, 03:30 İstanbul): Sadık Okurlar (services/loyalRanking.js). Liste bayraktan
 // bağımsız hesaplanır; `loyal_reader` bildirimi yalnız `loyalReaders` bayrağı açıkken ve dolum
 // gecesi değilken. Elle koşu: scripts/loyal-night.js.
+// Dönüm noktaları (PR 4.12): dakikalık turda sync'in tespit ettiği bekleyen eşiklerin bildirimi
+// (services/milestoneDelivery.js). `milestones` bayrağı kapalıyken bekleyenler bildirimsiz kapanır.
 import { closeExpiredPolls } from './services/chapterRelease.js';
 import { runLoyalNight } from './services/loyalRanking.js';
+import { deliverMilestones } from './services/milestoneDelivery.js';
 import { closeDuePremieres } from './services/premiereClose.js';
 import { cleanupQuestions } from './services/questionAdmin.js';
 import { publishDueChapters } from './services/scheduledPublish.js';
@@ -80,6 +83,19 @@ export async function runPremiereMinute(context) {
   }
 }
 
+/** Dönüm noktası bildirimleri (bayrak kapalıysa bekleyenler `skipped`). */
+export async function runMilestoneMinute(context) {
+  try {
+    const counts = await deliverMilestones(context);
+    const busy = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `${k}:${n}`).join(' ');
+    if (busy) console.log(`[jobs] milestones: ${busy}`);
+    return counts;
+  } catch (error) {
+    console.error('[jobs] milestones başarısız:', error.message);
+    return null;
+  }
+}
+
 /** `firestore`: Admin Firestore'u döndüren fonksiyon (ilk kullanımda kurulur). */
 export function startMinuteJobs(context) {
   let running = false;
@@ -89,6 +105,7 @@ export function startMinuteJobs(context) {
     try {
       await runMinute(context);
       await runPremiereMinute(context);
+      await runMilestoneMinute(context);
     } finally {
       running = false;
     }

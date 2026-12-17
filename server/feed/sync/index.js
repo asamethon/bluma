@@ -11,11 +11,14 @@
 //   stories (yayındakiler)         → stories + olay kartları (sync/events.js)
 //   stories/*/chapterExtras (grup) → chapter_extras_mirror (v4 Faz 4: soundtrack)
 //   users/*/storyMutes (grup)      → story_mutes (v4 Faz 4: hikâye bildirimlerini kapatma)
+// Dönüm noktaları (v4 Faz 4, PR 4.12): stories ve follows aynası eşik geçişlerini
+// milestones_reached'e yazar (services/milestones.js); bildirimi API'nin dakikalık işi gönderir.
 // İlk tam eşitlemede olay üretilmez (sync/events.js); yeni kaynakların olayı yok.
 import { applicationDefault, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { createPool } from '../db.js';
 import { firestoreNotifier } from '../lib/firestoreNotifier.js';
+import { firestoreReaderCounter, followerMilestoneHooks } from '../services/milestones.js';
 import { storyEventHooks } from './events.js';
 import { blockRow, chapterExtrasRow, conversationRow, followRow, storyMuteRow, storyRow, userRow } from './mappers.js';
 import { mirrorSource } from './mirrorSource.js';
@@ -37,11 +40,12 @@ const publishedStories = firestore.collection('stories').where('isPublished', '=
 
 const mirrors = [
   mirrorSource(pool, { source: 'users', table: 'users', query: firestore.collection('users'), toRow: userRow, hooks: userPurgeHooks(pool) }),
-  mirrorSource(pool, { source: 'follows', table: 'follows', query: firestore.collectionGroup('following'), toRow: followRow }),
+  mirrorSource(pool, { source: 'follows', table: 'follows', query: firestore.collectionGroup('following'), toRow: followRow,
+    hooks: followerMilestoneHooks(pool) }),
   mirrorSource(pool, { source: 'blocks', table: 'blocks', query: firestore.collectionGroup('blocked'), toRow: blockRow }),
   mirrorSource(pool, { source: 'conversations', table: 'conversations', query: firestore.collection('conversations'), toRow: conversationRow }),
   mirrorSource(pool, { source: 'stories', table: 'stories', query: publishedStories, toRow: storyRow,
-    hooks: storyEventHooks(pool, { notifier: firestoreNotifier, firestore }) }),
+    hooks: storyEventHooks(pool, { notifier: firestoreNotifier, firestore, countReaders: firestoreReaderCounter(firestore) }) }),
   mirrorSource(pool, { source: 'chapterExtras', table: 'chapter_extras_mirror', query: firestore.collectionGroup('chapterExtras'), toRow: chapterExtrasRow }),
   mirrorSource(pool, { source: 'storyMutes', table: 'story_mutes', query: firestore.collectionGroup('storyMutes'), toRow: storyMuteRow }),
 ];

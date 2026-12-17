@@ -13,24 +13,33 @@
 // --plan N: FIRESTORE_EMULATOR_HOST ile çalışan EMÜLATÖRDE hikâyeye N dakika sonrasına planlı bölüm
 // (scheduledChapters + nextChapter) yazar; sync çalışıyorsa ayna, `scheduledPublish` bayrağı açık
 // API'de dakikalık iş yayınlar. Emülatör adresi yoksa Firestore'a hiç dokunulmaz (canlıya yazmaz).
+// --readers N / --followers N (PR 4.12, yalnız bunlar; Postgres demo verisine dokunmaz): EMÜLATÖRDE
+// hikâyenin farklı okurunu / yazarın takipçisini tam N yapar (scripts/milestoneDemo.js). 9 → 10
+// dönüm noktası geçişidir; sync + `milestones` bayraklı API çalışıyorsa yazara tek bildirim.
 import pg from 'pg';
 import { refreshLoyalReaders } from '../services/loyalRanking.js';
 import { DEMO_USERS } from './demoContent.js';
 import { assertLocalDevDb } from './localDb.js';
+import { seedMilestonesInEmulator } from './milestoneDemo.js';
 import { seedPremiere } from './premiereDemo.js';
 import { seedQuestions } from './questionsDemo.js';
 
 function args(argv) {
-  const out = { story: null, plan: null, premiere: true, room: 'open' };
+  const out = { story: null, plan: null, premiere: true, room: 'open', readers: null, followers: null };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--story') out.story = argv[++i];
     else if (argv[i] === '--plan') out.plan = Number(argv[++i]);
     else if (argv[i] === '--no-premiere') out.premiere = false;
     else if (argv[i] === '--room') out.room = argv[++i];
+    else if (argv[i] === '--readers') out.readers = Number(argv[++i]);
+    else if (argv[i] === '--followers') out.followers = Number(argv[++i]);
   }
   if (!['open', 'closed', 'none'].includes(out.room)) throw new Error('--room: open, closed ya da none.');
   if (!out.story) throw new Error('--story <id> gerekli.');
   if (out.plan !== null && !(out.plan > 0)) throw new Error('--plan: dakika (> 0).');
+  for (const key of ['readers', 'followers']) {
+    if (out[key] !== null && !(Number.isInteger(out[key]) && out[key] >= 0)) throw new Error(`--${key}: sayı (>= 0).`);
+  }
   return out;
 }
 
@@ -114,6 +123,12 @@ async function main() {
     const { rows: [story] } = await client.query('SELECT id, author_id, chapter_ids FROM stories WHERE id = $1',
       [opts.story]);
     if (!story) throw new Error(`Hikâye aynada yok (${opts.story}). Önce dev-db.sh setup ya da sync çalıştır.`);
+    if (opts.readers !== null || opts.followers !== null) {
+      const done = await seedMilestonesInEmulator(story.id, story.author_id, opts);
+      console.log(`Dönüm noktası verisi (emülatör): ${JSON.stringify(done)}. Bildirim için API'de`
+        + ` FEATURE_FLAGS='{"milestones":true}' ve sync açık olmalı.`);
+      return;
+    }
     if (!story.chapter_ids.length) throw new Error('Hikâyenin kalıcı bölüm kimliği (chapter_ids) yok.');
     const result = await seedPostgres(client, story, opts.room);
     console.log(`Yazar demo verisi: ${story.id} · ${result.finishes} bitiş (${result.readers} okur), soundtrack,`

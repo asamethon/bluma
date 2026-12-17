@@ -26,6 +26,8 @@ type NotificationType =
   // Planlı yayın (Akış servisi, PR 4.2/4.7): plan iptal edildi · yazara plan yayınlanamadı.
   | 'chapter_postponed'
   | 'schedule_failed'
+  // Dönüm noktası (Akış servisi, PR 4.12): yazara okur · takipçi · bölüm eşiği; kutlama ekranı açar.
+  | 'milestone'
   | 'welcome'
   | 'conversation_announcement'
   | 'board_post'
@@ -65,6 +67,12 @@ export interface Notification {
     count?: number;
     authorId?: string;
     authorName?: string;
+    /** Dönüm noktası (PR 4.12): ölçü, eşik, ilk bölümden bu yana gün, kartın künyesi ve kapağı. */
+    metric?: 'readers' | 'followers' | 'chapters';
+    value?: number;
+    days?: number | null;
+    handle?: string | null;
+    coverImage?: string | null;
     boardOwnerId?: string;
     url?: string;
     route?: string;

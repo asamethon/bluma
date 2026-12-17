@@ -875,7 +875,13 @@
     "questionsDigestTitle": "新しい質問があります",
     "questionsDigestMessage": "今日はさらに{{count}}件の質問が届きました。確認しましょう。",
     "questionAnsweredTitle": "質問に回答がありました",
-    "questionAnsweredMessage": "{{name}}さんがあなたの質問に回答しました。"
+    "questionAnsweredMessage": "{{name}}さんがあなたの質問に回答しました。",
+    "milestoneReadersTitle": "あなたの物語が{{value, number}}人の読者に届きました",
+    "milestoneReadersMessage": "{{value, number}}人が「{{story}}」を読みました。",
+    "milestoneFollowersTitle": "最初の{{value, number}}人のフォロワー",
+    "milestoneFollowersMessage": "{{value, number}}人があなたをフォローしています。",
+    "milestoneChaptersTitle": "第{{value, number}}章を公開しました",
+    "milestoneChaptersMessage": "「{{story}}」の第{{value, number}}章が公開されました。"
   },
   "comments": {
     "writeOrAttach": "コメントを入力するか、画像を添付してください。",

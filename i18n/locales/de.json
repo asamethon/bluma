@@ -875,7 +875,13 @@
     "questionsDigestTitle": "Du hast neue Fragen",
     "questionsDigestMessage": "Heute kamen {{count}} weitere Fragen. Schau sie dir an.",
     "questionAnsweredTitle": "Deine Frage wurde beantwortet",
-    "questionAnsweredMessage": "{{name}} hat deine Frage beantwortet."
+    "questionAnsweredMessage": "{{name}} hat deine Frage beantwortet.",
+    "milestoneReadersTitle": "Deine Geschichte hat {{value, number}} Leser erreicht",
+    "milestoneReadersMessage": "{{value, number}} verschiedene Menschen haben „{{story}}“ gelesen.",
+    "milestoneFollowersTitle": "Deine ersten {{value, number}} Follower",
+    "milestoneFollowersMessage": "Dir folgen jetzt {{value, number}} Menschen.",
+    "milestoneChaptersTitle": "Du hast Kapitel {{value, number}} veröffentlicht",
+    "milestoneChaptersMessage": "Kapitel {{value, number}} von „{{story}}“ ist online."
   },
   "comments": {
     "writeOrAttach": "Bitte schreibe einen Kommentar oder füge ein Bild an.",

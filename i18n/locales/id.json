@@ -875,7 +875,13 @@
     "questionsDigestTitle": "Ada pertanyaan baru",
     "questionsDigestMessage": "Hari ini masuk {{count}} pertanyaan lagi. Coba lihat.",
     "questionAnsweredTitle": "Pertanyaanmu dijawab",
-    "questionAnsweredMessage": "{{name}} menjawab pertanyaanmu."
+    "questionAnsweredMessage": "{{name}} menjawab pertanyaanmu.",
+    "milestoneReadersTitle": "Ceritamu mencapai {{value, number}} pembaca",
+    "milestoneReadersMessage": "{{value, number}} orang berbeda telah membaca \"{{story}}\".",
+    "milestoneFollowersTitle": "{{value, number}} pengikut pertamamu",
+    "milestoneFollowersMessage": "Sekarang {{value, number}} orang mengikutimu.",
+    "milestoneChaptersTitle": "Kamu menerbitkan bab ke-{{value, number}}",
+    "milestoneChaptersMessage": "Bab ke-{{value, number}} \"{{story}}\" sudah terbit."
   },
   "comments": {
     "writeOrAttach": "Silakan tulis komentar atau lampirkan gambar.",

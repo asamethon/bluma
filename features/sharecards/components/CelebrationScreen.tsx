@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useCelebrationView } from '../hooks/useCelebrationView';
 import { useShareCard } from '../hooks/useShareCard';
 import type { CardSpec } from '../types';
 import { celebrationCopy } from '../utils/celebrationCopy';
@@ -14,8 +15,8 @@ import { ShareActions } from './ShareActions';
 
 /**
  * Kutlama (dönüm noktası, Sadık Okur, İlk okurlar): "Bin kişi olduk"
- * ekranının düzeni + paylaşılabilir kart. Konfeti yok. Bildirimden açılma
- * 4.11/4.12'de; bu PR'da rota ve Native testler girişi.
+ * ekranının düzeni + paylaşılabilir kart. Konfeti yok. Dönüm noktası `milestone`
+ * bildiriminden açılır (PR 4.12): Story birincil, Kaydet · Mesaj ikincil.
  */
 export function CelebrationScreen({ spec }: { spec: CardSpec | null }) {
   const { colors } = useTheme();
@@ -24,6 +25,7 @@ export function CelebrationScreen({ spec }: { spec: CardSpec | null }) {
   const insets = useSafeAreaInsets();
   const card = useShareCard(spec);
   const copy = spec ? celebrationCopy(spec) : null;
+  useCelebrationView(spec?.kind);
   const close = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)'));
 
   return (
@@ -44,7 +46,7 @@ export function CelebrationScreen({ spec }: { spec: CardSpec | null }) {
           <Animated.View entering={FadeIn.delay(150).duration(500)} style={styles.stage}>
             <CardStage spec={spec} format="story" cardRef={card.cardRef} maxWidthRatio={0.62} />
           </Animated.View>
-          <ShareActions secondary={['save']} busy={card.busy} onRun={card.run} />
+          <ShareActions secondary={spec.kind === 'milestone' ? ['save', 'message'] : ['save']} busy={card.busy} onRun={card.run} />
         </View>
       )}
     </Screen>
