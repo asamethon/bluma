@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Radius, Spacing, useTheme } from "@/constants/theme";
 import { IconButton } from "./IconButton";
 import { Text } from "./Text";
+import { useAndroidKeyboardInset } from "./useAndroidKeyboardInset";
 import { useSheetTransition } from "./useSheetTransition";
 
 /** Sayfa kendi paletini dayatabilir (okuyucu sepya/siyah modu gibi). */
@@ -60,6 +61,7 @@ export function Sheet({
   const { colors, shadows } = useTheme();
   const insets = useSafeAreaInsets();
   const transition = useSheetTransition(visible, onClosed);
+  const androidKeyboard = useAndroidKeyboardInset();
   const border = palette?.border ?? colors.border;
 
   if (!transition.mounted) return null;
@@ -67,10 +69,11 @@ export function Sheet({
   return (
     <Modal visible transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
       {/* Klavye açılınca sayfa yukarı kalkar; aksi halde arama alanı klavyenin
-          altında kalıyordu. */}
+          altında kalıyordu. iOS'ta KeyboardAvoidingView; Android'de pay
+          `useAndroidKeyboardInset`'ten gelir (nedeni orada). */}
       <KeyboardAvoidingView
-        style={styles.root}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={[styles.root, { paddingBottom: androidKeyboard }]}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <Animated.View style={[styles.backdrop, { backgroundColor: colors.overlay }, transition.backdropStyle]}>
           <Pressable style={styles.fill} accessibilityLabel={title} onPress={onBackdropPress ?? onClose} />
