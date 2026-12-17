@@ -17,7 +17,11 @@ import { useBootSequence } from '@/features/bootstrap/hooks/useBootSequence';
 import { useNavigationTheme } from '@/features/bootstrap/hooks/useNavigationTheme';
 import { useNotificationRouting } from '@/features/bootstrap/hooks/useNotificationRouting';
 import { useScreenTracking } from '@/features/bootstrap/hooks/useScreenTracking';
+import { OtaSplashCover } from '@/features/updates/components/OtaSplashCover';
+import { useOtaGate } from '@/features/updates/hooks/useOtaGate';
+import { useOtaRouteMemory } from '@/features/updates/hooks/useOtaRouteMemory';
 import { useOtaUpdates } from '@/features/updates/hooks/useOtaUpdates';
+import { startOtaLaunch } from '@/features/updates/services/otaRuntime';
 import { useRemoteFlags } from '@/features/flags/hooks/useRemoteFlags';
 import { useCelebrationGate } from '@/features/celebration/hooks/useCelebrationGate';
 import { useMilestoneGate } from '@/features/milestone/hooks/useMilestoneGate';
@@ -37,6 +41,8 @@ import { Provider } from 'react-redux';
 SplashScreen.preventAutoHideAsync();
 configureGoogleSignIn();
 initSentry();
+// Native splash açıkken OTA kontrolü (≤3 sn) ve varsa indirme (≤15 sn) → reloadAsync.
+startOtaLaunch();
 
 /** Açılış ekranının arkasındaki koyu mor zemin (tema yüklenmeden önce görünür). */
 const BOOT_BACKGROUND = '#2A1B52';
@@ -60,6 +66,8 @@ function RootLayoutInner() {
   useScreenTracking();
   useNotificationRouting(appReady);
   useOtaUpdates(appReady);
+  useOtaRouteMemory(appReady);
+  const otaSettled = useOtaGate(state => state.coldSettled);
   useRemoteFlags(appReady);
   useMilestoneGate(appReady);
   useCelebrationGate(appReady);
@@ -68,7 +76,9 @@ function RootLayoutInner() {
     if (fontsLoaded) SplashScreen.hideAsync();
   }, [fontsLoaded]);
 
-  if (!fontsLoaded) return null;
+  // OTA kararı verilene kadar native splash'in birebir kopyası (native splash'in
+  // altında); indirme uzarsa native splash kalkar, kopyada yazı belirir.
+  if (!fontsLoaded || !otaSettled) return <OtaSplashCover always />;
 
   // Banlı cihazda uygulama hiç açılmaz; kurallar yazmayı zaten reddediyor,
   // buradaki ekran kullanıcıya sebebini söyler. Karar perdenin arkasında
@@ -108,6 +118,7 @@ function RootLayoutInner() {
                 <UndoToast />
               </GuestProvider>
               <BootSplash visible={!appReady} onIntroFinished={onIntroFinished} />
+              <OtaSplashCover />
             </ErrorBoundary>
           </BottomSheetModalProvider>
         </ThemeProvider>

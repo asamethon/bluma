@@ -2655,5 +2655,8 @@
       "romance": "Romantizm",
       "fantasy": "Fantastik Kurgu"
     }
+  },
+  "updates": {
+    "installing": "جارٍ تثبيت الإصدار الجديد"
   }
 }

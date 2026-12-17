@@ -2643,5 +2643,8 @@
       "romance": "Romantizm",
       "fantasy": "Fantastik Kurgu"
     }
+  },
+  "updates": {
+    "installing": "새 버전 설치 중"
   }
 }

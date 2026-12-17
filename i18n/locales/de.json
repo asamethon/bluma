@@ -2644,5 +2644,8 @@
       "romance": "Romantizm",
       "fantasy": "Fantastik Kurgu"
     }
+  },
+  "updates": {
+    "installing": "Neue Version wird installiert"
   }
 }
