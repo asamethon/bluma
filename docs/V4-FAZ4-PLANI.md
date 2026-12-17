@@ -648,6 +648,13 @@ iş (PR 4.14):
   `schedule_failed`, `report_resolved` ve diğer v4 türleri için ayar yok: yalnız genel `pushNotifications`
   ile susturulur, hikâye bildirimini kapatan da alır. Yukarıdaki "süzgeçsiz" eşleme bu boşluğu bırakıyor;
   4.14'te bu türlere de bir kategori (yeni ya da var olan) verilip verilmeyeceği kararlaştırılacak.
+- **`announce.js --locale` filtresi v4'te YOK (17 Aralık 2026):** canlıdaki `announce.js`'te var (Wrapped push
+  dil filtresi, `release/3.0.2` 11c3189 + dil sayımı 0aa2024: dil `userPushTokens.language`, yoksa
+  `users/{uid}/private/account.signupLanguage`; dili bilinmeyen dahil edilir ve ayrıca sayılır).
+  `v4/native`'deki `server/push-worker/announce.js` bu filtreyi taşımıyor. 4.14'te push-worker v4'ten
+  rsync edilmeden **önce** filtre v4'e taşınmalı; yoksa rsync canlıdaki filtreyi siler ve `--locale` ile
+  çalıştırılan bir duyuru sessizce herkese gider. (v4 istemcisi token'a `language` yazıyor; filtre taşınınca
+  v4 kullanıcılarında da çalışır.)
 - O zamana kadar: yeni türler kullanıcının bildirim ayarına bakılmadan push olur (Faz 3 risk 2 ile aynı durum);
   susturulan hikâyenin **istemci** duyurusu push olarak gelir (uygulama içi listede istemci süzer).
 

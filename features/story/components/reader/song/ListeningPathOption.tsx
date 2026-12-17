@@ -9,7 +9,7 @@ import { BrandBadge } from './BrandBadge';
 
 type Props = { colors: ReaderColors; path: SongPath; selected: boolean; onSelect: (path: SongPath) => void };
 
-/** Dinleme yolu seçeneği: rozet, ad, ne olacağının dürüst tarifi, radyo. */
+/** Dinleme yolu seçeneği: rozet (görseli varsa), ad, ne olacağının dürüst tarifi, radyo. */
 export function ListeningPathOption({ colors, path, selected, onSelect }: Props) {
   const { t } = useTranslation();
   return (
@@ -24,7 +24,7 @@ export function ListeningPathOption({ colors, path, selected, onSelect }: Props)
           : { borderColor: colors.border, borderWidth: StyleSheet.hairlineWidth, backgroundColor: colors.background },
       ]}
     >
-      <BrandBadge colors={colors} path={path} label={t(`reader.brandBadge.${path}`)} size="lg" />
+      <BrandBadge path={path} size="lg" />
       <View style={styles.copy}>
         <Text variant="bodyStrong" color={colors.text}>{t(`reader.songPaths.${path}`)}</Text>
         <Text variant="caption" color={colors.textSecondary} style={styles.description}>
