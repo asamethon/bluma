@@ -7,6 +7,8 @@
 // küçükler `skipped`. Yazar ya da hikâye aynada yoksa (silindi, gizlendi) `skipped`.
 // Bildirim kimliği deterministik (lib/milestones.js): yazım yarıda kalırsa satırlar `pending`
 // kalır, sonraki tur var olanı atlayıp eksikleri yazar.
+// İzin listesi (PR 4.12b, `noticeAllowlist`): bayrak açıkken yalnız listedeki yazarların satırları
+// okunur (WHERE'de: LIMIT bekleyen yabancı satırlarda takılmasın); diğerleri `pending` kalır.
 import { daysSince, milestoneNotice } from '../lib/milestones.js';
 
 const BATCH = 100;
@@ -17,7 +19,7 @@ const mark = (pool, keys, notice) => (keys.length ? pool.query(
   [keys.map(row => row.subject_id), keys.map(row => row.kind), keys.map(row => row.threshold), notice])
   : Promise.resolve());
 
-export async function deliverMilestones({ pool, notifier, flags, now = new Date() }) {
+export async function deliverMilestones({ pool, notifier, flags, noticeAllowlist = null, now = new Date() }) {
   if (flags?.milestones !== true) {
     const { rowCount } = await pool.query("UPDATE milestones_reached SET notice = 'skipped' WHERE notice = 'pending'");
     return { sent: 0, skipped: rowCount };
@@ -31,7 +33,8 @@ export async function deliverMilestones({ pool, notifier, flags, now = new Date(
        FROM milestones_reached m
        LEFT JOIN users u ON u.id = m.user_id
        LEFT JOIN stories s ON s.id = m.story_id
-      WHERE m.notice = 'pending' ORDER BY m.reached_at LIMIT $1`, [BATCH]);
+      WHERE m.notice = 'pending' AND ($2::text[] IS NULL OR m.user_id = ANY ($2::text[]))
+      ORDER BY m.reached_at LIMIT $1`, [BATCH, noticeAllowlist]);
   const usable = row => row.author_exists && (row.kind === 'followers' || (row.story_exists && !row.is_hidden));
   const send = rows.filter(row => usable(row) && row.threshold === row.top);
   const skip = rows.filter(row => !send.includes(row));

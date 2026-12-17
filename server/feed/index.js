@@ -5,6 +5,7 @@ import { verifyFirebaseClaims } from './auth.js';
 import { createPool } from './db.js';
 import { startJobs, startMinuteJobs, startNightlyJobs } from './jobs.js';
 import { adminFirestore, firestoreNotifier } from './lib/firestoreNotifier.js';
+import { allowlistLogLine, parseAllowlist } from './lib/noticeAllowlist.js';
 import { createYouTube, itunes } from './lib/musicApis.js';
 import { createSongMatcher } from './services/songMatch.js';
 
@@ -27,6 +28,10 @@ const flags = (() => {
   }
 })();
 
+// Sadık Okur + dönüm noktası bildirimleri yalnız bu uid'lere (lib/noticeAllowlist.js). /config'e girmez.
+const noticeAllowlist = parseAllowlist(process.env.NOTICE_ALLOWLIST);
+console.log(allowlistLogLine(noticeAllowlist));
+
 // YouTube eşleştirmesi: anahtar yoksa uç 503 döner, işler YouTube adımlarını atlar.
 const youtube = createYouTube();
 const dailyLimit = Number(process.env.YOUTUBE_DAILY_SEARCH_LIMIT || 100);
@@ -45,8 +50,8 @@ const app = createApp({
 });
 
 startJobs({ pool, notifier: firestoreNotifier, songs: matcher, youtubeEnabled: youtube.enabled });
-startMinuteJobs({ pool, notifier: firestoreNotifier, firestore: adminFirestore, flags });
-startNightlyJobs({ pool, notifier: firestoreNotifier, flags });
+startMinuteJobs({ pool, notifier: firestoreNotifier, firestore: adminFirestore, flags, noticeAllowlist });
+startNightlyJobs({ pool, notifier: firestoreNotifier, flags, noticeAllowlist });
 
 const server = app.listen(PORT, HOST, () => console.log(`Bluma Akış servisi ${HOST}:${PORT}`));
 
