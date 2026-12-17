@@ -10,6 +10,7 @@ import { getAnalytics, logEvent } from '@react-native-firebase/analytics';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { chapterIndexOf, resolveChapterId } from '../utils/chapterIdentity';
+import type { PendingScroll } from '../utils/scrollRestore';
 import { buildReaderParagraphs, estimateReadingMinutes, splitStoryChapters } from '../utils/readerContent';
 
 type Params = {
@@ -27,7 +28,8 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
   const [loadedStory, setLoadedStory] = useState<Story | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [chapterIndex, setChapterIndex] = useState(() => parseInitialChapter(requestedChapter, isGuest));
-  const pendingScrollRatio = useRef<number | null>(null);
+  // Kaldığı yere dönüş: hangi bölümün hangi oranına (bkz. useScrollRestore).
+  const pendingScroll = useRef<PendingScroll | null>(null);
   const lastScrollSave = useRef(0);
   const resumedStoryId = useRef<string | null>(null);
   const story = liveStory?.id === storyId ? liveStory : loadedStory;
@@ -80,11 +82,11 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
       const maximum = (story.chapterTitles?.length || story.chaptersCount || 1) - 1;
       // Kimlikle kaydedilmişse bugünkü sırası bulunur (araya bölüm silinmiş olabilir).
       const byId = chapterIndexOf(story, saved?.chapterId ?? undefined);
-      if (byId !== null) setChapterIndex(byId);
-      else if (typeof saved?.chapterIndex === 'number') {
-        setChapterIndex(Math.max(0, Math.min(saved.chapterIndex, maximum)));
-      }
-      if (saved?.scrollRatio) pendingScrollRatio.current = saved.scrollRatio;
+      const target = byId ?? (typeof saved?.chapterIndex === 'number'
+        ? Math.max(0, Math.min(saved.chapterIndex, maximum))
+        : null);
+      if (target !== null) setChapterIndex(target);
+      if (saved?.scrollRatio && target !== null) pendingScroll.current = { chapterIndex: target, ratio: saved.scrollRatio };
     });
   }, [isGuest, requestedChapter, story, storyId]);
 
@@ -143,7 +145,7 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
     retryChapter,
     isLoading,
     legacyChapters,
-    pendingScrollRatio,
+    pendingScroll,
     readerContent,
     saveScroll,
     selectChapter,
