@@ -1,0 +1,7 @@
+# v4 sahne 5: Akış, Senin İçin (seed-demo.js --viewer goldie_lal).
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://feed" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Senin İçin" }, timeoutMs: 20000 }
+  - wait: 2500

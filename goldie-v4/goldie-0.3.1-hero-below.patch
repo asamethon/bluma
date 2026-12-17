@@ -1,0 +1,41 @@
+--- /Users/sametbalci/.npm/_npx/18a971dee120d222/node_modules/goldie/dist/cli.js	2026-09-06 13:21:44
++++ /private/tmp/claude-501/s/138109931314/scratchpad/goldie-patched/dist/cli.js	2026-12-18 00:47:34
+@@ -145,6 +145,7 @@
+ // src/layouts.ts
+ var LAYOUT_KEYS = [
+   "classic",
++  "hero-below",
+   "copy-below",
+   "hero",
+   "offset",
+@@ -196,6 +197,14 @@
+     copy: { position: "bottom", align: "center", heightRatio: 0.24 },
+     devices: single({ widthRatio: 0.84, x: 0.5, y: 0.34 })
+   },
++  "hero-below": {
++    key: "hero-below",
++    label: "Hero below",
++    description: "Hero-sized device hanging from the top edge, copy underneath.",
++    span: 1,
++    copy: { position: "bottom", align: "center", heightRatio: 0.24 },
++    devices: single({ widthRatio: 0.95, x: 0.5, y: Number(process.env.HERO_BELOW_Y || 0.26) })
++  },
+   hero: {
+     key: "hero",
+     label: "Hero",
+@@ -1662,6 +1671,7 @@
+       const capture2 = await loadImage(findShot(sceneId).file);
+       drawDevice(ctx, device, capture2, bezel, { width: c.designWidth });
+     }
++    if (process.env.GOLDIE_GEOM) (await import("node:fs")).appendFileSync(process.env.GOLDIE_GEOM, JSON.stringify({ scene: scene.id, width: c.width, height: c.height, devices: c.devices.map((d) => d.frame), copy: c.copy && c.copy.__text }) + String.fromCharCode(10));
+     const out = [];
+     for (let i = 0;i < layout.span; i++) {
+       const slice = createCanvas(tile.width, tile.height);
+@@ -1718,6 +1728,7 @@
+   const gap = tile.height * TYPE.gap;
+   const total = blocks.reduce((sum, b) => sum + b.lines.length * fontSize(b.font) * b.lineHeight, 0) + gap * (blocks.length - 1);
+   let y = copy.position === "top" ? copy.y : copy.y - total;
++  copy.__text = { top: y, bottom: y + total, lines: blocks.map((b) => b.lines.length), headline: blocks[0].lines };
+   for (const b of blocks) {
+     y = drawLines(ctx, { ...b, x: copy.x, y, align: copy.align });
+     y += gap;

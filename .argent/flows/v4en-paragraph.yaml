@@ -1,0 +1,12 @@
+# EN (en-US) sürümü: v4-*.yaml ile aynı adımlar, İngilizce arayüz ve demo veri (goldie-data/en).
+# v4 sahne 4: paragraf yorumları, Kırık Camlar 24. bölüm, 2. paragraf (anahtar chapterLines'tan; goldie-data/seed-firestore.mjs).
+steps:
+  # Okur aynı bölümde açıksa parametre sayfayı yeniden açmaz: önce başka ekrana geç.
+  - tool: open-url
+    args: { url: "bluma-local://write" }
+  - wait: 1500
+  - tool: open-url
+    args: { url: "bluma-local://story/demo_kirik?chapter=23&paragraph=64c568ffea724bc7" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Paragraph comments" }, timeoutMs: 20000 }
+  - wait: 2500
