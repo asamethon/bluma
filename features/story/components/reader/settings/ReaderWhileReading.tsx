@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useReaderFeatures } from '../../../hooks/useReaderFeatures';
+import { usableSongPath } from '../../../services/song/listeningPaths';
 import type { ReaderColors } from '../types';
 import { ReaderSettingRow } from './ReaderSettingRow';
 import { SongPathOptions } from './SongPathOptions';
@@ -23,7 +24,7 @@ export function ReaderWhileReading({ colors }: { colors: ReaderColors }) {
   const [pathsOpen, setPathsOpen] = useState(false);
   if (!features.paragraphComments && !features.ambience && !features.song) return null;
   // Apple Music seçiliyken o yol kapandıysa (Android, bayrak) değer gösterilmez; ilk ▶'de yeniden sorulur.
-  const shownPath = songPath === 'appleMusic' && !features.appleMusic ? null : songPath;
+  const shownPath = usableSongPath(songPath, { appleMusic: features.appleMusic, appleMusicLink: true });
 
   return (
     <View>

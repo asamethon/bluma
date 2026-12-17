@@ -27,7 +27,9 @@ export function trackSoundPanelOpen(source: 'top_bar' | 'music_bar') {
   log('sound_panel_open', { src: source });
 }
 
-const PATH_PARAM: Record<SongPath, string> = { appleMusic: 'apple_music', youtube: 'youtube', spotify: 'spotify' };
+const PATH_PARAM: Record<SongPath, string> = {
+  appleMusic: 'apple_music', appleMusicLink: 'apple_music_link', youtube: 'youtube', spotify: 'spotify',
+};
 
 /** `song_play`: bölüm şarkısı çalındı ya da Spotify'da açıldı. */
 export function trackSongPlay(path: SongPath, storyId: string, chapterId: string, source: 'card' | 'panel' | 'music_bar') {

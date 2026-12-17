@@ -404,6 +404,7 @@
     "songPathAsk": "Perguntar na primeira vez",
     "songPaths": {
       "appleMusic": "Apple Music",
+      "appleMusicLink": "Abrir no Apple Music",
       "youtube": "YouTube",
       "spotify": "Abrir no Spotify"
     },
@@ -441,6 +442,7 @@
     "songPathIntro": "Escolha uma vez; você pode mudar quando quiser em Configurações de leitura.",
     "songPathDescription": {
       "appleMusic": "Se você assina, a música toca inteira no Bluma e continua em segundo plano enquanto você lê.",
+      "appleMusicLink": "A música abre no Apple Music, não no Bluma.",
       "youtube": "Para todos. Toca em uma pequena área de vídeo no início do capítulo, que rola com o texto; para quando você sai do app.",
       "spotify": "A música abre no app do Spotify, não no Bluma."
     },
@@ -464,6 +466,7 @@
     "appleConnectYouTube": "Continuar com o YouTube",
     "songPathAction": {
       "appleMusic": "Toca no Apple Music",
+      "appleMusicLink": "Abre no Apple Music, não no Bluma",
       "youtube": "Toca no YouTube, no início do capítulo",
       "spotify": "Abre no Spotify, não no Bluma"
     },

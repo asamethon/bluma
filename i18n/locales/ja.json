@@ -404,6 +404,7 @@
     "songPathAsk": "最初の再生時に確認",
     "songPaths": {
       "appleMusic": "Apple Music",
+      "appleMusicLink": "Apple Musicで開く",
       "youtube": "YouTube",
       "spotify": "Spotifyで開く"
     },
@@ -441,6 +442,7 @@
     "songPathIntro": "一度選べばOK。読書設定からいつでも変更できます。",
     "songPathDescription": {
       "appleMusic": "登録していれば曲がBlumaでフル再生され、読書中もバックグラウンドで続きます。",
+      "appleMusicLink": "曲はApple Musicで開き、Blumaでは再生されません。",
       "youtube": "誰でも利用可。章の冒頭にある、本文と一緒にスクロールする小さな動画エリアで再生され、アプリを離れると止まります。",
       "spotify": "曲はSpotifyアプリで開き、Blumaでは再生されません。"
     },
@@ -464,6 +466,7 @@
     "appleConnectYouTube": "YouTubeで続ける",
     "songPathAction": {
       "appleMusic": "Apple Musicで再生",
+      "appleMusicLink": "Apple Musicで開く（Blumaでは再生しない）",
       "youtube": "YouTubeで、章の冒頭で再生",
       "spotify": "Spotifyで開く（Blumaでは再生しない）"
     },

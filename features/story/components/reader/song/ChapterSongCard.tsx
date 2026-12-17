@@ -9,6 +9,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { ReaderOverlay } from '../../../hooks/useReaderUi';
 import { useReaderFeatures } from '../../../hooks/useReaderFeatures';
 import { useSongStatus } from '../../../hooks/useSongState';
+import { resolveAppleMusicUrl } from '../../../services/song/appleMusicLink';
+import { usableSongPath } from '../../../services/song/listeningPaths';
 import { playChapterSong } from '../../../services/song/songPlayback';
 import type { ReaderColors } from '../types';
 import { MusicNotice } from './MusicNotice';
@@ -36,7 +38,7 @@ export function ChapterSongCard({ colors, song, storyId, chapterKey, onOpen }: P
   const saved = useAppSelector(state => state.preferences.songPath);
   const status = useSongStatus(song?.trackId);
   if (!features.song || !song || !chapterKey) return null;
-  const path = saved === 'appleMusic' && !features.appleMusic ? null : saved;
+  const path = usableSongPath(saved, { appleMusic: features.appleMusic, appleMusicLink: !!resolveAppleMusicUrl(song) });
 
   const play = (chosen = path) => {
     if (!chosen) return onOpen('songPathPlay');
@@ -44,7 +46,8 @@ export function ChapterSongCard({ colors, song, storyId, chapterKey, onOpen }: P
       if (result === 'connect') onOpen('appleConnect');
     });
   };
-  const spotify = path === 'spotify';
+  // Dış uygulamada açılan yollar: ▶ yerine "aç" düğmesi.
+  const external = path === 'spotify' || path === 'appleMusicLink';
 
   return (
     <View style={styles.wrap}>
@@ -60,14 +63,14 @@ export function ChapterSongCard({ colors, song, storyId, chapterKey, onOpen }: P
           <Text variant="subheading" color={colors.text} numberOfLines={1} style={styles.title}>{song.title}</Text>
           <Text variant="caption" color={colors.textSecondary} numberOfLines={1}>{song.artist}</Text>
         </View>
-        {spotify ? (
+        {external ? (
           <Pressable
             accessibilityRole="link"
             onPress={() => play()}
             style={({ pressed }) => [styles.spotify, { borderColor: colors.border, opacity: pressed ? Motion.pressOpacity : 1 }]}
           >
             <Ionicons name="open-outline" size={16} color={colors.text} />
-            <Text variant="label" color={colors.text}>{t('reader.songPaths.spotify')}</Text>
+            <Text variant="label" color={colors.text}>{t(`reader.songPaths.${path}`)}</Text>
           </Pressable>
         ) : (
           <SongPlayButton

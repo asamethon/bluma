@@ -404,6 +404,7 @@
     "songPathAsk": "首次播放时询问",
     "songPaths": {
       "appleMusic": "Apple Music",
+      "appleMusicLink": "在 Apple Music 中打开",
       "youtube": "YouTube",
       "spotify": "在 Spotify 中打开"
     },
@@ -441,6 +442,7 @@
     "songPathIntro": "选一次即可；随时可在阅读设置中更改。",
     "songPathDescription": {
       "appleMusic": "订阅用户可在 Bluma 中完整播放，阅读时在后台继续。",
+      "appleMusicLink": "歌曲在 Apple Music 中打开，不在 Bluma 中播放。",
       "youtube": "所有人可用。在章节开头随正文滚动的小视频区域播放；离开应用时停止。",
       "spotify": "歌曲在 Spotify 应用中打开，不在 Bluma 中播放。"
     },
@@ -464,6 +466,7 @@
     "appleConnectYouTube": "继续使用 YouTube",
     "songPathAction": {
       "appleMusic": "在 Apple Music 中播放",
+      "appleMusicLink": "在 Apple Music 中打开，不在 Bluma 播放",
       "youtube": "在 YouTube 上播放，位于章节开头",
       "spotify": "在 Spotify 中打开，不在 Bluma 播放"
     },

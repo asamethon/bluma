@@ -57,7 +57,7 @@ export function AppleMusicConnectSheet({ visible, colors, song, storyId, chapter
           {hasBrandBadge('appleMusic') ? (
             <>
               <Ionicons name="link-outline" size={20} color={colors.textSecondary} />
-              <BrandBadge path="appleMusic" size="xl" />
+              <BrandBadge path="appleMusic" size="xl" background={colors.background} border={colors.border} />
             </>
           ) : null}
         </View>

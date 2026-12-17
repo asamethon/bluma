@@ -11,7 +11,7 @@ const PARAGRAPH_COMMENTS_KEY = 'pref_paragraphComments';
 const MOOD_SUGGESTION_KEY = 'pref_moodSuggestion';
 const SONG_PATH_KEY = 'pref_songPath';
 
-const SONG_PATHS: readonly SongPath[] = ['appleMusic', 'youtube', 'spotify'];
+const SONG_PATHS: readonly SongPath[] = ['appleMusic', 'appleMusicLink', 'youtube', 'spotify'];
 
 /** Kayıtlı değerleri okur; bozuk ya da eksikse varsayılan (açık, yol seçilmedi). */
 export async function loadReaderPreferences() {

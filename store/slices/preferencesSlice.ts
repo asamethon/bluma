@@ -4,7 +4,8 @@ export type ReadingTheme = 'light' | 'sepia' | 'dark' | 'black';
 export type ReadingFont = 'serif' | 'sans';
 export type ReadingLineSpacing = 'compact' | 'normal' | 'relaxed';
 /** Bölüm şarkısının çalma yolu (v4 Faz 3); `null` = henüz seçilmedi, ilk ▶'de sorulur. */
-export type SongPath = 'appleMusic' | 'youtube' | 'spotify';
+/** `appleMusic`: Bluma'da MusicKit ile çalar; `appleMusicLink`: Apple Music'te açılır (dış bağlantı). */
+export type SongPath = 'appleMusic' | 'appleMusicLink' | 'youtube' | 'spotify';
 
 interface PreferencesState {
   showMatureContent: boolean;

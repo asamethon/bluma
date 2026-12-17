@@ -404,6 +404,7 @@
     "songPathAsk": "Tanya saat pertama diputar",
     "songPaths": {
       "appleMusic": "Apple Music",
+      "appleMusicLink": "Buka di Apple Music",
       "youtube": "YouTube",
       "spotify": "Buka di Spotify"
     },
@@ -441,6 +442,7 @@
     "songPathIntro": "Pilih sekali; kamu bisa mengubahnya kapan saja di Pengaturan Membaca.",
     "songPathDescription": {
       "appleMusic": "Kalau berlangganan, lagu diputar penuh di Bluma dan tetap berjalan di latar saat membaca.",
+      "appleMusicLink": "Lagu dibuka di Apple Music, tidak diputar di Bluma.",
       "youtube": "Untuk semua orang. Diputar di area video kecil di awal bab yang ikut bergulir dengan teks; berhenti saat kamu keluar dari aplikasi.",
       "spotify": "Lagu dibuka di aplikasi Spotify, tidak diputar di Bluma."
     },
@@ -464,6 +466,7 @@
     "appleConnectYouTube": "Lanjut dengan YouTube",
     "songPathAction": {
       "appleMusic": "Diputar di Apple Music",
+      "appleMusicLink": "Dibuka di Apple Music, tidak di Bluma",
       "youtube": "Diputar di YouTube, di awal bab",
       "spotify": "Dibuka di Spotify, tidak di Bluma"
     },
