@@ -2,13 +2,13 @@ import { Skeleton, Text } from '@/components/ui';
 import { alpha, useTheme } from '@/constants/theme';
 import { StoryMedia } from '@/features/story/components/StoryMedia';
 import { parseMediaToken } from '@/features/story/utils/mediaToken';
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, type LayoutChangeEvent } from 'react-native';
 import type { ChapterCommentStats } from '@/types';
 import { useParagraphMarkers } from '../../hooks/useParagraphMarkers';
 import { useSelectionMenuEnabled } from '../../hooks/useReaderFeatureGates';
-import { lineLayout } from '../../utils/readerSelection';
+import { lineLayout, type LineSlot } from '../../utils/readerSelection';
 import { findParagraphTarget, type ParagraphTarget } from '../../utils/paragraphComments';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { markedParagraph } from './body/MarkedParagraph';
@@ -16,6 +16,7 @@ import { SelectableParagraph } from './body/SelectableParagraph';
 import type { LineShared } from './body/SelectableLine';
 import type { ReaderColors } from './types';
 
+const NO_SLOTS: readonly LineSlot[] = [];
 const SKELETON_WIDTHS = ['96%', '99%', '92%', '97%', '88%', '99%', '94%', '61%'] as const;
 
 type Props = {
@@ -37,7 +38,11 @@ type Props = {
   onFocusLayout: (event: LayoutChangeEvent) => void;
 };
 
-export function ReaderBody(props: Props) {
+/**
+ * memo: çubuklar açılıp kapanınca (kaydırma yönü değişimi) okuyucu yeniden çizilir;
+ * gövde yalnız kendi girdileri değişince çizilir. Uzun bölümde yüzlerce satırdır.
+ */
+export const ReaderBody = memo(function ReaderBody(props: Props) {
   const { fonts } = useTheme();
   const { t } = useTranslation();
   const markers = useParagraphMarkers(props.paragraphs, props.stats);
@@ -64,6 +69,9 @@ export function ReaderBody(props: Props) {
     storyId, chapterIndex, italicStyle: italic, selectionColor: colors.accent, colors, onOpen: open,
     textStyle: { fontSize, lineHeight: fontSize * lineHeightMultiplier, color: colors.text, fontFamily: readingFontFamily },
   }), [chapterIndex, colors, fontSize, italic, lineHeightMultiplier, open, readingFontFamily, storyId]);
+  // Satır stilleri de sabit: satır içi nesne memo'yu her render'da bozardı.
+  const gapStyle = useMemo(() => ({ marginTop: fontSize }), [fontSize]);
+  const dropCap = useMemo(() => ({ color: props.accentColor, fontFamily: fonts.serif }), [fonts.serif, props.accentColor]);
 
   // Yüklenirken boş sayfa değil, metnin ritmini taşıyan yer tutucu satırlar:
   // bölüm değiştirince "içerik yok" yanılsaması oluşmaz.
@@ -108,10 +116,10 @@ export function ReaderBody(props: Props) {
               shared={shared}
               text={paragraph}
               paragraph={index}
-              slots={slots[index] ?? []}
+              slots={slots[index] ?? NO_SLOTS}
               markers={markers?.[index]}
-              dropCap={first ? { color: props.accentColor, fontFamily: fonts.serif } : undefined}
-              style={first ? undefined : { marginTop: props.fontSize }}
+              dropCap={first ? dropCap : undefined}
+              style={first ? undefined : gapStyle}
             />
           );
         }
@@ -135,4 +143,4 @@ export function ReaderBody(props: Props) {
       })}
     </View>
   );
-}
+});

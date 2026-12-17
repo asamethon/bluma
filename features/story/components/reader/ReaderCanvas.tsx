@@ -10,6 +10,7 @@ import { readerStyles as styles } from '../../styles/readerStyles';
 import type { ReaderExtras } from '../../hooks/useReaderExtras';
 import { useChapterEndEnabled } from '../../hooks/useReaderFeatureGates';
 import { useReaderPageTap } from '../../hooks/useReaderPageTap';
+import { useScrollRestore } from '../../hooks/useScrollRestore';
 import { ChapterOfflineState } from './ChapterOfflineState';
 import { ReaderBody } from './ReaderBody';
 import { ReaderChapterHeader } from './ReaderChapterHeader';
@@ -49,6 +50,12 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
   // Seçim varken sayfaya dokunmak çubukları değil seçimi kapatır (sistemdeki gibi).
   const pageTap = useReaderPageTap(ui.toggleChrome);
   const chapterEnd = useChapterEndEnabled() && !isGuest;
+  const restore = useScrollRestore({
+    scrollRef: ui.scrollRef,
+    pending: reader.pendingScroll,
+    chapterIndex: index,
+    bodyReady: reader.chapterIdKnown && !reader.isChapterLoading && !reader.chapterUnavailable,
+  });
   // Bölüm sonu görünür alana girince bitiş sinyali (prömiyer kapısı, İlk okurlar; PR 4.9).
   const finish = useChapterFinishSignal({
     storyId: story.id,
@@ -73,13 +80,12 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
         finish.onScroll(event);
       }}
       scrollEventThrottle={32}
-      onScrollBeginDrag={() => dispatch(hideSelectionMenu())}
-      onContentSizeChange={(_contentWidth, height) => {
-        const ratio = reader.pendingScrollRatio.current;
-        if (ratio == null) return;
-        reader.pendingScrollRatio.current = null;
-        requestAnimationFrame(() => ui.scrollRef.current?.scrollTo({ y: height * ratio, animated: false }));
+      onScrollBeginDrag={() => {
+        restore.cancel();
+        dispatch(hideSelectionMenu());
       }}
+      onLayout={restore.onLayout}
+      onContentSizeChange={restore.onContentSizeChange}
     >
       <Pressable onTouchStart={pageTap.onTouchStart} onPress={pageTap.onPress} accessibilityLabel={story.title}>
         {index === 0 && <ReaderStoryHeader story={story} colors={reading} />}

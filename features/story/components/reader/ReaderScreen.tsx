@@ -1,9 +1,8 @@
 import { ProgressBar } from '@/components/ui';
-import { alpha, useTheme } from '@/constants/theme';
+import { alpha } from '@/constants/theme';
 import { usePremiereLive } from '@/features/premiere/hooks/usePremiereLive';
 import { useReaderPresence } from '@/features/presence/hooks/useReaderPresence';
 import { useAppSelector } from '@/store/hooks';
-import { getReadingAccent, getReadingPalette } from '@/store/preferencesStore';
 import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Animated, StatusBar, View } from 'react-native';
@@ -12,6 +11,7 @@ import { useReaderChapters } from '../../hooks/useReaderChapters';
 import { useAppleMusicSession } from '../../hooks/useAppleMusicSession';
 import { useReaderAudioLifecycle } from '../../hooks/useReaderAudioLifecycle';
 import { useReaderExtras } from '../../hooks/useReaderExtras';
+import { useReadingPalette } from '../../hooks/useReadingPalette';
 import { useReaderStory } from '../../hooks/useReaderStory';
 import { useReaderUi } from '../../hooks/useReaderUi';
 import { useParagraphDeepLink } from '../../hooks/useParagraphDeepLink';
@@ -30,14 +30,13 @@ type Props = { storyId: string; requestedChapter?: string; paragraph?: string; c
 
 export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }: Props) {
   const router = useRouter();
-  const { colors, scheme } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const currentUserId = useAppSelector(state => state.auth.user?.id);
   const isGuest = useAppSelector(state => state.auth.isGuest);
-  const readingTheme = useAppSelector(state => state.preferences.readingTheme);
   const reader = useReaderStory({ storyId, requestedChapter, isGuest });
   const ui = useReaderUi(insets.top);
+  const { reading, darkReading } = useReadingPalette();
   const chapters = useReaderChapters({
     story: reader.story,
     legacyCount: reader.legacyChapters.length,
@@ -77,12 +76,6 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
   if (guard.blocked) return guard.blocked;
   const story = guard.story;
 
-  const darkReading = readingTheme === 'dark' || readingTheme === 'black'
-    || (readingTheme === 'light' && scheme === 'dark');
-  const reading = {
-    ...(getReadingPalette(readingTheme) || colors),
-    ...getReadingAccent(readingTheme, scheme === 'dark' ? 'dark' : 'light'),
-  };
   // Konum üst çubukta, süre bölüm künyesinde durur — ikisi birden tekrar olurdu.
   const chapterLabel = isGuest
     ? t('reader.previewChapter1')
