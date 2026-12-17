@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "Para tocar as músicas dos capítulos dentro do app."
+    "NSAppleMusicUsageDescription": "Para tocar as músicas dos capítulos dentro do app.",
+    "NSCameraUsageDescription": "O Bluma usa a câmera para você tirar uma foto de perfil ou uma foto para enviar em um chat.",
+    "NSPhotoLibraryUsageDescription": "O Bluma acessa suas fotos para você escolher uma foto de perfil, uma capa de história ou uma imagem para um chat ou uma publicação no Feed.",
+    "NSPhotoLibraryAddUsageDescription": "O Bluma salva a imagem de compartilhamento nas suas fotos para você publicá-la no Instagram.",
+    "NSMicrophoneUsageDescription": "O Bluma usa o microfone para você enviar mensagens de voz."
   }
 }

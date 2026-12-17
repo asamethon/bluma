@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "用於在 App 內播放章節歌曲。"
+    "NSAppleMusicUsageDescription": "用於在 App 內播放章節歌曲。",
+    "NSCameraUsageDescription": "Bluma 使用相機，讓你拍攝個人頭像或要在聊天中傳送的照片。",
+    "NSPhotoLibraryUsageDescription": "Bluma 存取你的照片，讓你選擇個人頭像、故事封面，或聊天與 Feed 貼文的圖片。",
+    "NSPhotoLibraryAddUsageDescription": "Bluma 會將分享圖片儲存到你的照片，方便你發佈到 Instagram。",
+    "NSMicrophoneUsageDescription": "Bluma 使用麥克風，讓你傳送語音訊息。"
   }
 }

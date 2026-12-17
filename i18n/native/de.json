@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "Um Kapitelsongs direkt in der App abzuspielen."
+    "NSAppleMusicUsageDescription": "Um Kapitelsongs direkt in der App abzuspielen.",
+    "NSCameraUsageDescription": "Bluma nutzt die Kamera, damit du ein Profilfoto oder ein Foto für einen Chat aufnehmen kannst.",
+    "NSPhotoLibraryUsageDescription": "Bluma greift auf deine Fotos zu, damit du ein Profilfoto, ein Story-Cover oder ein Bild für einen Chat oder einen Feed-Beitrag auswählen kannst.",
+    "NSPhotoLibraryAddUsageDescription": "Bluma speichert das Teilen-Bild in deinen Fotos, damit du es auf Instagram posten kannst.",
+    "NSMicrophoneUsageDescription": "Bluma nutzt das Mikrofon, damit du Sprachnachrichten senden kannst."
   }
 }
