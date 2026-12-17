@@ -21,11 +21,8 @@ import { useNotificationRouting } from '@/features/bootstrap/hooks/useNotificati
 import { useNavigationGuard } from '@/features/navigation/hooks/useNavigationGuard';
 import { STACK_SCREEN_OPTIONS } from '@/features/navigation/stackOptions';
 import { useScreenTracking } from '@/features/bootstrap/hooks/useScreenTracking';
-import { OtaSplashCover } from '@/features/updates/components/OtaSplashCover';
-import { useOtaGate } from '@/features/updates/hooks/useOtaGate';
-import { useOtaRouteMemory } from '@/features/updates/hooks/useOtaRouteMemory';
 import { useOtaUpdates } from '@/features/updates/hooks/useOtaUpdates';
-import { startOtaLaunch } from '@/features/updates/services/otaRuntime';
+import { recordOtaLaunch } from '@/features/updates/services/otaLaunch';
 import { useRemoteFlags } from '@/features/flags/hooks/useRemoteFlags';
 import { useCelebrationGate } from '@/features/celebration/hooks/useCelebrationGate';
 import { useMilestoneGate } from '@/features/milestone/hooks/useMilestoneGate';
@@ -45,8 +42,9 @@ import { Provider } from 'react-redux';
 SplashScreen.preventAutoHideAsync();
 configureGoogleSignIn();
 initSentry();
-// Native splash açıkken OTA kontrolü (≤3 sn) ve varsa indirme (≤15 sn) → reloadAsync.
-startOtaLaunch();
+// OTA'yı soğuk açılışta native taraf yükler (app.json → fallbackToCacheTimeout);
+// JS reloadAsync yok. Burada yalnız yeni paketin çalıştığı ölçülür.
+recordOtaLaunch();
 
 /** Açılış ekranının arkasındaki koyu mor zemin (tema yüklenmeden önce görünür). */
 const BOOT_BACKGROUND = '#2A1B52';
@@ -71,8 +69,6 @@ function RootLayoutInner() {
   useNavigationGuard();
   useNotificationRouting(appReady);
   useOtaUpdates(appReady);
-  useOtaRouteMemory(appReady);
-  const otaSettled = useOtaGate(state => state.coldSettled);
   useRemoteFlags(appReady);
   useMilestoneGate(appReady);
   useCelebrationGate(appReady);
@@ -82,9 +78,7 @@ function RootLayoutInner() {
     if (fontsLoaded) SplashScreen.hideAsync();
   }, [fontsLoaded]);
 
-  // OTA kararı verilene kadar native splash'in birebir kopyası (native splash'in
-  // altında); indirme uzarsa native splash kalkar, kopyada yazı belirir.
-  if (!fontsLoaded || !otaSettled) return <OtaSplashCover always />;
+  if (!fontsLoaded) return null;
 
   // Banlı cihazda uygulama hiç açılmaz; kurallar yazmayı zaten reddediyor,
   // buradaki ekran kullanıcıya sebebini söyler. Karar perdenin arkasında
@@ -121,7 +115,6 @@ function RootLayoutInner() {
                 <SeasonEndNotice />
               </GuestProvider>
               <BootSplash visible={!appReady} onIntroFinished={onIntroFinished} />
-              <OtaSplashCover />
             </ErrorBoundary>
           </BottomSheetModalProvider>
         </ThemeProvider>

@@ -23,10 +23,6 @@ export const FLAG_DEFAULTS = {
   loyalReaders: false,
   milestones: false,
   shareCards: false,
-  // Uzaktan kapatma anahtarı (varsayılan AÇIK; sunucu göndermezse de açık sayılır):
-  // false → OTA, splash/dönüşte reloadAsync ile uygulanmaz, sonraki açılışa kalır.
-  // Splash ağ beklemez; son başarılı /config önbelleği okunur (bkz. features/updates).
-  otaReload: true,
 } as const;
 
 export type FlagName = keyof typeof FLAG_DEFAULTS;

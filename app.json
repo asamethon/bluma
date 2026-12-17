@@ -9,8 +9,8 @@
     "updates": {
       "url": "https://u.expo.dev/48225aed-f559-49db-af13-d65c9d2518f0",
       "enabled": true,
-      "checkAutomatically": "ON_ERROR_RECOVERY",
-      "fallbackToCacheTimeout": 0,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 4000,
       "useEmbeddedUpdate": true
     },
     "orientation": "portrait",
@@ -22,7 +22,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.asamethon.bluma",
       "usesAppleSignIn": true,
-      "buildNumber": "32",
+      "buildNumber": "33",
       "googleServicesFile": "./GoogleService-Info.plist",
       "associatedDomains": [
         "applinks:bluma-dc10e.web.app"
@@ -70,7 +70,7 @@
       },
       "googleServicesFile": "./google-services.json",
       "package": "com.d4tecompany.bluma",
-      "versionCode": 25,
+      "versionCode": 26,
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.d4tecompany.bluma",
       "intentFilters": [
         {
