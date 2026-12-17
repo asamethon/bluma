@@ -24,7 +24,7 @@ export function ListeningPathOption({ colors, path, selected, onSelect }: Props)
           : { borderColor: colors.border, borderWidth: StyleSheet.hairlineWidth, backgroundColor: colors.background },
       ]}
     >
-      <BrandBadge path={path} size="lg" />
+      <BrandBadge path={path} size="lg" background={colors.background} border={colors.border} />
       <View style={styles.copy}>
         <Text variant="bodyStrong" color={colors.text}>{t(`reader.songPaths.${path}`)}</Text>
         <Text variant="caption" color={colors.textSecondary} style={styles.description}>

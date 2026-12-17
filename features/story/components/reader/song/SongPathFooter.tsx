@@ -19,7 +19,7 @@ type Props = { colors: ReaderColors; path: SongPath | null; trackId: number; onC
 export function SongPathFooter({ colors, path, trackId, onChange }: Props) {
   const { t } = useTranslation();
   const status = useSongStatus(trackId);
-  const icon = path === 'spotify' ? 'open-outline' : 'play';
+  const icon = path === 'spotify' || path === 'appleMusicLink' ? 'open-outline' : 'play';
   const label = path ? t(`reader.songPathAction.${path}`) : t('reader.songPathNone');
 
   return (

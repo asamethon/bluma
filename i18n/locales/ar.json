@@ -404,6 +404,7 @@
     "songPathAsk": "اسأل عند أول تشغيل",
     "songPaths": {
       "appleMusic": "Apple Music",
+      "appleMusicLink": "افتح في Apple Music",
       "youtube": "YouTube",
       "spotify": "افتح في Spotify"
     },
@@ -441,6 +442,7 @@
     "songPathIntro": "اختر مرة واحدة؛ يمكنك تغييرها متى شئت من إعدادات القراءة.",
     "songPathDescription": {
       "appleMusic": "إن كنت مشتركًا تعمل الأغنية كاملة داخل Bluma وتستمر في الخلفية أثناء القراءة.",
+      "appleMusicLink": "تُفتح الأغنية في Apple Music ولا تعمل داخل Bluma.",
       "youtube": "للجميع. تعمل في مساحة فيديو صغيرة في بداية الفصل تتحرك مع النص؛ وتتوقف عند الخروج من التطبيق.",
       "spotify": "تُفتح الأغنية في تطبيق Spotify ولا تعمل داخل Bluma."
     },
@@ -464,6 +466,7 @@
     "appleConnectYouTube": "المتابعة مع YouTube",
     "songPathAction": {
       "appleMusic": "تعمل في Apple Music",
+      "appleMusicLink": "تُفتح في Apple Music، لا في Bluma",
       "youtube": "تعمل على YouTube في بداية الفصل",
       "spotify": "تُفتح في Spotify، لا في Bluma"
     },

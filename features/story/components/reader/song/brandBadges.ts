@@ -1,17 +1,29 @@
 import type { SongPath } from '@/store/slices/preferencesSlice';
-import type { ImageSource } from 'expo-image';
+
+type Brand = 'appleMusic' | 'youtube' | 'spotify';
 
 /**
- * Resmî marka rozetleri (karar §10-17). Samet dosyaları verince
- * `assets/images/brands/` altına konur ve burada eşlenir; eşlenmeyen yolda
- * rozet hiç çizilmez, yalnız metin kalır. Görselin kendisi kare (1:1) olmalı:
- * - appleMusic: Apple Music uygulama simgesi ya da "Listen on Apple Music" rozeti
- *   (Apple Music Identity Guidelines; yeniden renklendirilmez).
- * - youtube: YouTube simgesi (YouTube Brand Resources; kırmızı "play" logosu).
- * - spotify: Spotify simgesi (Spotify Design Guidelines; yeşil ya da siyah/beyaz).
- * Örnek: `appleMusic: require('@/assets/images/brands/apple-music.png')`.
+ * Resmî marka simgeleri (karar §10-17; kaynaklar ve kurallar
+ * docs/LICENSES-BRANDS.md). Dosyalar markaların kendi indirmelerinden; renk ve
+ * oran değiştirilmedi, yalnız kare, saydam tuvalin ortasına (%60) yerleştirildi
+ * ki çevresinde koruma boşluğu kalsın. Eşlenmeyen markada rozet çizilmez.
  */
-export const BRAND_BADGE_IMAGES: Partial<Record<SongPath, ImageSource | number>> = {};
+const BRAND_IMAGES: Partial<Record<Brand, number>> = {
+  appleMusic: require('@/assets/images/brands/apple-music.png'),
+  youtube: require('@/assets/images/brands/youtube.png'),
+  spotify: require('@/assets/images/brands/spotify.png'),
+};
+
+/** "Apple Music'te aç" da Apple Music simgesini kullanır. */
+const PATH_BRAND: Record<SongPath, Brand> = {
+  appleMusic: 'appleMusic',
+  appleMusicLink: 'appleMusic',
+  youtube: 'youtube',
+  spotify: 'spotify',
+};
+
+/** Yolun resmî simgesi; yoksa undefined (rozet hiç çizilmez). */
+export const brandBadgeImage = (path: SongPath) => BRAND_IMAGES[PATH_BRAND[path]];
 
 /** Bu yolun resmî rozet görseli eşlenmiş mi (yoksa rozet hiç çizilmez). */
-export const hasBrandBadge = (path: SongPath) => BRAND_BADGE_IMAGES[path] != null;
+export const hasBrandBadge = (path: SongPath) => brandBadgeImage(path) != null;

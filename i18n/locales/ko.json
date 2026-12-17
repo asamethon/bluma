@@ -404,6 +404,7 @@
     "songPathAsk": "처음 재생할 때 묻기",
     "songPaths": {
       "appleMusic": "Apple Music",
+      "appleMusicLink": "Apple Music에서 열기",
       "youtube": "YouTube",
       "spotify": "Spotify에서 열기"
     },
@@ -441,6 +442,7 @@
     "songPathIntro": "한 번만 고르세요. 읽기 설정에서 언제든 바꿀 수 있어요.",
     "songPathDescription": {
       "appleMusic": "구독 중이면 노래가 Bluma에서 끝까지 재생되고, 읽는 동안 백그라운드에서 계속됩니다.",
+      "appleMusicLink": "노래가 Apple Music에서 열리며 Bluma에서는 재생되지 않습니다.",
       "youtube": "누구나 이용 가능. 장 첫머리에서 본문과 함께 스크롤되는 작은 동영상 영역에서 재생되며 앱을 나가면 멈춥니다.",
       "spotify": "노래가 Spotify 앱에서 열리며 Bluma에서는 재생되지 않습니다."
     },
@@ -464,6 +466,7 @@
     "appleConnectYouTube": "YouTube로 계속",
     "songPathAction": {
       "appleMusic": "Apple Music에서 재생",
+      "appleMusicLink": "Apple Music에서 열림 (Bluma에서 재생 안 됨)",
       "youtube": "YouTube에서, 장 첫머리에서 재생",
       "spotify": "Spotify에서 열림 (Bluma에서 재생 안 됨)"
     },

@@ -4,6 +4,7 @@ import type { SongPath } from '@/store/slices/preferencesSlice';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
+import { listeningPaths } from '../../../services/song/listeningPaths';
 import { changeSongPath } from '../../../services/song/songPath';
 import type { ReaderColors } from '../types';
 
@@ -12,7 +13,8 @@ type Props = { colors: ReaderColors; value: SongPath | null; appleMusic: boolean
 /** Okurken › Şarkı çalma yolu satırının altında açılan seçenekler (iç içe sayfa açılmaz). */
 export function SongPathOptions({ colors, value, appleMusic, onPicked }: Props) {
   const { t } = useTranslation();
-  const paths: SongPath[] = appleMusic ? ['appleMusic', 'youtube', 'spotify'] : ['youtube', 'spotify'];
+  // Ayarlarda şarkı yok: bağlantı seçeneği her zaman; şarkısında bağlantı yoksa çalarken YouTube'a düşer.
+  const paths = listeningPaths({ appleMusic, appleMusicLink: true });
   return (
     <>
       {paths.map(path => {

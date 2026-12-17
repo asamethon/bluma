@@ -46,6 +46,13 @@ describe('bölüm şarkısını çalma', () => {
     expect(store.getState().readerSong.nowPlaying).toBeNull();
   });
 
+  it("Apple Music bağlantısı yolu MusicKit'e dokunmaz, şarkının sayfasını açar", async () => {
+    jest.mocked(Linking.openURL).mockResolvedValue(true);
+    expect(await playChapterSong({ song: SONG, path: 'appleMusicLink', storyId: 's1', chapterId: 'c1', source: 'card' })).toBe('opened');
+    expect(Linking.openURL).toHaveBeenCalledWith('https://music.apple.com/tr/song/847718927');
+    expect(store.getState().readerSong.nowPlaying).toBeNull();
+  });
+
   it('YouTube yolu alanı kompakt açar, video kimliği gelince oynatıcı hazır olur', async () => {
     await playChapterSong({ song: SONG, path: 'youtube', storyId: 's1', chapterId: 'c1', source: 'card' });
     await Promise.resolve();

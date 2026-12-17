@@ -426,6 +426,7 @@
     "songPathAsk": "İlk çalışta sor",
     "songPaths": {
       "appleMusic": "Apple Music",
+      "appleMusicLink": "Apple Music’te aç",
       "youtube": "YouTube",
       "spotify": "Spotify'da aç"
     },
@@ -463,6 +464,7 @@
     "songPathIntro": "Bir kez seç; Okuma Ayarları’ndan istediğin zaman değiştirebilirsin.",
     "songPathDescription": {
       "appleMusic": "Aboneysen şarkı Bluma’da baştan sona çalar, okurken arka planda sürer.",
+      "appleMusicLink": "Şarkı Apple Music’te açılır, Bluma’da çalmaz.",
       "youtube": "Herkes için. Bölümün başında, metinle birlikte kayan küçük bir video alanında çalar; uygulamadan çıkınca durur.",
       "spotify": "Şarkı Spotify uygulamasında açılır, Bluma’da çalmaz."
     },
@@ -486,6 +488,7 @@
     "appleConnectYouTube": "YouTube ile devam et",
     "songPathAction": {
       "appleMusic": "Apple Music’te çalar",
+      "appleMusicLink": "Apple Music’te açılır, Bluma’da çalmaz",
       "youtube": "YouTube’da, bölümün başında çalar",
       "spotify": "Spotify’da açılır, Bluma’da çalmaz"
     },
