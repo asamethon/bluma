@@ -29,17 +29,55 @@ describe("Apple Music'te aç bağlantısı", () => {
   });
 });
 
+// `appleMusic`: uygulama içi çalma kullanılabilir mi (useReaderFeatures: şarkı bayrağı + `appleMusic`
+// bayrağı + iOS'ta MusicKit). Android'de ve iOS'ta bayrak kapalıyken false.
+const IOS_FLAG_ON = { appleMusic: true, appleMusicLink: true };
+const IOS_FLAG_OFF = { appleMusic: false, appleMusicLink: true };
+const ANDROID = { appleMusic: false, appleMusicLink: true };
+
 describe('dinleme yolları', () => {
-  it('bayrak kapalıyken de Apple Music bağlantısı listede', () => {
-    expect(listeningPaths({ appleMusic: false, appleMusicLink: true })).toEqual(['appleMusicLink', 'youtube', 'spotify']);
-    expect(listeningPaths({ appleMusic: true, appleMusicLink: true }))
-      .toEqual(['appleMusic', 'appleMusicLink', 'youtube', 'spotify']);
+  it('iOS + appleMusic açık: yalnız uygulama içi Apple Music, "Apple Music\'te aç" yok', () => {
+    expect(listeningPaths(IOS_FLAG_ON)).toEqual(['appleMusic', 'youtube', 'spotify']);
+    // Şarkıda bağlantı çözülemese de uygulama içi seçenek görünür (katalog kimliğiyle çalar).
+    expect(listeningPaths({ appleMusic: true, appleMusicLink: false })).toEqual(['appleMusic', 'youtube', 'spotify']);
+  });
+
+  it('iOS + appleMusic kapalı ya da Android: "Apple Music\'te aç" görünür', () => {
+    expect(listeningPaths(IOS_FLAG_OFF)).toEqual(['appleMusicLink', 'youtube', 'spotify']);
+    expect(listeningPaths(ANDROID)).toEqual(['appleMusicLink', 'youtube', 'spotify']);
+  });
+
+  it('Apple Music\'in iki biçimi hiçbir durumda birlikte listelenmez', () => {
+    for (const appleMusic of [true, false]) {
+      for (const appleMusicLink of [true, false]) {
+        const paths = listeningPaths({ appleMusic, appleMusicLink });
+        expect(paths.includes('appleMusic') && paths.includes('appleMusicLink')).toBe(false);
+      }
+    }
+  });
+
+  it('"Apple Music\'te aç" kayıtlı iOS okuru, bayrak açıkken uygulama içi Apple Music\'e geçer', () => {
+    expect(usableSongPath('appleMusicLink', IOS_FLAG_ON)).toBe('appleMusic');
+    // Şarkının bağlantısı olmasa da geçiş aynı.
+    expect(usableSongPath('appleMusicLink', { appleMusic: true, appleMusicLink: false })).toBe('appleMusic');
+  });
+
+  it('bayrak kapanınca (ya da Android\'de) kayıtlı bağlantı seçimi yerinde kalır', () => {
+    expect(usableSongPath('appleMusicLink', IOS_FLAG_OFF)).toBe('appleMusicLink');
+    expect(usableSongPath('appleMusicLink', ANDROID)).toBe('appleMusicLink');
+  });
+
+  it('uygulama içi Apple Music kayıtlıyken yol kapandıysa yeniden sorulur', () => {
+    expect(usableSongPath('appleMusic', IOS_FLAG_OFF)).toBeNull();
+    expect(usableSongPath('appleMusic', ANDROID)).toBeNull();
+    expect(usableSongPath('appleMusic', IOS_FLAG_ON)).toBe('appleMusic');
   });
 
   it('bağlantı yoksa seçenek gizli, kayıtlı seçim yeniden sorulur', () => {
     expect(listeningPaths({ appleMusic: false, appleMusicLink: false })).toEqual(['youtube', 'spotify']);
     expect(usableSongPath('appleMusicLink', { appleMusic: false, appleMusicLink: false })).toBeNull();
-    expect(usableSongPath('appleMusic', { appleMusic: false, appleMusicLink: true })).toBeNull();
     expect(usableSongPath('spotify', { appleMusic: false, appleMusicLink: false })).toBe('spotify');
+    expect(usableSongPath('youtube', IOS_FLAG_ON)).toBe('youtube');
+    expect(usableSongPath(null, IOS_FLAG_ON)).toBeNull();
   });
 });

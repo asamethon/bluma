@@ -9,7 +9,7 @@ import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import type { ReaderOverlay } from '../../../hooks/useReaderUi';
 import { useReaderFeatures } from '../../../hooks/useReaderFeatures';
 import { resolveAppleMusicUrl } from '../../../services/song/appleMusicLink';
-import { listeningPaths } from '../../../services/song/listeningPaths';
+import { listeningPaths, usableSongPath } from '../../../services/song/listeningPaths';
 import { changeSongPath } from '../../../services/song/songPath';
 import { playChapterSong } from '../../../services/song/songPlayback';
 import type { ReaderColors } from '../types';
@@ -31,16 +31,17 @@ type Props = {
 /**
  * "Şarkıları nasıl dinlersin?": ilk ▶'de bir kez, sonra kartın "Değiştir"i ve
  * Okuma Ayarları › Şarkı çalma yolu. Bluma'da Apple Music çalma yalnız iOS'ta ve
- * bayrak açıkken; "Apple Music'te aç" bağlantısı her platformda, bağlantı varsa.
+ * bayrak açıkken; o yokken (bayrak kapalı, Android) "Apple Music'te aç", bağlantı varsa.
  */
 export function ListeningPathSheet({ visible, play, colors, song, storyId, chapterKey, onClose, onOpen }: Props) {
   const { t } = useTranslation();
   const { appleMusic } = useReaderFeatures();
   const saved = useAppSelector(state => state.preferences.songPath);
   // Şarkı bilinmiyorsa (ayarlardan) bağlantı seçeneği gösterilir; çalarken bağlantı yoksa YouTube'a düşer.
-  const paths = listeningPaths({ appleMusic, appleMusicLink: !song || !!resolveAppleMusicUrl(song) });
+  const availability = { appleMusic, appleMusicLink: !song || !!resolveAppleMusicUrl(song) };
+  const paths = listeningPaths(availability);
   // Kayıt yoksa ön seçim Bluma'da çalan ilk yol (dış bağlantı değil).
-  const initial = saved && paths.includes(saved) ? saved : (paths.find(path => path !== 'appleMusicLink') ?? paths[0]);
+  const initial = usableSongPath(saved, availability) ?? (paths.find(path => path !== 'appleMusicLink') ?? paths[0]);
   const [choice, setChoice] = useState<SongPath | null>(null);
   // Onaylanıp sayfa kapanınca çalınacak yol (izin penceresi modalın üstünde açılamaz).
   const [queued, setQueued] = useState<SongPath | null>(null);

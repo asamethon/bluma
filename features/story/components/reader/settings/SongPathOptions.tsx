@@ -13,7 +13,8 @@ type Props = { colors: ReaderColors; value: SongPath | null; appleMusic: boolean
 /** Okurken › Şarkı çalma yolu satırının altında açılan seçenekler (iç içe sayfa açılmaz). */
 export function SongPathOptions({ colors, value, appleMusic, onPicked }: Props) {
   const { t } = useTranslation();
-  // Ayarlarda şarkı yok: bağlantı seçeneği her zaman; şarkısında bağlantı yoksa çalarken YouTube'a düşer.
+  // Ayarlarda şarkı yok: bağlantı çözülebilir sayılır; şarkısında bağlantı yoksa çalarken YouTube'a düşer.
+  // Uygulama içi Apple Music varken bağlantı seçeneği görünmez (listeningPaths).
   const paths = listeningPaths({ appleMusic, appleMusicLink: true });
   return (
     <>

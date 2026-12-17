@@ -2,17 +2,19 @@ const assert = require('node:assert/strict');
 const { writeFileSync, mkdirSync } = require('node:fs');
 const { parseArgs } = require('node:util');
 const { run, eas, easJson } = require('./eas.cjs');
-const { assertGroup, assertBuild, assertChannel } = require('./guards.cjs');
-const { assertMatchesPreview, assertMatchesStore, pinStoreRuntime, readStore, recordBuild } = require('./fingerprint.cjs');
+const { assertGroup, assertGroupStoreBuild, assertBuild, assertChannel, storeEntries } = require('./guards.cjs');
+const {
+  assertMatchesPreview, assertMatchesStore, pinStoreRuntime, readStore, recordBuild,
+} = require('./fingerprint.cjs');
 
 const action = process.argv[2];
 const { values: options } = parseArgs({
   args: process.argv.slice(3),
   options: {
-    ...Object.fromEntries(['channel', 'message', 'group', 'percentage', 'runtime', 'platform', 'build']
-      .map(name => [name, { type: 'string' }])),
-    'pin-store-runtime': { type: 'boolean' },
+    ...Object.fromEntries(['channel', 'message', 'group', 'percentage', 'runtime', 'platform', 'build',
+      'pin-store-runtime', 'store-build'].map(name => [name, { type: 'string' }])),
     'new-runtime': { type: 'boolean' },
+    'dry-run': { type: 'boolean' },
   },
 });
 const platform = options.platform ?? 'all';
@@ -28,16 +30,19 @@ function validateChannel(name) {
 
 function getGroup(branch) {
   assert.ok(uuid.test(options.group ?? ''), '--group ile güncelleme grubu UUID gerekli.');
-  return assertGroup(easJson(['update:view', options.group]), {
+  const updates = assertGroup(easJson(['update:view', options.group]), {
     group: options.group, branch, platform,
   });
+  // İki mağaza runtime'ı (3.0.1 + 4.0.0) aynı production dalında: grup doğru build'in mi?
+  if (options['store-build'] !== undefined) assertGroupStoreBuild(updates, readStore(), options['store-build']);
+  return updates;
 }
 
 // Build'ler yerelde alındığı için EAS'ta kaydı yok: önce mağaza kaydına bakılır.
 function validateProductionBuilds(updates) {
   const store = readStore();
   for (const update of updates) {
-    if (store[update.platform]?.runtime === update.runtimeVersion) continue;
+    if (storeEntries(store, update.platform).some(entry => entry.runtime === update.runtimeVersion)) continue;
     const builds = easJson(['build:list', '--channel', 'production', '--status', 'finished',
       '--runtime-version', update.runtimeVersion, '--platform', update.platform,
       '--limit', '1', '--non-interactive']);
@@ -63,12 +68,15 @@ function publish() {
   assert.equal(run('git', ['status', '--porcelain'], true).trim(), '',
     'Yayın için çalışma ağacı temiz olmalı; değişiklikleri commit edin.');
   run('node', ['scripts/ota/check-config.cjs']);
+  // AMBIENCE_FILES'taki adlar sunucuda yoksa paket çıkmaz (docs/EAS-OTA.md › Ambiyans).
+  run('node', ['scripts/ota/check-ambience.cjs']);
   run('yarn', ['run', 'check']);
   run('yarn', ['test', '--runInBand']);
   validateChannel(channel);
   // Mağazaya inmeyecek paket hiç üretilmez (preview build'leri farklı olabilir).
   if (channel === 'production-candidate') {
-    if (options['pin-store-runtime']) pinStoreRuntime(platform);
+    // --pin-store-runtime 4.0.0: hangi mağaza build'ine sabitleneceği açıkça seçilir.
+    if (options['pin-store-runtime'] !== undefined) pinStoreRuntime(platform, options['pin-store-runtime']);
     else assertMatchesStore(platform);
   } else if (options['new-runtime']) {
     console.warn('--new-runtime: preview runtime koruması atlandı; paket yalnız bu runtime\'ı taşıyan build\'lere iner.');
@@ -135,12 +143,25 @@ function embedded() {
     '--force-end-active-rollout', '--non-interactive']));
 }
 
+// `ota:record-build` adlı yarn betiği kasten yok: package.json `scripts` fingerprint
+// girdisi, eklemek runtime'ı değiştirir (iOS 7e12ed6c → 2f6ca3ad, 18 Ara 2026 denendi).
 function recordStoreBuild() {
-  assert.ok(options.build?.trim(), '--build gerekli, örn. --build "3.0.2 (30)".');
-  recordBuild(platform, options.build.trim());
+  assert.ok(options.build?.trim(), '--build gerekli, örn. --build "4.0.0 (32)".');
+  assert.ok(options.runtime === undefined || platform !== 'all',
+    '--runtime platforma özgü: --platform ios ya da --platform android ile verin.');
+  if (!options['dry-run']) {
+    // Kaydın kendi yazdığı dosyalar hariç (iOS ve Android ayrı komutla kaydedilir).
+    const dirty = run('git', ['status', '--porcelain', '--', '.', ':!scripts/ota/store-runtimes.json',
+      ':!scripts/ota/fingerprints'], true).trim();
+    assert.equal(dirty, '', 'Kayıt için çalışma ağacı temiz olmalı (nativeCommit bu commit olarak yazılır).');
+  }
+  recordBuild(platform, options.build.trim(), { expected: options.runtime, dryRun: !!options['dry-run'] });
 }
 
 const commands = { publish, promote: () => republish(false), rollout,
-  rollback: () => republish(true), embedded, 'record-build': recordStoreBuild };
-assert.ok(Object.hasOwn(commands, action), 'İşlem: publish, promote, rollout, rollback, embedded, record-build.');
+  rollback: () => republish(true), embedded, 'record-build': recordStoreBuild,
+  // Salt okunur: bu commit'in paketi mağazadaki hangi build'e iner? (EAS'a istek yok.)
+  'store-match': () => assertMatchesStore(platform) };
+assert.ok(Object.hasOwn(commands, action),
+  'İşlem: publish, promote, rollout, rollback, embedded, record-build, store-match.');
 commands[action]();

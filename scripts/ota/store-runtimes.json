@@ -1,14 +1,18 @@
 {
-  "ios": {
-    "runtime": "0e6c0a0de1df6d24e3ad29e55c2a9e192d6a97e4",
-    "build": "3.0.1 (29)",
-    "nativeCommit": "6d96f37",
-    "configHash": "2a5b8633915f7be8dc88a8c8d0c6257a4eeb9ae012fd2c5c41ea103352aaa77f"
-  },
-  "android": {
-    "runtime": "6faea22ae725c7ce929338291e915e50363038ab",
-    "build": "3.0.1 (22)",
-    "nativeCommit": "6d96f37",
-    "configHash": "2a5b8633915f7be8dc88a8c8d0c6257a4eeb9ae012fd2c5c41ea103352aaa77f"
-  }
+  "ios": [
+    {
+      "runtime": "0e6c0a0de1df6d24e3ad29e55c2a9e192d6a97e4",
+      "build": "3.0.1 (29)",
+      "nativeCommit": "6d96f37",
+      "configHash": "2a5b8633915f7be8dc88a8c8d0c6257a4eeb9ae012fd2c5c41ea103352aaa77f"
+    }
+  ],
+  "android": [
+    {
+      "runtime": "6faea22ae725c7ce929338291e915e50363038ab",
+      "build": "3.0.1 (22)",
+      "nativeCommit": "6d96f37",
+      "configHash": "2a5b8633915f7be8dc88a8c8d0c6257a4eeb9ae012fd2c5c41ea103352aaa77f"
+    }
+  ]
 }
