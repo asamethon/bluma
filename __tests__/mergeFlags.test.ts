@@ -2,7 +2,7 @@ import { FLAG_DEFAULTS } from '@/features/flags/flags';
 import { mergeFlags } from '@/features/flags/utils/mergeFlags';
 
 describe('mergeFlags', () => {
-  it('cevap yoksa ya da bozuksa varsayılanlar (özellikler kapalı, otaReload açık)', () => {
+  it('cevap yoksa ya da bozuksa varsayılanlar (özellikler kapalı)', () => {
     expect(mergeFlags(null)).toEqual(FLAG_DEFAULTS);
     expect(mergeFlags('x')).toEqual(FLAG_DEFAULTS);
     expect(mergeFlags({ flags: 'x' })).toEqual(FLAG_DEFAULTS);
@@ -15,11 +15,8 @@ describe('mergeFlags', () => {
     expect(merged).not.toHaveProperty('bilinmeyen');
   });
 
-  it('otaReload: bayrak yoksa, bozuksa ya da yanlış tipteyse açık; yalnız false kapatır', () => {
-    expect(mergeFlags(null).otaReload).toBe(true);
-    expect(mergeFlags({ flags: { feed: true } }).otaReload).toBe(true);
-    expect(mergeFlags({ flags: { otaReload: 'false' } }).otaReload).toBe(true);
-    expect(mergeFlags({ flags: { otaReload: false } }).otaReload).toBe(false);
+  it('kaldırılan otaReload anahtarını sunucu hâlâ gönderse de yok sayar', () => {
+    expect(mergeFlags({ flags: { otaReload: false } })).not.toHaveProperty('otaReload');
   });
 
   it('varsayılan nesneyi değiştirmez', () => {
