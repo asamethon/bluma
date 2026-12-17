@@ -1,7 +1,7 @@
 import { Button, IconButton, Screen, SkeletonRow, Text } from '@/components/ui';
 import { ContentMaxWidth, useTheme } from '@/constants/theme';
 import { FlashList, type ListRenderItem } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,

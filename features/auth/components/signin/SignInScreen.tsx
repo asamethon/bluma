@@ -7,7 +7,8 @@ import { BloomMark, Button, IconButton, Screen, Text } from '@/components/ui';
 import { AuthBackdrop } from '@/features/auth/components/AuthBackdrop';
 import { useTheme } from "@/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
-import { Redirect, useRouter } from "expo-router";
+import { Redirect } from "expo-router";
+import { useRouter } from "@/features/navigation/hooks/useRouter";
 import { useTranslation } from "react-i18next";
 import { useAppSelector } from '@/store/hooks';
 import {

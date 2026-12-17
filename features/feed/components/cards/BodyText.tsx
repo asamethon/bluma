@@ -1,6 +1,6 @@
 import { Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import type { StyleProp, TextStyle } from 'react-native';
 import type { Post } from '../../types';
 import { splitBody } from '../../utils/bodyTokens';

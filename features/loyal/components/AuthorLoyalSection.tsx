@@ -1,6 +1,6 @@
 import { Button, Text } from '@/components/ui';
 import { Motion, Spacing, useTheme } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useLoyalReaders } from '../hooks/useLoyalReaders';

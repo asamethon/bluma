@@ -2,7 +2,7 @@ import { useFlag } from '@/features/flags/hooks/useFlag';
 import { useAppSelector } from '@/store/hooks';
 import { storyActions } from '@/store/storyStore';
 import type { Story } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useEffect, useMemo } from 'react';
 import { loadSoundtrack } from '../services/storyPageSections';
 import { trackSoundtrackPlay } from '../services/storyPageEvents';

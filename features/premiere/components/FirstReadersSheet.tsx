@@ -6,7 +6,7 @@ import type { ReaderColors } from '@/features/story/components/reader/types';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { firstReaderAwarded } from '@/store/slices/premiereSlice';
 import type { Story } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

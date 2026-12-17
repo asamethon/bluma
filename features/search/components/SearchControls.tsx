@@ -1,7 +1,8 @@
 import { CategoryChip, IconButton, SectionHeader, Text, TextField } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter, useSegments } from 'expo-router';
+import { useSegments } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';

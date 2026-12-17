@@ -8,7 +8,8 @@ import { useLiveReaderCounts } from '@/features/presence/hooks/useLiveReaderCoun
 import { useProfileAccess } from '@/features/privacy/hooks/useProfileAccess';
 import { useStoryInfo } from '@/features/story/hooks/useStoryInfo';
 import { createStoryInfoStyles } from '@/features/story/styles/storyInfoStyles';
-import { Stack, useRouter } from 'expo-router';
+import { Stack } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { router } from 'expo-router';
+import { router } from '@/features/navigation/services/appRouter';
 import i18n from '@/i18n';
 import { useAppSelector } from '@/store/hooks';
 import { logger } from '@/utils/logger';

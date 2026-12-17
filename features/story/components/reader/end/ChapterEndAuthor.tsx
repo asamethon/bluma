@@ -4,7 +4,7 @@ import { useGuestGate } from '@/contexts/GuestContext';
 import { useFollow } from '@/features/social/hooks/useFollow';
 import type { Story } from '@/types';
 import { formatCount } from '@/utils/format';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import type { ReaderColors } from '../types';

@@ -3,7 +3,7 @@ import { useTheme } from '@/constants/theme';
 import { useChangePassword } from '@/features/profile/hooks/useChangePassword';
 import { createChangePasswordStyles } from '@/features/profile/styles/changePasswordStyles';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';

@@ -2,7 +2,7 @@ import { Button, IconButton, SegmentedControl, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 import { discoverActions } from '../../services/discoverActions';

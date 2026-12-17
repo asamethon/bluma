@@ -3,7 +3,7 @@ import { Spacing } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
 import { buildProfileShareUrl } from '@/utils/deepLinks';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

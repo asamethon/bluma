@@ -1,6 +1,6 @@
 import { Button, Callout, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useUsernameNudge } from '../hooks/useUsernameNudge';

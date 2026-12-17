@@ -1,7 +1,7 @@
 import { Avatar, Text } from '@/components/ui';
 import { Motion, Radius, Spacing, alpha, useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';

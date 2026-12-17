@@ -10,7 +10,7 @@ import { useResponsiveGrid } from '@/hooks/useResponsive';
 import type { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { FlashList } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';

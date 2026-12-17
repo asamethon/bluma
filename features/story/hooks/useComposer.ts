@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useReducer } from 'react';
 import { imprintNumber } from '../utils/scheduledDraft';
 import { charCount, readingMinutes, wordCount } from '../utils/textStats';

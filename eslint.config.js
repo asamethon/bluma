@@ -26,6 +26,25 @@ module.exports = defineConfig([
     },
   },
   {
+    // Gezinme tek kapıdan: expo-router'ın `router`/`useRouter`/`Link`'i aynı
+    // sayfayı üst üste açabilir ve geri gitmede aynı sayfaya dönebilir.
+    // Uygulama `@/features/navigation` altındaki güvenli router'ı kullanır
+    // (aynı rota+parametre koruması, çift dokunuş kilidi, tekrar atlayan geri).
+    rules: {
+      'no-restricted-imports': ['error', {
+        paths: [{
+          name: 'expo-router',
+          importNames: ['router', 'useRouter', 'Link'],
+          message: "Doğrudan router yok: useRouter → '@/features/navigation/hooks/useRouter', router → '@/features/navigation/services/appRouter'.",
+        }],
+        patterns: [{
+          group: ['expo-router/build/global-state/*', 'expo-router/build/imperative-api*'],
+          message: 'expo-router iç modülleri kullanılmaz; güvenli router: @/features/navigation.',
+        }],
+      }],
+    },
+  },
+  {
     files: ['scripts/**/*.{js,cjs}', 'plugins/**/*.js'],
     // Node operasyon betikleri Metro tarafından dönüştürülmez; env dinamik okunabilir.
     rules: { 'expo/no-dynamic-env-var': 'off' },

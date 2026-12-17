@@ -3,7 +3,7 @@ import { shareCardHref } from '@/features/sharecards/utils/cardSpec';
 import { store } from '@/store';
 import { useAppSelector } from '@/store/hooks';
 import { logger } from '@/utils/logger';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 import type { Question } from '../types';
 import { qaCardSpec } from '../utils/share';

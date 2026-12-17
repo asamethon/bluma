@@ -1,5 +1,6 @@
 import { useAppSelector } from '@/store/hooks';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { premiereActions } from '../services/premiereActions';

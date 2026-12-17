@@ -1,7 +1,8 @@
 import { Button, EmptyState } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

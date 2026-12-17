@@ -1,6 +1,6 @@
 import { authActions } from '@/store/authStore';
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useReducer } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';

@@ -1,5 +1,5 @@
 import type { ChapterCommentStats } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useEffect, useState } from 'react';
 import { findParagraphTarget, type ParagraphTarget } from '../utils/paragraphComments';
 import { useParagraphMarkers } from './useParagraphMarkers';

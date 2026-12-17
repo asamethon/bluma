@@ -2,7 +2,7 @@ import { EmptyState, IconButton, Screen, SegmentedControl, Skeleton, Text } from
 import { Spacing, useTheme } from '@/constants/theme';
 import type { FeedUser } from '@/features/feed/types';
 import { formatRelativeTime } from '@/features/story/utils/time';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { type MutedTab, useMutedLists } from '../../hooks/useMutedLists';

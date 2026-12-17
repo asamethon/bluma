@@ -4,7 +4,7 @@ import { usePremiereLive } from '@/features/premiere/hooks/usePremiereLive';
 import { useReaderPresence } from '@/features/presence/hooks/useReaderPresence';
 import { useAppSelector } from '@/store/hooks';
 import { getReadingAccent, getReadingPalette } from '@/store/preferencesStore';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Animated, StatusBar, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

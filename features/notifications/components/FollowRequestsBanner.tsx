@@ -1,5 +1,5 @@
 import { ListRow } from '@/components/ui';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 
 /** Bekleyen takip isteklerini listenin başında duyuran satır. */

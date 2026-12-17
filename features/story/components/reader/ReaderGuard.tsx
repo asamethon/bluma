@@ -1,7 +1,7 @@
 import { useProfileAccess } from '@/features/privacy/hooks/useProfileAccess';
 import { useAppSelector } from '@/store/hooks';
 import type { Story } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import type { ReactElement } from 'react';
 import { ReaderUnavailable } from './ReaderUnavailable';
 

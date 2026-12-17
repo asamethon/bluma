@@ -1,7 +1,7 @@
 import { Button, Divider, EmptyState, Skeleton, Text } from '@/components/ui';
 import { Spacing, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { useAuthorSuggestions } from '../../hooks/useAuthorSuggestions';
 import { SuggestedAuthors } from './SuggestedAuthors';

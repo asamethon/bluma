@@ -1,6 +1,6 @@
 import { IconButton, Text } from '@/components/ui';
 import { Spacing, useTheme } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

@@ -1,6 +1,6 @@
 import { Button, Text } from '@/components/ui';
 import { Radius, Spacing, useTheme } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { DemoCard } from '../demo/demoCards';
 import { shareCardHref } from '../utils/cardSpec';

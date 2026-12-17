@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui';
 import { Motion } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Pressable } from 'react-native';
 import { isFounder } from '../constants';

@@ -1,5 +1,5 @@
 import { EmptyState } from '@/components/ui';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import type { ProfileTab } from '../profileRows';
 

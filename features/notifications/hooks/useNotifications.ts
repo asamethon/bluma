@@ -5,7 +5,7 @@ import { selectUnreadNotificationCount, selectVisibleNotifications } from '@/sto
 import type { Notification } from '@/types';
 import { notificationTarget } from '../utils/notificationTarget';
 import { localizeNotification } from '../utils/localizeNotification';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useEffect } from 'react';
 import { Alert, Linking } from 'react-native';
 

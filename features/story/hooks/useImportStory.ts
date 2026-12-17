@@ -4,7 +4,7 @@ import { storyActions } from '@/store/storyStore';
 import { challengeActions } from '@/store/challengeStore';
 import { reviewPromptActions } from '@/features/review/services/reviewPrompt';
 import { StoryCategory } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useMemo, useState } from 'react';
 import { Alert } from 'react-native';
 import { autoSplitPastedText, StudioChapter } from '../utils/chapterContent';

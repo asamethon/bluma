@@ -2,7 +2,8 @@ import { notificationActions } from '@/store/notificationStore';
 import type { Notification } from '@/types';
 import { notificationTarget } from '@/features/notifications/utils/notificationTarget';
 import * as Notifications from 'expo-notifications';
-import { router, useRootNavigationState } from 'expo-router';
+import { useRootNavigationState } from 'expo-router';
+import { router } from '@/features/navigation/services/appRouter';
 import { useEffect } from 'react';
 import { Linking } from 'react-native';
 

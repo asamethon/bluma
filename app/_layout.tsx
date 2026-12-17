@@ -16,6 +16,8 @@ import { useAppFonts } from '@/features/bootstrap/hooks/useAppFonts';
 import { useBootSequence } from '@/features/bootstrap/hooks/useBootSequence';
 import { useNavigationTheme } from '@/features/bootstrap/hooks/useNavigationTheme';
 import { useNotificationRouting } from '@/features/bootstrap/hooks/useNotificationRouting';
+import { useNavigationGuard } from '@/features/navigation/hooks/useNavigationGuard';
+import { STACK_SCREEN_OPTIONS } from '@/features/navigation/stackOptions';
 import { useScreenTracking } from '@/features/bootstrap/hooks/useScreenTracking';
 import { OtaSplashCover } from '@/features/updates/components/OtaSplashCover';
 import { useOtaGate } from '@/features/updates/hooks/useOtaGate';
@@ -64,6 +66,7 @@ function RootLayoutInner() {
   const { appReady, onIntroFinished } = useBootSequence(fontsLoaded, !deviceBan.checking);
   useEmailVerificationAlert();
   useScreenTracking();
+  useNavigationGuard();
   useNotificationRouting(appReady);
   useOtaUpdates(appReady);
   useOtaRouteMemory(appReady);
@@ -95,21 +98,16 @@ function RootLayoutInner() {
               {/* Ağaç açılış perdesinin ARKASINDA kurulur: perde kalktığında
                   ana ekran çizilmiş olur, arada boş bir kare kalmaz. */}
               <GuestProvider>
-                <Stack screenOptions={{ headerShown: false }}>
+                {/* Kaydırarak geri her yerde kapalı: tek kaynak STACK_SCREEN_OPTIONS. */}
+                <Stack screenOptions={STACK_SCREEN_OPTIONS}>
                   <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
                   <Stack.Screen name="+not-found" />
                   <Stack.Screen name="milestone" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                   <Stack.Screen name="celebration" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                   <Stack.Screen name="loyal/celebrate" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                   <Stack.Screen name="post/compose" options={{ presentation: 'fullScreenModal' }} />
-                  <Stack.Screen name="questions/[id]/answer" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
-                  {/* Okuyucuda ve üstünde açılan yorum listesinde iOS kenardan kaydırarak geri
-                      kapalı: metin seçerken ve tutamaç sürüklerken yanlışlıkla geri gidiliyordu.
-                      Geri düğmesi çalışır; Android'in sistem geri hareketi etkilenmez
-                      (gestureEnabled yalnız iOS). Paragraf yorumları okuyucunun içindeki sayfadır. */}
-                  <Stack.Screen name="story/[id]" options={{ gestureEnabled: false }} />
-                  <Stack.Screen name="story/[id]/comments" options={{ gestureEnabled: false }} />
-                  <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
+                  <Stack.Screen name="questions/[id]/answer" options={{ animation: 'slide_from_bottom' }} />
+                  <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
                 </Stack>
                 <StatusBar style="auto" />
                 <AuthGateSheet />

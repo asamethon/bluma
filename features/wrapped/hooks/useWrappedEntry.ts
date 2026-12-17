@@ -1,6 +1,6 @@
 import { useAppSelector } from '@/store/hooks';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { loadWrappedConfig, WRAPPED_YEAR } from '../services/wrappedService';

@@ -2,7 +2,7 @@ import { SectionHeader, StoryCardSpine, Text } from '@/components/ui';
 import { Spacing, useTheme } from '@/constants/theme';
 import { useNextReads } from '@/features/story/hooks/useNextReads';
 import { Story } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';

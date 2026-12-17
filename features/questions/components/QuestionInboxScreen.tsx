@@ -1,7 +1,8 @@
 import { EmptyState, IconButton, PageHeader, Screen, SegmentedControl } from '@/components/ui';
 import { ContentMaxWidth, Spacing, useTheme } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
-import { Stack, useRouter } from 'expo-router';
+import { Stack } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';

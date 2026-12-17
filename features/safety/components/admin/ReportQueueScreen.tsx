@@ -1,7 +1,7 @@
 import { EmptyState, IconButton, Screen, Skeleton, Text } from '@/components/ui';
 import { Spacing, useTheme } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';

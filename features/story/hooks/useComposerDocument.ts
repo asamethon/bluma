@@ -1,7 +1,8 @@
 import i18n from '@/i18n';
 import { storyActions } from '@/store/storyStore';
 import type { Story, StoryCategory } from '@/types';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import { Alert } from 'react-native';
 import { newChapter, openStory } from '../services/storyDraft';

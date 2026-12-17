@@ -4,7 +4,7 @@ import { GuestState } from '@/features/auth/components/guest/GuestState';
 import { useLibrary, type LibrarySection } from '@/features/library/hooks/useLibrary';
 import { libraryStyles as styles } from '@/features/library/styles/libraryStyles';
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, SectionList, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

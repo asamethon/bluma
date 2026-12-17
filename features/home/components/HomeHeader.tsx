@@ -7,7 +7,7 @@ import { useAppSelector } from '@/store/hooks';
 import { selectUnreadNotificationCount } from '@/store/slices/notificationSlice';
 import type { User } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';

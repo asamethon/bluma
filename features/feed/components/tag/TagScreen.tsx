@@ -1,7 +1,8 @@
 import { IconButton, Screen } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { buildAppShareUrl } from '@/utils/deepLinks';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Share, StyleSheet, View } from 'react-native';

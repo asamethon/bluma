@@ -1,5 +1,5 @@
 import { MenuButton } from '@/components/ui';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { usePendingQuestions } from '../hooks/useQuestionInbox';
 import { useQuestionsEnabled } from '../hooks/useQuestionsEnabled';

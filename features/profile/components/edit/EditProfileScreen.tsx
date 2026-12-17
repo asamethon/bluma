@@ -3,7 +3,7 @@ import { useTheme } from '@/constants/theme';
 import { useEditProfileForm } from '@/features/profile/hooks/useEditProfileForm';
 import { useAppSelector } from '@/store/hooks';
 import type { User } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, View } from 'react-native';

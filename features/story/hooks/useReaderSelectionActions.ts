@@ -2,7 +2,7 @@ import { useGuestGate } from '@/contexts/GuestContext';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { clearReaderSelection, type ReaderSelection } from '@/store/slices/readerSelectionSlice';
 import * as Clipboard from 'expo-clipboard';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { trackSelectionAction } from '../services/readerEvents';
 import type { ParagraphTarget } from '../utils/paragraphComments';

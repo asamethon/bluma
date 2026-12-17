@@ -4,7 +4,8 @@ import { useReadingListDetail } from '@/features/library/hooks/useReadingListDet
 import { readingListStyles as styles } from '@/features/library/styles/readingListStyles';
 import { Ionicons } from '@expo/vector-icons';
 import { FlashList } from '@shopify/flash-list';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, RefreshControl, View } from 'react-native';
 

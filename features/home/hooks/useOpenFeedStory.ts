@@ -1,7 +1,7 @@
 import type { FeedSource } from '@/features/discovery/constants';
 import { trackFeedClick } from '@/features/discovery/services/feedEvents';
 import type { Story } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 
 /**

@@ -5,7 +5,7 @@ import type { EditProfileField as FieldName, UsernameStatus } from '@/features/p
 import type { User } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { Fragment } from 'react';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { TextInput, TouchableOpacity, View } from 'react-native';
 import { createEditProfileStyles } from '../../styles/editProfileStyles';

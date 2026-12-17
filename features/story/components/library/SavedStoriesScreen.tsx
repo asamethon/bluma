@@ -1,7 +1,7 @@
 import { SavedStoryCard } from '@/features/story/components/SavedStoryCard';
 import { useAppSelector } from '@/store/hooks';
 import { storyActions } from '@/store/storyStore';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { StoryCollectionScreen } from './StoryCollectionScreen';
 

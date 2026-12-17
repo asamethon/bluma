@@ -1,5 +1,5 @@
 import { Button, Text } from '@/components/ui';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { TestSection } from '@/features/devtools/components/TestSection';
 import { hasMediaLibrary } from '@/lib/nativeCapabilities';
 import { ShareCardsFlagToggle } from './ShareCardsFlagToggle';

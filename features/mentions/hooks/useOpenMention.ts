@@ -1,5 +1,5 @@
 import { getUserByUsername } from '@/features/auth/services/userByUsername';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 
 /** Metindeki `@ad`a dokununca o kişinin profili açılır (eski adlar da çözülür). */

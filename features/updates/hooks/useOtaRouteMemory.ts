@@ -1,4 +1,5 @@
-import { router, useGlobalSearchParams, usePathname } from 'expo-router';
+import { useGlobalSearchParams, usePathname } from 'expo-router';
+import { router } from '@/features/navigation/services/appRouter';
 import { useEffect } from 'react';
 import { updateOtaGate } from '../services/otaGate';
 import { rememberRoute } from '../services/otaRoute';

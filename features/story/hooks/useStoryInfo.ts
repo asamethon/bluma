@@ -5,7 +5,7 @@ import { storyActions } from '@/store/storyStore';
 import type { Story } from '@/types';
 import { buildStoryShareUrl } from '@/utils/deepLinks';
 import { logger } from '@/utils/logger';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useEffect, useReducer } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Share } from 'react-native';

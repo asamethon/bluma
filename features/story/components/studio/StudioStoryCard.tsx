@@ -6,7 +6,7 @@ import { authorStatsHref } from '@/features/loyal/utils/routes';
 import { useAppSelector } from '@/store/hooks';
 import { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
