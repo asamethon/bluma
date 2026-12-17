@@ -6,6 +6,15 @@ import { Pressable, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import type { ReaderColors } from './types';
 
+/**
+ * Android, harf aralıklı (overline) künyeyi ölçtüğünden birkaç piksel dar bir
+ * kutuda diziyor; sığmayan son parça ikinci satıra kayıyor ve tek satırlık
+ * künyede görünmüyordu ("BÖLÜM 11 / 12" → "BÖLÜM 11 /" ya da "/ 1"). Boşluklar
+ * bölünmez yazılır (boşluktan kırılmasın) ve sona bir bölünmez boşluk eklenir:
+ * açık kapanmazsa satırdan düşen yalnız bu görünmez boşluk olur.
+ */
+const unbreakable = (value: string) => `${value.replace(/ /g, '\u00A0')}\u00A0`;
+
 type Props = {
   colors: ReaderColors;
   index: number;
@@ -34,10 +43,10 @@ export function ReaderChapterHeader(props: Props) {
       {multi && (
         <View style={styles.chapterKicker}>
           <Text variant="overline" color={colors.primary}>
-            {t('story.chapterN', { number: props.index + 1 })}
+            {unbreakable(t('story.chapterN', { number: props.index + 1 }))}
           </Text>
           <Text variant="overline" color={props.colors.textSecondary}>
-            {`/ ${props.total}`}
+            {unbreakable(`/ ${props.total}`)}
           </Text>
           <Ionicons name="list" size={13} color={props.colors.textSecondary} />
         </View>
