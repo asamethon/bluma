@@ -2060,7 +2060,6 @@
       "minutesLeft_other": "{{count}} minutes left",
       "closed": "Closed",
       "author": "Author",
-      "loyal": "Loyal Reader",
       "moreHint": "Press and hold for options",
       "newMessages_one": "{{count}} new message",
       "newMessages_other": "{{count}} new messages",
@@ -2283,7 +2282,9 @@
       "listed": "You're on the list; your badge shows next to your name in this story.",
       "toGo_one": "Read {{count}} more chapter to make the list.",
       "toGo_other": "Read {{count}} more chapters to make the list.",
-      "tonight": "You'll join the list when the ranking updates tonight."
+      "tonight": "You'll join the list when the ranking updates tonight.",
+      "hidden": "You’re not shown in this list",
+      "hiddenHint": "You can turn this on in Settings › Privacy."
     },
     "stats": {
       "title": "Stats",

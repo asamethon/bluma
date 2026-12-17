@@ -2059,7 +2059,6 @@
       "minutesLeft_other": "{{count}} dakika kaldı",
       "closed": "Kapandı",
       "author": "Yazar",
-      "loyal": "Sadık Okur",
       "moreHint": "Seçenekler için basılı tut",
       "newMessages_one": "{{count}} yeni mesaj",
       "newMessages_other": "{{count}} yeni mesaj",
@@ -2282,7 +2281,9 @@
       "listed": "Listedesin; rozetin bu hikâyede adının yanında.",
       "toGo_one": "{{count}} bölüm daha okursan listeye girebilirsin.",
       "toGo_other": "{{count}} bölüm daha okursan listeye girebilirsin.",
-      "tonight": "Sıra bu gece güncellenince listeye giriyorsun."
+      "tonight": "Sıra bu gece güncellenince listeye giriyorsun.",
+      "hidden": "Listede görünmüyorsun",
+      "hiddenHint": "Ayarlar › Gizlilik’ten açabilirsin."
     },
     "stats": {
       "title": "İstatistikler",

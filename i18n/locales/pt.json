@@ -2060,7 +2060,6 @@
       "minutesLeft_other": "Faltam {{count}} minutos",
       "closed": "Fechado",
       "author": "Autor",
-      "loyal": "Leitor fiel",
       "moreHint": "Mantém premido para ver opções",
       "newMessages_one": "{{count}} mensagem nova",
       "newMessages_other": "{{count}} mensagens novas",
@@ -2283,7 +2282,9 @@
       "listed": "Estás na lista; o teu selo aparece junto ao teu nome nesta história.",
       "toGo_one": "Lê mais {{count}} capítulo para entrares na lista.",
       "toGo_other": "Lê mais {{count}} capítulos para entrares na lista.",
-      "tonight": "Entras na lista quando a classificação for atualizada esta noite."
+      "tonight": "Entras na lista quando a classificação for atualizada esta noite.",
+      "hidden": "Não apareces nesta lista",
+      "hiddenHint": "Podes ativar isto em Definições › Privacidade."
     },
     "stats": {
       "title": "Estatísticas",

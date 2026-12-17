@@ -16,7 +16,7 @@ Sabit tarihler: **20 Ara** Wrapped push'u (o güne kadar push-worker'a dokunulma
 |---|---|---|---|---|---|
 | 1.1 | **Akış hesap silmesi deploy'u** (PR 3.16): `server/feed/scripts/deploy.sh origin/v4/native`; ardından bir kez `purge-user.js --orphans` (önce sayar, sonra `--yes`) | Samet | PR birleşince | — | |
 | 1.2 | **Hesap silme doğrulaması** (Apple 5.1.1(v), KVKK): canlıda atılabilir bir hesap aç → gönderi, yanıt, beğeni, anket oyu, bölüm anketi oyu, Hatırlat, şu an okuyor üret → uygulamadan hesabı sil → aşağıdaki "Doğrulama sorgusu" 0 dönmeli, `journalctl -u bluma-feed-sync` içinde `[users] hesap silindi` satırı görünmeli | Samet (Claude komutları verir) | 1.1'den hemen sonra | 1.1 | |
-| 1.3 | Gizlilik politikasına "Akış verisi hesapla silinir" cümlesi (`GIZLILIK-POLITIKASI-V4.md` metnine eklenecek) | Claude Code | 1.2 geçince | 1.2 | |
+| 1.3 | Gizlilik politikasına "Akış verisi hesapla silinir" cümlesi (`GIZLILIK-POLITIKASI-V4.md` metnine eklenecek; Faz 4 cümlesi hazır: aynı belge "Faz 4 eki" madde 7) | Claude Code | 1.2 geçince | 1.2 | |
 
 ## 2. 21 Aralık sonrası: push-worker (`V4-FAZ3-PLANI.md` §7 "21 Aralık sonrası")
 
@@ -94,8 +94,28 @@ UNION ALL SELECT 'watchers', count(*) FROM chapter_watchers WHERE user_id = :'ui
 UNION ALL SELECT 'presence', count(*) FROM presence WHERE user_id = :'uid'
 UNION ALL SELECT 'mutes', count(*) FROM user_mutes WHERE :'uid' IN (user_id, muted_id)
 UNION ALL SELECT 'tag_mutes', count(*) FROM tag_mutes WHERE user_id = :'uid'
-UNION ALL SELECT 'reports', count(*) FROM reports WHERE :'uid' IN (reporter_id, target_id);
+UNION ALL SELECT 'reports', count(*) FROM reports WHERE :'uid' IN (reporter_id, target_id)
+-- Faz 4 (004-009; PR 4.13)
+UNION ALL SELECT 'chapter_finishes', count(*) FROM chapter_finishes WHERE user_id = :'uid'
+UNION ALL SELECT 'story_mutes', count(*) FROM story_mutes WHERE user_id = :'uid'
+UNION ALL SELECT 'premieres', count(*) FROM premieres WHERE author_id = :'uid'
+UNION ALL SELECT 'premiere_messages', count(*) FROM premiere_messages WHERE user_id = :'uid'
+UNION ALL SELECT 'premiere_first_readers', count(*) FROM premiere_first_readers WHERE user_id = :'uid'
+UNION ALL SELECT 'premiere_reminded', count(*) FROM premiere_reminded WHERE user_id = :'uid'
+UNION ALL SELECT 'premiere_reports', count(*) FROM premiere_reports WHERE reporter_id = :'uid'
+UNION ALL SELECT 'question_settings', count(*) FROM question_settings WHERE user_id = :'uid'
+UNION ALL SELECT 'questions', count(*) FROM questions WHERE :'uid' IN (recipient_id, asker_id)
+UNION ALL SELECT 'question_reports', count(*) FROM question_reports WHERE reporter_id = :'uid'
+-- 008: Sadık Okur listesi ve rozetler (gecelik iş dolduruyor)
+UNION ALL SELECT 'loyal_readers', count(*) FROM loyal_readers WHERE user_id = :'uid'
+UNION ALL SELECT 'reader_badges', count(*) FROM reader_badges WHERE user_id = :'uid'
+-- 009: dönüm noktaları (yazar ya da konu bu kişi)
+UNION ALL SELECT 'milestones', count(*) FROM milestones_reached WHERE :'uid' IN (user_id, subject_id);
 SQL
 ```
 
 Hepsi 0 olmalı. Yanıtı olan gönderiler içeriği boşaltılmış iz olarak kalır (`posts_with_content`'e girmez).
+Sorduğu ve yanıtlanmış sorularda kişinin kimliği düşer (`asker_id` NULL), satır kalır; `questions` satırı bu yüzden
+yine 0 sayar. 008'in `users.show_in_loyal_readers` sütunu `users` satırıyla gider; `loyal_job_state` ve
+`milestone_seeded` kişiye bağlı değil. Faz 4 satırları için deneme hesabıyla ayrıca: bir bölümü bitir, bir
+prömiyer sohbetine yaz, bir yazara soru sor, bir hikâyenin bildirimlerini kapat.

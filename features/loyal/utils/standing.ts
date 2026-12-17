@@ -15,10 +15,19 @@ export type Standing =
   | { kind: 'toGo'; rank: number; toGo: number }
   | { kind: 'tonight'; rank: number }
   | { kind: 'closer'; rank: number | null }
+  | { kind: 'hidden' }
   | { kind: 'none' };
 
-export function viewerStanding(me: LoyalStanding | undefined, viewer: { signedIn: boolean; isAuthor: boolean }): Standing {
+type Viewer = { signedIn: boolean; isAuthor: boolean; hidden?: boolean };
+
+/**
+ * `hidden`: izleyici "Sadık Okur listelerinde görün"ü kapatmış (`showInLoyalReaders`
+ * false). Sunucu onu sıralamaya almaz, `me` de göndermez; "yaklaşırsın" yerine
+ * listede görünmediği söylenir. Bilgi istemcinin kendi alanından (API'de yok).
+ */
+export function viewerStanding(me: LoyalStanding | undefined, viewer: Viewer): Standing {
   if (!viewer.signedIn || viewer.isAuthor) return { kind: 'none' };
+  if (viewer.hidden) return { kind: 'hidden' };
   if (!me) return { kind: 'closer', rank: null };
   if (me.listed) return { kind: 'listed', rank: me.rank };
   if (me.toGo === 0) return { kind: 'tonight', rank: me.rank };

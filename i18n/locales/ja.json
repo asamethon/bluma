@@ -2059,7 +2059,6 @@
       "minutesLeft_other": "残り{{count}}分",
       "closed": "終了",
       "author": "作者",
-      "loyal": "常連読者",
       "moreHint": "長押しでオプション",
       "newMessages_one": "新着メッセージ{{count}}件",
       "newMessages_other": "新着メッセージ{{count}}件",
@@ -2282,7 +2281,9 @@
       "listed": "リストに入っています。この作品ではあなたの名前の横にバッジが表示されます。",
       "toGo_one": "あと{{count}}章読むとリストに入れます。",
       "toGo_other": "あと{{count}}章読むとリストに入れます。",
-      "tonight": "今夜の順位更新でリストに入ります。"
+      "tonight": "今夜の順位更新でリストに入ります。",
+      "hidden": "あなたはこのリストに表示されていません",
+      "hiddenHint": "設定 › プライバシーでオンにできます。"
     },
     "stats": {
       "title": "統計",

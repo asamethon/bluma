@@ -745,12 +745,24 @@ sadık okurlar); gerçek veri yalnız `@bluma_test` ile, Samet çalıştırır.
 | `question_ask` | `anonymous` (0/1) |
 | `question_answer` / `question_delete` / `question_report` | — |
 | `question_box_settings` | `enabled`, `anonymous`, `followers_only` (0/1) |
-| `loyal_readers_open` | `src` (story_page · celebration · stats) |
+| `loyal_readers_open` | `src` (story_page · stats); kutlama ekranında listeye bağlantı yok (PR 4.13) |
 | `share_card` | `kind` (launch · milestone · loyal · first_reader · qa), `target` (story · save · message · post) |
 | `celebration_view` | `kind` |
 | `story_notifications_mute` | `on` (0/1) |
 | `soundtrack_play` | `src` (story_page) |
 | `reminder_set` | `src` (story_page) (Faz 3 olayı, kaynak genişler: hikâye sayfası bandı) |
+
+**Son kontrol (PR 4.13, 17 Aralık 2026).** Tablodaki 22 olayın hepsi kodda tetikleniyor; parametrelerde kişisel
+veri, soru/mesaj metni yok. Sapmalar:
+
+- `chapter_publish` `mode: scheduled` istemciden hiç gelmez: planlı bölümü sunucunun dakikalık işi yayınlar.
+  Planlı yayın oranı analitikten değil sunucudan (`scheduled_releases`) okunur. İstemcide `now` ve
+  `now_from_schedule` var.
+- `chapter_schedule` `picker`: `chip` · `other` dışında `test` ("+2 dk", yalnız iç derlemelerde görünen çip, `isInternalBuild`).
+  Raporlarda süzülmeli.
+- `premiere_join` `src: banner` tanımlı ama hiçbir giriş kullanmıyor (hikâye sayfası bandı odaya bağlanmıyor);
+  gelen kaynaklar `chapter_end` · `feed` · `notification`.
+- `loyal_readers_open` `src: celebration` kaldırıldı (kutlama ekranı tasarımda listeye bağlanmıyor).
 
 Başarı göstergeleri: planlı yayın oranı (planlanan / yayınlanan bölüm), prömiyerde Hatırlatan geldi oranı,
 prömiyer saatinde bölümü bitiren okur (normal yayına göre), sohbete katılım / bitiren, soru kutusu açık yazar

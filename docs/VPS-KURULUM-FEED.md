@@ -565,6 +565,32 @@ Eski sürüm (3.0.x) bu bildirimi tanımaz: genel zil ikonu ve dokümandaki Tür
 görünür, dokununca bir yere gitmez; push da aynı metinle gider. v4 metni okuyanın dilinde
 üretir.
 
+## 12. Admin yetkisi verme
+
+Uygulamadaki moderasyon satırı (Ayarlar › Moderasyon, birleşik şikâyet kuyruğu) ve Akış API'nin bütün
+`/v1/admin/*` uçları (`GET /v1/admin/reports`, `.../posts/:id/resolve`, `.../questions/:id/resolve`,
+`.../premiere-messages/:id/resolve`, `GET /v1/admin/question-reports`) Firebase Auth'ta **`admin: true` custom
+claim'i** ister (`server/feed/auth.js` `requireAdmin`; `firestore.rules` `isAdmin()` aynı claim'e bakar). Claim
+yoksa satır görünmez, uçlar `403` döner.
+
+Claim'i vermek için sunucuda tek satır (push-worker'ın kurulu `firebase-admin`'i ve servis hesabıyla; hesabın
+var olan claim'leri korunur, yalnız `admin: true` eklenir). `<UID>` yerine hesabın Firebase uid'i
+(Firebase konsolu › Authentication › kullanıcı satırı):
+
+```bash
+cd /opt/bluma-push-worker && set -a && . /etc/bluma/push-worker.env && set +a && node --input-type=module -e "import { initializeApp, applicationDefault } from 'firebase-admin/app'; import { getAuth } from 'firebase-admin/auth'; initializeApp({ credential: applicationDefault() }); const auth = getAuth(); const user = await auth.getUser('<UID>'); await auth.setCustomUserClaims(user.uid, { ...(user.customClaims ?? {}), admin: true }); console.log(user.email, (await auth.getUser(user.uid)).customClaims);"
+```
+
+**Kontrol:** son satırda hesabın e-postası ve `{ admin: true, ... }` (varsa eski claim'lerle birlikte). Uid yanlışsa
+`auth/user-not-found` ile durur, hiçbir şey yazılmaz. Komut push-worker'a, servislere ve veritabanına
+dokunmaz; yeniden başlatma gerekmez.
+
+**Sonra:** claim, hesabın kimlik jetonuna ancak jeton yenilenince girer. Uygulamada **çıkış yapıp yeniden
+giriş yap** (en geç bir saatte kendiliğinden de yenilenir, ama beklemeye gerek yok). Moderasyon satırı ancak
+bundan sonra görünür.
+
+Yetkiyi geri almak: aynı komutta `admin: true` yerine `admin: false`, ardından yine çıkış/giriş.
+
 ---
 
 ## Bitiş listesi
@@ -578,3 +604,4 @@ görünür, dokununca bir yere gitmez; push da aynı metinle gider. v4 metni oku
 - [ ] (Faz 2) Bölüm kimliği göçü v4 yayınından önce çalıştı (§9); haftalık hatırlatma kuruldu.
 - [ ] (Faz 2) `002_feed.sql` uygulandı, `/health`'te `stories` var, API dışarıdan HTTPS ile açılıyor.
 - [ ] (Faz 2) API biriminde `GOOGLE_APPLICATION_CREDENTIALS` (§11).
+- [ ] (Faz 4) Moderasyon yapacak hesaplarda `admin` claim'i (§12), çıkış/giriş sonrası moderasyon satırı görünüyor.

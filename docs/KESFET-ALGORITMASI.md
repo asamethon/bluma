@@ -397,4 +397,4 @@ Ardından `firebase deploy --only firestore:rules`.
 
 - Yayındaki hikâye sayısı bugün kaç? 50'yi geçtiyse bulgu 1 şu an yaşanıyor, 100'ü geçtiyse bulgu 2 de.
 - Firebase planı Spark mı Blaze mı? Okuma bütçesi hesabı buna bağlı.
-- Samet'in hesabında `admin` claim'i var mı (editör seçimi arayüzü için)?
+- ~~Samet'in hesabında `admin` claim'i var mı (editör seçimi arayüzü için)?~~ **Var (17 Ara).** Verme komutu: `VPS-KURULUM-FEED.md` §12.
