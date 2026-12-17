@@ -5,11 +5,11 @@ import type { ApplierDeps } from './otaApplier';
  * Yalnız geliştirme: `EXPO_PUBLIC_OTA_DEMO=1 npx expo start` ile gerçek OTA olmadan
  * örtü geçişi denenir. Kontrol 0,5 sn sonra "var" der, indirme
  * EXPO_PUBLIC_OTA_DEMO_DOWNLOAD_MS (varsayılan 4 sn) sürer, reload = JS yeniden yükleme.
- * Yeniden yüklenen JS aynı sahte paketi görünce döngü koruması devreye girer.
+ * Her indirme yeni bir sahte paket kimliği üretir (her seferinde "yeni sürüm");
+ * reload'dan yeni çıkan JS izi görüp tekrar denemez (tek reload).
  */
 export const isOtaDemo = __DEV__ && process.env.EXPO_PUBLIC_OTA_DEMO === '1';
 
-const DEMO_UPDATE_ID = 'demo-update';
 const downloadMs = Number(process.env.EXPO_PUBLIC_OTA_DEMO_DOWNLOAD_MS) || 4_000;
 /** Demoda arka plan eşiği 5 sn: 30 dk beklemeden dönüş akışı denenir. */
 export const demoResumeAfterMs = 5_000;
@@ -25,10 +25,11 @@ export function demoApplierDeps(real: ApplierDeps): ApplierDeps {
     },
     fetch: async () => {
       await delay(downloadMs);
-      return { isNew: true, isRollBackToEmbedded: false, manifest: { id: DEMO_UPDATE_ID } };
+      return { isNew: true, isRollBackToEmbedded: false, manifest: { id: `demo-${Date.now()}` } };
     },
     reload: async () => { DevSettings.reload('OTA demo'); },
   };
 }
 
-export const demoRunningUpdate = () => ({ updateId: DEMO_UPDATE_ID, isEmbeddedLaunch: false });
+/** Demoda çalışan paket bilinmez: olay yazılmaz, döngü koruması yine izle çalışır. */
+export const demoRunningUpdate = () => ({ updateId: null, isEmbeddedLaunch: false });
