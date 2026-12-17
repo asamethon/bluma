@@ -211,8 +211,42 @@ Uygulama açılışından sonra/foreground'da arka planda kontrol eder; başarı
 kontrolde 30 dakika, hatada 5 dakika bekler. Bağlantı yoksa bekleme başlatmaz.
 Tek indirme çalışır. İndirmeden sonra da 30 dakikalık aralıkla kontrol sürer;
 geri çekilmiş bir paketin rollback yönergesi sonraki foreground'da alınabilir.
-Normal güncelleme ve embedded rollback diske indirilir;
-otomatik `reloadAsync` çağrılmaz, yazı taslağı veya okuma oturumu kesilmez.
+Normal güncelleme ve embedded rollback diske indirilir.
+
+### Güncellemenin uygulanması (tek açılış)
+
+Eski karar "otomatik `reloadAsync` yok"tu (gerekçe: yazı taslağı ve okuma
+oturumu kesilmesin); bedeli, güncellemenin iki açılış istemesiydi. Aralık
+2026'dan itibaren güncelleme kullanıcı uygulamayı görmeden uygulanır, gerekçe
+şöyle korunur (kod: `features/updates/`, süreler `features/updates/constants.ts`):
+
+- **Soğuk açılış:** native splash açıkken kontrol (en fazla 3 sn). Güncelleme
+  varsa indirme (en fazla 15 sn), sonra `reloadAsync`. İndirme 1,5 sn'yi geçerse
+  native splash kalkar, altındaki birebir aynı JS örtüsünde "Yeni sürüm
+  yükleniyor" yazısı görünür. Süre dolarsa, çevrimdışıysa ya da hata olursa
+  uygulama hemen açılır; indirme arka planda sürer, sonraki açılışta uygulanır.
+- **30 dk'dan uzun arka plandan dönüş:** aynı akış, örtü uygulamanın üstünde.
+  Reload'dan önce rota kaydedilir, açılıştan sonra oraya dönülür; okuyucuda
+  bölüm ve kaydırma konumu kayıtlı okuma ilerlemesinden gelir. Yazı alanı olan
+  ekranlarda (`otaRoute.ts` → `TEXT_ENTRY_ROUTES`) dönüş reload'u yapılmaz.
+  30 dk'dan kısa dönüşte yalnız sessiz arka plan kontrolü çalışır.
+- **Uzaktan kapatma:** `/config` → `otaReload` bayrağı (varsayılan açık; sunucu
+  göndermezse de açık). Kapatmak için akış servisinin `FEATURE_FLAGS` ortam
+  değişkenine `"otaReload":false` eklenir. Splash ağ beklemez, son başarılı
+  `/config` önbelleğini okur; bu yüzden kapatma cihazın `/config`'i bir kez daha
+  çekmesinden sonraki açılışta etkili olur. Kapalıyken ne soğuk açılışta ne
+  dönüşte reload olur; eski davranış (sonraki soğuk açılışta uygulanır) geri gelir.
+- **Döngü yok:** reload öncesi `bluma.ota.reloadMarker` yazılır; yeni JS onu görüp
+  o açılışta tekrar kontrol etmez, aynı updateId için ikinci reload yapılmaz.
+- **Ölçüm:** `ota_applied { source: cold_start | resume, waitMs }`,
+  `ota_deferred { reason: check_timeout | download_timeout | offline | error }`.
+- **Bilinen risk (SDK 56):** `reloadAsync` React örneğini yeniden kurar; SDK 56'da
+  `EXReactNativeFactory host:didInitializeRuntime:` yarışı nadiren SIGSEGV
+  verebilir (SDK 57'de düzeldi, expo/expo#49474). Çökse de iz önceden yazıldığı
+  için döngü olmaz; sonraki açılış yeni paketle başlar. Sentry'de izlenmeli.
+- Denemek için (gerçek OTA olmadan): `EXPO_PUBLIC_OTA_DEMO=1 npx expo start`
+  (bkz. `features/updates/services/otaDemo.ts`; dönüş eşiği demoda 5 sn).
+
 Native hata kurtarma, gömülü paket ve anti-bricking koruması açık kalır.
 Expo'nun otomatik kurtarması her çalışma zamanı hatasını çözmez; uygulama
 veri migrasyonları geri alınabilir ve eski paketle uyumlu tasarlanmalıdır.
