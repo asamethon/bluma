@@ -439,8 +439,9 @@ raporlarında o PR'a gelene kadar deploy adımı önermez.
   `YOUTUBE_API_KEY` yokken saatlik işlerin YouTube adımları hiç kurulmaz, hata loglanmaz (test:
   `songs.test.js` › "saatlik işler, anahtarsız"); `/v1/songs/:id/youtube` 503 döner.
 - **Hosting** (`yt-player.html`): PR 3.8.
-- **Ambiyans dosyaları** (VPS `DATA_DIR/sounds/`): Samet sesleri seçtiğinde; o zamana kadar uygulama içi yer
-  tutucu `assets/sounds/ambience-test.m4a`.
+- **Ambiyans dosyaları** (VPS `DATA_DIR/sounds/`): beş CC0 ses seçildi (18 Ara 2026, docs/LICENSES-AUDIO.md);
+  yükleme ve doğrulama komutları docs/EAS-OTA.md › Ambiyans. Adları taşıyan OTA, dosyalar sunucuda değilse
+  çıkmaz (`scripts/ota/check-ambience.cjs`). İndirme başarısızsa yer tutucu `assets/sounds/ambience-test.m4a`.
 
 ### Samet'in deploy adımları (Claude hiçbirini çalıştırmaz)
 

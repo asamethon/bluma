@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 const {
-  assertGroup, assertBuild, assertChannel, assertPreviewRuntime, assertStoreRuntime,
+  assertGroup, assertBuild, assertChannel, assertExpectedRuntime, assertGroupStoreBuild, assertPreviewRuntime,
+  assertStoreRuntime, selectStoreEntry, upsertStoreEntry,
 } = require('../scripts/ota/guards.cjs');
 
 const update = { group: 'group', branch: 'production-candidate',
@@ -41,6 +42,51 @@ describe('OTA yayın korumaları', () => {
     expect(() => assertStoreRuntime('ios', 'drifted-hash', store)).toThrow(/uyuşmuyor/);
     expect(() => assertStoreRuntime('android', 'store-hash', store)).toThrow(/kayd/);
     expect(() => assertStoreRuntime('ios', 'store-hash', store)).not.toThrow();
+  });
+
+  describe('iki mağaza runtime\'ı (3.0.1 + 4.0.0)', () => {
+    // Gerçek değerler: 3.0.1 (29/22) ve v4 4.0.0 (32/25), b062b3e.
+    const v301 = { ios: { runtime: '0e6c0a0d', build: '3.0.1 (29)' }, android: { runtime: '6faea22a', build: '3.0.1 (22)' } };
+    const v400 = { ios: { runtime: '7e12ed6c', build: '4.0.0 (32)' }, android: { runtime: '3eaf249e', build: '4.0.0 (25)' } };
+    const store = { ios: [v301.ios, v400.ios], android: [v301.android, v400.android] };
+
+    it('v4 paketi 4.0.0 kaydıyla eşleşir, 3.0.1 kaydına hiç dokunmaz', () => {
+      expect(assertStoreRuntime('ios', '7e12ed6c', store)).toBe(v400.ios);
+      expect(assertStoreRuntime('android', '3eaf249e', store)).toBe(v400.android);
+      expect(assertStoreRuntime('ios', '0e6c0a0d', store)).toBe(v301.ios);
+      expect(() => assertStoreRuntime('ios', '2f6ca3ad', store)).toThrow(/3\.0\.1 \(29\).*4\.0\.0 \(32\)/);
+    });
+    it('eski tek nesne biçimi tek elemanlı liste sayılır', () => {
+      expect(assertStoreRuntime('ios', '0e6c0a0d', { ios: v301.ios })).toBe(v301.ios);
+    });
+    it('sabitleme ve --store-build sürüm adıyla tek build seçer', () => {
+      expect(selectStoreEntry('ios', store, '4.0.0')).toBe(v400.ios);
+      expect(selectStoreEntry('android', store, '3.0.1 (22)')).toBe(v301.android);
+      expect(() => selectStoreEntry('ios', store, '4.0')).toThrow();
+      expect(() => selectStoreEntry('ios', store, '')).toThrow();
+    });
+    it('--store-build 4.0.0 verilen komut 3.0.1 grubunu reddeder (ve tersi)', () => {
+      const v4Group = [{ ...update, runtimeVersion: '7e12ed6c' }, { ...update, platform: 'android', runtimeVersion: '3eaf249e' }];
+      const v3Group = [{ ...update, runtimeVersion: '0e6c0a0d' }, { ...update, platform: 'android', runtimeVersion: '6faea22a' }];
+      expect(() => assertGroupStoreBuild(v4Group, store, '4.0.0')).not.toThrow();
+      expect(() => assertGroupStoreBuild(v3Group, store, '4.0.0')).toThrow(/başka bir mağaza build/);
+      expect(() => assertGroupStoreBuild(v4Group, store, '3.0.1')).toThrow();
+      expect(() => assertGroupStoreBuild(v3Group, store, '3.0.1')).not.toThrow();
+    });
+    it('yeni build kaydı eskisini silmez; aynı build yeniden kaydedilirse güncellenir', () => {
+      const added = upsertStoreEntry({ ios: v301.ios }, 'ios', v400.ios);
+      expect(added.ios).toEqual([v301.ios, v400.ios]);
+      const again = upsertStoreEntry(added, 'ios', { ...v400.ios, runtime: '7e12ed6cb' });
+      expect(again.ios).toHaveLength(2);
+      expect(again.ios[1].runtime).toBe('7e12ed6cb');
+    });
+    it('record-build --runtime: hesaplanan runtime build\'inkiyle başlamalı', () => {
+      expect(() => assertExpectedRuntime('ios', '7e12ed6c2dde19f4', '7e12ed6c')).not.toThrow();
+      expect(() => assertExpectedRuntime('ios', '7e12ed6c2dde19f4', '7E12ED6C')).not.toThrow();
+      expect(() => assertExpectedRuntime('ios', '2f6ca3ad0000', '7e12ed6c')).toThrow(/2f6ca3ad.*7e12ed6c/);
+      expect(() => assertExpectedRuntime('ios', '7e12ed6c', '7e1')).toThrow();
+      expect(() => assertExpectedRuntime('ios', 'anything', undefined)).not.toThrow();
+    });
   });
 });
 

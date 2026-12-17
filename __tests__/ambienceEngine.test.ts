@@ -1,5 +1,5 @@
 import { store } from '@/store';
-import { ambienceRemoteUrl } from '@/features/story/services/ambience/ambienceCatalog';
+import { AMBIENCE_FILES, AMBIENCE_SOUNDS, ambienceRemoteUrl } from '@/features/story/services/ambience/ambienceCatalog';
 import {
   changeAmbienceVolume,
   startAmbience,
@@ -8,6 +8,8 @@ import {
 } from '@/features/story/services/ambience/ambienceEngine';
 import { resolveAmbienceSource } from '@/features/story/services/ambience/ambienceFiles';
 import { createAudioPlayer } from 'expo-audio';
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { readAmbienceTargets } = require('../scripts/ota/check-ambience.cjs');
 
 type FakePlayer = { loop: boolean; volume: number; play: jest.Mock; pause: jest.Mock; remove: jest.Mock };
 
@@ -79,8 +81,18 @@ describe('ambiyans karıştırıcısı', () => {
 });
 
 describe('ambiyans dosya adresi', () => {
-  it('dosya listesi boşken sunucuya gidilmez (yer tutucu çalar)', () => {
-    expect(ambienceRemoteUrl('rain')).toBeNull();
+  it('dosya adı ya da sunucu yoksa adres yok (yer tutucu çalar)', () => {
+    expect(ambienceRemoteUrl('rain', {}, 'https://img.example')).toBeNull();
+    expect(ambienceRemoteUrl('rain', { rain: 'rain-v1.m4a' }, '')).toBeNull();
+  });
+
+  it('beş sesin hepsi sürümlü .m4a adıyla sunucudan gelir', () => {
+    expect(AMBIENCE_SOUNDS.map(sound => AMBIENCE_FILES[sound]))
+      .toEqual(['rain-v1.m4a', 'fireplace-v1.m4a', 'cafe-v1.m4a', 'night-v1.m4a', 'sea-v1.m4a']);
+  });
+
+  it('OTA öncesi sunucu denetimi uygulamanın okuduğu adları ve adresi görür', () => {
+    expect(readAmbienceTargets()).toEqual({ files: AMBIENCE_FILES, base: 'https://blumaimg.d4tecompany.com' });
   });
 
   it('sürümlü adla görsel servisinin statik yolunu kurar', () => {

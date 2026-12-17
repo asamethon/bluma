@@ -5,8 +5,8 @@ import type { AudioSource } from 'expo-audio';
 import { Directory, File, Paths } from 'expo-file-system';
 import { AMBIENCE_FILES, ambienceRemoteUrl } from './ambienceCatalog';
 
-// CC0: ffmpeg ile üretilmiş 20 sn kahverengi gürültü. Sunucu dosyaları gelene
-// kadar her ses bunu çalar; indirme başarısız olursa da yedek budur.
+// CC0: ffmpeg ile üretilmiş 20 sn kahverengi gürültü. İndirme başarısız olursa
+// (çevrimdışı ilk açılış, sunucu hatası) her ses bunu çalar.
 const PLACEHOLDER: AudioSource = require('@/assets/sounds/ambience-test.m4a');
 
 const singleFlight = createSingleFlight<AudioSource>();

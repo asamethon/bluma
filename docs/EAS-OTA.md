@@ -188,6 +188,119 @@ bilgileri. CI ayrıca bu kaydı ve EAS metadata dosyasını 90 gün saklar.
 İlk production build/OTA grubunu ve her yayından önceki sağlam grup UUID'sini
 operasyon kaydına ekleyin; yalnızca “son grup” ifadesine güvenmeyin.
 
+## v4 4.0.0: mağazadan önce production OTA (Aralık 2026)
+
+v4 4.0.0 production build'leri alındı ama mağazada değil: iOS **4.0.0 (32)**,
+runtime `7e12ed6c2dde19f41cdfec3edbd626ad40b933a1`; Android **4.0.0 (25)**, runtime
+`3eaf249ea9c713fda91ef8b4ebe0f85fc051e56a` (commit `b062b3e`). Bu build'ler
+`production` kanalında; TestFlight'taki 4.0.0 production OTA'larını buradan alır.
+3.0.1'in production OTA'ları (iOS `0e6c0a0d…`, Android `6faea22a…`) aynı
+`production` dalında yaşar ve bu akıştan etkilenmez:
+
+- **Runtime ayrı.** Bir EAS Update yalnız aynı runtime'ı taşıyan build'e iner.
+  v4 paketi `7e12ed6c`/`3eaf249e` ile yüklenir; 3.0.1 binary'leri onu hiç görmez.
+- **Kayıt platform başına liste.** `scripts/ota/store-runtimes.json` 3.0.1 ve
+  4.0.0'ı birlikte tutar. `publish --channel production-candidate` paketin
+  fingerprint'ini listede arar; v4 dalından çıkan paket yalnız 4.0.0 ile eşleşir.
+  v4 dalından `--pin-store-runtime 3.0.1` reddedilir (native girdiler 3.0.1'in
+  `6d96f37` commit'inden beri değişti).
+- **Grup koruması.** `promote`, `rollout` ve `rollback`'e `--store-build 4.0.0`
+  verin: grubun runtime'ı 4.0.0 build'ininkiyle aynı değilse (örn. yanlışlıkla
+  3.0.1 grubunun UUID'si) EAS'a hiçbir istek gitmeden durur.
+- **Rollout runtime başına.** EAS aynı runtime'a ikinci rollout'u açmaz; v4'ün
+  %100'ü 3.0.1'de süren bir rollout'a dokunmaz, tersi de.
+- **Kanal duraklatma ortak.** `channel:pause production` 3.0.1'i de durdurur. v4
+  geri alması için kullanmayın; `embedded` ya da `rollback` runtime başınadır.
+
+`ota:record-build` adlı yarn betiği kasten yok: `package.json` `scripts`
+fingerprint girdisi, betik eklemek runtime'ı kaydırır (denendi: iOS
+`7e12ed6c` → `2f6ca3ad`). Komut `node scripts/ota/release.cjs record-build`.
+
+### 1. Kayıt (bir kez; bu belgeyi getiren PR birleşince)
+
+OTA klasöründe, `origin/v4/native` üstünde, temiz kurulumla:
+
+```bash
+cd ~/Desktop/fantasy/bluma-faz3 && git fetch origin && git checkout --detach origin/v4/native
+yarn install --frozen-lockfile && git status --porcelain   # çıktı boş olmalı
+# Kuru çalıştırma: yazmadan, kaydedilecek listeyi basar.
+node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (32)" --runtime 7e12ed6c2dde19f41cdfec3edbd626ad40b933a1 --dry-run
+node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (32)" --runtime 7e12ed6c2dde19f41cdfec3edbd626ad40b933a1
+node scripts/ota/release.cjs record-build --platform android --build "4.0.0 (25)" --runtime 3eaf249ea9c713fda91ef8b4ebe0f85fc051e56a
+node scripts/ota/release.cjs store-match --platform all   # "ios … 4.0.0 (32) ile aynı", "android … 4.0.0 (25) ile aynı"
+git switch -c v4/ota-kayit-4.0.0
+git add scripts/ota/store-runtimes.json scripts/ota/fingerprints
+git commit -m "chore(ota): v4 4.0.0 mağaza runtime kaydı (iOS 32, Android 25)"
+git push -u origin v4/ota-kayit-4.0.0 && gh pr create --base v4/native --fill
+```
+
+`--runtime` EAS'ın build için gösterdiği runtime'dır: bu commit'in fingerprint'i
+onunla başlamıyorsa kayıt yazılmaz (yanlış commit, kirli `node_modules`).
+`store-match` salt okunurdur, EAS'a istek atmaz. PR birleşince klasörü
+`origin/v4/native`'e geri alın (`git checkout --detach origin/v4/native`).
+
+### 2. Yayın (iOS + Android, tek grup)
+
+Kayıt PR'ı birleştikten sonra, aynı klasörde. Ambiyans adları pakette olduğu
+için `publish` önce dosyaların sunucuda olduğunu denetler (bkz. Ambiyans).
+
+```bash
+cd ~/Desktop/fantasy/bluma-faz3 && git fetch origin && git checkout --detach origin/v4/native
+yarn install --frozen-lockfile
+export SENTRY_AUTH_TOKEN=… SENTRY_ORG=… SENTRY_PROJECT=…
+node scripts/ota/release.cjs store-match --platform all
+yarn ota:publish --channel production-candidate --message "v4 4.0.0: <ne düzeldi>"
+# Dönen candidate grup UUID'si. 4.0.0 yalnız test kullanıcılarında: doğrudan %100.
+yarn ota:promote --group CANDIDATE_GROUP_UUID --store-build 4.0.0 --percentage 100 --message "v4 4.0.0: <ne düzeldi>"
+```
+
+Promote'un döndürdüğü production grup UUID'sini **v4'ün sağlam grubu** olarak
+ayrı yazın (3.0.1'inkiyle karıştırmayın). TestFlight 4.0.0 (32) ve Android
+4.0.0 (25), sonraki soğuk açılışta paketi alır. Mağaza yayınından (~22 Aralık)
+sonra v4 yayınları da `--percentage 10` ile başlar ve `rollout --store-build
+4.0.0` ile artırılır.
+
+### 3. Geri alma (yalnız 4.0.0)
+
+```bash
+# Önceki sağlam v4 grubu varsa ona dönün:
+yarn ota:rollback --group GOOD_V4_PRODUCTION_GROUP_UUID --store-build 4.0.0 --message "v4: geri alındı"
+# İlk v4 OTA'sıysa (sağlam grup yok) binary'deki pakete dönün, platform başına:
+yarn ota:embedded --platform ios --runtime 7e12ed6c2dde19f41cdfec3edbd626ad40b933a1 --message "v4: gömülü pakete dönüş"
+yarn ota:embedded --platform android --runtime 3eaf249ea9c713fda91ef8b4ebe0f85fc051e56a --message "v4: gömülü pakete dönüş"
+```
+
+Bu komutlar yalnız 4.0.0 runtime'ına yazar; 3.0.1 kullanıcıları etkilenmez.
+CI'daki "EAS OTA" iş akışında `--store-build` alanı yok: v4 için yerel komutları
+kullanın.
+
+## Ambiyans dosyaları (sunucu)
+
+Beş ambiyans (`AMBIENCE_FILES`) görsel servisinin statik yolundan çalar:
+`/var/lib/bluma-images/sounds/` → `https://blumaimg.d4tecompany.com/i/sounds/`.
+Dosyalar repoda değil, Mac'te `~/Desktop/fantasy/bluma-sounds/`. Kaynak ve
+lisanslar: docs/LICENSES-AUDIO.md.
+
+**Sıra: önce yükleme, sonra OTA.** Adlar `v4/native`'de; paket çıkmadan önce
+dosyalar sunucuda olmalı, yoksa her okur 404 alır ve yer tutucuyu çalar.
+`release.cjs publish` en başta `scripts/ota/check-ambience.cjs`'i çalıştırır:
+beş adresten biri 200 dönmezse hiçbir şey yüklenmez.
+
+```bash
+# 1. Yükleme (Mac'ten)
+ssh root@76.13.254.132 'install -d -o bluma -g bluma -m 755 /var/lib/bluma-images/sounds'
+rsync -av --chmod=F644 ~/Desktop/fantasy/bluma-sounds/{rain,fireplace,cafe,night,sea}-v1.m4a root@76.13.254.132:/var/lib/bluma-images/sounds/
+ssh root@76.13.254.132 'chown bluma:bluma /var/lib/bluma-images/sounds/*-v1.m4a && ls -l /var/lib/bluma-images/sounds/'
+
+# 2. Doğrulama: beşi 200, içerik Mac'teki dosyayla bayt bayt aynı
+for s in rain fireplace cafe night sea; do curl -sS -o /dev/null -w "$s %{http_code} %{content_type} %{size_download}\n" https://blumaimg.d4tecompany.com/i/sounds/$s-v1.m4a; done
+D=$(mktemp -d) && for s in rain fireplace cafe night sea; do curl -fsS -o $D/$s-v1.m4a https://blumaimg.d4tecompany.com/i/sounds/$s-v1.m4a; done && (cd $D && shasum -a 256 -c ~/Desktop/fantasy/bluma-sounds/SHA256SUMS)
+node scripts/ota/check-ambience.cjs   # OTA kapısının kendisi
+```
+
+Servis yeniden başlatma gerekmez (statik yol). Adresler 1 yıl `immutable`
+önbellekle sunulur: dosya değişirse yeni adla (`rain-v2.m4a`) yüklenir.
+
 ## Acil geri alma
 
 ```bash
