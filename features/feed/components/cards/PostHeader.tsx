@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { EventLabel, FeedUser } from '../../types';
 import { avatarTint } from '../../utils/feedFormat';
+import { LoyalReaderBadge } from '@/features/loyal/components/LoyalReaderBadge';
 
 const NAME_SLOT = '\u0000';
 
@@ -39,8 +40,10 @@ export function PostAvatar({ user, eventType }: { user: FeedUser; eventType: Eve
 }
 
 /** Künye: "Ad @kullanıcı · 25 dk" ya da olayda "Zeynep yeni hikâye yayınladı · 8 sa". */
-export function PostHeader({ user, eventType, createdAt }: {
+export function PostHeader({ user, eventType, createdAt, storyId }: {
   user: FeedUser; eventType: EventLabel | null; createdAt: string;
+  /** Hikâyeye bağlı gönderi: yazan o hikâyenin Sadık Okuruysa rozet. */
+  storyId?: string | null;
 }) {
   const { t } = useTranslation();
   const time = shortTimeAgo(createdAt);
@@ -59,6 +62,7 @@ export function PostHeader({ user, eventType, createdAt }: {
   return (
     <View style={[styles.header, styles.row]}>
       <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>{user.displayName}</Text>
+      <LoyalReaderBadge storyId={storyId} userId={user.id} />
       <Text variant="caption" tone="textSecondary" numberOfLines={1} style={[styles.meta, styles.metaSize]}>
         {user.username ? `@${user.username} · ${time}` : time}
       </Text>

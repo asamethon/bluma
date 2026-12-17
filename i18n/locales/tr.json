@@ -903,7 +903,9 @@
     "milestoneFollowersTitle": "İlk {{value, number}} takipçin",
     "milestoneFollowersMessage": "Artık {{value, number}} kişi seni takip ediyor.",
     "milestoneChaptersTitle": "{{value, number}}. bölümünü yayınladın",
-    "milestoneChaptersMessage": "\"{{story}}\" hikâyesinin {{value, number}}. bölümü yayında."
+    "milestoneChaptersMessage": "\"{{story}}\" hikâyesinin {{value, number}}. bölümü yayında.",
+    "loyalReaderTitle": "Sadık Okur oldun",
+    "loyalReaderMessage": "\"{{story}}\" hikâyesini en çok okuyan 5 kişiden birisin."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",
@@ -2021,8 +2023,8 @@
       "followersBody": "Artık {{value}} kişi seni takip ediyor. Her yeni bölüm onlara ulaşıyor.",
       "chaptersTitle": "{{value}}. bölümünü yayınladın",
       "chaptersBody": "Her biri bir gece, bir sayfa. Sırada ne var?",
-      "loyalTitle": "Sadık Okur oldun",
-      "loyalBody": "{{title}} hikâyesini en çok okuyan 5 kişiden birisin. Rozetin yorumlarda ve prömiyer sohbetinde adının yanında.",
+      "loyalTitle": "{{titleOf}} Sadık Okuru oldun",
+      "loyalBody": "Bu hikâyeyi en çok okuyan 5 kişiden birisin. Rozetin yorumlarda ve prömiyer sohbetinde adının yanında.",
       "firstReadersTitle": "İlk okurlardansın",
       "firstReadersBody": "{{title}} hikâyesinin {{chapter}}. bölümünü prömiyerde bitiren ilk 50 kişiden birisin. Sıran: #{{rank}}."
     }
@@ -2254,6 +2256,54 @@
       "doneTitle": "Teşekkürler",
       "doneMessage": "Soruyu inceleyeceğiz.",
       "failed": "Şikâyet gönderilemedi. Yeniden dene."
+    }
+  },
+  "loyal": {
+    "title": "Sadık Okurlar",
+    "all": "Tümü",
+    "badge": "Sadık Okur",
+    "rankLabel": "{{rank}}. sıra: {{name}}",
+    "read": "Oku",
+    "description": "Bu hikâyeyi en çok okuyan 5 kişi. Sıra her gece güncellenir; rozet o hikâyenin yorumlarında, prömiyer sohbetinde ve ilgili Akış gönderilerinde görünür.",
+    "emptyTitle": "Henüz Sadık Okur yok",
+    "emptyBody": "En az 3 bölüm bitiren okurlar her gece sıralanır; ilk 5 burada görünür.",
+    "chapters_one": "{{count}} bölüm",
+    "chapters_other": "{{count}} bölüm",
+    "times_one": "{{count}} kez",
+    "times_other": "{{count}} kez",
+    "row": {
+      "base": "En çok okuyan 5 kişi.",
+      "listed": "Sen de listedesin.",
+      "rank": "Sen {{rank}}. sıradasın.",
+      "closer": "Okudukça listeye yaklaşırsın."
+    },
+    "me": {
+      "rank": "Sen {{rank}}. sıradasın",
+      "listed": "Listedesin; rozetin bu hikâyede adının yanında.",
+      "toGo_one": "{{count}} bölüm daha okursan listeye girebilirsin.",
+      "toGo_other": "{{count}} bölüm daha okursan listeye girebilirsin.",
+      "tonight": "Sıra bu gece güncellenince listeye giriyorsun."
+    },
+    "stats": {
+      "title": "İstatistikler",
+      "reads": "Okunma",
+      "readers": "Farklı okur",
+      "comments": "Yorum",
+      "loyalTitle": "Sadık okurların",
+      "readings_one": "{{count}} bölüm okuması",
+      "readings_other": "{{count}} bölüm okuması",
+      "thank": "Teşekkür et",
+      "thankDraft": "{{mention}}, {{title}} hikâyemi en çok okuyan 5 kişiden birisin. Teşekkür ederim!",
+      "unavailable": "İstatistikler yalnız hikâyenin yazarına açık"
+    },
+    "profile": {
+      "title": "Rozetler",
+      "loyal": "Sadık Okur · {{title}} · {{rank}}. sıra",
+      "firstReader": "İlk okurlardan · {{title}}"
+    },
+    "privacy": {
+      "title": "Sadık Okur listelerinde görün",
+      "subtitle": "Bir hikâyeyi en çok okuyan 5 kişi arasındaysan adın ve rozetin görünür"
     }
   }
 }

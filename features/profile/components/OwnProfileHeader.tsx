@@ -12,6 +12,7 @@ import { profileStyles as styles } from '../styles/profileStyles';
 import { ProfileHero } from './ProfileHero';
 import { ProfileIdentity, profileHandle } from './ProfileIdentity';
 import { ProfileProgressStrip } from './ProfileProgressStrip';
+import { ProfileBadges } from '@/features/loyal/components/ProfileBadges';
 import { ProfileStatsBar } from './ProfileStatsBar';
 
 type Props = {
@@ -120,6 +121,8 @@ export function OwnProfileHeader({ user, stories, topInset, onShare }: Props) {
       >
         <ProfileProgressStrip onPress={() => router.push('/profile/challenges')} />
       </ProfileStatsBar>
+      {/* Okur rozetleri (PR 4.11): Sadık Okur sıraları, İlk okurlardan. */}
+      <ProfileBadges userId={user.id} />
     </>
   );
 }

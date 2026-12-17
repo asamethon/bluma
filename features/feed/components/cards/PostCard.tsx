@@ -13,6 +13,7 @@ import { PostActions } from './PostActions';
 import { PostAttachments } from './PostAttachments';
 import { PostBody } from './PostBody';
 import { PostAvatar, PostHeader } from './PostHeader';
+import { linkedStoryId } from '../../utils/feedFormat';
 import { AuthorLikedMark, ChapterLinkRow } from './TheoryMeta';
 
 /**
@@ -39,7 +40,7 @@ export const PostCard = memo(function PostCard({ postId }: { postId: string }) {
       <View style={styles.content}>
         <View style={styles.head}>
           <View style={styles.headText}>
-            <PostHeader user={post.author} eventType={eventType} createdAt={post.createdAt} />
+            <PostHeader user={post.author} eventType={eventType} createdAt={post.createdAt} storyId={linkedStoryId(post)} />
           </View>
           {post.kind === 'post' ? <PostMoreButton postId={post.id} /> : null}
         </View>

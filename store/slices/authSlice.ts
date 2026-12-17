@@ -24,6 +24,8 @@ export interface User {
   profileImage?: string;
   coverImage?: string | null;
   privacy?: PrivacySettings;
+  /** Sadık Okur listelerinde görün (Ayarlar › Gizlilik, PR 4.11). Yoksa açık; sync aynası `users.show_in_loyal_readers`. */
+  showInLoyalReaders?: boolean;
   lastActiveAt?: any;
   createdAt?: any;
   updatedAt?: any;

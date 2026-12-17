@@ -881,7 +881,9 @@
     "milestoneFollowersTitle": "أول {{value, number}} متابع لك",
     "milestoneFollowersMessage": "يتابعك الآن {{value, number}} شخصًا.",
     "milestoneChaptersTitle": "نشرت الفصل {{value, number}}",
-    "milestoneChaptersMessage": "الفصل {{value, number}} من «{{story}}» منشور الآن."
+    "milestoneChaptersMessage": "الفصل {{value, number}} من «{{story}}» منشور الآن.",
+    "loyalReaderTitle": "أصبحت قارئًا وفيًّا",
+    "loyalReaderMessage": "أنت من أكثر 5 أشخاص قراءةً لـ \"{{story}}\"."
   },
   "comments": {
     "writeOrAttach": "يرجى كتابة تعليق أو إرفاق صورة.",
@@ -2021,8 +2023,8 @@
       "followersBody": "يتابعك الآن {{value}} شخصًا. كل فصل جديد يصل إليهم.",
       "chaptersTitle": "نشرت الفصل {{value}}",
       "chaptersBody": "كل فصل ليلة وصفحة. ما التالي؟",
-      "loyalTitle": "أصبحت قارئًا وفيًّا",
-      "loyalBody": "أنت من أكثر 5 أشخاص قراءةً لـ {{title}}. تظهر شارتك بجانب اسمك في التعليقات ودردشة العرض الأول.",
+      "loyalTitle": "أصبحت قارئًا وفيًّا لـ {{titleOf}}",
+      "loyalBody": "أنت من أكثر 5 أشخاص قراءةً لهذه القصة. تظهر شارتك بجانب اسمك في التعليقات ودردشة العرض الأول.",
       "firstReadersTitle": "أنت من القرّاء الأوائل",
       "firstReadersBody": "أنت من أول 50 أنهوا الفصل {{chapter}} من {{title}} في العرض الأول. ترتيبك: #{{rank}}."
     }
@@ -2266,6 +2268,54 @@
       "doneTitle": "شكرًا",
       "doneMessage": "سنراجع هذا السؤال.",
       "failed": "تعذّر إرسال البلاغ."
+    }
+  },
+  "loyal": {
+    "title": "القرّاء الأوفياء",
+    "all": "الكل",
+    "badge": "قارئ وفيّ",
+    "rankLabel": "المرتبة {{rank}}: {{name}}",
+    "read": "اقرأ",
+    "description": "أكثر 5 أشخاص قراءةً لهذه القصة. يُحدَّث الترتيب كل ليلة، وتظهر الشارة في تعليقات القصة ودردشة العرض الأول ومنشورات الموجز المرتبطة بها.",
+    "emptyTitle": "لا يوجد قرّاء أوفياء بعد",
+    "emptyBody": "يُرتَّب القرّاء الذين أنهوا 3 فصول على الأقل كل ليلة، ويظهر أول 5 هنا.",
+    "chapters_one": "{{count}} فصل",
+    "chapters_other": "{{count}} فصول",
+    "times_one": "{{count}} مرة",
+    "times_other": "{{count}} مرات",
+    "row": {
+      "base": "أكثر 5 أشخاص قراءةً.",
+      "listed": "أنت أيضًا في القائمة.",
+      "rank": "أنت في المرتبة {{rank}}.",
+      "closer": "واصل القراءة لتقترب من القائمة."
+    },
+    "me": {
+      "rank": "أنت في المرتبة {{rank}}",
+      "listed": "أنت في القائمة؛ تظهر شارتك بجانب اسمك في هذه القصة.",
+      "toGo_one": "اقرأ {{count}} فصلًا إضافيًا لتدخل القائمة.",
+      "toGo_other": "اقرأ {{count}} فصول إضافية لتدخل القائمة.",
+      "tonight": "ستدخل القائمة عند تحديث الترتيب الليلة."
+    },
+    "stats": {
+      "title": "الإحصاءات",
+      "reads": "القراءات",
+      "readers": "القرّاء المختلفون",
+      "comments": "التعليقات",
+      "loyalTitle": "قرّاؤك الأوفياء",
+      "readings_one": "{{count}} قراءة فصل",
+      "readings_other": "{{count}} قراءات فصول",
+      "thank": "اشكر",
+      "thankDraft": "{{mention}}، أنت من أكثر 5 أشخاص قراءةً لـ {{title}}. شكرًا لك!",
+      "unavailable": "الإحصاءات متاحة لكاتب القصة فقط"
+    },
+    "profile": {
+      "title": "الشارات",
+      "loyal": "قارئ وفيّ · {{title}} · المرتبة {{rank}}",
+      "firstReader": "القرّاء الأوائل · {{title}}"
+    },
+    "privacy": {
+      "title": "الظهور في قوائم القرّاء الأوفياء",
+      "subtitle": "إذا كنت من أكثر 5 قرّاء لقصة ما، يظهر اسمك وشارتك"
     }
   }
 }

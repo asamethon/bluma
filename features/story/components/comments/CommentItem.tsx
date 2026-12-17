@@ -6,7 +6,8 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { LoyalReaderBadge } from '@/features/loyal/components/LoyalReaderBadge';
 import { createCommentsStyles } from '../../styles/commentsStyles';
 import { renderMentionText } from '@/features/story/utils/mentionText';
 import { getUserByUsername } from '@/features/auth/services/userByUsername';
@@ -40,7 +41,11 @@ function CommentItemComponent({ comment, currentUserId, level = 0, styles, highl
           )}
         </TouchableOpacity>
         <View style={styles.commentInfo}>
-          <Text style={styles.userName}>{comment.user.displayName}</Text>
+          <View style={local.nameRow}>
+            <Text style={[styles.userName, local.name]} numberOfLines={1}>{comment.user.displayName}</Text>
+            {/* Sadık Okur rozeti (PR 4.11): yalnız bu hikâyenin listesindeyse. */}
+            <LoyalReaderBadge storyId={comment.storyId} userId={comment.userId || comment.user.id} />
+          </View>
           <Text style={styles.userHandle}>@{comment.user.username || 'user'}</Text>
         </View>
         <Text style={styles.commentTime}>{formatRelativeTime(comment.createdAt)}</Text>
@@ -96,3 +101,8 @@ function CommentItemComponent({ comment, currentUserId, level = 0, styles, highl
 }
 
 export const CommentItem = memo(CommentItemComponent);
+
+const local = StyleSheet.create({
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  name: { flexShrink: 1 },
+});

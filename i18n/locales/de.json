@@ -881,7 +881,9 @@
     "milestoneFollowersTitle": "Deine ersten {{value, number}} Follower",
     "milestoneFollowersMessage": "Dir folgen jetzt {{value, number}} Menschen.",
     "milestoneChaptersTitle": "Du hast Kapitel {{value, number}} veröffentlicht",
-    "milestoneChaptersMessage": "Kapitel {{value, number}} von „{{story}}“ ist online."
+    "milestoneChaptersMessage": "Kapitel {{value, number}} von „{{story}}“ ist online.",
+    "loyalReaderTitle": "Du bist Treuer Leser",
+    "loyalReaderMessage": "Du gehörst zu den 5 Menschen, die \"{{story}}\" am meisten lesen."
   },
   "comments": {
     "writeOrAttach": "Bitte schreibe einen Kommentar oder füge ein Bild an.",
@@ -2022,8 +2024,8 @@
       "followersBody": "{{value}} Menschen folgen dir jetzt. Jedes neue Kapitel erreicht sie.",
       "chaptersTitle": "Du hast Kapitel {{value}} veröffentlicht",
       "chaptersBody": "Jedes eine Nacht, eine Seite. Was kommt als Nächstes?",
-      "loyalTitle": "Du bist Treuer Leser",
-      "loyalBody": "Du gehörst zu den 5 Menschen, die {{title}} am meisten lesen. Dein Abzeichen steht in Kommentaren und im Premieren-Chat neben deinem Namen.",
+      "loyalTitle": "Du bist Treuer Leser von {{titleOf}}",
+      "loyalBody": "Du gehörst zu den 5 Menschen, die diese Geschichte am meisten lesen. Dein Abzeichen steht in Kommentaren und im Premieren-Chat neben deinem Namen.",
       "firstReadersTitle": "Du bist unter den ersten Lesern",
       "firstReadersBody": "Du gehörst zu den ersten 50, die Kapitel {{chapter}} von {{title}} zur Premiere beendet haben. Dein Platz: #{{rank}}."
     }
@@ -2255,6 +2257,54 @@
       "doneTitle": "Danke",
       "doneMessage": "Wir prüfen diese Frage.",
       "failed": "Meldung konnte nicht gesendet werden."
+    }
+  },
+  "loyal": {
+    "title": "Treue Leser",
+    "all": "Alle",
+    "badge": "Treuer Leser",
+    "rankLabel": "Platz {{rank}}: {{name}}",
+    "read": "Lesen",
+    "description": "Die 5 Menschen, die diese Geschichte am meisten lesen. Die Rangliste wird jede Nacht aktualisiert; das Abzeichen erscheint in den Kommentaren dieser Geschichte, im Premieren-Chat und in zugehörigen Feed-Beiträgen.",
+    "emptyTitle": "Noch keine Treuen Leser",
+    "emptyBody": "Wer mindestens 3 Kapitel beendet, wird jede Nacht eingestuft; die Top 5 erscheinen hier.",
+    "chapters_one": "{{count}} Kapitel",
+    "chapters_other": "{{count}} Kapitel",
+    "times_one": "{{count}}-mal",
+    "times_other": "{{count}}-mal",
+    "row": {
+      "base": "Die 5 eifrigsten Leser.",
+      "listed": "Du bist auf der Liste.",
+      "rank": "Du bist auf Platz {{rank}}.",
+      "closer": "Lies weiter, um näher zu kommen."
+    },
+    "me": {
+      "rank": "Du bist auf Platz {{rank}}",
+      "listed": "Du bist auf der Liste; dein Abzeichen steht in dieser Geschichte neben deinem Namen.",
+      "toGo_one": "Lies noch {{count}} Kapitel, um auf die Liste zu kommen.",
+      "toGo_other": "Lies noch {{count}} Kapitel, um auf die Liste zu kommen.",
+      "tonight": "Du kommst auf die Liste, sobald die Rangliste heute Nacht aktualisiert wird."
+    },
+    "stats": {
+      "title": "Statistiken",
+      "reads": "Aufrufe",
+      "readers": "Verschiedene Leser",
+      "comments": "Kommentare",
+      "loyalTitle": "Deine treuen Leser",
+      "readings_one": "{{count}} gelesenes Kapitel",
+      "readings_other": "{{count}} gelesene Kapitel",
+      "thank": "Danken",
+      "thankDraft": "{{mention}}, du gehörst zu den 5 Menschen, die {{title}} am meisten lesen. Danke!",
+      "unavailable": "Statistiken sind nur für den Autor der Geschichte sichtbar"
+    },
+    "profile": {
+      "title": "Abzeichen",
+      "loyal": "Treuer Leser · {{title}} · Platz {{rank}}",
+      "firstReader": "Erste Leser · {{title}}"
+    },
+    "privacy": {
+      "title": "In Listen der Treuen Leser erscheinen",
+      "subtitle": "Wenn du zu den 5 eifrigsten Lesern einer Geschichte gehörst, werden dein Name und Abzeichen angezeigt"
     }
   }
 }

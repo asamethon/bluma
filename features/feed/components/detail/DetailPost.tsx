@@ -8,7 +8,8 @@ import { useAppSelector } from '@/store/hooks';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { avatarTint, fullTimestamp } from '../../utils/feedFormat';
+import { avatarTint, fullTimestamp, linkedStoryId } from '../../utils/feedFormat';
+import { LoyalReaderBadge } from '@/features/loyal/components/LoyalReaderBadge';
 import { PostActions } from '../cards/PostActions';
 import { PostAttachments } from '../cards/PostAttachments';
 import { PostBody } from '../cards/PostBody';
@@ -31,7 +32,10 @@ export function DetailPost({ postId }: { postId: string }) {
         <Pressable onPress={() => router.push(`/user/${author.id}`)} accessibilityRole="link" style={styles.who}>
           <Avatar uri={author.profileImage ?? undefined} name={author.displayName} size={44} tint={avatarTint(author.id)} />
           <View style={styles.names}>
-            <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>{author.displayName}</Text>
+            <View style={styles.nameRow}>
+              <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>{author.displayName}</Text>
+              <LoyalReaderBadge storyId={linkedStoryId(post)} userId={author.id} />
+            </View>
             {author.username ? <Text variant="caption" tone="textSecondary" numberOfLines={1}>@{author.username}</Text> : null}
           </View>
         </Pressable>
@@ -59,7 +63,8 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, marginBottom: Spacing.md },
   who: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   names: { flex: 1, minWidth: 0 },
-  name: { fontSize: 16 },
+  name: { fontSize: 16, flexShrink: 1 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   time: { marginTop: Spacing.md },
   divider: { marginTop: Spacing.md },
 });

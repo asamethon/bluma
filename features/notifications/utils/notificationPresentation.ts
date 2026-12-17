@@ -21,6 +21,7 @@ const META: Partial<Record<Notification['type'], Meta>> = {
   poll_result: { icon: 'stats-chart', color: '#7057D9' },
   question_received: { icon: 'chatbubble-ellipses', color: '#7057D9' },
   question_answered: { icon: 'chatbubble-ellipses', color: '#348D6A' },
+  loyal_reader: { icon: 'ribbon', color: '#B98228' },
   chapter_postponed: { icon: 'calendar', color: '#E6B95C' },
   schedule_failed: { icon: 'alert-circle', color: '#CF5549' },
   milestone: { icon: 'trophy', color: '#E6B95C' },
