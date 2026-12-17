@@ -11,6 +11,7 @@ import { connectAppleMusic } from '../../../services/song/appleMusicPlayback';
 import { playChapterSong } from '../../../services/song/songPlayback';
 import type { ReaderColors } from '../types';
 import { BrandBadge } from './BrandBadge';
+import { hasBrandBadge } from './brandBadges';
 
 type Props = {
   visible: boolean;
@@ -53,8 +54,12 @@ export function AppleMusicConnectSheet({ visible, colors, song, storyId, chapter
           <View style={[styles.art, { backgroundColor: colors.accentSoft }]}>
             <Ionicons name="musical-notes-outline" size={24} color={colors.accent} />
           </View>
-          <Ionicons name="link-outline" size={20} color={colors.textSecondary} />
-          <BrandBadge colors={colors} path="appleMusic" label={t('reader.brandBadge.appleMusic')} size="xl" />
+          {hasBrandBadge('appleMusic') ? (
+            <>
+              <Ionicons name="link-outline" size={20} color={colors.textSecondary} />
+              <BrandBadge path="appleMusic" size="xl" />
+            </>
+          ) : null}
         </View>
         <Text variant="titleSm" color={colors.text} style={styles.title}>{t('reader.appleConnectTitle')}</Text>
         <Text variant="body" color={colors.textSecondary} style={styles.center}>{t('reader.appleConnectBody')}</Text>
