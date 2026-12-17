@@ -4,6 +4,7 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Updates from 'expo-updates';
 import { AppState, Platform } from 'react-native';
+import { readCachedFlags } from '@/features/flags/services/remoteFlags';
 import { store } from '@/store';
 import { splashReloadScreen } from '../splashLook';
 import { createOtaApplier, type ApplierDeps, type ReloadMarker } from './otaApplier';
@@ -27,6 +28,7 @@ const enabled = () => !__DEV__ && Platform.OS !== 'web' && Updates.isEnabled
 
 const realDeps: ApplierDeps = {
   enabled,
+  reloadAllowed: async () => (await readCachedFlags()).otaReload,
   online: async () => {
     const network = await NetInfo.fetch();
     return network.isConnected !== false && network.isInternetReachable !== false;

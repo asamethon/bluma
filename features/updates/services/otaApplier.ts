@@ -7,7 +7,7 @@ import {
 
 export type OtaSource = 'cold_start' | 'resume';
 export type DeferReason = 'check_timeout' | 'download_timeout' | 'offline' | 'error';
-export type ApplyResult = 'disabled' | 'busy' | 'current' | 'already_tried' | 'reload_stalled'
+export type ApplyResult = 'disabled' | 'remote_off' | 'busy' | 'current' | 'already_tried' | 'reload_stalled'
   | `deferred:${DeferReason}`;
 
 /** Yeniden yüklemeden önce diske yazılan iz; yeni JS onu okuyup olayı kaydeder ve döngüyü keser. */
@@ -27,6 +27,8 @@ type FetchResult = { isNew: boolean; isRollBackToEmbedded: boolean; manifest?: {
 
 export interface ApplierDeps {
   enabled: () => boolean;
+  /** Uzaktan kapatma (`otaReload` bayrağı, önbellekten). false → hiç beklemeden eski davranış. */
+  reloadAllowed: () => Promise<boolean>;
   online: () => Promise<boolean>;
   check: () => Promise<CheckResult>;
   fetch: () => Promise<FetchResult>;
@@ -59,6 +61,9 @@ export function createOtaApplier(deps: ApplierDeps) {
   };
 
   async function run(source: OtaSource, route: string | null): Promise<ApplyResult> {
+    // Kapalıysa kontrol/indirme/bekleme yok: periyodik arka plan kontrolü indirir,
+    // native taraf sonraki soğuk açılışta uygular (anahtardan önceki davranış).
+    if (!await deps.reloadAllowed().catch(() => true)) return 'remote_off';
     const startedAt = deps.now();
     let checked: CheckResult | null | typeof TIMEOUT;
     try {

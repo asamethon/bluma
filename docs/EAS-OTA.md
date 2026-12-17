@@ -230,6 +230,12 @@ oturumu kesilmesin); bedeli, güncellemenin iki açılış istemesiydi. Aralık
   bölüm ve kaydırma konumu kayıtlı okuma ilerlemesinden gelir. Yazı alanı olan
   ekranlarda (`otaRoute.ts` → `TEXT_ENTRY_ROUTES`) dönüş reload'u yapılmaz.
   30 dk'dan kısa dönüşte yalnız sessiz arka plan kontrolü çalışır.
+- **Uzaktan kapatma:** `/config` → `otaReload` bayrağı (varsayılan açık; sunucu
+  göndermezse de açık). Kapatmak için akış servisinin `FEATURE_FLAGS` ortam
+  değişkenine `"otaReload":false` eklenir. Splash ağ beklemez, son başarılı
+  `/config` önbelleğini okur; bu yüzden kapatma cihazın `/config`'i bir kez daha
+  çekmesinden sonraki açılışta etkili olur. Kapalıyken ne soğuk açılışta ne
+  dönüşte reload olur; eski davranış (sonraki soğuk açılışta uygulanır) geri gelir.
 - **Döngü yok:** reload öncesi `bluma.ota.reloadMarker` yazılır; yeni JS onu görüp
   o açılışta tekrar kontrol etmez, aynı updateId için ikinci reload yapılmaz.
 - **Ölçüm:** `ota_applied { source: cold_start | resume, waitMs }`,

@@ -3,6 +3,7 @@ import { FEED_API_URL } from '@/constants/config';
 import { store } from '@/store';
 import { setFlags } from '@/store/slices/flagsSlice';
 import { logger } from '@/utils/logger';
+import type { Flags } from '../flags';
 import { mergeFlags } from '../utils/mergeFlags';
 
 const CACHE_KEY = 'remoteFlags:v1';
@@ -17,6 +18,16 @@ export async function loadCachedFlags() {
     }
   } catch {
     // Bozuk önbellek varsayılanları değiştirmez.
+  }
+}
+
+/** Son başarılı `/config` yanıtı; yoksa ya da bozuksa varsayılanlar. Ağ beklemez (splash bunu okur). */
+export async function readCachedFlags(): Promise<Flags> {
+  try {
+    const raw = await AsyncStorage.getItem(CACHE_KEY);
+    return mergeFlags(raw ? JSON.parse(raw) : null);
+  } catch {
+    return mergeFlags(null);
   }
 }
 

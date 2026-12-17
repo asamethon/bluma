@@ -16,6 +16,7 @@ function setup() {
   const disk = { marker: null as ReloadMarker | null };
   const deps = {
     enabled: jest.fn<boolean, []>(() => true),
+    reloadAllowed: jest.fn<Promise<boolean>, []>(async () => true),
     online: jest.fn<Promise<boolean>, []>(async () => true),
     check: jest.fn<Promise<Checked>, []>(async () => ({ isAvailable: true, isRollBackToEmbedded: false })),
     fetch: jest.fn<Promise<Fetched>, []>(async () => ({ isNew: true, isRollBackToEmbedded: false, manifest: { id: 'u2' } })),
@@ -52,6 +53,26 @@ describe('OTA açılış/dönüş uygulaması', () => {
     expect(await applier.apply('cold_start')).toBe('disabled');
     expect(deps.online).not.toHaveBeenCalled();
     expect(deps.check).not.toHaveBeenCalled();
+  });
+
+  it('uzaktan kapatma (otaReload=false): soğuk açılışta da dönüşte de hiç beklemeden eski davranış', async () => {
+    for (const source of ['cold_start', 'resume'] as const) {
+      const { deps, applier } = setup();
+      deps.reloadAllowed.mockResolvedValue(false);
+      expect(await applier.apply(source, '/story/s1')).toBe('remote_off');
+      expect(deps.online).not.toHaveBeenCalled();
+      expect(deps.check).not.toHaveBeenCalled();
+      expect(deps.fetch).not.toHaveBeenCalled();
+      expect(deps.reload).not.toHaveBeenCalled();
+      expect(deps.onDeferred).not.toHaveBeenCalled();
+    }
+  });
+
+  it('anahtar okunamazsa açık sayılır', async () => {
+    const { deps, applier } = setup();
+    deps.reloadAllowed.mockRejectedValue(new Error('disk'));
+    await settle(applier.apply('cold_start'));
+    expect(deps.reload).toHaveBeenCalledTimes(1);
   });
 
   it('çevrimdışıysa hemen açılır, kontrol yapılmaz', async () => {
