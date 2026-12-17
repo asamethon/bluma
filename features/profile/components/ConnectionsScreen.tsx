@@ -1,6 +1,7 @@
 import { EmptyState, PageHeader, Screen, Skeleton, Text } from '@/components/ui';
 import { PrivateProfileNotice } from '@/features/privacy/components/PrivateProfileNotice';
 import type { User } from '@/types';
+import { formatCount } from '@/utils/format';
 import { Ionicons } from '@expo/vector-icons';
 import { FlashList } from '@shopify/flash-list';
 import { useRouter } from '@/features/navigation/hooks/useRouter';
@@ -14,13 +15,9 @@ import { ConnectionRow } from './ConnectionRow';
 
 type Props = { profileId: string; initialTab: ConnectionTab };
 
-function compactNumber(value: number) {
-  return value >= 1000 ? `${(value / 1000).toFixed(value >= 10000 ? 0 : 1)}B` : `${value}`;
-}
-
 export function ConnectionsScreen({ profileId, initialTab }: Props) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const model = useConnections(profileId, initialTab);
 
@@ -100,7 +97,7 @@ export function ConnectionsScreen({ profileId, initialTab }: Props) {
                   <Text variant="label" color={active ? colors.text : colors.textSecondary}>
                     {t(tab === 'followers' ? 'social.followersTab' : 'social.followingTab')}{' '}
                     <Text variant="label" color={active ? colors.primary : colors.textSecondary}>
-                      {compactNumber(count)}
+                      {formatCount(count, i18n.language)}
                     </Text>
                   </Text>
                   {active && <View style={[styles.tabUnderline, { backgroundColor: colors.primary }]} />}

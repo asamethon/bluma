@@ -1,12 +1,10 @@
 import { Text } from '@/components/ui';
 import { Motion } from '@/constants/theme';
+import { formatCount } from '@/utils/format';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
-
-function fmt(n: number) {
-  return n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}b` : `${n}`;
-}
 
 interface ProfileStatCellProps {
   icon?: React.ComponentProps<typeof Ionicons>['name'];
@@ -24,13 +22,15 @@ interface ProfileStatCellProps {
  * kurar. Editoryal dilde hizalama ortalamadan daha güçlü bir sinyaldir.
  */
 export function ProfileStatCell({ value, label, onPress }: ProfileStatCellProps) {
+  // Dil değişince sayı biçimi de değişsin diye dile abone olunur.
+  const { i18n } = useTranslation();
   return (
     <Pressable
       onPress={onPress}
       disabled={!onPress}
       style={({ pressed }) => [styles.cell, { opacity: pressed && onPress ? Motion.pressOpacity : 1 }]}
     >
-      <Text variant="titleSm">{fmt(value)}</Text>
+      <Text variant="titleSm">{formatCount(value, i18n.language)}</Text>
       <Text variant="overline" tone="textLight" numberOfLines={1}>{label}</Text>
     </Pressable>
   );

@@ -1,7 +1,7 @@
 import { Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
-import { formatCompactCount } from '@/features/story/utils/readerContent';
+import { formatCount } from '@/utils/format';
 import { useAppSelector } from '@/store/hooks';
 import { storyActions } from '@/store/storyStore';
 import type { NextChapterInfo, Story } from '@/types';
@@ -110,8 +110,8 @@ export function ReaderBottomBar(props: Props) {
           { paddingBottom: props.safeBottom + 12, backgroundColor: props.colors.background, borderTopColor: props.colors.border },
         ]}
       >
-      {stat(liked ? 'heart' : 'heart-outline', formatCompactCount(props.story.likesCount), liked, colors.bloom, like, t('reader.likeStory'))}
-      {stat('chatbubble-outline', formatCompactCount(props.commentCount), false, colors.bloom, openComments, t('notifSettings.comments'))}
+      {stat(liked ? 'heart' : 'heart-outline', formatCount(props.story.likesCount), liked, colors.bloom, like, t('reader.likeStory'))}
+      {stat('chatbubble-outline', formatCount(props.commentCount), false, colors.bloom, openComments, t('notifSettings.comments'))}
       {stat(
         saved ? 'bookmark' : 'bookmark-outline', null, saved, colors.secondary, save,
         t(saved ? 'storyScreen.inLibrary' : 'storyScreen.addToLibrary'),
