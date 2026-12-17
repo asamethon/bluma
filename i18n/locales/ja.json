@@ -1939,7 +1939,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "通報：投稿・質問・プレミア チャット",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1949,7 +1949,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "作者に質問 · 宛先 {{name}}",
+      "anonymous": "匿名",
+      "premiereChat": "プレミア チャット · {{title}}",
+      "messageDeleted": "削除済み",
+      "deletedUser": "削除されたアカウント",
+      "itemGone": "もう存在しません。"
     }
   },
   "liveReaders": {

@@ -1,18 +1,19 @@
-import { Avatar, Button, Text } from '@/components/ui';
+import { Button, Text } from '@/components/ui';
 import { Radius, Spacing, useTheme } from '@/constants/theme';
 import type { ReportQueueItem } from '@/features/feed/types';
-import { avatarTint } from '@/features/feed/utils/feedFormat';
 import { shortTimeAgo } from '@/utils/time';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { moderationQueue } from '../../services/moderationQueue';
+import { queueTarget } from '../../utils/queueTarget';
+import { QueueSubject } from './QueueSubject';
 
-/** Kuyruk satırı: kaç şikâyet, sebepler, gönderinin kendisi, notlar, karar düğmeleri. */
+/** Kuyruk satırı: kaç şikâyet, sebepler, şikâyet edilen şey (gönderi · soru · sohbet), notlar, karar. */
 export const QueueItem = memo(function QueueItem({ item }: { item: ReportQueueItem }) {
   const { colors, borders } = useTheme();
   const { t } = useTranslation();
-  const { post } = item;
+  const target = queueTarget(item);
   const notes = item.entries.filter(e => e.note);
   return (
     <View style={[styles.root, { borderBottomColor: colors.divider, borderBottomWidth: borders.hair }]}>
@@ -27,26 +28,14 @@ export const QueueItem = memo(function QueueItem({ item }: { item: ReportQueueIt
           </View>
         ))}
       </View>
-      {post ? (
-        <View style={[styles.post, { borderColor: colors.border }]}>
-          <View style={styles.author}>
-            <Avatar uri={post.author.profileImage ?? undefined} name={post.author.displayName} size={24} tint={avatarTint(post.author.id)} />
-            <Text variant="bodyStrong" numberOfLines={1} style={styles.flex}>
-              {post.author.displayName}{post.author.username ? ` @${post.author.username}` : ''}
-            </Text>
-          </View>
-          <Text variant="body" numberOfLines={6}>{post.body || t('safety.queue.noText')}</Text>
-        </View>
-      ) : (
-        <Text variant="body" tone="textSecondary">{t('safety.queue.postGone')}</Text>
-      )}
+      <QueueSubject item={item} />
       {notes.map(e => (
         <Text key={`${e.reporterId}-${e.createdAt}`} variant="body" tone="textSecondary" style={styles.note}>“{e.note}”</Text>
       ))}
-      {post ? (
+      {target ? (
         <View style={styles.actions}>
-          <Button label={t('safety.queue.dismiss')} variant="outline" size="sm" onPress={() => void moderationQueue.resolve(post.id, 'dismiss')} />
-          <Button label={t('safety.queue.remove')} variant="danger" size="sm" onPress={() => void moderationQueue.resolve(post.id, 'remove')} />
+          <Button label={t('safety.queue.dismiss')} variant="outline" size="sm" onPress={() => void moderationQueue.resolve(target, 'dismiss')} />
+          <Button label={t('safety.queue.remove')} variant="danger" size="sm" onPress={() => void moderationQueue.resolve(target, 'remove')} />
         </View>
       ) : null}
     </View>
@@ -58,9 +47,6 @@ const styles = StyleSheet.create({
   meta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   reasons: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { borderRadius: Radius.sm, paddingHorizontal: 7, paddingVertical: 3 },
-  post: { borderWidth: StyleSheet.hairlineWidth, borderRadius: Radius.md, padding: Spacing.md, gap: Spacing.xs },
-  author: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  flex: { flex: 1 },
   note: { fontStyle: 'italic' },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: Spacing.sm, marginTop: Spacing.xs },
 });

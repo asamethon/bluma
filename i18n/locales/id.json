@@ -1939,7 +1939,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "Laporan: postingan, pertanyaan, obrolan premiere",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1949,7 +1949,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "Tanya Penulis · untuk {{name}}",
+      "anonymous": "anonim",
+      "premiereChat": "Obrolan premiere · {{title}}",
+      "messageDeleted": "dihapus",
+      "deletedUser": "Akun dihapus",
+      "itemGone": "Sudah tidak ada."
     }
   },
   "liveReaders": {

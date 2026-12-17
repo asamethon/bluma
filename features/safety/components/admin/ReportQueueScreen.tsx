@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { moderationQueue } from '../../services/moderationQueue';
+import { queueKey } from '../../utils/queueTarget';
 import { QueueItem } from './QueueItem';
 
 /** Moderasyon kuyruğu (/admin/reports). Sunucu admin claim'i olmayana 403 döner; ekran boş kalır. */
@@ -30,7 +31,7 @@ export default function ReportQueueScreen() {
       </View>
       <FlatList
         data={queue.items}
-        keyExtractor={(item, i) => item.post?.id ?? `gone-${i}`}
+        keyExtractor={(item, i) => queueKey(item, String(i))}
         renderItem={({ item }) => <QueueItem item={item} />}
         onEndReached={() => void moderationQueue.load('more')}
         refreshControl={<RefreshControl refreshing={loading && queue.items.length > 0} onRefresh={() => void moderationQueue.load('refresh')} />}

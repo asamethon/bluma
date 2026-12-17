@@ -1940,7 +1940,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "Denúncias: posts, perguntas, chat de estreia",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1950,7 +1950,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "Pergunte ao autor · para {{name}}",
+      "anonymous": "anônimo",
+      "premiereChat": "Chat de estreia · {{title}}",
+      "messageDeleted": "excluída",
+      "deletedUser": "Conta excluída",
+      "itemGone": "Não existe mais."
     }
   },
   "liveReaders": {

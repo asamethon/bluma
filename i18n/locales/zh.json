@@ -1939,7 +1939,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "举报：帖子、提问、首映聊天",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1949,7 +1949,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "向作者提问 · 发给 {{name}}",
+      "anonymous": "匿名",
+      "premiereChat": "首映聊天 · {{title}}",
+      "messageDeleted": "已删除",
+      "deletedUser": "已删除的账号",
+      "itemGone": "已不存在。"
     }
   },
   "liveReaders": {

@@ -154,9 +154,36 @@ export interface TagHeader {
 export type ReportReason = 'spam' | 'harassment' | 'hate' | 'sexual' | 'minors' | 'violence_self_harm'
   | 'untagged_spoiler' | 'other';
 
-/** Moderasyon kuyruğu öğesi (GET /v1/admin/reports). `reports` Postgres sayısı: metin gelebilir. */
+/** Birleşik kuyruktaki Yazara Sor sorusu (anonimde de soran yalnız admin'e görünür). */
+export interface QueueQuestion {
+  id: string;
+  body: string;
+  anonymous: boolean;
+  status: string;
+  recipient: FeedUser | null;
+  asker: FeedUser | null;
+}
+
+/** Birleşik kuyruktaki prömiyer sohbeti mesajı. */
+export interface QueueMessage {
+  id: string;
+  storyId: string;
+  storyTitle: string | null;
+  body: string;
+  deleted: boolean;
+  author: FeedUser | null;
+}
+
+/**
+ * Moderasyon kuyruğu öğesi (GET /v1/admin/reports). PR 4.12'den beri gönderi + soru + sohbet
+ * tek listede: `kind` hangi kartın dolu olduğunu söyler (eski sunucuda yok = gönderi).
+ * `reports` Postgres sayısı: metin gelebilir.
+ */
 export interface ReportQueueItem {
-  post: Post | null;
+  kind?: 'post' | 'question' | 'premiere_message';
+  post?: Post | null;
+  question?: QueueQuestion | null;
+  message?: QueueMessage | null;
   reports: number | string;
   reasons: ReportReason[];
   firstAt: string;

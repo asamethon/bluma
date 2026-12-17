@@ -1939,7 +1939,7 @@
     },
     "queue": {
       "title": "Moderasyon",
-      "subtitle": "Şikâyet edilen gönderiler",
+      "subtitle": "Şikâyetler: gönderi, soru, prömiyer sohbeti",
       "count_one": "{{count}} şikâyet",
       "count_other": "{{count}} şikâyet",
       "noText": "(metin yok)",
@@ -1949,7 +1949,13 @@
       "removed": "Gönderi kaldırıldı.",
       "dismissed": "Şikâyetler kapatıldı.",
       "empty": "Bekleyen şikâyet yok.",
-      "error": "Kuyruk yüklenemedi."
+      "error": "Kuyruk yüklenemedi.",
+      "questionTo": "Yazara Sor · alıcı: {{name}}",
+      "anonymous": "anonim",
+      "premiereChat": "Prömiyer sohbeti · {{title}}",
+      "messageDeleted": "silindi",
+      "deletedUser": "Silinmiş hesap",
+      "itemGone": "Artık yok."
     }
   },
   "liveReaders": {

@@ -1939,7 +1939,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "신고: 게시물, 질문, 프리미어 채팅",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1949,7 +1949,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "작가에게 질문 · {{name}}에게",
+      "anonymous": "익명",
+      "premiereChat": "프리미어 채팅 · {{title}}",
+      "messageDeleted": "삭제됨",
+      "deletedUser": "삭제된 계정",
+      "itemGone": "더 이상 없어요."
     }
   },
   "liveReaders": {
