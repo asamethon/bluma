@@ -1,6 +1,7 @@
 import { useAppSelector } from '@/store/hooks';
 import { useEffect } from 'react';
 import { ensureLoyalReaders } from '../services/loyalActions';
+import { showsInLoyalReaders } from '../services/loyalVisibility';
 import { viewerStanding } from '../utils/standing';
 import { useLoyalEnabled } from './useLoyalEnabled';
 
@@ -11,6 +12,7 @@ import { useLoyalEnabled } from './useLoyalEnabled';
 export function useLoyalReaders(story: { id: string; authorId?: string; adult: boolean }) {
   const enabled = useLoyalEnabled() && !story.adult;
   const userId = useAppSelector(state => state.auth.user?.id ?? null);
+  const hidden = useAppSelector(state => !showsInLoyalReaders(state.auth.user?.showInLoyalReaders));
   const entry = useAppSelector(state => state.loyal.lists[story.id]);
   const { id, authorId } = story;
 
@@ -26,6 +28,6 @@ export function useLoyalReaders(story: { id: string; authorId?: string; adult: b
     status: entry?.status ?? 'loading',
     readers: list?.readers ?? [],
     isAuthor,
-    standing: viewerStanding(list?.me, { signedIn: !!userId, isAuthor }),
+    standing: viewerStanding(list?.me, { signedIn: !!userId, isAuthor, hidden }),
   };
 }

@@ -11,6 +11,8 @@ export function useStandingCopy(standing: Standing) {
   switch (standing.kind) {
     case 'none':
       return { row: base, title: null, body: null, read: false };
+    case 'hidden':
+      return { row: base, title: t('loyal.me.hidden'), body: t('loyal.me.hiddenHint'), read: false };
     case 'listed':
       return {
         row: `${base} ${t('loyal.row.listed')}`,

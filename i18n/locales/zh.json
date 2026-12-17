@@ -2059,7 +2059,6 @@
       "minutesLeft_other": "还剩{{count}}分钟",
       "closed": "已关闭",
       "author": "作者",
-      "loyal": "忠实读者",
       "moreHint": "长按查看选项",
       "newMessages_one": "{{count}}条新消息",
       "newMessages_other": "{{count}}条新消息",
@@ -2282,7 +2281,9 @@
       "listed": "你在名单上；在这部作品中，你的名字旁会显示徽章。",
       "toGo_one": "再读 {{count}} 章即可进入名单。",
       "toGo_other": "再读 {{count}} 章即可进入名单。",
-      "tonight": "今晚排名更新后你将进入名单。"
+      "tonight": "今晚排名更新后你将进入名单。",
+      "hidden": "你未显示在此名单中",
+      "hiddenHint": "可在 设置 › 隐私 中开启。"
     },
     "stats": {
       "title": "统计",

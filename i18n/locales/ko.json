@@ -2059,7 +2059,6 @@
       "minutesLeft_other": "{{count}}분 남음",
       "closed": "종료됨",
       "author": "작가",
-      "loyal": "단골 독자",
       "moreHint": "길게 눌러 옵션 보기",
       "newMessages_one": "새 메시지 {{count}}개",
       "newMessages_other": "새 메시지 {{count}}개",
@@ -2282,7 +2281,9 @@
       "listed": "목록에 있어요. 이 작품에서 이름 옆에 배지가 보여요.",
       "toGo_one": "{{count}}개 챕터를 더 읽으면 목록에 들어갈 수 있어요.",
       "toGo_other": "{{count}}개 챕터를 더 읽으면 목록에 들어갈 수 있어요.",
-      "tonight": "오늘 밤 순위가 업데이트되면 목록에 들어가요."
+      "tonight": "오늘 밤 순위가 업데이트되면 목록에 들어가요.",
+      "hidden": "이 목록에 표시되지 않아요",
+      "hiddenHint": "설정 › 개인정보 보호에서 켤 수 있어요."
     },
     "stats": {
       "title": "통계",

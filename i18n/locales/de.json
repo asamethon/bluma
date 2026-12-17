@@ -2060,7 +2060,6 @@
       "minutesLeft_other": "Noch {{count}} Minuten",
       "closed": "Beendet",
       "author": "Autor",
-      "loyal": "Treuer Leser",
       "moreHint": "Gedrückt halten für Optionen",
       "newMessages_one": "{{count}} neue Nachricht",
       "newMessages_other": "{{count}} neue Nachrichten",
@@ -2283,7 +2282,9 @@
       "listed": "Du bist auf der Liste; dein Abzeichen steht in dieser Geschichte neben deinem Namen.",
       "toGo_one": "Lies noch {{count}} Kapitel, um auf die Liste zu kommen.",
       "toGo_other": "Lies noch {{count}} Kapitel, um auf die Liste zu kommen.",
-      "tonight": "Du kommst auf die Liste, sobald die Rangliste heute Nacht aktualisiert wird."
+      "tonight": "Du kommst auf die Liste, sobald die Rangliste heute Nacht aktualisiert wird.",
+      "hidden": "Du wirst in dieser Liste nicht angezeigt",
+      "hiddenHint": "Du kannst das unter Einstellungen › Privatsphäre aktivieren."
     },
     "stats": {
       "title": "Statistiken",

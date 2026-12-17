@@ -2059,7 +2059,6 @@
       "minutesLeft_other": "Sisa {{count}} menit",
       "closed": "Ditutup",
       "author": "Penulis",
-      "loyal": "Pembaca Setia",
       "moreHint": "Tekan dan tahan untuk opsi",
       "newMessages_one": "{{count}} pesan baru",
       "newMessages_other": "{{count}} pesan baru",
@@ -2282,7 +2281,9 @@
       "listed": "Kamu ada di daftar; lencanamu muncul di samping namamu di cerita ini.",
       "toGo_one": "Baca {{count}} bab lagi untuk masuk daftar.",
       "toGo_other": "Baca {{count}} bab lagi untuk masuk daftar.",
-      "tonight": "Kamu masuk daftar saat peringkat diperbarui malam ini."
+      "tonight": "Kamu masuk daftar saat peringkat diperbarui malam ini.",
+      "hidden": "Kamu tidak tampil di daftar ini",
+      "hiddenHint": "Kamu bisa mengaktifkannya di Pengaturan › Privasi."
     },
     "stats": {
       "title": "Statistik",

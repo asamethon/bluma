@@ -1,4 +1,4 @@
-# Akış API sözleşmesi (Faz 2 + Faz 3 okuyucu)
+# Akış API sözleşmesi (Faz 2 + Faz 3 okuyucu + Faz 4 yazar)
 
 Son gözden geçirme: 11 Aralık 2026, PR 3.15 (`server/feed/routes/*.js` ile uç uca karşılaştırıldı); 12 Aralık: şarkı bildirimi doğrulaması, Yazara Sor (PR 4.10).
 
@@ -175,13 +175,27 @@ Kurallar:
 
 ### Moderasyon (admin)
 
+Bütün `/v1/admin/*` uçları Firebase Auth `admin: true` custom claim'i ister (`auth.js` `requireAdmin`,
+`firestore.rules` `isAdmin()` ile aynı); yoksa `403`. Claim'i verme komutu: `docs/VPS-KURULUM-FEED.md` §12.
+Admin uçları özellik bayraklarından bağımsızdır.
+
 | Uç | Yanıt |
 |---|---|
-| `GET /v1/admin/reports?status=open\|removed\|dismissed&cursor=` | `{ "items": [{ "post": Post, "reports": 2, "reasons": ["hate"], "firstAt", "lastAt", "entries": [{ "reporterId", "reason", "note", "createdAt" }] }] }` — gönderi başına gruplu, en çok bildirilen önce. Kaldırılmış gönderiyi de gösterir. |
-| `POST /v1/admin/posts/:id/resolve` `{ "action": "remove" \| "dismiss" }` | `{ "resolved": 2 }` — gönderinin bütün açık şikâyetleri kapanır; `remove` gönderiyi her yerden kaldırır. |
+| `GET /v1/admin/reports?status=open\|removed\|dismissed&cursor=&limit=` | **Birleşik kuyruk (PR 4.12):** gönderi, Yazara Sor sorusu ve prömiyer sohbet mesajı şikâyetleri tek listede. `{ "items": [Öğe], "nextCursor" }`, hedef başına gruplu, en çok bildirilen önce (eşitlikte tür, sonra kimlik). |
+| `POST /v1/admin/posts/:id/resolve` `{ "action": "remove" \| "dismiss" }` | `{ "resolved": 2 }`: gönderinin bütün açık şikâyetleri kapanır; `remove` gönderiyi her yerden kaldırır. Şikâyet edenlere `report_resolved` bildirimi (beklenmeden, yazılamazsa karar geçerli kalır). |
+| `POST /v1/admin/questions/:id/resolve` `{ "action" }` | Soru kararı (aşağıda Yazara Sor). |
+| `POST /v1/admin/premiere-messages/:id/resolve` `{ "action": "remove" \| "dismiss" }` | **Sohbet kararı (PR 4.12):** `{ "resolved": N }`, mesajın bütün açık şikâyetleri kapanır (`resolved_by`, `resolved_at`). `remove`: mesaj sohbetten kalkar (`deleted_at`). Oda kapanıp mesaj bölüm yorumuna taşındıysa Firestore'daki yorum ayrıca yorum moderasyonundan kaldırılır (bu uç yalnız Postgres kopyasını siler). Açık şikâyet yoksa `404 no_open_reports`; `action` geçersizse `400 bad_input`. Şikâyet edene bildirim yok. |
+| `GET /v1/admin/question-reports?status=&cursor=` | Yalnız sorular (PR 4.10, geriye uyum için duruyor); birleşik kuyruk tercih edilir. |
 
-Şikâyet sonucunun bildirimle kişiye yazılması (tasarım: "24 saat içinde … Bildirimler'de") sunucuda yok:
-moderasyon ekranı (PR 6) sonucu Firestore bildirimi olarak yazar.
+**Öğe:** `{ "kind": "post" | "question" | "premiere_message", <kart>, "reports", "reasons", "firstAt", "lastAt",
+"entries": [{ "reporterId", "reason", "note", "createdAt" }] }`. Kart türe göre:
+
+- `post`: `"post": Post` (eski şekil aynen; eski admin istemcisi yalnız `post`'u okur). Kaldırılmış gönderi de döner.
+- `question`: `"question": { "id", "body", "anonymous", "status", "createdAt", "answerPostId", "recipient": User, "askerId", "asker": User | null }` — soranın kimliği **yalnız burada** döner (anonim soruda da; plan §10).
+- `premiere_message`: `"message": { "id", "chapterId", "storyId", "storyTitle", "body", "quoteText", "createdAt", "deleted", "moved", "author": UserRef | null }`; sohbet şikâyetinde `note` her zaman `null`.
+
+Kart `null` olabilir (hedef sonradan tümden silindi). İmleç `{ reports, kind, id }`; sayfa boyu `limit` (varsayılan
+Akış sayfası).
 
 ### Okuyucu (Faz 3)
 
@@ -268,7 +282,7 @@ verilmez). Okurun o bölüm için bitiş kaydı yoksa oda **kilitli** (`403 lock
 | `GET /v1/premieres/:chapterId/messages?after=<id>` | bitirmiş / yazar | `{ "messages": [Mesaj], "removedIds": ["…"], "state", "inRoom", "messageCount" }`. `after` yoksa son 50 (eskiden yeniye), varsa ondan sonrakiler (en çok 100). Oda açıkken 4 sn'de bir yoklanır; kapalı odada da okunur (salt okunur). `removedIds`: `after` ve öncesinden son 5 dk'da silinenler (listeden çıkar). Okurlar arası engel süzülür. |
 | `POST /v1/premieres/:chapterId/messages` `{ "body", "quoteText"?, "paragraphKey"? }` | bitirmiş / yazar | `201 { "message": Mesaj }`. `body` 1-500, `quoteText` ≤ 300 karakter (kırpılır); `paragraphKey` `[A-Za-z0-9_-]{1,24}`. Hatalar: `400 empty_body` · `too_long` · `bad_paragraph`, `403 locked`, `409 room_closed`. Hız: kişi başına 3 sn'de 1, dakikada 15 (`429 rate_limited`). |
 | `DELETE /v1/premieres/:chapterId/messages/:id` | sahibi / yazar | `204`. Yalnız oda açıkken (`409 room_closed`); silinen mesaj yorumlara taşınmaz. Başkasının mesajı `403 not_allowed` (yazar hariç). |
-| `POST /v1/premieres/:chapterId/messages/:id/report` `{ "reason" }` | bitirmiş / yazar | `201 { "ok": true }` (tekrar `200`). `reason` gönderi şikâyetiyle aynı liste; kendi mesajı `400 cannot_report_self`. `premiere_reports` (admin listesi PR 4.12). |
+| `POST /v1/premieres/:chapterId/messages/:id/report` `{ "reason" }` | bitirmiş / yazar | `201 { "ok": true }` (tekrar `200`). `reason` gönderi şikâyetiyle aynı liste; kendi mesajı `400 cannot_report_self`. `premiere_reports`; birleşik admin kuyruğunda `kind: "premiere_message"`, kararı `POST /v1/admin/premiere-messages/:id/resolve`. |
 | `GET /v1/premieres/:chapterId/summary` | yazar | `{ "chapterId", "storyId", "state", "final", "startsAt", "endsAt", "finishedInWindow", "messages", "chatters", "reminded", "remindedCame", "topParagraph": { "paragraphKey", "messages" } \| null, "firstReaders": { "count", "users": [UserRef ×5] } }`. Oda açıkken canlı (`final: false`), kapanışta donar (`final: true`). Okur `403 not_author`. Bölüm yorum sayısı ve paragraf sayaçları Firestore'dan (`chapterStats`), anket mevcut uçtan istemcide. |
 
 **Mesaj:** `{ "id", "user": UserRef, "body", "quoteText", "paragraphKey", "createdAt", "isAuthor", "isLoyalReader", "mine" }`.
@@ -324,7 +338,7 @@ görünen ad metinde. Soranın kimliği yalnız admin şikâyet listesinde döne
 | `POST /v1/questions/:id/answer` `{ "body" }` | alıcı | `201 { "post": Post }`: Akış gönderisi (ekler yok; `#etiket`/`@bahsetme` çıkarılır), soru `answered`. Sorana `question_answered`. `404 question_not_found` (başkasının, silinmiş, kaldırılmış) · `409 already_answered` · `400 empty_body` · `too_long` (500). |
 | `DELETE /v1/questions/:id` | alıcı | `204`. Yalnız yanıt bekleyen; yanıtlanmış `409 already_answered` (yanıt gönderisi silinince soru da `deleted` olur). |
 | `POST /v1/questions/:id/report` `{ "reason", "note"? }` | alıcı | `201 { "ok": true }`, tekrar `200`. `reason` gönderi şikâyetiyle aynı liste; `note` ≤ 300. |
-| `GET /v1/admin/question-reports?status=open\|removed\|dismissed&cursor=` | admin | `{ "items": [{ "question": { "id", "body", "anonymous", "status", "createdAt", "answerPostId", "recipient": User, "askerId", "asker": User\|null }, "reports", "reasons", "firstAt", "lastAt", "entries" }], "nextCursor" }` — soru başına gruplu, en çok bildirilen önce. Gönderi + soru + sohbet şikâyetlerinin tek listede birleşmesi PR 4.12. |
+| `GET /v1/admin/question-reports?status=open\|removed\|dismissed&cursor=` | admin | `{ "items": [{ "question": { "id", "body", "anonymous", "status", "createdAt", "answerPostId", "recipient": User, "askerId", "asker": User\|null }, "reports", "reasons", "firstAt", "lastAt", "entries" }], "nextCursor" }` — soru başına gruplu, en çok bildirilen önce. Sorular birleşik kuyrukta da (`GET /v1/admin/reports`, `kind: "question"`, PR 4.12). |
 | `POST /v1/admin/questions/:id/resolve` `{ "action": "remove"\|"dismiss" }` | admin | `{ "resolved" }`. `remove`: soru `removed`, yanıt gönderisi Akış'tan kalkar. Açık şikâyet yoksa `404 no_open_reports`. |
 
 **Soru:** `{ "id", "body", "anonymous", "asker": User | null, "status", "createdAt", "answeredAt", "answerPostId" }` — anonimde
@@ -380,6 +394,34 @@ Yazar istatistikleri (Okunma · Farklı okur · Yorum) için yeni uç yok: sayı
 Gönderilmez: bayrak kapalıyken girenler ve **dolum gecesi** (ilk koşu ve `backfill-finishes.js --yes`'ten sonraki
 koşu; `loyal_job_state.silent_next`). Bunlar duyurulmuş sayılır, sonradan da bildirim almaz. Yazım düşerse ertesi gece
 yeniden denenir. Önek istemciye kapalı (`firestore.rules`); test `scripts/tests/loyalPrefixes.rules.test.cjs`.
+`NOTICE_ALLOWLIST` ayarlıyken (v4 yayınına kadar, plan §12-13) yalnız listedeki okurlara yazılır; diğerleri
+`announced = false` bekler, liste kalkınca o gece hâlâ ilk 5'teyse gider.
+
+### Dönüm noktaları (Faz 4, PR 4.12)
+
+Plan: `docs/V4-FAZ4-PLANI.md` §6.6, karar §12-7, §12-13; göç `009_milestones.sql` (tablo `milestones_reached`
+004'te). **Yeni HTTP ucu yok:** tespit sync'te, bildirim API'nin dakikalık işinde; kutlama ekranı bildirimin
+`data`'sından çizilir.
+
+**Eşikler (karar §12-7):** hikâyenin farklı okuru (`story_readers`, `stories/{id}/views` doküman sayısı)
+10 · 50 · 100 · 500 · 1.000; yazarın takipçisi (`followers`) 10 · 50 · 100 · 500; hikâyenin yayındaki bölümü
+(`chapters`) 10 · 25 · 50 · 100.
+
+**Tespit (sync, bayraktan bağımsız).** Geçilen eşik `milestones_reached`'e bir kez girer (konu + tür + eşik).
+Bir türün ilk tam eşitlemesi (deploy sonrası) o ana kadar geçilmiş eşikleri `silent` yazar ve türü
+`milestone_seeded`'a ekler: Faz 4'ten önceki geçişler kutlanmaz.
+
+**Bildirim (dakikalık iş, `milestones` bayrağı).** Bayrak kapalıyken bekleyen satırlar `skipped` olur (sonra
+açılınca da gitmez). Açıkken konu + tür başına yalnız en büyük bekleyen eşik bildirilir, küçükler `skipped`;
+yazar ya da hikâye aynada yoksa (silindi, gizli) `skipped`. `NOTICE_ALLOWLIST` ayarlıyken yalnız listedeki
+yazarların satırları işlenir, diğerleri `pending` bekler (plan §12-13; sayma ve kapatma sorguları orada).
+
+| Tür | Kime | Kimlik | `data` · `data.i18n` |
+|---|---|---|---|
+| `milestone` | Yazara, `senderId` = kendisi | `milestone_<yazar>_<metric>_<eşik>[_<hikâye>]` (`metric`: `readers` · `followers` · `chapters`) | `{ metric, value, days, authorName, handle, storyId?, storyTitle?, coverImage? }` (`days`: ilk hikâyeden bu yana gün ya da `null`) · `notifications.milestoneReadersTitle/Message`, `milestoneFollowersTitle/Message`, `milestoneChaptersTitle/Message` `{ value, story }` (`value` ham sayı; istemci biçimler) |
+
+Önek istemciye kapalı (`firestore.rules`); test `scripts/tests/milestonePrefixes.rules.test.cjs`. Hesap silme:
+yazarın ve hikâyelerinin satırları gider (`accountPurge.js`).
 
 ### Değişmeyenler
 
@@ -389,4 +431,6 @@ yeniden denenir. Önek istemciye kapalı (`firestore.rules`); test `scripts/test
 JSON'unun aynısı (okunamazsa `{}` = hepsi kapalı). İstemci varsayılanları `features/flags/flags.ts`'te
 (hepsi kapalı). 11 Aralık 2026'da canlı değer:
 `{"feed":true,"paragraphComments":true,"selectionMenu":true,"chapterEnd":true,"presence":true}`.
-Faz 3'ün diğer bayrakları (`chapterSong`, `appleMusic`, `ambience`, `premiere`) kapalı.
+Faz 3'ün diğer bayrakları (`chapterSong`, `appleMusic`, `ambience`, `premiere`) kapalı. 17 Aralık 2026 itibarıyla
+Faz 4'ten `questions`, `loyalReaders`, `milestones` açık (bildirimleri `NOTICE_ALLOWLIST` ile yalnız test
+hesaplarına; `flags.conf`, /config'e girmez). Kesin canlı değer için sunucuda `curl -s localhost:<port>/config`.

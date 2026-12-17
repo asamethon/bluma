@@ -2060,7 +2060,6 @@
       "minutesLeft_other": "Quedan {{count}} minutos",
       "closed": "Cerrado",
       "author": "Autor",
-      "loyal": "Lector fiel",
       "moreHint": "Mantén pulsado para ver opciones",
       "newMessages_one": "{{count}} mensaje nuevo",
       "newMessages_other": "{{count}} mensajes nuevos",
@@ -2283,7 +2282,9 @@
       "listed": "Estás en la lista; tu insignia aparece junto a tu nombre en esta historia.",
       "toGo_one": "Lee {{count}} capítulo más para entrar en la lista.",
       "toGo_other": "Lee {{count}} capítulos más para entrar en la lista.",
-      "tonight": "Entrarás en la lista cuando se actualice la clasificación esta noche."
+      "tonight": "Entrarás en la lista cuando se actualice la clasificación esta noche.",
+      "hidden": "No apareces en esta lista",
+      "hiddenHint": "Puedes activarlo en Configuración › Privacidad."
     },
     "stats": {
       "title": "Estadísticas",

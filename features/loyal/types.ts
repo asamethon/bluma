@@ -38,5 +38,8 @@ export interface ReaderBadge {
   rank: number;
 }
 
-/** `loyal_readers_open` kaynağı (plan §9). */
-export type LoyalOpenSource = 'story_page' | 'celebration' | 'stats';
+/**
+ * `loyal_readers_open` kaynağı (plan §9). Kutlama ekranı (#57) listeye bağlanmaz:
+ * tasarımda yalnız paylaş · Kaydet var (PR 4.13 kararı).
+ */
+export type LoyalOpenSource = 'story_page' | 'stats';

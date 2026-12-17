@@ -21,6 +21,13 @@ describe('Sadık Okur: izleyicinin durumu', () => {
   it('20. sıranın altında (me yok) sıra numarası yok', () => {
     expect(viewerStanding(undefined, signedIn)).toEqual({ kind: 'closer', rank: null });
   });
+
+  it('listelerde görünmeyi kapatan okura "yaklaşırsın" yerine gizli durumu', () => {
+    const hidden = { ...signedIn, hidden: true };
+    expect(viewerStanding(undefined, hidden)).toEqual({ kind: 'hidden' });
+    expect(viewerStanding({ rank: 3, toGo: 0, listed: true }, hidden)).toEqual({ kind: 'hidden' });
+    expect(viewerStanding(undefined, { signedIn: true, isAuthor: true, hidden: true })).toEqual({ kind: 'none' });
+  });
 });
 
 describe('Sadık Okur: sayılar ve önbellek', () => {
