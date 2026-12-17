@@ -2,6 +2,8 @@ import '@/i18n';
 import 'react-native-reanimated';
 import '@/features/notifications/services/foregroundNotifications';
 
+import { SeasonEndNotice } from '@/features/appIcon/components/SeasonEndNotice';
+import { useAppIconGate } from '@/features/appIcon/hooks/useAppIconGate';
 import { AuthGateSheet } from '@/features/auth/components/AuthGateSheet';
 import { PushPromptSheet } from '@/features/notifications/components/PushPromptSheet';
 import { SafetySheets } from '@/features/safety/components/SafetySheets';
@@ -74,6 +76,7 @@ function RootLayoutInner() {
   useRemoteFlags(appReady);
   useMilestoneGate(appReady);
   useCelebrationGate(appReady);
+  useAppIconGate(appReady);
 
   const onLayoutRootView = useCallback(() => {
     if (fontsLoaded) SplashScreen.hideAsync();
@@ -108,12 +111,14 @@ function RootLayoutInner() {
                   <Stack.Screen name="post/compose" options={{ presentation: 'fullScreenModal' }} />
                   <Stack.Screen name="questions/[id]/answer" options={{ animation: 'slide_from_bottom' }} />
                   <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+                  <Stack.Screen name="app-icon" options={{ presentation: 'modal' }} />
                 </Stack>
                 <StatusBar style="auto" />
                 <AuthGateSheet />
                 <PushPromptSheet />
                 <SafetySheets />
                 <UndoToast />
+                <SeasonEndNotice />
               </GuestProvider>
               <BootSplash visible={!appReady} onIntroFinished={onIntroFinished} />
               <OtaSplashCover />

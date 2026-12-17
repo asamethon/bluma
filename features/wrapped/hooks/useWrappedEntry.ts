@@ -48,6 +48,8 @@ export function useWrappedEntry() {
 
   return {
     visible,
+    /** Görünürlük kararı kesinleşti (yerel kayıt okundu, üyede özet yüklendi ya da hata). */
+    settled: hidden !== null && (isGuest || !wrapped.uid || wrapped.status === 'ready' || wrapped.status === 'error'),
     /** Üye "×"a bastıktan sonra HINT_MS boyunca true (misafirin Profil girişi yok). */
     hint,
     guest: isGuest,

@@ -2644,5 +2644,37 @@
   },
   "updates": {
     "installing": "Yeni sürüm yükleniyor"
+  },
+  "appIcon": {
+    "prompt": {
+      "title": "Yılbaşı ikonunu seç",
+      "body": "Bluma da ana ekranında yeni yıla hazırlansın. Üç ikondan birini seç; istediğin zaman Ayarlar'dan normale dönebilirsin.",
+      "accept": "Seç",
+      "dismiss": "Şimdi değil"
+    },
+    "settings": {
+      "section": "Görünüm",
+      "title": "Uygulama ikonu"
+    },
+    "picker": {
+      "sub": "Ana ekranındaki Bluma ikonunu seç. Yılbaşı ikonları sezon bitince normale döner."
+    },
+    "option": {
+      "default": "Normal",
+      "kis-gecesi": "Kış Gecesi",
+      "karli-cicek": "Karlı Çiçek",
+      "kislik-bluma": "Kışlık Bluma",
+      "sade": "Sade",
+      "katmanli": "Katmanlı",
+      "cam-yildiz": "Cam Yıldız",
+      "gece-neonu": "Gece Neonu",
+      "yildiz-tozu": "Yıldız Tozu"
+    },
+    "androidPending": "İkon, uygulamadan çıkınca değişecek.",
+    "seasonEnd": "Yılbaşı bitti, ikonun normale dönüyor.",
+    "error": "İkon değiştirilemedi. Biraz sonra yeniden dene.",
+    "collection": {
+      "stars": "Yıldızlar"
+    }
   }
 }
