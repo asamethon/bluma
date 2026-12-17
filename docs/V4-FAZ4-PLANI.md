@@ -643,6 +643,11 @@ iş (PR 4.14):
 - Hikâye bildirimini kapatma süzgeci: `new_chapter`, `story_published`, `chapter_reminder`, `premiere_started`,
   `chapter_postponed` push'u `users/{uid}/storyMutes/{storyId}` varsa gönderilmez (istemcinin yazdığı
   duyurular için de geçerli olan tek yer).
+- **Kategori boşluğu (4.12b denetimi, 17 Aralık 2026):** bugün `CATEGORY_FIELD` yalnız `new_chapter`,
+  `chapter_reminder`, `poll_result`'ı kapsıyor. `loyal_reader`, `milestone`, `premiere_summary`,
+  `schedule_failed`, `report_resolved` ve diğer v4 türleri için ayar yok: yalnız genel `pushNotifications`
+  ile susturulur, hikâye bildirimini kapatan da alır. Yukarıdaki "süzgeçsiz" eşleme bu boşluğu bırakıyor;
+  4.14'te bu türlere de bir kategori (yeni ya da var olan) verilip verilmeyeceği kararlaştırılacak.
 - O zamana kadar: yeni türler kullanıcının bildirim ayarına bakılmadan push olur (Faz 3 risk 2 ile aynı durum);
   susturulan hikâyenin **istemci** duyurusu push olarak gelir (uygulama içi listede istemci süzer).
 
@@ -849,3 +854,11 @@ Açık soruların cevapları. Yukarıdaki bölümler bunlara göre güncellendi.
       UPDATE loyal_readers SET announced = true WHERE NOT announced;
       UPDATE milestones_reached SET notice = 'skipped' WHERE notice = 'pending';
       ```
+14. **Zamana bağlı türler de izin listesinde (PR 4.12c, 17 Aralık 2026):** `NOTICE_ALLOWLIST` ayarlıyken
+    `premiere_started` (planlı yayın duyurusu: dakikalık iş ve "Şimdi yayınla") ve `question_received`
+    yalnız listedeki alıcılara yazılır. Bu iki tür **bekletilmez, atlanır**: listede olmayan alıcının
+    dokümanı hiç yazılmaz, liste kaldırılınca da geriye dönük gitmez (sayılacak birikim yok). Soru kutudaki
+    soru ve prömiyer odası etkilenmez, yalnız bildirim. Prömiyerli bölümde listede olmayan takipçi o bölüm için
+    `new_chapter` da almaz (tek duyuru türü prömiyer). `new_chapter`, `chapter_reminder`, `poll_result`,
+    `schedule_failed`, `premiere_summary`, `question_answered`, `report_resolved` listeye bağlı değil.
+    Push kategori boşluğu: §7 "push-worker" listesine (4.14) not edildi.

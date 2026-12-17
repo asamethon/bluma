@@ -17,7 +17,8 @@
 // Dönüm noktaları (PR 4.12): dakikalık turda sync'in tespit ettiği bekleyen eşiklerin bildirimi
 // (services/milestoneDelivery.js). `milestones` bayrağı kapalıyken bekleyenler bildirimsiz kapanır.
 // İzin listesi (PR 4.12b, `noticeAllowlist`): ayarlıysa bu iki tür yalnız listedekilere gider,
-// diğerlerinin satırları bekler (lib/noticeAllowlist.js).
+// diğerlerinin satırları bekler (lib/noticeAllowlist.js). `premiere_started` (planlı yayın duyurusu)
+// da listeye bağlı ama bekletilmez (PR 4.12c).
 import { closeExpiredPolls } from './services/chapterRelease.js';
 import { runLoyalNight } from './services/loyalRanking.js';
 import { deliverMilestones } from './services/milestoneDelivery.js';
@@ -59,10 +60,10 @@ export function startJobs(context) {
 }
 
 /** Bir dakikalık tur. Bayrak kapalıysa (ya da Firestore yoksa) hiçbir şey yapmaz. */
-export async function runMinute({ pool, notifier, firestore, flags }) {
+export async function runMinute({ pool, notifier, firestore, flags, noticeAllowlist = null }) {
   if (flags?.scheduledPublish !== true || !firestore) return null;
   try {
-    const counts = await publishDueChapters({ pool, firestore: firestore(), notifier, flags });
+    const counts = await publishDueChapters({ pool, firestore: firestore(), notifier, flags, noticeAllowlist });
     const busy = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `${k}:${n}`).join(' ');
     if (busy) console.log(`[jobs] schedule: ${busy}`);
     return counts;

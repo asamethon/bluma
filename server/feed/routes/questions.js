@@ -9,7 +9,8 @@ import { answerQuestion, deleteQuestion, inbox, parseAnswer, reportQuestion } fr
 import { idParam } from './author.js';
 import { handle } from './handle.js';
 
-export function questionRoutes(pool, { requireUser, optionalUser, requireAdmin }, limits, { flags = {}, notifier }) {
+export function questionRoutes(pool, { requireUser, optionalUser, requireAdmin }, limits,
+  { flags = {}, notifier, noticeAllowlist = null }) {
   const router = Router();
   const enabled = (_req, res, next) => (flags.questions === true
     ? next() : res.status(404).json({ error: 'questions_disabled' }));
@@ -18,7 +19,8 @@ export function questionRoutes(pool, { requireUser, optionalUser, requireAdmin }
     handle(req => boxView(pool, req.uid, idParam(req.params.userId))));
   router.post('/users/:userId/questions', enabled, requireUser, limits.postBurst, limits.postHourly,
     handle(async (req, res) => {
-      const result = await askQuestion(pool, notifier, req.uid, idParam(req.params.userId), parseQuestion(req.body));
+      const result = await askQuestion(pool, notifier, req.uid, idParam(req.params.userId), parseQuestion(req.body),
+        { noticeAllowlist });
       res.status(201).json(result);
     }));
 

@@ -115,4 +115,16 @@ describe('şimdi yayınla (Firestore emülatörü)', { skip: !HOST && 'FIRESTORE
     assert.deepEqual(byUser(), [['hatirlatan', 'chapter_reminder'], ['susturan', 'premiere_started'],
       ['takipci', 'premiere_started']]);
   });
+
+  it('izin listesi (4.12c): premiere_started yalnız listedekine; chapter_reminder süzülmez', async () => {
+    const listed = await startApp(pool, { notifier, flags: FLAGS, firestore: () => firestore, noticeAllowlist: ['takipci'] });
+    await plant('s1', { plan: { publishAt: future() }, scheduled: { publishAt: future() } });
+    await pool.query(`INSERT INTO chapter_watchers (story_id, chapter_id, user_id, reason) VALUES ('s1', 'c3', 'hatirlatan', 'reminder')`);
+    const res = await listed.call('POST', '/v1/scheduled/c3/publish-now', { as: 'yazar', body: { storyId: 's1' } });
+    await listed.close();
+    assert.equal(res.status, 200);
+    await sync('s1');
+    await waitFor(() => sent.some(notice => notice.doc.type === 'premiere_started'));
+    assert.deepEqual(byUser(), [['hatirlatan', 'chapter_reminder'], ['takipci', 'premiere_started']]);
+  });
 });
