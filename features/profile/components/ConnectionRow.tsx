@@ -1,6 +1,7 @@
 import { Avatar, Button, Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import type { User } from '@/types';
+import { formatCount } from '@/utils/format';
 import { memo, useCallback } from 'react';
 import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -15,11 +16,6 @@ type Props = {
   onToggleFollow: (user: User) => void;
 };
 
-function compactNumber(value?: number) {
-  const count = value ?? 0;
-  return count >= 1000 ? `${(count / 1000).toFixed(count >= 10000 ? 0 : 1)}B` : `${count}`;
-}
-
 function ConnectionRowView({
   user,
   following,
@@ -29,7 +25,7 @@ function ConnectionRowView({
   onToggleFollow,
 }: Props) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const open = useCallback(() => onOpen(user.id), [onOpen, user.id]);
   const toggle = useCallback(() => onToggleFollow(user), [onToggleFollow, user]);
 
@@ -44,7 +40,7 @@ function ConnectionRowView({
           <Text variant="caption" tone="textLight">
             @{user.username || 'user'} · {t('social.followerCount', {
               count: user.followersCount || 0,
-              formatted: compactNumber(user.followersCount),
+              formatted: formatCount(user.followersCount, i18n.language),
             })}
           </Text>
         </View>

@@ -58,7 +58,3 @@ export function buildChapterList(titles: string[] | undefined, total: number): R
     title: titles?.[index]?.trim() || null,
   }));
 }
-
-export const formatCompactCount = (value = 0) => (
-  value >= 1000 ? `${(value / 1000).toFixed(value >= 10000 ? 0 : 1)}b` : String(value)
-);
