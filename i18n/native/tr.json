@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "Bölüm şarkılarını uygulama içinde çalmak için."
+    "NSAppleMusicUsageDescription": "Bölüm şarkılarını uygulama içinde çalmak için.",
+    "NSCameraUsageDescription": "Profil fotoğrafını ya da sohbette göndereceğin fotoğrafı çekebilmen için kameraya erişim gerekir.",
+    "NSPhotoLibraryUsageDescription": "Profil fotoğrafı, hikâye kapağı, sohbet ya da Akış görseli seçebilmen için fotoğraflarına erişim gerekir.",
+    "NSPhotoLibraryAddUsageDescription": "Paylaşım görselini Instagram'da paylaşabilmen için önce fotoğraflarına kaydederiz.",
+    "NSMicrophoneUsageDescription": "Sesli mesaj gönderebilmen için mikrofona erişim gerekir."
   }
 }

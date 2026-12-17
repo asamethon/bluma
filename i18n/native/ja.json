@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "アプリ内でチャプターの曲を再生するため。"
+    "NSAppleMusicUsageDescription": "アプリ内でチャプターの曲を再生するため。",
+    "NSCameraUsageDescription": "プロフィール写真やチャットで送る写真を撮影するためにカメラを使用します。",
+    "NSPhotoLibraryUsageDescription": "プロフィール写真、作品のカバー、チャットやFeedの投稿用の画像を選ぶために写真にアクセスします。",
+    "NSPhotoLibraryAddUsageDescription": "シェア画像をInstagramに投稿できるよう、写真に保存します。",
+    "NSMicrophoneUsageDescription": "ボイスメッセージを送るためにマイクを使用します。"
   }
 }

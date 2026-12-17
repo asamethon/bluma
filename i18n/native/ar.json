@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "لتشغيل أغاني الفصول داخل التطبيق."
+    "NSAppleMusicUsageDescription": "لتشغيل أغاني الفصول داخل التطبيق.",
+    "NSCameraUsageDescription": "يستخدم Bluma الكاميرا لتلتقط صورة الملف الشخصي أو صورة لإرسالها في محادثة.",
+    "NSPhotoLibraryUsageDescription": "يصل Bluma إلى صورك لتختار صورة الملف الشخصي أو غلاف القصة أو صورة لمحادثة أو لمنشور في Feed.",
+    "NSPhotoLibraryAddUsageDescription": "يحفظ Bluma صورة المشاركة في صورك لتتمكن من نشرها على Instagram.",
+    "NSMicrophoneUsageDescription": "يستخدم Bluma الميكروفون لتتمكن من إرسال رسائل صوتية."
   }
 }

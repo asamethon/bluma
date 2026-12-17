@@ -22,7 +22,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.asamethon.bluma",
       "usesAppleSignIn": true,
-      "buildNumber": "30",
+      "buildNumber": "32",
       "googleServicesFile": "./GoogleService-Info.plist",
       "associatedDomains": [
         "applinks:bluma-dc10e.web.app"
@@ -33,9 +33,9 @@
       },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "Sohbetlerde fotoğraf çekip gönderebilmen için kameraya erişim gerekir.",
-        "NSPhotoLibraryUsageDescription": "Lansman görselini Instagram'da paylaşabilmek için fotoğraflarına erişim gerekir.",
-        "NSPhotoLibraryAddUsageDescription": "Lansman görselini Instagram'da paylaşabilmek için fotoğraflarına ekleme izni gerekir.",
+        "NSCameraUsageDescription": "Profil fotoğrafını ya da sohbette göndereceğin fotoğrafı çekebilmen için kameraya erişim gerekir.",
+        "NSPhotoLibraryUsageDescription": "Profil fotoğrafı, hikâye kapağı, sohbet ya da Akış görseli seçebilmen için fotoğraflarına erişim gerekir.",
+        "NSPhotoLibraryAddUsageDescription": "Paylaşım görselini Instagram'da paylaşabilmen için önce fotoğraflarına kaydederiz.",
         "LSApplicationQueriesSchemes": [
           "instagram",
           "instagram-stories"
@@ -70,7 +70,7 @@
       },
       "googleServicesFile": "./google-services.json",
       "package": "com.d4tecompany.bluma",
-      "versionCode": 23,
+      "versionCode": 25,
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.d4tecompany.bluma",
       "intentFilters": [
         {

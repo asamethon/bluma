@@ -24,7 +24,7 @@
     "production": {
       "channel": "production",
       "environment": "production",
-      "autoIncrement": true,
+      "autoIncrement": false,
       "ios": {
         "image": "latest"
       }
@@ -37,6 +37,10 @@
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "ascAppId": "6749180146"
+      }
+    }
   }
 }

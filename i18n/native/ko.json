@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "앱 안에서 챕터 음악을 재생하기 위해서입니다."
+    "NSAppleMusicUsageDescription": "앱 안에서 챕터 음악을 재생하기 위해서입니다.",
+    "NSCameraUsageDescription": "프로필 사진이나 채팅으로 보낼 사진을 찍기 위해 카메라를 사용합니다.",
+    "NSPhotoLibraryUsageDescription": "프로필 사진, 작품 표지, 채팅이나 Feed 게시물용 이미지를 고르기 위해 사진에 접근합니다.",
+    "NSPhotoLibraryAddUsageDescription": "공유 이미지를 Instagram에 올릴 수 있도록 사진에 저장합니다.",
+    "NSMicrophoneUsageDescription": "음성 메시지를 보내기 위해 마이크를 사용합니다."
   }
 }

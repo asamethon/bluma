@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "Untuk memutar lagu bab di dalam aplikasi."
+    "NSAppleMusicUsageDescription": "Untuk memutar lagu bab di dalam aplikasi.",
+    "NSCameraUsageDescription": "Bluma menggunakan kamera agar kamu bisa memotret foto profil atau foto untuk dikirim di chat.",
+    "NSPhotoLibraryUsageDescription": "Bluma mengakses foto kamu agar kamu bisa memilih foto profil, sampul cerita, atau gambar untuk chat atau postingan Feed.",
+    "NSPhotoLibraryAddUsageDescription": "Bluma menyimpan gambar bagikan ke foto kamu agar bisa kamu posting di Instagram.",
+    "NSMicrophoneUsageDescription": "Bluma menggunakan mikrofon agar kamu bisa mengirim pesan suara."
   }
 }

@@ -1,5 +1,9 @@
 {
   "ios": {
-    "NSAppleMusicUsageDescription": "To play chapter songs inside the app."
+    "NSAppleMusicUsageDescription": "To play chapter songs inside the app.",
+    "NSCameraUsageDescription": "Bluma uses the camera so you can take a profile photo or a photo to send in a chat.",
+    "NSPhotoLibraryUsageDescription": "Bluma accesses your photos so you can choose a profile photo, a story cover, or an image for a chat or a Feed post.",
+    "NSPhotoLibraryAddUsageDescription": "Bluma saves the share image to your photos so you can post it on Instagram.",
+    "NSMicrophoneUsageDescription": "Bluma uses the microphone so you can send voice messages."
   }
 }
