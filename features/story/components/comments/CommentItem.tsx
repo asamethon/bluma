@@ -3,7 +3,7 @@ import { formatRelativeTime } from '@/features/story/utils/time';
 import type { Comment } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';

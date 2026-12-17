@@ -2,7 +2,7 @@ import { walkthroughStyles as styles } from '@/features/auth/styles/walkthroughS
 import { authActions } from '@/store/authStore';
 import { openPrivacyPolicy, openTermsOfService } from '@/utils/legal';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Animated, Text, TouchableOpacity, type StyleProp, type ViewStyle } from 'react-native';
 

@@ -1,6 +1,7 @@
 import { Button, EmptyState, IconButton, Skeleton, Text } from '@/components/ui';
 import { Spacing, useTheme } from '@/constants/theme';
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

@@ -1,7 +1,7 @@
 import { FeedApiError } from '@/features/feed/services/feedHttp';
 import { shareCardHref } from '@/features/sharecards/utils/cardSpec';
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';

@@ -1,7 +1,7 @@
 import i18n from '@/i18n';
 import { useAppSelector } from '@/store/hooks';
 import { storyActions } from '@/store/storyStore';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useEffect, useReducer } from 'react';
 import { Alert } from 'react-native';
 import { saveStoryInfo, type StoryInfoDraft } from '../services/storyInfo';

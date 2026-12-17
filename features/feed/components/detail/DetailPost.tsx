@@ -5,7 +5,7 @@ import { QuestionBlock } from '@/features/questions/components/QuestionBlock';
 import { FollowButton } from '@/features/social/components/FollowButton';
 import { PostMoreButton } from '@/features/safety/components/PostMoreButton';
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { avatarTint, fullTimestamp, linkedStoryId } from '../../utils/feedFormat';

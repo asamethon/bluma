@@ -1,6 +1,7 @@
 import { Button, PageHeader, Screen, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
-import { Stack, useRouter } from 'expo-router';
+import { Stack } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { ScrollView, StyleSheet } from 'react-native';
 import { useAmbienceTest } from '../hooks/useAmbienceTest';
 import { useMusicTest } from '../hooks/useMusicTest';

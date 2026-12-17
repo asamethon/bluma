@@ -3,7 +3,7 @@ import { categoryColor, Motion, Radius, Spacing, useTheme } from '@/constants/th
 import { useFollow } from '@/features/social/hooks/useFollow';
 import { formatCount } from '@/utils/format';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { memo } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';

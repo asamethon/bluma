@@ -3,7 +3,7 @@ import { ContentMaxWidth, useTheme } from '@/constants/theme';
 import { useNotifications } from '@/features/notifications/hooks/useNotifications';
 import type { Notification } from '@/types';
 import { FlashList, type ListRenderItem } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 import { RefreshControl } from 'react-native';
 import { notificationStyles as styles } from '../styles/notificationStyles';

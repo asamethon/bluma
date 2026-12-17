@@ -1,5 +1,5 @@
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useEffect } from 'react';
 import { hasSeenPoster, markPosterSeen } from '../services/celebrationSeen';
 import { useOwnCelebration } from './useOwnCelebration';

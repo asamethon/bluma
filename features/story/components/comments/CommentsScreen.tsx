@@ -4,7 +4,7 @@ import { useTheme } from '@/constants/theme';
 import { useComments } from '@/features/story/hooks/useComments';
 import { Ionicons } from '@expo/vector-icons';
 import { FlashList, type ListRenderItem } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, Text, TouchableOpacity, View } from 'react-native';

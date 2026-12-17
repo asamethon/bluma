@@ -1,6 +1,7 @@
 import { EmptyState, IconButton, Screen, SegmentedControl, Text } from '@/components/ui';
 import { ContentMaxWidth, Spacing, useTheme } from '@/constants/theme';
-import { Stack, useRouter } from 'expo-router';
+import { Stack } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

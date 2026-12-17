@@ -2,7 +2,7 @@ import { IconButton, Screen, Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { useReadingLists } from '@/features/library/hooks/useReadingLists';
 import { readingListStyles as styles } from '@/features/library/styles/readingListStyles';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, View } from 'react-native';
 import { CreateListRow } from './CreateListRow';

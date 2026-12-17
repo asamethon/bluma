@@ -2,7 +2,7 @@ import { FavoriteStoryCard } from '@/features/story/components/FavoriteStoryCard
 import { useAppSelector } from '@/store/hooks';
 import { storyActions } from '@/store/storyStore';
 import type { Story } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';

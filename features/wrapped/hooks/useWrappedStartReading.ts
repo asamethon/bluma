@@ -1,5 +1,5 @@
 import { requestShelfJump } from '@/features/home/services/shelfJump';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { trackWrappedStartReading } from '../services/wrappedEvents';
 
 /**

@@ -1,5 +1,6 @@
 import { useTheme } from '@/constants/theme';
 import { ThreadListPane } from '@/features/messaging/components/ThreadListPane';
+import { STACK_SCREEN_OPTIONS } from '@/features/navigation/stackOptions';
 import { useResponsive } from '@/hooks/useResponsive';
 import { Slot, Stack } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
@@ -11,7 +12,7 @@ export default function MessagesLayout() {
   const { isTablet } = useResponsive();
 
   if (!isTablet) {
-    return <Stack screenOptions={{ headerShown: false }} />;
+    return <Stack screenOptions={STACK_SCREEN_OPTIONS} />;
   }
 
   return (

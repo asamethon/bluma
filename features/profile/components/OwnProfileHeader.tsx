@@ -5,7 +5,7 @@ import { OwnProfileQuestionsMenu } from '@/features/questions/components/OwnProf
 import { useAppSelector } from '@/store/hooks';
 import type { Ionicons } from '@expo/vector-icons';
 import type { Story, User } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { profileStyles as styles } from '../styles/profileStyles';

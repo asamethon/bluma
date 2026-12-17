@@ -2,7 +2,7 @@ import { importStoryStyles as styles } from '@/features/story/styles/importStory
 import { Button, CategoryChip, IconButton, Screen, Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { useImportStory } from '@/features/story/hooks/useImportStory';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import {
   ScrollView,

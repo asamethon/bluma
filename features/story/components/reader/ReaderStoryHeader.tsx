@@ -6,7 +6,7 @@ import { challengeActions } from '@/store/challengeStore';
 import { useAppSelector } from '@/store/hooks';
 import type { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { readerStyles as styles } from '../../styles/readerStyles';

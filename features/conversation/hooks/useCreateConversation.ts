@@ -3,7 +3,7 @@ import { imageUploadService } from '@/services/imageUploadService';
 import { conversationActions } from '@/store/conversationStore';
 import { useAppSelector } from '@/store/hooks';
 import { logger } from '@/utils/logger';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useReducer } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';

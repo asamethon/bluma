@@ -1,5 +1,5 @@
 import { Spacing } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useAppSelector } from '@/store/hooks';
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';

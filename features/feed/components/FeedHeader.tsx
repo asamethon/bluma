@@ -3,7 +3,7 @@ import { Spacing, useTheme } from '@/constants/theme';
 import { useGuestGate } from '@/contexts/GuestContext';
 import { useAppSelector } from '@/store/hooks';
 import { selectUnreadNotificationCount } from '@/store/slices/notificationSlice';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

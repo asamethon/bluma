@@ -5,7 +5,7 @@ import { useAppSelector } from '@/store/hooks';
 import type { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { FlashList } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useMemo, type ComponentProps, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, Text, TouchableOpacity, View } from 'react-native';

@@ -3,7 +3,7 @@ import { storyActions } from '@/store/storyStore';
 import type { Story, User } from '@/types';
 import { buildProfileShareUrl } from '@/utils/deepLinks';
 import { logger } from '@/utils/logger';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import type { TFunction } from 'i18next';
 import { Alert, Share } from 'react-native';
 

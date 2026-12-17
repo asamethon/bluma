@@ -2,7 +2,7 @@ import { MenuButton, type MenuItem } from '@/components/ui';
 import { useGuestGate } from '@/contexts/GuestContext';
 import { moderationActions } from '@/store/moderationStore';
 import type { Story } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 

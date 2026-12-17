@@ -1,6 +1,6 @@
 import { BloomMark, Button, Sheet, Text } from '@/components/ui';
 import { Fonts, Spacing, alpha, useTheme } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

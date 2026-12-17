@@ -1,7 +1,8 @@
 import { IconButton, Screen } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { webViewStyles as styles } from '@/features/support/styles/webViewStyles';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { router } from '@/features/navigation/services/appRouter';
 import { useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { WebView } from 'react-native-webview';

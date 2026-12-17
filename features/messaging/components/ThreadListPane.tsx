@@ -5,7 +5,7 @@ import { useMessageThreads } from '@/features/messaging/hooks/useMessageThreads'
 import { useAppSelector } from '@/store/hooks';
 import { MessageThread } from '@/types';
 import { FlashList } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

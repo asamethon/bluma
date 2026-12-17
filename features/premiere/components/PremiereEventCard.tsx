@@ -3,7 +3,7 @@ import { Motion, Radius, Spacing, useTheme } from '@/constants/theme';
 import { AttachmentCover } from '@/features/feed/components/cards/AttachmentCover';
 import type { FeedStory, Post } from '@/features/feed/types';
 import { LiveReadersBadge } from '@/features/presence/components/LiveReadersBadge';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { RoomView } from '../types';

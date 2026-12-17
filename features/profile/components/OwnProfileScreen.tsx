@@ -5,7 +5,7 @@ import { useHasAuthoredConversation } from '@/features/conversation/hooks/useHas
 import { useAppSelector } from '@/store/hooks';
 import type { Conversation, Story, User } from '@/types';
 import { FlashList, type ListRenderItem } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useMemo, useReducer } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';

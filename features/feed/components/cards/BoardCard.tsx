@@ -4,7 +4,7 @@ import { buildProfileShareUrl } from '@/utils/deepLinks';
 import { shortTimeAgo } from '@/utils/time';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Share, StyleSheet, View } from 'react-native';
 import type { BoardPost } from '../../types';

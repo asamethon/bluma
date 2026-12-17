@@ -1,7 +1,7 @@
 import { Button, EmptyState, IconButton, Screen, Text } from '@/components/ui';
 import { ContentMaxWidth, Radius, Spacing, useTheme } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';

@@ -1,6 +1,6 @@
 import { Text } from '@/components/ui';
 import { Motion, Spacing, useTheme } from '@/constants/theme';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { memo, type ReactNode } from 'react';
 import { StyleSheet, View, Pressable } from 'react-native';
 import type { LoyalReader } from '../types';

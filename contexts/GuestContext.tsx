@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useAppSelector } from '@/store/hooks';
 

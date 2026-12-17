@@ -9,7 +9,8 @@ import { TermsAcceptance } from '@/features/auth/components/TermsAcceptance';
 import { useSignUpForm } from '@/features/auth/hooks/useSignUpForm';
 import { signUpStyles as s } from '@/features/auth/styles/signUpStyles';
 import { useAppSelector } from '@/store/hooks';
-import { Redirect, router } from 'expo-router';
+import { Redirect } from 'expo-router';
+import { router } from '@/features/navigation/services/appRouter';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 

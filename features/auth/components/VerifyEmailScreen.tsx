@@ -4,7 +4,7 @@ import { useTheme } from '@/constants/theme';
 import { EmailVerifyField } from '@/features/auth/components/EmailVerifyField';
 import { GRACE_DAYS } from '@/features/auth/services/emailGrace';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';

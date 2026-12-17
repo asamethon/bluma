@@ -3,7 +3,7 @@ import { reviewPromptActions } from '@/features/review/services/reviewPrompt';
 import i18n from '@/i18n';
 import { challengeActions } from '@/store/challengeStore';
 import type { Story } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useState } from 'react';
 import { Alert, Keyboard } from 'react-native';
 import { trackChapterPublish, trackPublishSheetOpen } from '../services/authorEvents';

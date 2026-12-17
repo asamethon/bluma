@@ -3,7 +3,7 @@ import { useTheme } from '@/constants/theme';
 import { useOfflineLibrary } from '@/features/profile/hooks/useOfflineLibrary';
 import { createOfflineLibraryStyles } from '@/features/profile/styles/offlineLibraryStyles';
 import { useAppSelector } from '@/store/hooks';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl } from 'react-native';

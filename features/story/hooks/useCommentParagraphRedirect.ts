@@ -1,5 +1,5 @@
 import type { Comment } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useEffect, useMemo } from 'react';
 
 type Link = { index: number; anchor: string } | null;

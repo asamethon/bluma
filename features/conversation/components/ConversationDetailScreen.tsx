@@ -7,7 +7,7 @@ import { useConversationDetail } from '@/features/conversation/hooks/useConversa
 import { MentionSuggestions } from '@/features/mentions/components/MentionSuggestions';
 import type { ConversationComment } from '@/types';
 import { FlashList, type ListRenderItem } from '@shopify/flash-list';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';

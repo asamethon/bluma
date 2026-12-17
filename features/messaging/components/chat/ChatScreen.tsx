@@ -5,7 +5,7 @@ import { useChat } from '@/features/messaging/hooks/useChat';
 import { useChatKeyboardInset } from '@/features/messaging/hooks/useChatKeyboardInset';
 import { createChatStyles } from '@/features/messaging/styles/chatStyles';
 import type { DirectMessage } from '@/types';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';

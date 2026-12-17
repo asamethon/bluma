@@ -1,7 +1,8 @@
 import { PageHeader, Screen, SegmentedControl } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { DEMO_CARDS, type DemoCard } from '../demo/demoCards';

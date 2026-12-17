@@ -2,7 +2,7 @@ import { Callout, PageHeader, Screen } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { useNotificationSettings } from '@/features/notifications/hooks/useNotificationSettings';
 import { createNotificationSettingsStyles } from '@/features/notifications/styles/notificationSettingsStyles';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';

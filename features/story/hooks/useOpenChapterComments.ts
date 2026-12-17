@@ -1,5 +1,5 @@
 import { useGuestGate } from '@/contexts/GuestContext';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 
 /**

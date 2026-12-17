@@ -2,7 +2,7 @@ import { Avatar, Text } from '@/components/ui';
 import { alpha, Radius, Spacing, useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { useRouter } from 'expo-router';
+import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ChapterLink, FeedUser } from '../../types';
 import { avatarTint } from '../../utils/feedFormat';

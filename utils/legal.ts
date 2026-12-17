@@ -1,5 +1,5 @@
 import { GOOGLE_PRIVACY_URL, PRIVACY_POLICY_URL, TERMS_URL, YOUTUBE_TERMS_URL } from '@/constants/config';
-import { router } from 'expo-router';
+import { router } from '@/features/navigation/services/appRouter';
 import i18n from '@/i18n';
 import { Linking } from 'react-native';
 
