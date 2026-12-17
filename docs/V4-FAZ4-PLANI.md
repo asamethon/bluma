@@ -819,3 +819,33 @@ Açık soruların cevapları. Yukarıdaki bölümler bunlara göre güncellendi.
     takipçiler kapalı. Şikâyet ve engelleme ilk günden.
 11. **Hikâye susturma:** yeni bölüm, prömiyer ve "ertelendi" susar; kişinin kendi Hatırlat / Haber ver'i bildirir.
 12. **Planlama penceresi** onaylandı: en erken 15 dk, en geç 30 gün, hikâye başına tek planlı bölüm.
+13. **Bildirim izin listesi (PR 4.12b, 17 Aralık 2026):** `loyal_reader` ve `milestone` bildirimleri kullanıcı
+    etkinliğinden üretilir; mağazadaki 3.0.1'de bu ekranlar ve metin anahtarları yok, push-worker yine de push
+    atar. Bu yüzden API biriminde `NOTICE_ALLOWLIST` (virgülle ayrılmış uid; `flags.conf`, /config'e girmez)
+    **v4 yayınına kadar açık kalır**: bu iki tür yalnız listedeki test hesaplarına gider. Listede olmayanların
+    satırları işaretlenmez, bekler (`loyal_readers.announced = false`, `milestones_reached.notice = 'pending'`).
+    Açılışta log: `[notices] izin listesi: N uid` / `[notices] izin listesi yok, herkese`.
+    - **Lansmanda liste kaldırılırsa birikmiş bildirimler gider** (dönüm noktasında konu + tür başına yalnız en
+      büyük eşik; Sadık Okur'da yalnız o gece hâlâ ilk 5'te olanlar). **Gönderip göndermeme kararı lansmanda
+      verilecek.** Göndermeme kararında liste kaldırılmadan ÖNCE birikmiş satırlar kapatılır (aşağıda).
+    - Bayrak (`loyalReaders` / `milestones`) liste açıkken kapatılırsa da birikmiş satırlar kapanır (eski
+      davranış: duyuruldu / `skipped`); birikimi korumak için bayrağı açık tut.
+    - Birikmiş bildirimleri saymak (VPS'te `psql`, Akış veritabanı):
+
+      ```sql
+      -- Sadık Okur: duyurulmamış girişler (liste kalkınca ilk gece gider)
+      SELECT count(*) AS loyal_bildirim, count(DISTINCT user_id) AS loyal_kisi
+        FROM loyal_readers WHERE NOT announced;
+      -- Dönüm noktası: bekleyen satır, gidecek bildirim (konu + tür başına bir), yazar
+      SELECT count(*) AS milestone_satir,
+             count(DISTINCT (subject_id, kind)) AS milestone_bildirim,
+             count(DISTINCT user_id) AS milestone_yazar
+        FROM milestones_reached WHERE notice = 'pending';
+      ```
+
+    - Göndermeme kararı verilirse (liste kaldırılmadan önce, aynı veritabanında):
+
+      ```sql
+      UPDATE loyal_readers SET announced = true WHERE NOT announced;
+      UPDATE milestones_reached SET notice = 'skipped' WHERE notice = 'pending';
+      ```

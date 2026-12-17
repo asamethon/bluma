@@ -13,6 +13,9 @@
 // Yeni girenlere `loyal_reader` bildirimi (lib/loyalNotices.js) yalnız `loyalReaders` bayrağı
 // açıkken ve dolum gecesi değilken; aksi hâlde girişler "duyuruldu" sayılır (geriye dönük
 // bildirim yok). Bildirim yazımı düşerse satır duyurulmamış kalır, ertesi gece yeniden denenir.
+// İzin listesi (PR 4.12b): ayarlıysa yalnız listedekilerin girişi okunur ve bildirilir; diğerleri
+// duyurulmamış bekler (her gece yeniden okunmaz). Bekleyen biri listeden düşerse satırı silinir,
+// liste kalktığında da bildirim almaz. Dolum gecesi / bayrak kapalı: herkes duyuruldu (değişmedi).
 import { withTransaction } from '../db.js';
 import { loyalReaderNotice } from '../lib/loyalNotices.js';
 import { notBlocked } from '../lib/visibility.js';
@@ -79,12 +82,13 @@ export async function refreshLoyalReaders(tx, storyIds = null) {
   };
 }
 
-/** Duyurulmamış girişler: bildirim listesi. */
-async function pendingNotices(db) {
+/** Duyurulmamış girişler: bildirim listesi (`allowlist`: yalnız bu uid'ler; null: hepsi). */
+async function pendingNotices(db, allowlist) {
   const { rows } = await db.query(
     `SELECT l.story_id, l.user_id, l.rank, s.title, s.author_id
        FROM loyal_readers l JOIN stories s ON s.id = l.story_id
-      WHERE NOT l.announced ORDER BY l.story_id, l.rank`);
+      WHERE NOT l.announced AND ($1::text[] IS NULL OR l.user_id = ANY ($1::text[]))
+      ORDER BY l.story_id, l.rank`, [allowlist]);
   return rows.map(row => ({ storyId: row.story_id, userId: row.user_id,
     notice: loyalReaderNotice({ userId: row.user_id, storyId: row.story_id, authorId: row.author_id,
       story: row.title, rank: row.rank }) }));
@@ -102,7 +106,7 @@ async function markAnnounced(db, items = null) {
  * Gecelik tur. `flags.loyalReaders` kapalıyken de liste hesaplanır (uçlar bayrakla kapalı),
  * yalnız bildirim gitmez. Başka bir koşu sürüyorsa null.
  */
-export async function runLoyalNight({ pool, notifier, flags }) {
+export async function runLoyalNight({ pool, notifier, flags, noticeAllowlist = null }) {
   const outcome = await withTransaction(pool, async tx => {
     const { rows: [lock] } = await tx.query('SELECT pg_try_advisory_xact_lock($1) AS ok', [LOCK_ID]);
     if (!lock.ok) return null;
@@ -116,7 +120,7 @@ export async function runLoyalNight({ pool, notifier, flags }) {
   if (outcome.silent || flags?.loyalReaders !== true) {
     await markAnnounced(pool);
   } else {
-    const pending = await pendingNotices(pool);
+    const pending = await pendingNotices(pool, noticeAllowlist);
     if (pending.length) {
       const result = await notifier.readerNotices(pending.map(item => item.notice));
       if (!result?.failed) {

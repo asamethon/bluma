@@ -16,6 +16,8 @@
 // gecesi değilken. Elle koşu: scripts/loyal-night.js.
 // Dönüm noktaları (PR 4.12): dakikalık turda sync'in tespit ettiği bekleyen eşiklerin bildirimi
 // (services/milestoneDelivery.js). `milestones` bayrağı kapalıyken bekleyenler bildirimsiz kapanır.
+// İzin listesi (PR 4.12b, `noticeAllowlist`): ayarlıysa bu iki tür yalnız listedekilere gider,
+// diğerlerinin satırları bekler (lib/noticeAllowlist.js).
 import { closeExpiredPolls } from './services/chapterRelease.js';
 import { runLoyalNight } from './services/loyalRanking.js';
 import { deliverMilestones } from './services/milestoneDelivery.js';

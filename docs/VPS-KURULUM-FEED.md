@@ -439,6 +439,16 @@ Değiştirdikten sonra `systemctl daemon-reload && systemctl restart bluma-feed`
 `curl -s https://blumaapi.d4tecompany.com/config` bayrakları göstermeli.
 11 Aralık 2026 canlı değeri: `{"feed":true,"paragraphComments":true,"selectionMenu":true,"chapterEnd":true}`.
 
+**Bildirim izin listesi (PR 4.12b, v4 yayınına kadar):** aynı dosyaya ayrı satır, uid'ler virgülle:
+
+```ini
+Environment='NOTICE_ALLOWLIST=<UID1>,<UID2>'
+```
+
+`loyal_reader` ve `milestone` bildirimleri yalnız bu uid'lere gider, diğerleri bekler (bkz.
+docs/V4-FAZ4-PLANI.md §12-13). `/config`'te görünmez; `journalctl -u bluma-feed` açılışta
+`[notices] izin listesi: N uid` yazmalı.
+
 ### 8d. Geri alma
 
 Uçlar uygulamada bayrağa bağlı: sorun olursa önce `FEATURE_FLAGS`'ten `feed`'i kaldır
