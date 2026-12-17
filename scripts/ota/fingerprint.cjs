@@ -22,7 +22,7 @@ const fingerprint = target =>
  * Firebase dosyaları. Çözülmüş Expo yapılandırması ayrıca karşılaştırılır.
  */
 const NATIVE_INPUTS = ['package.json', 'yarn.lock', 'plugins', 'modules', 'scripts/patchNativeDeps.cjs',
-  '.fingerprintignore', 'GoogleService-Info.plist', 'google-services.json', 'assets'];
+  '.fingerprintignore', 'fingerprint.config.js', 'GoogleService-Info.plist', 'google-services.json', 'assets'];
 
 const sortKeys = value => (Array.isArray(value) ? value.map(sortKeys)
   : value && typeof value === 'object'
