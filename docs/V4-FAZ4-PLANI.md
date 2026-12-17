@@ -771,8 +771,8 @@ Yeni işlenen veri ve gizlilik politikası (`GIZLILIK-POLITIKASI-V4.md`) ekleri,
   kaldırılmış soruların gövdesi 30 günde boşaltılır (açık şikâyeti olan beklenir). Soran hesabını silerse
   yanıtsız soruları silinir, yanıtlanmışlarda kimliği düşer (anonim kalır, yazarın yanıtı yaşar). Engeli,
   sonradan engellenen anonim soranın sorusunu kutudan düşürmez (kim olduğu çıkarılmasın). (PR 4.10 sunucu)
-  AskSheet'teki "Dürüst olalım…" notu kalktı (yerine yalnız "{ad} kim olduğunu görmez."); kimliğin kayıt altında
-  tutulduğu bilgisi uygulamada artık yok, bu yüzden 4.13'te gizlilik politikasına mutlaka girer. (PR 4.10b)
+  Anonim soruda kimliğin kayıt altında tutulduğu ve hangi durumlarda kullanıldığı 4.13'te gizlilik politikasına
+  yazılacak (uygulamada bu bilgi yok). (PR 4.10b, 4.10c)
 - **Hikâye bildirimlerini kapatma:** cihaz değil hesap tercihi (Firestore + sunucu aynası).
 - **App Store App Privacy / Play Veri güvenliği:** yeni kategori yok (User Content › Other User Content ve
   Usage Data › Product Interaction zaten işaretli, `V4-YAYIN-ONCESI.md` 6.2). Kaydet için Photos ekleme izni
