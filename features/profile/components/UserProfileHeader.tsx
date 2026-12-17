@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { profileStyles as styles } from '../styles/profileStyles';
 import { ProfileHero } from './ProfileHero';
 import { ProfileIdentity, profileHandle } from './ProfileIdentity';
+import { ProfileBadges } from '@/features/loyal/components/ProfileBadges';
 import { ProfileStatsBar } from './ProfileStatsBar';
 
 type Props = {
@@ -125,6 +126,9 @@ export function UserProfileHeader(props: Props) {
           },
         ]}
       />
+
+      {/* Okur rozetleri (PR 4.11); gizli hesapta sunucu boş döner. */}
+      {!props.accessLocked ? <ProfileBadges userId={user.id} /> : null}
 
       {/* Yazara Sor (PR 4.10): kutu kapalıysa hiç görünmez. */}
       {!props.ownProfile && !props.accessLocked ? <QuestionBoxEntry userId={user.id} name={firstName} /> : null}

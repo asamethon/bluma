@@ -25,5 +25,6 @@ export function usePrivacySettings() {
     if (!result.success) setError(result.error ?? null);
   };
 
-  return { settings, set, error, isGuest: !userId };
+  // Ekrandaki öbür satırlar (Sadık Okur görünürlüğü) aynı hata kutusunu kullanır.
+  return { settings, set, error, reportError: setError, isGuest: !userId };
 }

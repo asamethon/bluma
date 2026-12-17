@@ -881,7 +881,9 @@
     "milestoneFollowersTitle": "{{value, number}} pengikut pertamamu",
     "milestoneFollowersMessage": "Sekarang {{value, number}} orang mengikutimu.",
     "milestoneChaptersTitle": "Kamu menerbitkan bab ke-{{value, number}}",
-    "milestoneChaptersMessage": "Bab ke-{{value, number}} \"{{story}}\" sudah terbit."
+    "milestoneChaptersMessage": "Bab ke-{{value, number}} \"{{story}}\" sudah terbit.",
+    "loyalReaderTitle": "Kamu Pembaca Setia",
+    "loyalReaderMessage": "Kamu salah satu dari 5 orang yang paling banyak membaca \"{{story}}\"."
   },
   "comments": {
     "writeOrAttach": "Silakan tulis komentar atau lampirkan gambar.",
@@ -2021,8 +2023,8 @@
       "followersBody": "Kini {{value}} orang mengikutimu. Setiap bab baru sampai ke mereka.",
       "chaptersTitle": "Kamu menerbitkan bab ke-{{value}}",
       "chaptersBody": "Setiap bab, satu malam, satu halaman. Apa selanjutnya?",
-      "loyalTitle": "Kamu Pembaca Setia",
-      "loyalBody": "Kamu salah satu dari 5 orang yang paling banyak membaca {{title}}. Lencanamu muncul di samping namamu di komentar dan obrolan premiere.",
+      "loyalTitle": "Kamu Pembaca Setia {{titleOf}}",
+      "loyalBody": "Kamu salah satu dari 5 orang yang paling banyak membaca cerita ini. Lencanamu muncul di samping namamu di komentar dan obrolan premiere.",
       "firstReadersTitle": "Kamu termasuk pembaca pertama",
       "firstReadersBody": "Kamu salah satu dari 50 orang pertama yang menamatkan bab {{chapter}} {{title}} saat premiere. Peringkatmu: #{{rank}}."
     }
@@ -2254,6 +2256,54 @@
       "doneTitle": "Terima kasih",
       "doneMessage": "Kami akan meninjau pertanyaan ini.",
       "failed": "Laporan gagal dikirim."
+    }
+  },
+  "loyal": {
+    "title": "Pembaca Setia",
+    "all": "Semua",
+    "badge": "Pembaca Setia",
+    "rankLabel": "Peringkat {{rank}}: {{name}}",
+    "read": "Baca",
+    "description": "5 orang yang paling banyak membaca cerita ini. Peringkat diperbarui setiap malam; lencana muncul di komentar cerita ini, obrolan premiere, dan postingan Feed terkait.",
+    "emptyTitle": "Belum ada Pembaca Setia",
+    "emptyBody": "Pembaca yang menyelesaikan minimal 3 bab diperingkat setiap malam; 5 teratas muncul di sini.",
+    "chapters_one": "{{count}} bab",
+    "chapters_other": "{{count}} bab",
+    "times_one": "{{count}} kali",
+    "times_other": "{{count}} kali",
+    "row": {
+      "base": "5 orang yang paling banyak membaca.",
+      "listed": "Kamu juga ada di daftar.",
+      "rank": "Kamu di peringkat {{rank}}.",
+      "closer": "Terus membaca untuk mendekati daftar."
+    },
+    "me": {
+      "rank": "Kamu di peringkat {{rank}}",
+      "listed": "Kamu ada di daftar; lencanamu muncul di samping namamu di cerita ini.",
+      "toGo_one": "Baca {{count}} bab lagi untuk masuk daftar.",
+      "toGo_other": "Baca {{count}} bab lagi untuk masuk daftar.",
+      "tonight": "Kamu masuk daftar saat peringkat diperbarui malam ini."
+    },
+    "stats": {
+      "title": "Statistik",
+      "reads": "Dibaca",
+      "readers": "Pembaca unik",
+      "comments": "Komentar",
+      "loyalTitle": "Pembaca setiamu",
+      "readings_one": "{{count}} bab dibaca",
+      "readings_other": "{{count}} bab dibaca",
+      "thank": "Berterima kasih",
+      "thankDraft": "{{mention}}, kamu salah satu dari 5 orang yang paling banyak membaca {{title}}. Terima kasih!",
+      "unavailable": "Statistik hanya tersedia untuk penulis cerita"
+    },
+    "profile": {
+      "title": "Lencana",
+      "loyal": "Pembaca Setia · {{title}} · #{{rank}}",
+      "firstReader": "Pembaca pertama · {{title}}"
+    },
+    "privacy": {
+      "title": "Tampil di daftar Pembaca Setia",
+      "subtitle": "Jika kamu termasuk 5 pembaca teratas sebuah cerita, nama dan lencanamu ditampilkan"
     }
   }
 }

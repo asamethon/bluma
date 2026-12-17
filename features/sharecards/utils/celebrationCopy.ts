@@ -1,4 +1,5 @@
 import i18n from '@/i18n';
+import { nameParams } from '@/features/questions/utils/text';
 import type { CardSpec } from '../types';
 
 type Copy = { overline: string; title: string; body: string };
@@ -24,8 +25,9 @@ export function celebrationCopy(spec: CardSpec): Copy {
     case 'loyal':
       return {
         overline: t('shareCards.celebrate.newBadge'),
-        title: t('shareCards.celebrate.loyalTitle'),
-        body: t('shareCards.celebrate.loyalBody', { title: spec.story.title }),
+        // Türkçede "Son Tren’in Sadık Okuru oldun" (tamlayan eki); öbür dillerde ad olduğu gibi.
+        title: t('shareCards.celebrate.loyalTitle', { titleOf: nameParams(spec.story.title, i18n.language).nameOf }),
+        body: t('shareCards.celebrate.loyalBody'),
       };
     case 'firstReaders':
       return {

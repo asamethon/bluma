@@ -881,7 +881,9 @@
     "milestoneFollowersTitle": "你的前 {{value, number}} 位关注者",
     "milestoneFollowersMessage": "现在有 {{value, number}} 人关注你。",
     "milestoneChaptersTitle": "你发布了第 {{value, number}} 章",
-    "milestoneChaptersMessage": "《{{story}}》第 {{value, number}} 章已发布。"
+    "milestoneChaptersMessage": "《{{story}}》第 {{value, number}} 章已发布。",
+    "loyalReaderTitle": "你成为了忠实读者",
+    "loyalReaderMessage": "你是阅读《{{story}}》最多的 5 个人之一。"
   },
   "comments": {
     "writeOrAttach": "请写下评论或附加图片。",
@@ -2021,8 +2023,8 @@
       "followersBody": "现在有 {{value}} 人关注你。每一章新内容都会送达他们。",
       "chaptersTitle": "你发布了第 {{value}} 章",
       "chaptersBody": "每一章，一个夜晚，一页纸。接下来写什么？",
-      "loyalTitle": "你成为了忠实读者",
-      "loyalBody": "你是阅读 {{title}} 最多的 5 人之一。你的徽章会显示在评论和首映聊天中你的名字旁边。",
+      "loyalTitle": "你成为了《{{titleOf}}》的忠实读者",
+      "loyalBody": "你是阅读这部作品最多的 5 人之一。你的徽章会显示在评论和首映聊天中你的名字旁边。",
       "firstReadersTitle": "你是首批读者之一",
       "firstReadersBody": "你是首映时最先读完 {{title}} 第 {{chapter}} 章的 50 人之一。你的名次：#{{rank}}。"
     }
@@ -2254,6 +2256,54 @@
       "doneTitle": "谢谢",
       "doneMessage": "我们会审核这个问题。",
       "failed": "举报发送失败。"
+    }
+  },
+  "loyal": {
+    "title": "忠实读者",
+    "all": "全部",
+    "badge": "忠实读者",
+    "rankLabel": "第 {{rank}} 名：{{name}}",
+    "read": "阅读",
+    "description": "阅读这部作品最多的 5 个人。排名每晚更新；徽章会显示在该作品的评论、首映聊天和相关动态帖子中。",
+    "emptyTitle": "还没有忠实读者",
+    "emptyBody": "读完至少 3 章的读者每晚参与排名，前 5 名显示在这里。",
+    "chapters_one": "{{count}} 章",
+    "chapters_other": "{{count}} 章",
+    "times_one": "{{count}} 次",
+    "times_other": "{{count}} 次",
+    "row": {
+      "base": "阅读最多的 5 个人。",
+      "listed": "你也在名单上。",
+      "rank": "你排在第 {{rank}} 名。",
+      "closer": "继续阅读，离名单更近一步。"
+    },
+    "me": {
+      "rank": "你排在第 {{rank}} 名",
+      "listed": "你在名单上；在这部作品中，你的名字旁会显示徽章。",
+      "toGo_one": "再读 {{count}} 章即可进入名单。",
+      "toGo_other": "再读 {{count}} 章即可进入名单。",
+      "tonight": "今晚排名更新后你将进入名单。"
+    },
+    "stats": {
+      "title": "统计",
+      "reads": "阅读次数",
+      "readers": "独立读者",
+      "comments": "评论",
+      "loyalTitle": "你的忠实读者",
+      "readings_one": "读完 {{count}} 章次",
+      "readings_other": "读完 {{count}} 章次",
+      "thank": "致谢",
+      "thankDraft": "{{mention}}，你是阅读《{{title}}》最多的 5 个人之一。谢谢你！",
+      "unavailable": "统计仅对作品作者开放"
+    },
+    "profile": {
+      "title": "徽章",
+      "loyal": "忠实读者 · {{title}} · 第 {{rank}} 名",
+      "firstReader": "首批读者 · {{title}}"
+    },
+    "privacy": {
+      "title": "显示在忠实读者名单中",
+      "subtitle": "如果你是某部作品阅读最多的前 5 名读者，会显示你的名字和徽章"
     }
   }
 }

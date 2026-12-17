@@ -1,9 +1,10 @@
 import { Avatar, Text } from '@/components/ui';
 import { Fonts, Radius, Spacing, alpha, useTheme } from '@/constants/theme';
-import { Ionicons } from '@expo/vector-icons';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { LoyalBadge } from '@/features/loyal/components/LoyalBadge';
+import { useLoyalEnabled } from '@/features/loyal/hooks/useLoyalEnabled';
 import type { PremiereMessage } from '../types';
 import { clock } from '../utils/format';
 import { isPending } from '../utils/messages';
@@ -20,6 +21,8 @@ export const MessageRow = memo(function MessageRow({ message, onMore }: Props) {
   const { t, i18n } = useTranslation();
   const name = message.user.displayName || message.user.username || t('common.anonymous');
   const pending = isPending(message.id);
+  // Sunucu `isLoyalReader`'ı bayraktan bağımsız hesaplar; rozet yalnız Sadık Okur açıkken (PR 4.11).
+  const loyal = useLoyalEnabled() && message.isLoyalReader;
 
   return (
     <Pressable
@@ -34,12 +37,7 @@ export const MessageRow = memo(function MessageRow({ message, onMore }: Props) {
           <Text variant="label" numberOfLines={1} style={styles.name}>{name}</Text>
           {message.isAuthor ? (
             <Text variant="labelSm" color={colors.primary}>{t('premiere.room.author')}</Text>
-          ) : message.isLoyalReader ? (
-            <View style={[styles.loyal, { backgroundColor: alpha(colors.secondary, 0.18) }]}>
-              <Ionicons name="ribbon-outline" size={10} color={colors.text} />
-              <Text variant="labelSm">{t('premiere.room.loyal')}</Text>
-            </View>
-          ) : null}
+          ) : loyal ? <LoyalBadge /> : null}
           <Text variant="caption" tone="textSecondary">{clock(message.createdAt, i18n.language)}</Text>
         </View>
         <Text variant="body">{message.body}</Text>
@@ -59,7 +57,6 @@ const styles = StyleSheet.create({
   body: { flex: 1, minWidth: 0, gap: 2 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   name: { flexShrink: 1 },
-  loyal: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 6, height: 18, borderRadius: Radius.xs },
   quote: { marginTop: Spacing.xs, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: Radius.sm },
   quoteText: { fontFamily: Fonts.serifItalic, fontSize: 14, lineHeight: 20 },
 });

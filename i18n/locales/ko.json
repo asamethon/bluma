@@ -881,7 +881,9 @@
     "milestoneFollowersTitle": "첫 팔로워 {{value, number}}명",
     "milestoneFollowersMessage": "이제 {{value, number}}명이 당신을 팔로우해요.",
     "milestoneChaptersTitle": "{{value, number}}화를 발행했어요",
-    "milestoneChaptersMessage": "「{{story}}」 {{value, number}}화가 공개됐어요."
+    "milestoneChaptersMessage": "「{{story}}」 {{value, number}}화가 공개됐어요.",
+    "loyalReaderTitle": "단골 독자가 되었어요",
+    "loyalReaderMessage": "\"{{story}}\"을(를) 가장 많이 읽은 5명 중 한 명이에요."
   },
   "comments": {
     "writeOrAttach": "댓글을 작성하거나 이미지를 첨부해주세요.",
@@ -2021,8 +2023,8 @@
       "followersBody": "이제 {{value}}명이 당신을 팔로우해요. 새 회차가 그들에게 닿아요.",
       "chaptersTitle": "{{value}}번째 회차를 공개했어요",
       "chaptersBody": "한 회차마다 하룻밤, 한 장. 다음은 무엇일까요?",
-      "loyalTitle": "단골 독자가 되었어요",
-      "loyalBody": "{{title}}을(를) 가장 많이 읽은 5명 중 한 명이에요. 댓글과 프리미어 채팅에서 이름 옆에 배지가 보여요.",
+      "loyalTitle": "{{titleOf}}의 단골 독자가 되었어요",
+      "loyalBody": "이 작품을 가장 많이 읽은 5명 중 한 명이에요. 댓글과 프리미어 채팅에서 이름 옆에 배지가 보여요.",
       "firstReadersTitle": "첫 독자 중 한 명이에요",
       "firstReadersBody": "{{title}} {{chapter}}화를 프리미어에서 완독한 첫 50명 중 한 명이에요. 순위: #{{rank}}."
     }
@@ -2254,6 +2256,54 @@
       "doneTitle": "감사합니다",
       "doneMessage": "이 질문을 검토할게요.",
       "failed": "신고를 보내지 못했어요."
+    }
+  },
+  "loyal": {
+    "title": "단골 독자",
+    "all": "전체",
+    "badge": "단골 독자",
+    "rankLabel": "{{rank}}위: {{name}}",
+    "read": "읽기",
+    "description": "이 작품을 가장 많이 읽은 5명이에요. 순위는 매일 밤 업데이트되고, 배지는 이 작품의 댓글, 프리미어 채팅, 관련 피드 게시물에 표시돼요.",
+    "emptyTitle": "아직 단골 독자가 없어요",
+    "emptyBody": "3개 이상의 챕터를 완독한 독자가 매일 밤 순위에 올라요. 상위 5명이 여기에 표시돼요.",
+    "chapters_one": "{{count}}개 챕터",
+    "chapters_other": "{{count}}개 챕터",
+    "times_one": "{{count}}회",
+    "times_other": "{{count}}회",
+    "row": {
+      "base": "가장 많이 읽은 5명.",
+      "listed": "나도 목록에 있어요.",
+      "rank": "나는 {{rank}}위예요.",
+      "closer": "계속 읽으면 목록에 가까워져요."
+    },
+    "me": {
+      "rank": "나는 {{rank}}위",
+      "listed": "목록에 있어요. 이 작품에서 이름 옆에 배지가 보여요.",
+      "toGo_one": "{{count}}개 챕터를 더 읽으면 목록에 들어갈 수 있어요.",
+      "toGo_other": "{{count}}개 챕터를 더 읽으면 목록에 들어갈 수 있어요.",
+      "tonight": "오늘 밤 순위가 업데이트되면 목록에 들어가요."
+    },
+    "stats": {
+      "title": "통계",
+      "reads": "조회수",
+      "readers": "순 독자",
+      "comments": "댓글",
+      "loyalTitle": "나의 단골 독자",
+      "readings_one": "챕터 {{count}}회 읽음",
+      "readings_other": "챕터 {{count}}회 읽음",
+      "thank": "감사하기",
+      "thankDraft": "{{mention}} 님, {{title}}을(를) 가장 많이 읽은 5명 중 한 명이에요. 고마워요!",
+      "unavailable": "통계는 작품의 작가만 볼 수 있어요"
+    },
+    "profile": {
+      "title": "배지",
+      "loyal": "단골 독자 · {{title}} · {{rank}}위",
+      "firstReader": "첫 독자 · {{title}}"
+    },
+    "privacy": {
+      "title": "단골 독자 목록에 표시",
+      "subtitle": "작품을 가장 많이 읽은 5명에 들면 이름과 배지가 표시돼요"
     }
   }
 }

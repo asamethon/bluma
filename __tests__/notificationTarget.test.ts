@@ -63,6 +63,17 @@ describe('notificationTarget', () => {
       .toEqual({ kind: 'route', value: '/notifications' });
   });
 
+  it('Sadık Okur: kutlama ekranı (hikâye ve başlıkla), başlık yoksa i18n parametresinden', () => {
+    expect(notificationTarget({ type: 'loyal_reader', data: { storyId: 's 1', storyTitle: 'Son Tren', rank: 3 } }))
+      .toEqual({ kind: 'route', value: '/loyal/celebrate?storyId=s%201&storyTitle=Son%20Tren' });
+    expect(notificationTarget({
+      type: 'loyal_reader',
+      data: { storyId: 's1', i18n: { titleKey: 't', messageKey: 'm', params: { story: 'Gece & Gündüz', rank: 1 } } },
+    })).toEqual({ kind: 'route', value: '/loyal/celebrate?storyId=s1&storyTitle=Gece%20%26%20G%C3%BCnd%C3%BCz' });
+    expect(notificationTarget({ type: 'loyal_reader', data: { storyId: 's1' } }))
+      .toEqual({ kind: 'route', value: '/loyal/celebrate?storyId=s1' });
+  });
+
   it('bozuk bölüm numarasını güvenli varsayılanla açar', () => {
     expect(notificationTarget({ type: 'new_chapter', data: { storyId: 's1', chapterNumber: 'x' } }))
       .toEqual({ kind: 'route', value: '/story/s1?chapter=0' });

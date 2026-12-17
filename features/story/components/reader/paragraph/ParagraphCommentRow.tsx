@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { LoyalReaderBadge } from '@/features/loyal/components/LoyalReaderBadge';
 import type { ReaderColors } from '../types';
 
 type Props = {
@@ -25,7 +26,7 @@ type Props = {
 /**
  * Paragraf yorumu satırı (V4-BILESENLER #38): avatar, ad, Yazar rozeti, zaman,
  * metin; altta beğeni ve Yanıtla. Uzun basış (ya da ⋯) silme / şikâyet.
- * Sadık Okur rozeti Faz 4 verisiyle gelir (karar §10-11).
+ * Sadık Okur rozeti hikâyenin listesinden (PR 4.11, karar §10-11).
  */
 export const ParagraphCommentRow = memo(function ParagraphCommentRow(props: Props) {
   const { comment, colors, reply } = props;
@@ -52,7 +53,7 @@ export const ParagraphCommentRow = memo(function ParagraphCommentRow(props: Prop
             <View style={[styles.badge, { backgroundColor: colors.accentSoft }]}>
               <Text variant="labelSm" color={colors.onAccentSoft}>{t('reader.paragraphSheet.author')}</Text>
             </View>
-          ) : null}
+          ) : <LoyalReaderBadge storyId={comment.storyId} userId={comment.userId} />}
           <Text variant="caption" color={colors.textSecondary}>· {formatRelativeTime(comment.createdAt)}</Text>
           <View style={styles.spacer} />
           <Pressable

@@ -1,9 +1,12 @@
 import { Badge, Divider, MenuButton, Text } from '@/components/ui';
 import { categoryLabel, Motion, Spacing, useTheme } from '@/constants/theme';
 import { useFlag } from '@/features/flags/hooks/useFlag';
+import { useLoyalEnabled } from '@/features/loyal/hooks/useLoyalEnabled';
+import { authorStatsHref } from '@/features/loyal/utils/routes';
 import { useAppSelector } from '@/store/hooks';
 import { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -35,6 +38,9 @@ function StudioStoryCardBase({
   const { t } = useTranslation();
   // "1 planlı": hikâye dokümanındaki `nextChapter` (ayrı dinleyici açılmaz).
   const planned = useFlag('scheduledPublish') && !!story.nextChapter;
+  // Yazar istatistikleri (PR 4.11): yayındaki hikâyede, Sadık Okur açıkken.
+  const stats = useLoyalEnabled() && story.isPublished;
+  const router = useRouter();
   const draft = useAppSelector(state => state.storyDraft.ownerId === state.auth.user?.id
     && state.auth.user?.id === story.authorId ? state.storyDraft.summaries[story.id] : undefined);
   const chapters = React.useMemo(
@@ -63,6 +69,9 @@ function StudioStoryCardBase({
                 { id: 'info', label: t('studio.editStoryInfo'), symbol: 'square.and.pencil', onPress: onEditInfo },
                 ...(story.isPublished
                   ? [{ id: 'launch', label: t('launch.makeLaunch'), symbol: 'megaphone', onPress: onLaunch }]
+                  : []),
+                ...(stats
+                  ? [{ id: 'stats', label: t('loyal.stats.title'), symbol: 'chart.bar', onPress: () => router.push(authorStatsHref(story.id)) }]
                   : []),
                 { id: 'delete', label: t('studio.deleteStoryTitle'), symbol: 'trash', destructive: true, onPress: onDelete },
               ]}

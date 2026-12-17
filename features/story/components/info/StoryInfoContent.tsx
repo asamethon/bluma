@@ -1,5 +1,6 @@
 import { Button, SectionHeader, Text } from '@/components/ui';
 import { useFlag } from '@/features/flags/hooks/useFlag';
+import { LoyalReadersRow } from '@/features/loyal/components/LoyalReadersRow';
 import type { StoryInfoStyles } from '@/features/story/styles/storyInfoStyles';
 import type { Story } from '@/types';
 import { memo, useCallback } from 'react';
@@ -64,6 +65,7 @@ export const StoryInfoContent = memo(function StoryInfoContent(props: Props) {
             </View>
           ) : null}
           <StorySoundtrack story={story} />
+          <LoyalReadersRow story={story} />
           <StoryTheories storyId={story.id} />
           <SectionHeader title={t('studio.chapters')} subtitle={props.updatedLabel} />
         </>

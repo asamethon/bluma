@@ -3,6 +3,7 @@ import { useTheme } from '@/constants/theme';
 import { usePrivacySettings } from '@/features/privacy/hooks/usePrivacySettings';
 import { createPrivacyStyles as createStyles } from '@/features/privacy/styles/privacyStyles';
 import { PrivacyToggleKey } from '@/features/privacy/types';
+import { LoyalPrivacyRow } from '@/features/loyal/components/LoyalPrivacyRow';
 import { BoardPostPolicyRow } from './BoardPostPolicyRow';
 import { ReadingDataSection } from './ReadingDataSection';
 import { Ionicons } from '@expo/vector-icons';
@@ -23,7 +24,7 @@ export default function PrivacyScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const { settings, set, error, isGuest } = usePrivacySettings();
+  const { settings, set, error, reportError, isGuest } = usePrivacySettings();
 
   return (
     <Screen style={styles.container} edges={['top']}>
@@ -48,6 +49,8 @@ export default function PrivacyScreen() {
               }
             />
           ))}
+          {/* Sadık Okur (PR 4.11): bayrak kapalıyken satır yok. */}
+          <LoyalPrivacyRow onError={reportError} />
           <BoardPostPolicyRow
             value={settings.boardPosts ?? 'everyone'}
             disabled={isGuest}

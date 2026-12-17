@@ -71,6 +71,11 @@ export function notificationTarget(input: {
   }
   const answerPost = segment(data?.postId);
   if (type === 'question_answered') return route(answerPost ? `/post/${answerPost}` : '/notifications');
+  // Sadık Okur (PR 4.11): listeye giren okura kutlama ekranı (kart + Story'de paylaş · Kaydet).
+  if (story && type === 'loyal_reader') {
+    const title = segment(data?.storyTitle || data?.i18n?.params?.story);
+    return route(`/loyal/celebrate?storyId=${story}${title ? `&storyTitle=${title}` : ''}`);
+  }
   // Okuyucu bildirimleri (Akış servisi, PR 3.13): hatırlatılan yeni bölüm ya da anketin bölümü.
   if (story && (type === 'chapter_reminder' || type === 'poll_result')) {
     return route(data?.chapterNumber !== undefined ? `/story/${story}?chapter=${newChapterIndex}` : `/story/${story}/preview`);

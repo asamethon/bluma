@@ -881,7 +881,9 @@
     "milestoneFollowersTitle": "Seus primeiros {{value, number}} seguidores",
     "milestoneFollowersMessage": "Agora {{value, number}} pessoas seguem você.",
     "milestoneChaptersTitle": "Você publicou o capítulo {{value, number}}",
-    "milestoneChaptersMessage": "O capítulo {{value, number}} de \"{{story}}\" está no ar."
+    "milestoneChaptersMessage": "O capítulo {{value, number}} de \"{{story}}\" está no ar.",
+    "loyalReaderTitle": "Você é Leitor fiel",
+    "loyalReaderMessage": "Você é uma das 5 pessoas que mais leem \"{{story}}\"."
   },
   "comments": {
     "writeOrAttach": "Escreva um comentário ou anexe uma imagem.",
@@ -2022,8 +2024,8 @@
       "followersBody": "Agora {{value}} pessoas seguem você. Cada novo capítulo chega até elas.",
       "chaptersTitle": "Você publicou o capítulo {{value}}",
       "chaptersBody": "Cada um, uma noite, uma página. O que vem agora?",
-      "loyalTitle": "Você é Leitor fiel",
-      "loyalBody": "Você é uma das 5 pessoas que mais leem {{title}}. Seu selo aparece ao lado do seu nome nos comentários e no chat da estreia.",
+      "loyalTitle": "Você é Leitor fiel de {{titleOf}}",
+      "loyalBody": "Você é uma das 5 pessoas que mais leem esta história. Seu selo aparece ao lado do seu nome nos comentários e no chat da estreia.",
       "firstReadersTitle": "Você está entre os primeiros leitores",
       "firstReadersBody": "Você é um dos 50 primeiros a terminar o capítulo {{chapter}} de {{title}} na estreia. Sua posição: #{{rank}}."
     }
@@ -2255,6 +2257,54 @@
       "doneTitle": "Obrigado",
       "doneMessage": "Vamos analisar esta pergunta.",
       "failed": "Não foi possível enviar a denúncia."
+    }
+  },
+  "loyal": {
+    "title": "Leitores fiéis",
+    "all": "Todos",
+    "badge": "Leitor fiel",
+    "rankLabel": "Nº {{rank}}: {{name}}",
+    "read": "Ler",
+    "description": "As 5 pessoas que mais leem esta história. A classificação é atualizada toda noite; o selo aparece nos comentários da história, no chat da estreia e nas publicações relacionadas do Feed.",
+    "emptyTitle": "Ainda não há leitores fiéis",
+    "emptyBody": "Quem termina pelo menos 3 capítulos é classificado toda noite; os 5 primeiros aparecem aqui.",
+    "chapters_one": "{{count}} capítulo",
+    "chapters_other": "{{count}} capítulos",
+    "times_one": "{{count}} vez",
+    "times_other": "{{count}} vezes",
+    "row": {
+      "base": "As 5 pessoas que mais leem.",
+      "listed": "Você está na lista.",
+      "rank": "Você está em {{rank}}º lugar.",
+      "closer": "Continue lendo para chegar perto da lista."
+    },
+    "me": {
+      "rank": "Você está em {{rank}}º lugar",
+      "listed": "Você está na lista; seu selo aparece ao lado do seu nome nesta história.",
+      "toGo_one": "Leia mais {{count}} capítulo para entrar na lista.",
+      "toGo_other": "Leia mais {{count}} capítulos para entrar na lista.",
+      "tonight": "Você entra na lista quando a classificação for atualizada hoje à noite."
+    },
+    "stats": {
+      "title": "Estatísticas",
+      "reads": "Leituras",
+      "readers": "Leitores únicos",
+      "comments": "Comentários",
+      "loyalTitle": "Seus leitores fiéis",
+      "readings_one": "{{count}} leitura de capítulo",
+      "readings_other": "{{count}} leituras de capítulos",
+      "thank": "Agradecer",
+      "thankDraft": "{{mention}}, você é uma das 5 pessoas que mais leem {{title}}. Obrigado!",
+      "unavailable": "As estatísticas só estão disponíveis para quem escreveu a história"
+    },
+    "profile": {
+      "title": "Selos",
+      "loyal": "Leitor fiel · {{title}} · {{rank}}º",
+      "firstReader": "Primeiros leitores · {{title}}"
+    },
+    "privacy": {
+      "title": "Aparecer nas listas de leitores fiéis",
+      "subtitle": "Se você estiver entre as 5 pessoas que mais leem uma história, seu nome e selo aparecem"
     }
   }
 }

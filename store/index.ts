@@ -10,6 +10,7 @@ import spoilerReducer from './slices/spoilerSlice';
 import discoverReducer from './slices/discoverSlice';
 import safetyReducer from './slices/safetySlice';
 import flagsReducer from './slices/flagsSlice';
+import loyalReducer from './slices/loyalSlice';
 import messagingReducer from './slices/messagingSlice';
 import milestoneReducer from './slices/milestoneSlice';
 import moderationReducer from './slices/moderationSlice';
@@ -53,6 +54,7 @@ export const store = configureStore({
     messaging: messagingReducer,
     milestone: milestoneReducer,
     flags: flagsReducer,
+    loyal: loyalReducer,
     feed: feedReducer,
     feedThreads: feedThreadsReducer,
     spoiler: spoilerReducer,

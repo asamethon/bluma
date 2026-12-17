@@ -903,7 +903,9 @@
     "milestoneFollowersTitle": "Your first {{value, number}} followers",
     "milestoneFollowersMessage": "{{value, number}} people now follow you.",
     "milestoneChaptersTitle": "You published chapter {{value, number}}",
-    "milestoneChaptersMessage": "Chapter {{value, number}} of \"{{story}}\" is live."
+    "milestoneChaptersMessage": "Chapter {{value, number}} of \"{{story}}\" is live.",
+    "loyalReaderTitle": "You're a Loyal Reader",
+    "loyalReaderMessage": "You're one of the 5 people who read \"{{story}}\" the most."
   },
   "comments": {
     "writeOrAttach": "Please write a comment or attach an image.",
@@ -2022,8 +2024,8 @@
       "followersBody": "{{value}} people follow you now. Every new chapter reaches them.",
       "chaptersTitle": "You published chapter {{value}}",
       "chaptersBody": "Each one a night, a page. What's next?",
-      "loyalTitle": "You're a Loyal Reader",
-      "loyalBody": "You're one of the 5 people who read {{title}} the most. Your badge shows next to your name in comments and the premiere chat.",
+      "loyalTitle": "You're a Loyal Reader of {{titleOf}}",
+      "loyalBody": "You're one of the 5 people who read this story the most. Your badge shows next to your name in comments and the premiere chat.",
       "firstReadersTitle": "You're one of the first readers",
       "firstReadersBody": "You're one of the first 50 to finish chapter {{chapter}} of {{title}} at the premiere. Your place: #{{rank}}."
     }
@@ -2255,6 +2257,54 @@
       "doneTitle": "Thanks",
       "doneMessage": "We’ll review this question.",
       "failed": "Couldn’t send the report. Try again."
+    }
+  },
+  "loyal": {
+    "title": "Loyal Readers",
+    "all": "All",
+    "badge": "Loyal Reader",
+    "rankLabel": "#{{rank}}: {{name}}",
+    "read": "Read",
+    "description": "The 5 people who read this story the most. The ranking updates every night; the badge shows in this story's comments, premiere chat and related Feed posts.",
+    "emptyTitle": "No Loyal Readers yet",
+    "emptyBody": "Readers who finish at least 3 chapters are ranked every night; the top 5 appear here.",
+    "chapters_one": "{{count}} chapter",
+    "chapters_other": "{{count}} chapters",
+    "times_one": "{{count}} time",
+    "times_other": "{{count}} times",
+    "row": {
+      "base": "The 5 people who read the most.",
+      "listed": "You're on the list.",
+      "rank": "You're #{{rank}}.",
+      "closer": "Keep reading to move up."
+    },
+    "me": {
+      "rank": "You're #{{rank}}",
+      "listed": "You're on the list; your badge shows next to your name in this story.",
+      "toGo_one": "Read {{count}} more chapter to make the list.",
+      "toGo_other": "Read {{count}} more chapters to make the list.",
+      "tonight": "You'll join the list when the ranking updates tonight."
+    },
+    "stats": {
+      "title": "Stats",
+      "reads": "Reads",
+      "readers": "Unique readers",
+      "comments": "Comments",
+      "loyalTitle": "Your loyal readers",
+      "readings_one": "{{count}} chapter read",
+      "readings_other": "{{count}} chapter reads",
+      "thank": "Thank",
+      "thankDraft": "{{mention}}, you're one of the 5 people who read {{title}} the most. Thank you!",
+      "unavailable": "Stats are only available to the story's author"
+    },
+    "profile": {
+      "title": "Badges",
+      "loyal": "Loyal Reader · {{title}} · #{{rank}}",
+      "firstReader": "First readers · {{title}}"
+    },
+    "privacy": {
+      "title": "Appear in Loyal Reader lists",
+      "subtitle": "If you're among a story's top 5 readers, your name and badge are shown"
     }
   }
 }

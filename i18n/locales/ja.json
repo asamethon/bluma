@@ -881,7 +881,9 @@
     "milestoneFollowersTitle": "最初の{{value, number}}人のフォロワー",
     "milestoneFollowersMessage": "{{value, number}}人があなたをフォローしています。",
     "milestoneChaptersTitle": "第{{value, number}}章を公開しました",
-    "milestoneChaptersMessage": "「{{story}}」の第{{value, number}}章が公開されました。"
+    "milestoneChaptersMessage": "「{{story}}」の第{{value, number}}章が公開されました。",
+    "loyalReaderTitle": "常連読者になりました",
+    "loyalReaderMessage": "「{{story}}」を最もよく読む5人のひとりです。"
   },
   "comments": {
     "writeOrAttach": "コメントを入力するか、画像を添付してください。",
@@ -2021,8 +2023,8 @@
       "followersBody": "{{value}}人があなたをフォローしています。新しい話は彼らに届きます。",
       "chaptersTitle": "{{value}}話目を公開しました",
       "chaptersBody": "一話ごとに一夜、一ページ。次は何を書く？",
-      "loyalTitle": "常連読者になりました",
-      "loyalBody": "{{title}}を最もよく読む5人のひとりです。コメントとプレミアのチャットで名前の横にバッジが表示されます。",
+      "loyalTitle": "{{titleOf}}の常連読者になりました",
+      "loyalBody": "この作品を最もよく読む5人のひとりです。コメントとプレミアのチャットで名前の横にバッジが表示されます。",
       "firstReadersTitle": "最初の読者のひとりです",
       "firstReadersBody": "{{title}}の第{{chapter}}話をプレミアで読み終えた最初の50人のひとりです。順位: #{{rank}}。"
     }
@@ -2254,6 +2256,54 @@
       "doneTitle": "ありがとうございます",
       "doneMessage": "この質問を確認します。",
       "failed": "報告を送信できませんでした。"
+    }
+  },
+  "loyal": {
+    "title": "常連読者",
+    "all": "すべて",
+    "badge": "常連読者",
+    "rankLabel": "{{rank}}位：{{name}}",
+    "read": "読む",
+    "description": "この作品を最もよく読む5人です。順位は毎晩更新されます。バッジはこの作品のコメント、プレミアのチャット、関連するフィード投稿に表示されます。",
+    "emptyTitle": "まだ常連読者はいません",
+    "emptyBody": "3章以上読み終えた読者が毎晩ランク付けされ、上位5人がここに表示されます。",
+    "chapters_one": "{{count}}章",
+    "chapters_other": "{{count}}章",
+    "times_one": "{{count}}回",
+    "times_other": "{{count}}回",
+    "row": {
+      "base": "最もよく読む5人。",
+      "listed": "あなたもリストに入っています。",
+      "rank": "あなたは{{rank}}位です。",
+      "closer": "読み進めるとリストに近づきます。"
+    },
+    "me": {
+      "rank": "あなたは{{rank}}位",
+      "listed": "リストに入っています。この作品ではあなたの名前の横にバッジが表示されます。",
+      "toGo_one": "あと{{count}}章読むとリストに入れます。",
+      "toGo_other": "あと{{count}}章読むとリストに入れます。",
+      "tonight": "今夜の順位更新でリストに入ります。"
+    },
+    "stats": {
+      "title": "統計",
+      "reads": "閲覧数",
+      "readers": "ユニーク読者",
+      "comments": "コメント",
+      "loyalTitle": "あなたの常連読者",
+      "readings_one": "{{count}}章分の読了",
+      "readings_other": "{{count}}章分の読了",
+      "thank": "お礼する",
+      "thankDraft": "{{mention}} さん、{{title}}を最もよく読んでくれている5人のひとりです。ありがとう！",
+      "unavailable": "統計は作品の作者だけが見られます"
+    },
+    "profile": {
+      "title": "バッジ",
+      "loyal": "常連読者 · {{title}} · {{rank}}位",
+      "firstReader": "最初の読者 · {{title}}"
+    },
+    "privacy": {
+      "title": "常連読者リストに表示する",
+      "subtitle": "作品の上位5人の読者に入ると、名前とバッジが表示されます"
     }
   }
 }

@@ -82,3 +82,7 @@ export function fullTimestamp(iso: string, language: string): string {
   const day = date.toLocaleDateString(language, { day: 'numeric', month: 'short', year: 'numeric' });
   return `${time} · ${day}`;
 }
+
+/** Gönderinin bağlı olduğu hikâye (bölüm bağı ya da hikâye eki): Sadık Okur rozeti bu bağlamda (PR 4.11). */
+export const linkedStoryId = (post: { chapterLink: { storyId: string } | null; story: { id: string } | null }) =>
+  post.chapterLink?.storyId ?? post.story?.id ?? null;
