@@ -1,5 +1,6 @@
 import type { Story } from '@/types';
 import i18n from '@/i18n';
+import { captureSize } from '@/utils/captureSize';
 import { logger } from '@/utils/logger';
 import { useCallback, useRef, useState } from 'react';
 import { Alert } from 'react-native';
@@ -28,12 +29,10 @@ export function useBookLaunch(story: Story | null) {
       // genişliği ölçer, ikincisi o ölçeğe göre yeniden çizilmiş halini verir.
       await new Promise<void>(resolve =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-      const size = LAUNCH_SIZE[selectedFormat];
       const imageUri = await captureRef(artworkRef, {
         format: 'png',
         result: 'tmpfile',
-        width: size.width,
-        height: size.height,
+        ...captureSize(LAUNCH_SIZE[selectedFormat]),
       });
       await shareLaunch({ target, imageUri, storyId: story.id, title: story.title });
     } catch (error) {

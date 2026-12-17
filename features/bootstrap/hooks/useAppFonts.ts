@@ -9,6 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import {
   Spectral_400Regular,
   Spectral_400Regular_Italic,
+  Spectral_600SemiBold,
   Spectral_700Bold,
   Spectral_700Bold_Italic,
   useFonts,
@@ -31,6 +32,8 @@ export function useAppFonts(): boolean {
     SpaceMono: require('../../../assets/fonts/SpaceMono-Regular.ttf'),
     Spectral_400Regular,
     Spectral_400Regular_Italic,
+    // Wrapped 2026 tasarımı 600 kullanıyor (Fonts.serifSemiBold).
+    Spectral_600SemiBold,
     Spectral_700Bold,
     Spectral_700Bold_Italic,
     HankenGrotesk_400Regular,

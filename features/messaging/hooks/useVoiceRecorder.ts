@@ -1,10 +1,10 @@
 import { logger } from '@/utils/logger';
+import { setAppAudioMode } from '@/services/audio/session';
 import {
   AudioQuality,
   IOSOutputFormat,
   RecordingPresets,
   requestRecordingPermissionsAsync,
-  setAudioModeAsync,
   useAudioRecorder,
   type RecordingOptions,
 } from 'expo-audio';
@@ -67,14 +67,14 @@ export function useVoiceRecorder(onFinish: (recording: VoiceRecording) => void) 
     setPhase('idle');
     setDurationMs(0);
     stopping.current = false;
-    await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }).catch(() => {});
+    await setAppAudioMode({ allowsRecording: false, playsInSilentMode: true }).catch(() => {});
   }, []);
 
   const start = useCallback(async () => {
     const permission = await requestRecordingPermissionsAsync();
     if (!permission.granted) return false;
     try {
-      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+      await setAppAudioMode({ allowsRecording: true, playsInSilentMode: true });
       await recorder.prepareToRecordAsync();
       recorder.record();
       startedAt.current = Date.now();

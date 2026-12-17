@@ -25,6 +25,7 @@ import { ProfileComposePrompt } from './ProfileComposePrompt';
 import { ProfilePinnedBar } from './ProfilePinnedBar';
 import { ProfileTabsRow } from './ProfileTabsRow';
 import { UsernameNudgeCard } from './UsernameNudgeCard';
+import { WrappedProfileEntry } from '@/features/wrapped/components/entry/WrappedProfileEntry';
 
 type State = { tab: ProfileTab; image: string | null; headerHeight: number; pinned: boolean };
 type Action =
@@ -147,6 +148,8 @@ export function OwnProfileScreen({ user, stories, conversations, loading }: Prop
             {/* onLayout yalnızca künyeyi ölçer: kart sabitlenme eşiğini kaydırmasın. */}
             <View onLayout={onHeaderLayout}>
               <OwnProfileHeader user={user} stories={stories} topInset={top} onShare={actions.shareProfile} />
+              {/* Künyenin parçası sayılır: sekmeler onun altından başlar, eşik onu da kapsar. */}
+              <WrappedProfileEntry />
             </View>
             <UsernameNudgeCard />
           </>

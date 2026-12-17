@@ -8,6 +8,7 @@ import { StyleSheet } from "react-native";
 
 export const Fonts = {
   serif: "Spectral_700Bold",
+  serifSemiBold: "Spectral_600SemiBold",
   serifRegular: "Spectral_400Regular",
   serifItalic: "Spectral_400Regular_Italic",
   serifBoldItalic: "Spectral_700Bold_Italic",

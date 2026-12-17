@@ -1,4 +1,4 @@
-import { setAudioModeAsync } from 'expo-audio';
+import { setAppAudioMode } from '@/services/audio/session';
 
 /**
  * Okuyucunun ses oturumu. Bölüm şarkısı (Apple Music / YouTube) ve ambiyans
@@ -6,9 +6,10 @@ import { setAudioModeAsync } from 'expo-audio';
  * (Now Playing / `setActiveForLockScreen`) hiç kullanılmaz: expo-audio onu
  * yalnız `doNotMix` ile açabiliyor ve iPhone 11 denemesinde Apple Music'i
  * ambiyansla birlikte çaldırmıyordu (docs/V4-FAZ3-PLANI.md §0-1).
+ * Oturum `setAppAudioMode` ile kurulur: Wrapped müziği kapanınca bu kipi geri yükler.
  */
 export function enterReaderAudioSession(): Promise<void> {
-  return setAudioModeAsync({
+  return setAppAudioMode({
     playsInSilentMode: true,
     shouldPlayInBackground: true,
     interruptionMode: 'mixWithOthers',
@@ -17,7 +18,7 @@ export function enterReaderAudioSession(): Promise<void> {
 
 /** Okuyucudan çıkınca arka plan çalma kapanır; karıştırma kipi korunur. */
 export function leaveReaderAudioSession(): Promise<void> {
-  return setAudioModeAsync({
+  return setAppAudioMode({
     playsInSilentMode: true,
     shouldPlayInBackground: false,
     interruptionMode: 'mixWithOthers',
