@@ -4,7 +4,8 @@ import { BadRequest, pageSize, postIdParam } from '../lib/cursor.js';
 import { parseNewPost } from '../lib/validate.js';
 import { createPost } from '../services/createPost.js';
 import { deletePost, setReplyPolicy, toggle, vote } from '../services/engagement.js';
-import { listMutes, mute, report, reportQueue, resolveReports, unmute } from '../services/safety.js';
+import { reportQueue, resolvePremiereReports } from '../services/adminReports.js';
+import { listMutes, mute, report, resolveReports, unmute } from '../services/safety.js';
 import { handle } from './handle.js';
 
 const REPLY_POLICIES = ['everyone', 'following', 'mentioned'];
@@ -66,6 +67,9 @@ export function actionRoutes(pool, { requireUser, requireAdmin }, limits, { medi
       .catch(error => console.error('[moderation] şikâyet sonucu bildirimi yazılamadı:', error.message));
     return { resolved };
   }));
+  // Birleşik kuyruğun sohbet şikâyeti kararı (PR 4.12). Soru kararı routes/questions.js.
+  router.post('/admin/premiere-messages/:id/resolve', requireAdmin, handle(req =>
+    resolvePremiereReports(pool, req.uid, postIdParam(req.params.id), req.body?.action)));
 
   return router;
 }

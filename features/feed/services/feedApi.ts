@@ -21,6 +21,7 @@ const request = createFeedHttp({
 type PageQuery = { cursor?: string | null; limit?: number };
 const required = { auth: 'required' as const };
 const enc = encodeURIComponent;
+const RESOLVE_PATH = { post: 'posts', question: 'questions', premiere_message: 'premiere-messages' } as const;
 
 export const feedApi = {
   forYou: (query: PageQuery) => request<Page>('GET', '/v1/feed/for-you', { query }),
@@ -59,6 +60,8 @@ export const feedApi = {
 
   reportQueue: (query: PageQuery & { status?: 'open' | 'removed' | 'dismissed' }) =>
     request<Page<ReportQueueItem>>('GET', '/v1/admin/reports', { query, ...required }),
-  resolveReports: (postId: string, action: 'remove' | 'dismiss') =>
-    request<{ resolved: number }>('POST', `/v1/admin/posts/${enc(postId)}/resolve`, { body: { action }, ...required }),
+  /** Birleşik kuyruğun kararı (PR 4.12): gönderi, soru ya da prömiyer sohbeti mesajı. */
+  resolveReports: (target: { kind: 'post' | 'question' | 'premiere_message'; id: string }, action: 'remove' | 'dismiss') =>
+    request<{ resolved: number }>('POST', `/v1/admin/${RESOLVE_PATH[target.kind]}/${enc(target.id)}/resolve`,
+      { body: { action }, ...required }),
 };

@@ -23,6 +23,7 @@ const META: Partial<Record<Notification['type'], Meta>> = {
   question_answered: { icon: 'chatbubble-ellipses', color: '#348D6A' },
   chapter_postponed: { icon: 'calendar', color: '#E6B95C' },
   schedule_failed: { icon: 'alert-circle', color: '#CF5549' },
+  milestone: { icon: 'trophy', color: '#E6B95C' },
   conversation_announcement: { icon: 'chatbubble-ellipses', color: '#2196F3' },
   board_post: { icon: 'create', color: '#2196F3' },
   announcement: { icon: 'megaphone', color: '#7057D9' },

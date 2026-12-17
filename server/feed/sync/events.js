@@ -22,13 +22,16 @@
 //                      ÖNCE işlenir (releaseChapter hatırlatma satırlarını siler). PR 4.8.
 //   Plan dururken bölüm sayısı değişirse (yazar eski sürümle başka bölüm yayınladı)
 //   Firestore'daki nextChapter.number düzeltilir (services/scheduledChapterWrite.js).
+//   Dönüm noktaları (PR 4.12): bölüm sayısı ve farklı okur eşikleri `milestones_reached`'e
+//   (services/milestones.js); ilk tam eşitleme sessiz doldurur, bildirimi API yazar.
 import { postponeChapter, releaseChapter } from '../services/chapterRelease.js';
+import { detectStoryMilestones } from '../services/milestones.js';
 import { openPremiere } from '../services/premieres.js';
 import { noopNotifier } from '../services/reportNotices.js';
 import { renumberNextChapter } from '../services/scheduledChapterWrite.js';
 
 const PREV_COLUMNS = `id, author_id, chapters_count, chapter_ids, is_completed, is_hidden,
-  next_chapter_id, next_chapter_at, next_chapter_premiere`;
+  next_chapter_id, next_chapter_at, next_chapter_premiere, views_count`;
 const CARD_TYPES = new Set(['new_story', 'new_chapter', 'story_completed']);
 const shown = row => Boolean(row) && !row.is_hidden;
 const epoch = date => (date instanceof Date ? Math.floor(date.getTime() / 1000) : 0);
@@ -89,8 +92,21 @@ function renumber(firestore, prev, next) {
     .catch(error => console.error('[stories] nextChapter.number düzeltilemedi:', error.message));
 }
 
-/** mirrorSource kancaları (sync/mirrorSource.js). `firestore`: Admin (nextChapter.number düzeltmesi). */
-export function storyEventHooks(pool, { notifier = noopNotifier, firestore = null } = {}) {
+async function milestones(pool, rows, options) {
+  try {
+    const counts = await detectStoryMilestones(pool, rows, options);
+    const busy = Object.entries(counts).map(([k, n]) => `${k}:${n}`).join(' ');
+    if (busy) console.log(`[milestones] ${busy}`);
+  } catch (error) {
+    console.error('[milestones] hikâye eşikleri işlenemedi:', error.message);
+  }
+}
+
+/**
+ * mirrorSource kancaları (sync/mirrorSource.js). `firestore`: Admin (nextChapter.number düzeltmesi).
+ * `countReaders(storyId)`: farklı okur sayısı (dönüm noktası); yoksa okur eşiği atlanır.
+ */
+export function storyEventHooks(pool, { notifier = noopNotifier, firestore = null, countReaders = null } = {}) {
   const guard = work => async arg => {
     try {
       await work(arg);
@@ -101,6 +117,7 @@ export function storyEventHooks(pool, { notifier = noopNotifier, firestore = nul
   return {
     full: guard(async rows => {
       const { rows: previous } = await pool.query(`SELECT ${PREV_COLUMNS} FROM stories`);
+      await milestones(pool, rows, { prevById: new Map(previous.map(row => [row.id, row])), countReaders, full: true });
       if (!previous.length) {
         console.log('[stories] ilk eşitleme: olay kartı üretilmedi');
         return;
@@ -115,6 +132,7 @@ export function storyEventHooks(pool, { notifier = noopNotifier, firestore = nul
       const { rows: [prev] } = await pool.query(`SELECT ${PREV_COLUMNS} FROM stories WHERE id = $1`, [row.id]);
       const events = diffStory(prev ?? null, row);
       renumber(firestore, prev, row);
+      await milestones(pool, [row], { prevById: new Map(prev ? [[prev.id, prev]] : []), countReaders });
       await insertEvents(pool, events);
       await afterEvents(pool, notifier, events, [row]);
     }),

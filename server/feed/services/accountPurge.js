@@ -19,6 +19,7 @@
 //              yukarıdaki gönderi yolundan geçer. Soransa: yanıtlanmamış soruları silinir,
 //              yanıtlanmışlarda kimliği düşer (asker_id NULL, anonim) ki yazarın yanıtı kalsın;
 //              yaptığı soru şikâyetleri
+//   dönüm n.   (PR 4.12) kendisine ait eşik kayıtları (milestones_reached: takipçi ve hikâyeleri)
 //   diğer      sessize almalar (iki yön), etiket susturmaları, şikâyetler
 //              (yaptığı, hakkındaki ve gönderilerine ait)
 //
@@ -124,6 +125,9 @@ export async function purgeUser(pool, uid) {
     counts.premiereReminded = await one(tx, 'DELETE FROM premiere_reminded WHERE user_id = $1', uid);
     counts.premieres = await one(tx, 'DELETE FROM premieres WHERE author_id = $1', uid);
     Object.assign(counts, await dropQuestions(tx, uid));
+    counts.milestones = await one(tx,
+      `DELETE FROM milestones_reached WHERE user_id = $1 OR subject_id = $1
+          OR story_id IN (SELECT id FROM stories WHERE author_id = $1)`, uid);
     counts.chapterExtras = await one(tx,
       'DELETE FROM chapter_extras_mirror WHERE story_id IN (SELECT id FROM stories WHERE author_id = $1)', uid);
 
@@ -145,7 +149,7 @@ const TRACE_TABLES = [
   ['premiere_messages', 'user_id'], ['premiere_first_readers', 'user_id'], ['premiere_reminded', 'user_id'],
   ['premiere_reports', 'reporter_id'], ['premieres', 'author_id'],
   ['questions', 'recipient_id'], ['questions', 'asker_id'], ['question_settings', 'user_id'],
-  ['question_reports', 'reporter_id'],
+  ['question_reports', 'reporter_id'], ['milestones_reached', 'user_id'],
 ];
 
 /**

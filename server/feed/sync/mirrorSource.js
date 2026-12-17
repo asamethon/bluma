@@ -16,6 +16,7 @@ import { recordSync, removeRow, replaceAll, upsertRow } from './tables.js';
 //   full(rows)  → tam eşitlemede, replaceAll'dan önce
 //   upsert(row) → canlı değişiklikte, satır yazılmadan önce
 //   remove(key) → canlı silmede, satır silinmeden önce (users: hesap silme)
+//   afterFull(rows) / afterUpsert(row) → yazıldıktan SONRA (follows: takipçi eşikleri, PR 4.12)
 export function mirrorSource(pool, { source, query, table, toRow, hooks = {} }) {
   const state = { attached: false, generation: 0, queue: Promise.resolve() };
 
@@ -30,6 +31,7 @@ export function mirrorSource(pool, { source, query, table, toRow, hooks = {} }) 
       const rows = snapshot.docs.map(toRow).filter(Boolean);
       if (hooks.full) await hooks.full(rows);
       const removed = await replaceAll(pool, table, rows);
+      if (hooks.afterFull) await hooks.afterFull(rows);
       await recordSync(pool, source, { full: true, rows: rows.length });
       console.log(`[${source}] tam eşitleme: ${rows.length} satır, ${removed} eski satır silindi`);
       return;
@@ -46,6 +48,7 @@ export function mirrorSource(pool, { source, query, table, toRow, hooks = {} }) 
       if (row && hooks.upsert) await hooks.upsert(row);
       if (row) await upsertRow(pool, table, row);
       else await removeRow(pool, table, keyOf[table](change.doc));
+      if (row && hooks.afterUpsert) await hooks.afterUpsert(row);
     }
     await recordSync(pool, source, { event: true });
   };

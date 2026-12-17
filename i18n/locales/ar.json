@@ -875,7 +875,13 @@
     "questionsDigestTitle": "لديك أسئلة جديدة",
     "questionsDigestMessage": "وصل اليوم {{count}} أسئلة أخرى. ألقِ نظرة.",
     "questionAnsweredTitle": "تمت الإجابة عن سؤالك",
-    "questionAnsweredMessage": "أجاب {{name}} عن سؤالك."
+    "questionAnsweredMessage": "أجاب {{name}} عن سؤالك.",
+    "milestoneReadersTitle": "وصلت قصتك إلى {{value, number}} قارئ",
+    "milestoneReadersMessage": "قرأ {{value, number}} شخصًا مختلفًا «{{story}}».",
+    "milestoneFollowersTitle": "أول {{value, number}} متابع لك",
+    "milestoneFollowersMessage": "يتابعك الآن {{value, number}} شخصًا.",
+    "milestoneChaptersTitle": "نشرت الفصل {{value, number}}",
+    "milestoneChaptersMessage": "الفصل {{value, number}} من «{{story}}» منشور الآن."
   },
   "comments": {
     "writeOrAttach": "يرجى كتابة تعليق أو إرفاق صورة.",
@@ -1933,7 +1939,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "البلاغات: المنشورات والأسئلة ودردشة العرض الأول",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1943,7 +1949,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "اسأل الكاتب · إلى {{name}}",
+      "anonymous": "مجهول",
+      "premiereChat": "دردشة العرض الأول · {{title}}",
+      "messageDeleted": "محذوفة",
+      "deletedUser": "حساب محذوف",
+      "itemGone": "لم يعد موجودًا."
     }
   },
   "liveReaders": {

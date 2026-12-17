@@ -1,9 +1,8 @@
-// Sessize alma, şikâyet ve moderasyon kuyruğu.
+// Sessize alma, şikâyet ve gönderi şikâyeti kararı (kuyruk: services/adminReports.js).
 // Engelleme Firestore'da kalır (users/{uid}/blocked) ve sync ile yansır;
 // "Engellenenler" sekmesi istemcide mevcut engelleme servisinden okunur.
 import { withTransaction } from '../db.js';
-import { BadRequest, decodeCursor, encodeCursor } from '../lib/cursor.js';
-import { hydratePosts } from '../lib/hydrate.js';
+import { BadRequest } from '../lib/cursor.js';
 import { userRef } from '../lib/serialize.js';
 import { normalizeTag } from '../lib/text.js';
 import { HttpError } from './createPost.js';
@@ -66,27 +65,6 @@ export async function report(db, viewer, input) {
     `INSERT INTO reports (reporter_id, post_id, target_id, reason, note) VALUES ($1, $2, $3, $4, $5)
      ON CONFLICT (reporter_id, post_id) DO NOTHING`, [viewer, postId, post.author_id, input.reason, note]);
   return { created: rowCount === 1 };
-}
-
-/** Moderasyon kuyruğu: açık şikâyeti olan gönderiler, en çok bildirilen önce. */
-export async function reportQueue(db, { status = 'open', cursor: raw, limit }) {
-  const cursor = decodeCursor(raw, { n: 'number', id: 'number' });
-  const { rows } = await db.query(
-    `SELECT post_id, count(*) AS reports, array_agg(DISTINCT reason) AS reasons,
-            min(created_at) AS first_at, max(created_at) AS last_at,
-            json_agg(json_build_object('reporterId', reporter_id, 'reason', reason, 'note', note,
-              'createdAt', created_at) ORDER BY created_at) AS entries
-       FROM reports WHERE status = $1 GROUP BY post_id
-     HAVING $2::int IS NULL OR (count(*), post_id) < ($2::int, $3::bigint)
-      ORDER BY count(*) DESC, post_id DESC LIMIT $4`,
-    [status, cursor?.n ?? null, cursor?.id ?? null, limit]);
-  const posts = await hydratePosts(db, rows.map(row => row.post_id), null, { raw: true });
-  const last = rows.at(-1);
-  return {
-    items: rows.map(row => ({ post: posts.get(row.post_id) ?? null, reports: row.reports, reasons: row.reasons,
-      firstAt: row.first_at.toISOString(), lastAt: row.last_at.toISOString(), entries: row.entries })),
-    nextCursor: rows.length === limit ? encodeCursor({ n: last.reports, id: last.post_id }) : null,
-  };
 }
 
 /**

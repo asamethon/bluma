@@ -897,7 +897,13 @@
     "questionsDigestTitle": "Yeni soruların var",
     "questionsDigestMessage": "Bugün {{count}} yeni soru daha geldi. Gelen sorulara bak.",
     "questionAnsweredTitle": "Sorun yanıtlandı",
-    "questionAnsweredMessage": "{{name}} soruna yanıt verdi."
+    "questionAnsweredMessage": "{{name}} soruna yanıt verdi.",
+    "milestoneReadersTitle": "Hikâyen {{value, number}} okura ulaştı",
+    "milestoneReadersMessage": "\"{{story}}\" hikâyesini {{value, number}} farklı kişi okudu.",
+    "milestoneFollowersTitle": "İlk {{value, number}} takipçin",
+    "milestoneFollowersMessage": "Artık {{value, number}} kişi seni takip ediyor.",
+    "milestoneChaptersTitle": "{{value, number}}. bölümünü yayınladın",
+    "milestoneChaptersMessage": "\"{{story}}\" hikâyesinin {{value, number}}. bölümü yayında."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",
@@ -1933,7 +1939,7 @@
     },
     "queue": {
       "title": "Moderasyon",
-      "subtitle": "Şikâyet edilen gönderiler",
+      "subtitle": "Şikâyetler: gönderi, soru, prömiyer sohbeti",
       "count_one": "{{count}} şikâyet",
       "count_other": "{{count}} şikâyet",
       "noText": "(metin yok)",
@@ -1943,7 +1949,13 @@
       "removed": "Gönderi kaldırıldı.",
       "dismissed": "Şikâyetler kapatıldı.",
       "empty": "Bekleyen şikâyet yok.",
-      "error": "Kuyruk yüklenemedi."
+      "error": "Kuyruk yüklenemedi.",
+      "questionTo": "Yazara Sor · alıcı: {{name}}",
+      "anonymous": "anonim",
+      "premiereChat": "Prömiyer sohbeti · {{title}}",
+      "messageDeleted": "silindi",
+      "deletedUser": "Silinmiş hesap",
+      "itemGone": "Artık yok."
     }
   },
   "liveReaders": {

@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { FeedUser, MuteList, ReportQueueItem } from '@/features/feed/types';
 import { feedReset } from './feedSlice';
+import { queueKey } from '@/features/safety/utils/queueTarget';
 
 /** Tek global sayfa: menü, şikâyet, engel onayı, yanıt izni. Üst üste modal açılmaz, içerik değişir. */
 export type SafetySheet =
@@ -104,8 +105,9 @@ const safetySlice = createSlice({
     queueFailed(state) {
       state.queue.status = 'error';
     },
+    /** `kind:id` (features/safety/utils/queueTarget.ts queueKey). */
     queueItemRemoved(state, action: PayloadAction<string>) {
-      state.queue.items = state.queue.items.filter(item => item.post?.id !== action.payload);
+      state.queue.items = state.queue.items.filter((item, index) => queueKey(item, String(index)) !== action.payload);
     },
     queueRestored(state, action: PayloadAction<ReportQueueItem[]>) {
       state.queue.items = action.payload;

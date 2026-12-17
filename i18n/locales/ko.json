@@ -875,7 +875,13 @@
     "questionsDigestTitle": "새 질문이 있어요",
     "questionsDigestMessage": "오늘 질문 {{count}}개가 더 도착했어요. 확인해 보세요.",
     "questionAnsweredTitle": "질문에 답변이 달렸어요",
-    "questionAnsweredMessage": "{{name}}님이 내 질문에 답변했어요."
+    "questionAnsweredMessage": "{{name}}님이 내 질문에 답변했어요.",
+    "milestoneReadersTitle": "이야기가 독자 {{value, number}}명에게 닿았어요",
+    "milestoneReadersMessage": "{{value, number}}명이 「{{story}}」을(를) 읽었어요.",
+    "milestoneFollowersTitle": "첫 팔로워 {{value, number}}명",
+    "milestoneFollowersMessage": "이제 {{value, number}}명이 당신을 팔로우해요.",
+    "milestoneChaptersTitle": "{{value, number}}화를 발행했어요",
+    "milestoneChaptersMessage": "「{{story}}」 {{value, number}}화가 공개됐어요."
   },
   "comments": {
     "writeOrAttach": "댓글을 작성하거나 이미지를 첨부해주세요.",
@@ -1933,7 +1939,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "신고: 게시물, 질문, 프리미어 채팅",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1943,7 +1949,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "작가에게 질문 · {{name}}에게",
+      "anonymous": "익명",
+      "premiereChat": "프리미어 채팅 · {{title}}",
+      "messageDeleted": "삭제됨",
+      "deletedUser": "삭제된 계정",
+      "itemGone": "더 이상 없어요."
     }
   },
   "liveReaders": {

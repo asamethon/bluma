@@ -897,7 +897,13 @@
     "questionsDigestTitle": "You have new questions",
     "questionsDigestMessage": "{{count}} more questions came in today. Take a look.",
     "questionAnsweredTitle": "Your question was answered",
-    "questionAnsweredMessage": "{{name}} answered your question."
+    "questionAnsweredMessage": "{{name}} answered your question.",
+    "milestoneReadersTitle": "Your story reached {{value, number}} readers",
+    "milestoneReadersMessage": "{{value, number}} different people have read \"{{story}}\".",
+    "milestoneFollowersTitle": "Your first {{value, number}} followers",
+    "milestoneFollowersMessage": "{{value, number}} people now follow you.",
+    "milestoneChaptersTitle": "You published chapter {{value, number}}",
+    "milestoneChaptersMessage": "Chapter {{value, number}} of \"{{story}}\" is live."
   },
   "comments": {
     "writeOrAttach": "Please write a comment or attach an image.",
@@ -1934,7 +1940,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "Reports: posts, questions, premiere chat",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1944,7 +1950,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "Ask the Author · to {{name}}",
+      "anonymous": "anonymous",
+      "premiereChat": "Premiere chat · {{title}}",
+      "messageDeleted": "deleted",
+      "deletedUser": "Deleted account",
+      "itemGone": "No longer exists."
     }
   },
   "liveReaders": {

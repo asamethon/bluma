@@ -875,7 +875,13 @@
     "questionsDigestTitle": "Tem perguntas novas",
     "questionsDigestMessage": "Hoje chegaram mais {{count}} perguntas. Veja-as.",
     "questionAnsweredTitle": "A sua pergunta foi respondida",
-    "questionAnsweredMessage": "{{name}} respondeu à sua pergunta."
+    "questionAnsweredMessage": "{{name}} respondeu à sua pergunta.",
+    "milestoneReadersTitle": "A tua história chegou a {{value, number}} leitores",
+    "milestoneReadersMessage": "{{value, number}} pessoas diferentes leram \"{{story}}\".",
+    "milestoneFollowersTitle": "Os teus primeiros {{value, number}} seguidores",
+    "milestoneFollowersMessage": "Agora {{value, number}} pessoas seguem-te.",
+    "milestoneChaptersTitle": "Publicaste o capítulo {{value, number}}",
+    "milestoneChaptersMessage": "O capítulo {{value, number}} de \"{{story}}\" já está publicado."
   },
   "comments": {
     "writeOrAttach": "Escreve um comentário ou anexa uma imagem.",
@@ -1934,7 +1940,7 @@
     },
     "queue": {
       "title": "Moderation",
-      "subtitle": "Reported posts",
+      "subtitle": "Denúncias: publicações, perguntas, chat de estreia",
       "count_one": "{{count}} report",
       "count_other": "{{count}} reports",
       "noText": "(no text)",
@@ -1944,7 +1950,13 @@
       "removed": "Post removed.",
       "dismissed": "Reports closed.",
       "empty": "No pending reports.",
-      "error": "Couldn’t load the queue."
+      "error": "Couldn’t load the queue.",
+      "questionTo": "Pergunta ao autor · para {{name}}",
+      "anonymous": "anónimo",
+      "premiereChat": "Chat de estreia · {{title}}",
+      "messageDeleted": "eliminada",
+      "deletedUser": "Conta eliminada",
+      "itemGone": "Já não existe."
     }
   },
   "liveReaders": {

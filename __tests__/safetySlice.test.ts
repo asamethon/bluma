@@ -1,3 +1,4 @@
+import { queueTarget } from '@/features/safety/utils/queueTarget';
 import reducer, {
   muteTagSet, muteUserSet, queueItemRemoved, queueReceived, sheetClosed, sheetOpened, toastHidden, toastShown,
 } from '../store/slices/safetySlice';
@@ -37,6 +38,20 @@ describe('safetySlice', () => {
     let s = reducer(init, queueReceived({ items: [item('1')], nextCursor: 'c', append: false }));
     s = reducer(s, queueReceived({ items: [item('2')], nextCursor: null, append: true }));
     expect(s.queue.items.map(i => i.post?.id)).toEqual(['1', '2']);
-    expect(reducer(s, queueItemRemoved('1')).queue.items.map(i => i.post?.id)).toEqual(['2']);
+    expect(reducer(s, queueItemRemoved('post:1')).queue.items.map(i => i.post?.id)).toEqual(['2']);
+  });
+
+  it('birleşik kuyruk (PR 4.12): anahtar tür + kimlik, aynı kimlikli soru gönderiyi düşürmez', () => {
+    const base = { reports: 1, reasons: ['spam'], firstAt: '', lastAt: '', entries: [] };
+    const items = [
+      { ...base, kind: 'post', post: { id: '7' } },
+      { ...base, kind: 'question', question: { id: '7' } },
+      { ...base, kind: 'premiere_message', message: { id: '9' } },
+    ] as unknown as ReportQueueItem[];
+    const s = reducer(init, queueReceived({ items, nextCursor: null, append: false }));
+    expect(reducer(s, queueItemRemoved('question:7')).queue.items.map(i => i.kind)).toEqual(['post', 'premiere_message']);
+    expect(queueTarget(items[2])).toEqual({ kind: 'premiere_message', id: '9' });
+    expect(queueTarget({ ...base, kind: 'question', question: null } as unknown as ReportQueueItem)).toBeNull();
+    expect(queueTarget({ ...base, post: { id: '3' } } as unknown as ReportQueueItem)).toEqual({ kind: 'post', id: '3' });
   });
 });

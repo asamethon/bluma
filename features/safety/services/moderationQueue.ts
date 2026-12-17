@@ -1,5 +1,6 @@
 /**
- * Moderasyon kuyruğu (admin): şikâyet edilen gönderiler, en çok bildirilen önce.
+ * Moderasyon kuyruğu (admin): şikâyet edilen gönderiler, Yazara Sor soruları ve prömiyer
+ * sohbeti mesajları tek listede (PR 4.12), en çok bildirilen önce.
  * Karar optimistic: satır hemen düşer, hata olursa geri gelir.
  */
 import { feedApi } from '@/features/feed/services/feedApi';
@@ -11,6 +12,7 @@ import {
 import i18n from '@/i18n';
 import { getAuth, getIdTokenResult } from '@react-native-firebase/auth';
 import { logger } from '@/utils/logger';
+import type { QueueTarget } from '../utils/queueTarget';
 
 async function load(mode: 'refresh' | 'more') {
   const { queue } = store.getState().safety;
@@ -25,12 +27,12 @@ async function load(mode: 'refresh' | 'more') {
   }
 }
 
-async function resolve(postId: string, action: 'remove' | 'dismiss') {
+async function resolve(target: QueueTarget, action: 'remove' | 'dismiss') {
   const before = store.getState().safety.queue.items;
-  store.dispatch(queueItemRemoved(postId));
+  store.dispatch(queueItemRemoved(`${target.kind}:${target.id}`));
   try {
-    await feedApi.resolveReports(postId, action);
-    if (action === 'remove') store.dispatch(postsRemoved({ postIds: [postId] }));
+    await feedApi.resolveReports(target, action);
+    if (action === 'remove' && target.kind === 'post') store.dispatch(postsRemoved({ postIds: [target.id] }));
     store.dispatch(toastShown(i18n.t(action === 'remove' ? 'safety.queue.removed' : 'safety.queue.dismissed')));
   } catch (error) {
     logger.debug('[moderation] karar geri alındı:', error);

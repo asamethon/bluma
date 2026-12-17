@@ -1,4 +1,6 @@
 import { premiereRoomPath } from '@/features/premiere/utils/routes';
+import { encodeCardSpec } from '@/features/sharecards/utils/cardSpec';
+import { milestoneSpecFromNotice } from '@/features/sharecards/utils/milestoneSpec';
 import type { Notification } from '@/types';
 
 type NotificationData = Notification['data'] & { type?: string; senderId?: string };
@@ -62,6 +64,11 @@ export function notificationTarget(input: {
   }
   // Yazara Sor (PR 4.10): yazar Gelen sorular'a (özet de); soran yanıt gönderisine.
   if (type === 'question_received') return route('/questions');
+  // Dönüm noktası (PR 4.12): yazara kutlama ekranı + kart. Veri eksikse (eski push) listeye.
+  if (type === 'milestone') {
+    const spec = milestoneSpecFromNotice(data, input.senderId || data?.senderId);
+    return route(spec ? `/share/celebrate?card=${encodeURIComponent(encodeCardSpec(spec))}` : '/notifications');
+  }
   const answerPost = segment(data?.postId);
   if (type === 'question_answered') return route(answerPost ? `/post/${answerPost}` : '/notifications');
   // Okuyucu bildirimleri (Akış servisi, PR 3.13): hatırlatılan yeni bölüm ya da anketin bölümü.
