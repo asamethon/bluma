@@ -12,8 +12,16 @@ interface StoryState {
   currentStory: Story | null;
   storyComments: Comment[];
   storyCommentsHasMore: boolean;
-  /** Silinmekte olan yorumlar: listelerden iyimser olarak gizlenir, hata olursa geri gelir. */
+  /**
+   * Silinen ya da silinmekte olan yorumlar: listelerden anında gizlenir. Başarıda kayıt
+   * kalır (belge yok; dinleyici yeni listeyi geç getirse de eski hâl bir an bile görünmez),
+   * hata olursa silinir ve yorum geri gelir.
+   */
   deletingComments: Record<string, true>;
+  /** Okurun beğendiği yorumlar (kalp dolu): yorum dinleyicisi `likes/{uid}` kaydından okur. */
+  likedComments: Record<string, true>;
+  /** Yorum listesinin hikâyesinin yazarı: "Yazar" etiketi. */
+  storyCommentsAuthorId: string | null;
   isLoading: boolean;
   storiesLoaded: boolean;
   continueReading: { story: Story; chapterIndex: number }[];
@@ -34,6 +42,8 @@ const initialState: StoryState = {
   storyComments: [],
   storyCommentsHasMore: false,
   deletingComments: {},
+  likedComments: {},
+  storyCommentsAuthorId: null,
   isLoading: false,
   storiesLoaded: false,
   continueReading: [],
@@ -58,13 +68,21 @@ const storySlice = createSlice({
     commentDeleteStarted(state, action: PayloadAction<string>) {
       state.deletingComments[action.payload] = true;
     },
-    commentDeleteSettled(state, action: PayloadAction<string>) {
+    commentDeleteFailed(state, action: PayloadAction<string>) {
       delete state.deletingComments[action.payload];
+    },
+    commentLikesLoaded(state, action: PayloadAction<string[]>) {
+      for (const id of action.payload) state.likedComments[id] = true;
+    },
+    commentLikeSet(state, action: PayloadAction<{ id: string; liked: boolean }>) {
+      if (action.payload.liked) state.likedComments[action.payload.id] = true;
+      else delete state.likedComments[action.payload.id];
     },
   },
 });
 
 export const {
-  patchStory, setDownloadProgress, clearDownloadProgress, commentDeleteStarted, commentDeleteSettled,
+  patchStory, setDownloadProgress, clearDownloadProgress, commentDeleteStarted, commentDeleteFailed,
+  commentLikesLoaded, commentLikeSet,
 } = storySlice.actions;
 export default storySlice.reducer;

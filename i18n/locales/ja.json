@@ -509,7 +509,6 @@
       "failed": "コメントを読み込めませんでした。",
       "placeholder": "この段落にコメント…",
       "replyPlaceholder": "返信を書く…",
-      "replyingTo": "{{name}}さんに返信",
       "reply": "返信",
       "author": "作者",
       "send": "送信",
@@ -588,11 +587,16 @@
     "reply": "返信",
     "thisChapter": "この章(第{{chapter}}章)",
     "emptyMessage": "最初のコメントを投稿して、話題を作りましょう!",
-    "replyingTo": "返信先: {{name}}",
     "replyPlaceholder": "返信を入力...",
     "commentPlaceholder": "コメントを入力...",
     "mentionHint": "ユーザーを選択",
-    "loadMore": "さらにコメントを読み込む"
+    "loadMore": "さらにコメントを読み込む",
+    "viewReplies_one": "返信をあと{{count}}件表示",
+    "viewReplies_other": "返信をあと{{count}}件表示",
+    "hideReplies": "返信を非表示",
+    "sending": "送信中…",
+    "replyingTo": "{{name}}さんへの返信",
+    "deleteThreadConfirm": "このコメントとすべての返信を削除しますか？"
   },
   "storyScreen": {
     "loading": "ストーリーを読み込み中...",

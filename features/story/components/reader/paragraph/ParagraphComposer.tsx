@@ -1,9 +1,10 @@
 import { Text } from '@/components/ui';
 import { Motion, Radius, Spacing, useTheme } from '@/constants/theme';
-import type { Comment } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
+import type { RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import type { ReplyTarget } from '../../../utils/commentReply';
 import type { ReaderColors } from '../types';
 
 const MAX_LENGTH = 1000;
@@ -11,8 +12,9 @@ const MAX_LENGTH = 1000;
 type Props = {
   colors: ReaderColors;
   draft: string;
-  replyTo: Comment | null;
-  submitting: boolean;
+  replyTo: ReplyTarget | null;
+  /** "Yanıtla" yazma alanına odaklanır (klavye açılır). */
+  inputRef: RefObject<TextInput | null>;
   /** Misafirde alan yerine dokunulabilir yer tutucu: giriş kapısını açar. */
   guest: boolean;
   onFocusGuest: () => void;
@@ -26,17 +28,15 @@ export function ParagraphComposer(props: Props) {
   const { colors } = props;
   const { fonts } = useTheme();
   const { t } = useTranslation();
-  const replyName = props.replyTo
-    ? props.replyTo.user.displayName || props.replyTo.user.username || t('common.anonymous')
-    : null;
-  const canSend = !!props.draft.trim() && !props.submitting;
+  const replyName = props.replyTo ? props.replyTo.name || t('common.anonymous') : null;
+  const canSend = !!props.draft.trim();
 
   return (
     <View style={[styles.wrap, { borderTopColor: colors.border, backgroundColor: colors.surface }]}>
       {replyName ? (
         <View style={styles.replying}>
           <Text variant="caption" color={colors.textSecondary} numberOfLines={1} style={styles.flex}>
-            {t('reader.paragraphSheet.replyingTo', { name: replyName })}
+            {t('commentsScreen.replyingTo', { name: replyName })}
           </Text>
           <Pressable accessibilityRole="button" accessibilityLabel={t('common.cancel')} hitSlop={10} onPress={props.onCancelReply}>
             <Ionicons name="close" size={16} color={colors.textSecondary} />
@@ -50,6 +50,7 @@ export function ParagraphComposer(props: Props) {
           </Pressable>
         ) : (
           <TextInput
+            ref={props.inputRef}
             value={props.draft}
             onChangeText={props.onChange}
             placeholder={t(replyName ? 'reader.paragraphSheet.replyPlaceholder' : 'reader.paragraphSheet.placeholder')}
@@ -71,9 +72,7 @@ export function ParagraphComposer(props: Props) {
             pressed && { opacity: Motion.pressOpacity },
           ]}
         >
-          {props.submitting
-            ? <ActivityIndicator size="small" color={colors.onAccent} />
-            : <Ionicons name="arrow-up" size={18} color={canSend ? colors.onAccent : colors.textSecondary} />}
+          <Ionicons name="arrow-up" size={18} color={canSend ? colors.onAccent : colors.textSecondary} />
         </Pressable>
       </View>
     </View>

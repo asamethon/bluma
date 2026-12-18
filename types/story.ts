@@ -162,4 +162,6 @@ export interface Comment {
   paragraphKey?: string;
   paragraphOrder?: number;
   paragraphExcerpt?: string;
+  /** Yalnız istemcide: iyimser gönderim, sunucu henüz onaylamadı ("gönderiliyor"). */
+  sending?: boolean;
 }

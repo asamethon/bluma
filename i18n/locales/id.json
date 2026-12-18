@@ -509,7 +509,6 @@
       "failed": "Komentar tidak bisa dimuat.",
       "placeholder": "Komentari paragraf ini…",
       "replyPlaceholder": "Tulis balasanmu…",
-      "replyingTo": "Membalas {{name}}",
       "reply": "Balas",
       "author": "Penulis",
       "send": "Kirim",
@@ -588,11 +587,16 @@
     "reply": "Balas",
     "thisChapter": "Bab ini (Bab {{chapter}})",
     "emptyMessage": "Jadilah yang pertama berkomentar dan memulai obrolan!",
-    "replyingTo": "Membalas: {{name}}",
     "replyPlaceholder": "Tulis balasanmu...",
     "commentPlaceholder": "Tulis komentarmu...",
     "mentionHint": "Pilih pengguna",
-    "loadMore": "Muat lebih banyak komentar"
+    "loadMore": "Muat lebih banyak komentar",
+    "viewReplies_one": "Lihat {{count}} balasan lagi",
+    "viewReplies_other": "Lihat {{count}} balasan lagi",
+    "hideReplies": "Sembunyikan balasan",
+    "sending": "Mengirim…",
+    "replyingTo": "Membalas {{name}}",
+    "deleteThreadConfirm": "Hapus komentar ini beserta semua balasannya?"
   },
   "storyScreen": {
     "loading": "Memuat cerita...",

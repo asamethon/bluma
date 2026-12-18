@@ -66,6 +66,13 @@ describe('threadComments', () => {
     const thread = threadComments([...list, comment('pending', { createdAt: null as unknown as Date })], 'recent');
     expect(thread.map(item => item.id)).toEqual(['pending', 'b', 'a']);
   });
+  it('eski derin zincir kökün altında tek seviyeye düzleşir', () => {
+    const deep = [...list, comment('r1a', { parentId: 'r1', createdAt: new Date(2026, 11, 6) }),
+      comment('r1b', { parentId: 'r1a', createdAt: new Date(2026, 11, 7) })];
+    const a = threadComments(deep, 'popular').find(item => item.id === 'a');
+    expect(a?.replies?.map(item => item.id)).toEqual(['r1', 'r2', 'r1a', 'r1b']);
+    expect(a?.replies?.every(item => !item.replies?.length)).toBe(true);
+  });
 });
 
 describe('hiddenParagraphComment', () => {

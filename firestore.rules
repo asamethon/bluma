@@ -656,8 +656,27 @@ service cloud.firestore {
         function ownsParentOf(data) {
           return data.get('parentId', null) is string && ownsComment(data.parentId);
         }
+        // Eski sürümler yanıta yanıtı o yanıtın altına yazıyordu (derin zincir). Uygulama artık
+        // iki seviye gösterir ve bir yorum silinince BÜTÜN soyu gider: atalardan birinin sahibi
+        // (en çok 4 seviye yukarı) alttaki yanıtı silebilir. Yeni yanıtlar hep köke yazılır.
+        function parentDataOf(data) {
+          return get(commentPath(data.parentId)).data;
+        }
+        function hasParent(data) {
+          return data.get('parentId', null) is string && exists(commentPath(data.parentId));
+        }
+        function ownsGrandparentOf(data) {
+          return hasParent(data) && ownsParentOf(parentDataOf(data));
+        }
+        function ownsGreatGrandparentOf(data) {
+          return hasParent(data) && ownsGrandparentOf(parentDataOf(data));
+        }
+        function ownsAncestorOf(data) {
+          return ownsParentOf(data) || ownsGrandparentOf(data) || ownsGreatGrandparentOf(data)
+            || (hasParent(data) && ownsGreatGrandparentOf(parentDataOf(data)));
+        }
         allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isStoryAuthor()
-          || ownsParentOf(resource.data);
+          || ownsAncestorOf(resource.data);
         allow update: if isSignedIn() && (
           // Sahibi yalnızca kendi metnini düzenleyebilir; `userId` değişimi
           // yorumu başkasının üstüne yıkmak demekti.
@@ -670,10 +689,10 @@ service cloud.firestore {
         match /likes/{likeId} {
           allow read: if true;
           allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-          // Beğeniyi silen: kendisi, hikâye yazarı, yorumun sahibi ya da (yanıtsa) ana yorumun sahibi.
+          // Beğeniyi silen: kendisi, hikâye yazarı, yorumun sahibi ya da (yanıtsa) atalarından birinin sahibi.
           allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isStoryAuthor()
             || ownsComment(commentId)
-            || (exists(commentPath(commentId)) && ownsParentOf(get(commentPath(commentId)).data));
+            || (exists(commentPath(commentId)) && ownsAncestorOf(get(commentPath(commentId)).data));
         }
       }
 

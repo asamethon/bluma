@@ -531,7 +531,6 @@
       "failed": "Couldn't load comments.",
       "placeholder": "Comment on this paragraph…",
       "replyPlaceholder": "Write your reply…",
-      "replyingTo": "Replying to {{name}}",
       "reply": "Reply",
       "author": "Author",
       "send": "Send",
@@ -610,11 +609,16 @@
     "reply": "Reply",
     "thisChapter": "This Chapter (Chapter {{chapter}})",
     "emptyMessage": "Be the first to comment and start the discussion!",
-    "replyingTo": "Replying to: {{name}}",
     "replyPlaceholder": "Write your reply...",
     "commentPlaceholder": "Write your comment...",
     "mentionHint": "Select a user",
-    "loadMore": "Load more comments"
+    "loadMore": "Load more comments",
+    "viewReplies_one": "View {{count}} more reply",
+    "viewReplies_other": "View {{count}} more replies",
+    "hideReplies": "Hide replies",
+    "sending": "Sending…",
+    "replyingTo": "Replying to {{name}}",
+    "deleteThreadConfirm": "Delete this comment and all of its replies?"
   },
   "storyScreen": {
     "loading": "Loading story...",

@@ -10,6 +10,8 @@ import { Alert } from 'react-native';
 import { listenParagraphComments, loadLikedComments } from '../services/paragraphComments';
 import { trackParagraphCommentCreate, trackParagraphCommentsOpen } from '../services/readerEvents';
 import { withoutDeleting } from '../utils/deletingComments';
+import { replyTargetOf } from '../utils/commentReply';
+import { pendingComment, withSending } from '../utils/commentSending';
 import { countWithReplies, threadComments, type ParagraphSort, type ParagraphTarget } from '../utils/paragraphComments';
 import { displayedLikes, initialParagraphComments, paragraphCommentsReducer } from './paragraphCommentsState';
 import { useCommentDelete } from './useCommentDelete';
@@ -30,7 +32,8 @@ type Params = {
 export function useParagraphComments({ storyId, chapterId, chapterIndex, target }: Params) {
   const { t } = useTranslation();
   const { requireAuth } = useGuestGate();
-  const userId = useAppSelector(state => (state.auth.isGuest ? undefined : state.auth.user?.id));
+  const user = useAppSelector(state => (state.auth.isGuest ? null : state.auth.user));
+  const userId = user?.id;
   const deleting = useAppSelector(state => state.story.deletingComments);
   const [state, dispatch] = useReducer(paragraphCommentsReducer, initialParagraphComments);
   const anchor = target?.anchor ?? null;
@@ -68,46 +71,57 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     if (unsaved) return [];
     if (!state.comments) return null;
     const withUsers = state.comments.map(comment => ({ ...comment, user: state.users[comment.userId] ?? comment.user }));
-    return withoutDeleting(threadComments(withUsers, state.sort), deleting);
-  }, [deleting, state.comments, state.sort, state.users, unsaved]);
+    return withoutDeleting(withSending(threadComments(withUsers, state.sort), state.sending), deleting);
+  }, [deleting, state.comments, state.sending, state.sort, state.users, unsaved]);
 
   const like = useCallback((comment: Comment) => {
     if (!requireAuth('comment')) return;
     const liked = !state.liked[comment.id];
     dispatch({ type: 'like', id: comment.id, liked, base: comment.likesCount || 0 });
-    void storyActions.likeComment(storyId, comment.id)
+    void storyActions.likeComment(storyId, comment.id, liked)
       .then(result => { if (!result.success) dispatch({ type: 'likeFailed', id: comment.id }); })
       .catch(() => dispatch({ type: 'likeFailed', id: comment.id }));
   }, [requireAuth, state.liked, storyId]);
 
-  const submit = useCallback(async () => {
+  // İyimser gönderim (ana ekranla aynı): satır "gönderiliyor" görünür, hatada metin geri gelir.
+  const submit = useCallback(() => {
     const content = state.draft.trim();
-    if (!content || !target || !chapterId || state.submitting || !requireAuth('comment')) return;
-    dispatch({ type: 'submitting', value: true });
-    try {
-      const result = await storyActions.addComment(storyId, content, state.replyTo?.id, chapterIndex, chapterId, {
-        paragraphKey: target.anchor, paragraphOrder: target.order, paragraphExcerpt: target.excerpt,
+    if (!content || !target || !chapterId || !user || !requireAuth('comment')) return;
+    const replyTo = state.replyTo;
+    const id = storyActions.newCommentId(storyId);
+    const paragraph = { paragraphKey: target.anchor, paragraphOrder: target.order, paragraphExcerpt: target.excerpt };
+    dispatch({ type: 'send', comment: pendingComment({
+      id, storyId, userId: user.id, user, content, chapterIndex, chapterId, ...paragraph,
+    }, replyTo) });
+    const failed = (message?: string) => {
+      dispatch({ type: 'sendFailed', id, content: state.draft, replyTo });
+      Alert.alert(t('common.error'), message || t('conversations.commentFailed'));
+    };
+    void storyActions.addComment(storyId, content, replyTo?.rootId, chapterIndex, chapterId, paragraph, id)
+      .then(result => {
+        if (!result.success) return failed(result.error);
+        dispatch({ type: 'sent', id });
+        trackParagraphCommentCreate(target.source ?? 'sheet');
+        void offerPushPrompt('comment');
+      })
+      .catch(error => {
+        logger.error('Paragraph comment error:', error);
+        failed();
       });
-      if (!result.success) {
-        Alert.alert(t('common.error'), result.error || t('conversations.commentFailed'));
-        return;
-      }
-      dispatch({ type: 'sent' });
-      trackParagraphCommentCreate(target?.source ?? 'sheet');
-      void offerPushPrompt('comment');
-    } catch (error) {
-      logger.error('Paragraph comment error:', error);
-      Alert.alert(t('common.error'), t('conversations.commentFailed'));
-    } finally {
-      dispatch({ type: 'submitting', value: false });
-    }
-  }, [chapterId, chapterIndex, requireAuth, state.draft, state.replyTo?.id, state.submitting, storyId, t, target]);
+  }, [chapterId, chapterIndex, requireAuth, state.draft, state.replyTo, storyId, t, target, user]);
+
+  const reply = useCallback((comment: Comment) => {
+    if (!requireAuth('comment')) return;
+    dispatch({ type: 'reply', ...replyTargetOf(thread ?? [], comment, userId) });
+  }, [requireAuth, thread, userId]);
+  const toggle = useCallback((rootId: string) => dispatch({ type: 'toggle', rootId }), []);
+  const cancelReply = useCallback(() => dispatch({ type: 'reply', value: null }), []);
 
   const deleteComment = useCommentDelete(storyId);
   const remove = useCallback((comment: Comment) => deleteComment(comment.id), [deleteComment]);
   const confirmRemove = useCallback((comment: Comment) => Alert.alert(
     t('commentsScreen.deleteTitle'),
-    t('commentsScreen.deleteConfirm'),
+    t(comment.replies?.length ? 'commentsScreen.deleteThreadConfirm' : 'commentsScreen.deleteConfirm'),
     [
       { text: t('common.cancel'), style: 'cancel' },
       { text: t('common.delete'), style: 'destructive', onPress: () => remove(comment) },
@@ -121,13 +135,17 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     total: thread ? countWithReplies(thread) : null,
     draft: state.draft,
     replyTo: state.replyTo,
-    submitting: state.submitting,
+    sendingIds: new Set(state.sending.map(item => item.id)),
     userId,
     isLiked: (id: string) => !!state.liked[id],
     likesOf: (comment: Comment) => displayedLikes(state, comment),
     setSort: (value: ParagraphSort) => dispatch({ type: 'sort', value }),
     setDraft: (value: string) => dispatch({ type: 'draft', value }),
-    setReplyTo: (value: Comment | null) => dispatch({ type: 'reply', value }),
+    expanded: state.expanded,
+    mine: state.mine,
+    reply,
+    toggle,
+    cancelReply,
     like,
     remove,
     confirmRemove,

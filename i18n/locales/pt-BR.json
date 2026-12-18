@@ -509,7 +509,6 @@
       "failed": "Não foi possível carregar os comentários.",
       "placeholder": "Comente este parágrafo…",
       "replyPlaceholder": "Escreva sua resposta…",
-      "replyingTo": "Respondendo a {{name}}",
       "reply": "Responder",
       "author": "Autor",
       "send": "Enviar",
@@ -588,11 +587,16 @@
     "reply": "Responder",
     "thisChapter": "Este capítulo (Capítulo {{chapter}})",
     "emptyMessage": "Seja o primeiro a comentar e começar a conversa!",
-    "replyingTo": "Respondendo a: {{name}}",
     "replyPlaceholder": "Escreva sua resposta...",
     "commentPlaceholder": "Escreva seu comentário...",
     "mentionHint": "Selecione um usuário",
-    "loadMore": "Carregar mais comentários"
+    "loadMore": "Carregar mais comentários",
+    "viewReplies_one": "Ver mais {{count}} resposta",
+    "viewReplies_other": "Ver mais {{count}} respostas",
+    "hideReplies": "Ocultar respostas",
+    "sending": "Enviando…",
+    "replyingTo": "Respondendo a {{name}}",
+    "deleteThreadConfirm": "Excluir este comentário e todas as respostas?"
   },
   "storyScreen": {
     "loading": "Carregando história...",
