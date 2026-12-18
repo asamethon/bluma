@@ -413,6 +413,7 @@
     "ambienceMixing": "氛围音 · {{n}} 种混合中",
     "stopAll": "全部停止",
     "ambienceNote": "氛围音会在后台持续播放，切换章节时也不会停。歌曲音量用手机音量键调节。",
+    "ambienceNoteAndroid": "切换章节时氛围音会继续播放。离开应用或锁屏后，可能会在不久后停止。歌曲音量用手机音量键调节。",
     "ambienceVolume": "{{sound}}音量",
     "moodMatches": "适合本章",
     "moodTitle": "本章氛围：{{mood}}",

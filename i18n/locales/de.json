@@ -413,6 +413,7 @@
     "ambienceMixing": "Ambiente · {{n}} Klänge gemischt",
     "stopAll": "Alle stoppen",
     "ambienceNote": "Ambiente läuft unbegrenzt im Hintergrund und bleibt beim Kapitelwechsel an. Die Song-Lautstärke regelst du mit den Lautstärketasten.",
+    "ambienceNoteAndroid": "Ambiente läuft beim Kapitelwechsel weiter. Wenn du die App verlässt oder den Bildschirm sperrst, kann es kurz darauf stoppen. Die Song-Lautstärke regelst du mit den Lautstärketasten.",
     "ambienceVolume": "Lautstärke {{sound}}",
     "moodMatches": "Passt zum Kapitel",
     "moodTitle": "Stimmung dieses Kapitels: {{mood}}",

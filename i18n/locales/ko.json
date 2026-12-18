@@ -413,6 +413,7 @@
     "ambienceMixing": "분위기 사운드 · {{n}}개 섞는 중",
     "stopAll": "모두 중지",
     "ambienceNote": "분위기 사운드는 백그라운드에서 계속 재생되며 챕터를 바꿔도 이어집니다. 노래 음량은 휴대폰 음량 버튼으로 조절하세요.",
+    "ambienceNoteAndroid": "분위기 사운드는 챕터를 바꿔도 이어집니다. 앱을 나가거나 화면을 잠그면 잠시 후 멈출 수 있어요. 노래 음량은 휴대폰 음량 버튼으로 조절하세요.",
     "ambienceVolume": "{{sound}} 음량",
     "moodMatches": "챕터와 어울림",
     "moodTitle": "이 챕터의 분위기: {{mood}}",

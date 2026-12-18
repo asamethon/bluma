@@ -435,6 +435,7 @@
     "ambienceMixing": "Ambience · {{n}} sounds mixing",
     "stopAll": "Stop all",
     "ambienceNote": "Ambience plays in the background without limit and continues when the chapter changes. Use your phone's volume buttons for the song.",
+    "ambienceNoteAndroid": "Ambience keeps playing when the chapter changes. It may stop shortly after you leave the app or lock the screen. Use your phone's volume buttons for the song.",
     "ambienceVolume": "{{sound}} volume",
     "moodMatches": "Fits the chapter",
     "moodTitle": "This chapter's mood: {{mood}}",

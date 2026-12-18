@@ -413,6 +413,7 @@
     "ambienceMixing": "Ambiente · {{n}} sons a misturar",
     "stopAll": "Parar tudo",
     "ambienceNote": "O ambiente toca em segundo plano sem limite e continua ao mudar de capítulo. O volume da música ajusta-se com os botões do telemóvel.",
+    "ambienceNoteAndroid": "O ambiente continua ao mudar de capítulo. Pode parar pouco depois de sair da app ou bloquear o ecrã. O volume da música ajusta-se com os botões do telemóvel.",
     "ambienceVolume": "Volume de {{sound}}",
     "moodMatches": "Combina com o capítulo",
     "moodTitle": "Ambiente deste capítulo: {{mood}}",
