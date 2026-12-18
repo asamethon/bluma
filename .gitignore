@@ -91,3 +91,6 @@ goldie/build/
 design-refs/
 chapter-ids-report.json
 chapter-ids-plan.json
+
+# fastlane deliver çalışma klasörü: build-fastlane.cjs üretir (metin + görsel), repoya girmez
+/fastlane/
