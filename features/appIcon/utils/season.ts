@@ -66,6 +66,15 @@ export function seasonalIconOf(current: string, seasonIds: readonly string[]): s
   return seasonIds.includes(current) ? current : 'default';
 }
 
+/**
+ * Native'in bildirdiği ikon: binary'den çıkarılmış eski bir alternatif
+ * (`legacy`) ya da tanınmayan bir ad "default" sayılır. iOS'ta eksik setin
+ * yerine ana ikon görünür; Android'de eski alias ana ikonu gösterir.
+ */
+export function normalizeIcon(id: string, known: readonly string[]): string {
+  return known.includes(id) ? id : 'default';
+}
+
 /** config/appIcons'ın güvenli hâli: açıkça `true` olmayan koleksiyon kapalı. */
 export interface IconCollections {
   stars: boolean;

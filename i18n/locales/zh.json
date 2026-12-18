@@ -2651,7 +2651,7 @@
   "appIcon": {
     "prompt": {
       "title": "选择新年图标",
-      "body": "让主屏幕上的 Bluma 换上节日装扮。三款图标任你挑选，随时可以在设置中改回来。",
+      "body": "让主屏幕上的 Bluma 换上节日装扮。两款图标任你挑选，随时可以在设置中改回来。",
       "accept": "选择",
       "dismiss": "以后再说"
     },
@@ -2663,9 +2663,9 @@
       "sub": "选择主屏幕上的 Bluma 图标。新年图标会在活动结束后恢复默认。"
     },
     "option": {
-      "default": "默认",
+      "default": "雪花",
+      "klasik": "经典 Bluma",
       "kis-gecesi": "冬夜",
-      "karli-cicek": "雪花",
       "kislik-bluma": "冬日 Bluma",
       "sade": "简约",
       "katmanli": "层叠",

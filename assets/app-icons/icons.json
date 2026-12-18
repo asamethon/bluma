@@ -1,12 +1,13 @@
 {
   "icons": [
+    { "id": "klasik", "collection": "classic" },
     { "id": "kis-gecesi", "collection": "season" },
-    { "id": "karli-cicek", "collection": "season" },
     { "id": "kislik-bluma", "collection": "season" },
     { "id": "sade", "collection": "stars" },
     { "id": "katmanli", "collection": "stars" },
     { "id": "cam-yildiz", "collection": "stars" },
     { "id": "gece-neonu", "collection": "stars" },
     { "id": "yildiz-tozu", "collection": "stars" }
-  ]
+  ],
+  "legacy": ["karli-cicek"]
 }

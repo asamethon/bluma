@@ -2652,7 +2652,7 @@
   "appIcon": {
     "prompt": {
       "title": "Neujahrs-Icon wählen",
-      "body": "Gib Bluma auf deinem Home-Bildschirm einen festlichen Look. Wähle eines von drei Icons; du kannst jederzeit in den Einstellungen zurückwechseln.",
+      "body": "Gib Bluma auf deinem Home-Bildschirm einen festlichen Look. Wähle eines von zwei Icons; du kannst jederzeit in den Einstellungen zurückwechseln.",
       "accept": "Auswählen",
       "dismiss": "Nicht jetzt"
     },
@@ -2664,9 +2664,9 @@
       "sub": "Wähle das Bluma-Icon auf deinem Home-Bildschirm. Neujahrs-Icons werden nach der Saison zurückgesetzt."
     },
     "option": {
-      "default": "Standard",
+      "default": "Schneeblüte",
+      "klasik": "Klassisches Bluma",
       "kis-gecesi": "Winternacht",
-      "karli-cicek": "Schneeblüte",
       "kislik-bluma": "Winter-Bluma",
       "sade": "Schlicht",
       "katmanli": "Geschichtet",

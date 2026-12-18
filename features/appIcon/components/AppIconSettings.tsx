@@ -7,7 +7,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppIconChoices } from '../hooks/useAppIconChoices';
 
-/** Ayarlar → Görünüm → "Uygulama ikonu". Normal dışında seçenek yoksa hiç çizilmez. */
+/** Ayarlar → Görünüm → "Uygulama ikonu". Ana ikon dışında seçenek yoksa hiç çizilmez. */
 export const AppIconSettings = memo(function AppIconSettings() {
   const { colors } = useTheme();
   const { t } = useTranslation();

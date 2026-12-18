@@ -4,14 +4,17 @@ import { appIconLoaded, collectionsLoaded, iconChanged, noticeChanged, promptCha
 import { logger } from '@/utils/logger';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState, Platform } from 'react-native';
-import { DEFAULT_ICON, DEFAULT_SEASON, SEASON_END_DELAY_MS, SEASON_ICON_IDS, STAR_ICON_IDS, STORAGE_KEYS } from '../constants';
-import { seasonalIconOf, shouldRevert } from '../utils/season';
+import { CLASSIC_ICON_IDS, DEFAULT_ICON, DEFAULT_SEASON, SEASON_END_DELAY_MS, SEASON_ICON_IDS, STAR_ICON_IDS, STORAGE_KEYS } from '../constants';
+import { normalizeIcon, seasonalIconOf, shouldRevert } from '../utils/season';
 import { resolveCollections, resolveSeason } from './appIconConfig';
 import { trackIconSet, trackPromptAccept, trackPromptDismiss, trackPromptShown, type IconSource } from './appIconEvents';
 
 const seasonId = () => store.getState().appIcon.season?.season ?? DEFAULT_SEASON.season;
 /** Analitikte `season`: kalıcı koleksiyon ikonları sezona değil koleksiyona yazılır. */
-const groupOf = (icon: string) => (STAR_ICON_IDS.includes(icon) ? 'stars' : seasonId());
+const groupOf = (icon: string) =>
+  (STAR_ICON_IDS.includes(icon) ? 'stars' : CLASSIC_ICON_IDS.includes(icon) ? 'classic' : seasonId());
+/** Binary'deki seçilebilir ikonlar; dışındaki ad (eski karli-cicek) "default" sayılır. */
+const KNOWN_ICONS = [...CLASSIC_ICON_IDS, ...SEASON_ICON_IDS, ...STAR_ICON_IDS];
 const uid = () => store.getState().auth.user?.id ?? null;
 
 /**
@@ -73,12 +76,15 @@ function revertIfSeasonOver() {
   }, Platform.OS === 'ios' ? SEASON_END_DELAY_MS : 0);
 }
 
-/** Kullanıcının gördüğü seçim: Android'de bekleyen seçim uygulanmış sayılır. */
+/**
+ * Kullanıcının gördüğü seçim: Android'de bekleyen seçim uygulanmış sayılır.
+ * 3.0.2 / 4.0.0 (33) ile karli-cicek'i seçmiş cihaz "default"ta görünür.
+ */
 async function readNative() {
   const [applied, pending] = await Promise.all([
     getAppIcon().catch(() => DEFAULT_ICON), getPendingAppIcon().catch(() => null),
   ]);
-  return { current: pending ?? applied, pending: pending !== null };
+  return { current: normalizeIcon(pending ?? applied, KNOWN_ICONS), pending: pending !== null };
 }
 
 /** Ön plana dönüş: Android'de arka planda uygulanan değişim store'a yansır. */

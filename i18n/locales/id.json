@@ -2651,7 +2651,7 @@
   "appIcon": {
     "prompt": {
       "title": "Pilih ikon Tahun Baru",
-      "body": "Bikin Bluma tampil meriah di layar utamamu. Pilih salah satu dari tiga ikon; kamu bisa kembali ke ikon biasa kapan saja di Pengaturan.",
+      "body": "Bikin Bluma tampil meriah di layar utamamu. Pilih salah satu dari dua ikon; kamu bisa kembali ke ikon biasa kapan saja di Pengaturan.",
       "accept": "Pilih",
       "dismiss": "Nanti saja"
     },
@@ -2663,9 +2663,9 @@
       "sub": "Pilih ikon Bluma di layar utamamu. Ikon Tahun Baru kembali seperti biasa saat musimnya berakhir."
     },
     "option": {
-      "default": "Biasa",
+      "default": "Bunga Bersalju",
+      "klasik": "Bluma Klasik",
       "kis-gecesi": "Malam Musim Dingin",
-      "karli-cicek": "Bunga Bersalju",
       "kislik-bluma": "Bluma Musim Dingin",
       "sade": "Sederhana",
       "katmanli": "Berlapis",

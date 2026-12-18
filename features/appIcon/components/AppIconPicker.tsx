@@ -12,7 +12,7 @@ import { ICON_PREVIEWS } from '../previews';
 import { chooseAppIcon } from '../services/appIconService';
 
 /**
- * "Uygulama ikonu" sayfası: Normal + sezon ikonları, altında (açıksa) kalıcı
+ * "Uygulama ikonu" sayfası: Karlı Çiçek (ana) + Klasik + sezon ikonları, altında (açıksa) kalıcı
  * "Yıldızlar" koleksiyonu; kitteki ChoiceTile ile ikişer sütun. Ana Sayfa
  * şeridi ve Ayarlar satırı buraya açılır. Seçim anında uygulanır (iOS sistem
  * uyarısı); Android'de uygulamadan çıkınca değişir.

@@ -2652,7 +2652,7 @@
   "appIcon": {
     "prompt": {
       "title": "Escolhe um ícone de Ano Novo",
-      "body": "Dá ao Bluma um ar festivo no teu ecrã principal. Escolhe um dos três ícones; podes voltar ao normal quando quiseres nas Definições.",
+      "body": "Dá ao Bluma um ar festivo no teu ecrã principal. Escolhe um dos dois ícones; podes voltar ao normal quando quiseres nas Definições.",
       "accept": "Escolher",
       "dismiss": "Agora não"
     },
@@ -2664,9 +2664,9 @@
       "sub": "Escolhe o ícone do Bluma no teu ecrã principal. Os ícones de Ano Novo voltam ao normal quando a época termina."
     },
     "option": {
-      "default": "Normal",
+      "default": "Flor nevada",
+      "klasik": "Bluma clássico",
       "kis-gecesi": "Noite de inverno",
-      "karli-cicek": "Flor nevada",
       "kislik-bluma": "Bluma de inverno",
       "sade": "Simples",
       "katmanli": "Em camadas",

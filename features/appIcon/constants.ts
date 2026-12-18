@@ -19,11 +19,22 @@ export const SEASON_ICON_IDS = idsOf('season');
  */
 export const STAR_ICON_IDS = idsOf('stars');
 
+/**
+ * Kalıcı "Klasik" koleksiyonu: 4.0.0'dan önceki ana ikon. Uzak config'e bağlı
+ * değil, seçicide her zaman görünür; sezon sonu dönüşü uygulanmaz.
+ */
+export const CLASSIC_ICON_IDS = idsOf('classic');
+
+/**
+ * Ana ikon (4.0.0'dan beri Karlı Çiçek). Native tarafta alternatif ikon yok
+ * demek. icons.json `legacy` (eski karli-cicek alternatifi) da buna sayılır:
+ * appIconService.readNative → normalizeIcon.
+ */
 export const DEFAULT_ICON = 'default';
 
 /**
  * config/seasonalIcon okunamazsa geçerli sezon: 15 Aralık 2026 00:00 –
- * 7 Ocak 2027 00:00 (İstanbul), üç ikon da sunulur.
+ * 7 Ocak 2027 00:00 (İstanbul), sezon ikonlarının hepsi sunulur.
  */
 export const DEFAULT_SEASON: IconSeason = {
   enabled: true,

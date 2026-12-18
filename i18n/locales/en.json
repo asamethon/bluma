@@ -2652,7 +2652,7 @@
   "appIcon": {
     "prompt": {
       "title": "Pick a New Year icon",
-      "body": "Give Bluma a festive look on your home screen. Choose one of three icons; you can switch back anytime in Settings.",
+      "body": "Give Bluma a festive look on your home screen. Choose one of two icons; you can switch back anytime in Settings.",
       "accept": "Choose",
       "dismiss": "Not now"
     },
@@ -2664,9 +2664,9 @@
       "sub": "Choose the Bluma icon on your home screen. New Year icons go back to normal when the season ends."
     },
     "option": {
-      "default": "Default",
+      "default": "Snowy Bloom",
+      "klasik": "Classic Bluma",
       "kis-gecesi": "Winter Night",
-      "karli-cicek": "Snowy Bloom",
       "kislik-bluma": "Winter Bluma",
       "sade": "Simple",
       "katmanli": "Layered",

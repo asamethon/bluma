@@ -2651,7 +2651,7 @@
   "appIcon": {
     "prompt": {
       "title": "新年アイコンを選ぶ",
-      "body": "ホーム画面のBlumaを季節の装いに。3つのアイコンから選べます。設定からいつでも元に戻せます。",
+      "body": "ホーム画面のBlumaを季節の装いに。2つのアイコンから選べます。設定からいつでも元に戻せます。",
       "accept": "選ぶ",
       "dismiss": "今はしない"
     },
@@ -2663,9 +2663,9 @@
       "sub": "ホーム画面のBlumaアイコンを選びましょう。新年アイコンはシーズンが終わると元に戻ります。"
     },
     "option": {
-      "default": "通常",
+      "default": "雪の花",
+      "klasik": "クラシックBluma",
       "kis-gecesi": "冬の夜",
-      "karli-cicek": "雪の花",
       "kislik-bluma": "冬のBluma",
       "sade": "シンプル",
       "katmanli": "レイヤー",
