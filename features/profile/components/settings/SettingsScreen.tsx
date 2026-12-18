@@ -3,13 +3,13 @@ import { useTheme } from '@/constants/theme';
 import { createSettingsStyles } from '@/features/profile/styles/settingsStyles';
 import { useSecretTaps } from '@/features/devtools/hooks/useSecretTaps';
 import { isInternalBuild } from '@/features/devtools/utils/internalBuild';
+import { copySupportInfo, CURRENT_VERSION } from '@/features/updates/services/currentVersion';
+import { formatVersionLabel } from '@/features/updates/services/versionInfo';
 import { reviewPromptActions } from '@/features/review/services/reviewPrompt';
 import { authActions } from '@/store/authStore';
 import { useAppSelector } from '@/store/hooks';
 import { preferencesActions } from '@/store/preferencesStore';
 import { Ionicons } from '@expo/vector-icons';
-import * as Application from 'expo-application';
-import Constants from 'expo-constants';
 import { Stack } from 'expo-router';
 import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback, useEffect, useMemo } from 'react';
@@ -21,12 +21,6 @@ import { SettingsRow } from './SettingsRow';
 import { useIsAdmin } from '@/features/safety/hooks/useIsAdmin';
 import { SettingsCredits } from './SettingsCredits';
 import { SettingsSection } from './SettingsSection';
-
-/** Destek yazışmasında sürüm sorabilmek için gerçek binary sürümü; Expo Go'da manifest'e düşer. */
-const APP_VERSION = Application.nativeApplicationVersion ?? Constants.expoConfig?.version ?? '-';
-const VERSION_LABEL = Application.nativeBuildVersion
-  ? `${APP_VERSION} (${Application.nativeBuildVersion})`
-  : APP_VERSION;
 
 export function SettingsScreen() {
   const { colors } = useTheme();
@@ -52,6 +46,11 @@ export function SettingsScreen() {
     });
   }, [t]);
   const isAdmin = useIsAdmin();
+  const copyVersion = useCallback(() => {
+    void copySupportInfo().then(copied => {
+      if (copied) Alert.alert(t('settings.versionCopied'), t('settings.versionCopiedSub'));
+    });
+  }, [t]);
   const go = useCallback((route: string) => router.push(route as never), [router]);
   // Gizli kapı: sürüm satırına 5 dokunuş → Native testler (yalnız development/preview).
   const versionTaps = useSecretTaps(() => go('/dev/native-tests'));
@@ -89,7 +88,7 @@ export function SettingsScreen() {
           <SettingsRow icon="cloud-download-outline" label={t('profileScreen.offlineLibrary')} color={colors.primary} onPress={() => go('/profile/offline')} />
           <SettingsRow icon="help-circle-outline" label={t('help.title')} color={colors.primary} onPress={() => go('/help')} />
           <SettingsRow icon="star-outline" label={t('settings.rateUs')} color={colors.primary} onPress={rateApp} />
-          <SettingsRow icon="information-circle-outline" label={t('settings.version')} color={colors.primary} noBorder onPress={isInternalBuild ? versionTaps : undefined} right={<Text variant="label" tone="textLight">{VERSION_LABEL}</Text>} />
+          <SettingsRow icon="information-circle-outline" label={t('settings.version')} color={colors.primary} noBorder onPress={isInternalBuild ? versionTaps : undefined} onLongPress={copyVersion} right={<Text variant="label" tone="textLight">{formatVersionLabel(CURRENT_VERSION, t('settings.versionEmbedded'))}</Text>} />
         </SettingsSection>
         <SettingsCredits />
       </ScrollView>
