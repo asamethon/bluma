@@ -4,7 +4,7 @@ Bu akşam **yalnız gönderiyoruz**; yayın elle yapılacak (App Store "Manually
 "Managed publishing"). Komutların hepsini Samet çalıştırır. Bu belge `v4/native`'e sürüm PR'ıyla girdi
 (4.0.0, iOS build 32, Android versionCode 25). Sırayla git; bir adımı atlama.
 
-Kaynaklar: `V4-YAYIN-ONCESI.md` (tek liste), `GIZLILIK-POLITIKASI-V4.md`, `EAS-OTA.md`, `V4-FAZ4-KAPANIS.md`.
+Kaynaklar: `V4-YAYIN-ONCESI.md` (tek liste), ASO metinleri bu belgede §6b, `GIZLILIK-POLITIKASI-V4.md`, `EAS-OTA.md`, `V4-FAZ4-KAPANIS.md`.
 
 ---
 
@@ -439,6 +439,804 @@ Bluma 4.0：一起閱讀。
 
 Notlar: Apple Music, ambiyans ve widget bilerek yazılmadı (kapalı). Akış dışındaki dillerde uygulama "Feed"
 diyor; metin de öyle. Çince uygulama etiketleri basitleştirilmiş (`zh.json`), metin onları geleneksele çevirdi.
+
+---
+
+## 6b. ASO metinleri 4.0.0 (Promotional Text, Description, Keywords · 13 yerel ayar)
+
+18 Aralık 2026'da yazıldı. Bütün sayılar python ile ölçüldü; aşan alan, alan içi tekrar, Ad/Alt başlık
+tekrarı, kategori adı ve rakip marka yok. Uygulamadaki gerçek özellik adları (`i18n/locales/*.json`,
+`origin/v4/native`) kullanıldı. **Name ve Subtitle değişmiyor** (Ağustos'taki ASO'nun asıl kazancı onlardı;
+değiştirmek sıralamayı sıfırdan kurdurur). Tek istisna: yeni eklenecek **English (U.K.)**.
+
+### Önce bil: hangi ülke hangi alanı indeksliyor
+
+Apple'ın resmi tablosuna göre (App Store Connect Help › App Store localizations) her ülke mağazası
+birden fazla yerel ayarı arar. **Türkiye'nin varsayılan dili English (U.K.)'dir, Türkçe ikinci dildir;
+en-US Türkiye'de indekslenmez.** 3.0.0 belgesindeki "en-US alanı Türkiye'de de indekslenir" varsayımı
+yanlıştı. Türkiye için bedava ikinci keyword alanı **en-GB**'dir ve şu an Bluma'da en-GB yoksa boş duruyor.
+
+| Ülke mağazası | Aranan yerel ayarlar | Bu belgedeki karşılığı |
+|---|---|---|
+| **Türkiye** | English (U.K.) + Turkish | `tr` + **`en-GB` (Türkçe taşma kelimeleri)** |
+| ABD | English (US) + Spanish (Mexico), Portuguese (Brazil), Korean, Arabic, Chinese (Trad.) ve diğerleri | `en-US`, `es-MX`, `pt-BR`, `ko`, `ar`, `zh-Hant` |
+| Meksika, Arjantin, Kolombiya, Şili, Peru | Spanish (Mexico) + English (U.K.) | `es-MX` |
+| İspanya | Spanish (Spain) + Catalan + English (U.K.) | `es-ES` |
+| Brezilya | Portuguese (Brazil) + English (U.K.) | `pt-BR` |
+| Portekiz | Portuguese (Portugal) + English (U.K.) | `pt-PT` |
+| Endonezya | English (U.K.) + Indonesian | `id` |
+| Almanya, Avusturya | German + English (U.K.) | `de-DE` |
+| Suudi Arabistan, BAE, Mısır | English (U.K.) + Arabic | `ar` |
+| Japonya | Japanese + English (US) | `ja` |
+| Kore | Korean + English (U.K.) | `ko` |
+| Tayvan, Hong Kong | Chinese (Traditional) + English (U.K.) | `zh-Hant` |
+
+en-GB birçok ülkede indekslendiği için tek bir pazara hizmet edebilir; kullanıcıların büyük çoğunluğu
+Türkiye'de olduğu için en-GB keyword alanını Türkçe taşma kelimelerine verdik. Diğer ülkelerde bu
+kelimeler zararsızdır, yalnız işe yaramaz.
+
+### Uygulanan kurallar
+
+- iOS'ta sıralamayı Name (30) + Subtitle (30) + Keywords (100) belirler; **Description ve Promotional
+  Text indekslenmez** (Apple bunu açıkça söylüyor). Bu ikisi yalnız dönüşüm metnidir.
+- Name, Subtitle **ve kategori adı** keyword'de tekrar edilmez. Kategori Books olduğu için `kitap`,
+  `books`, `libros`, `livros`, `buku`, `buch` gibi kelimeler bilerek yok.
+- Aynı ülkenin iki yerel ayarı arasında da tekrar yok (`tr` ile `en-GB` kesişimi boş).
+- Rakip marka yok: 3.0.0 listelerindeki `webnovel` (es, pt-BR, pt, id) ve `chapters` (en) çıkarıldı,
+  Kore'deki `웹툰` (alakasız tür, 2.3.7 riski) çıkarıldı.
+- Apple ön ek eşler: `öyküler` hem "öykü" hem "öyküler" aramasını, `yazarlık` "yazar" aramasını yakalar.
+- Türkçe dışındaki her açıklamada "hikâyelerin çoğu şu an Türkçe" cümlesi var. Boş kütüphaneye düşen
+  kullanıcının 1 yıldızı Türkiye puanını da düşürür; beklentiyi baştan doğru kuruyoruz.
+
+### Nereye, nasıl
+
+**App Store Connect** (4.0.0 sürüm sayfası, her dil için sağ üstteki dil menüsünden seç):
+Promotional Text, Description, Keywords alanlarını aşağıdakilerle değiştir. Name/Subtitle'a dokunma.
+What's New metinleri yukarıda §6'da.
+
+**English (U.K.) ekleme (bir kere, 5 dk):**
+1. App Information › sağ üstteki dil menüsü › **Add Localization** › **English (U.K.)**.
+2. Name ve Subtitle'ı aşağıdaki en-GB bloğundan yapıştır, Privacy Policy URL'yi en-US'den kopyala.
+3. 4.0.0 sürüm sayfasında English (U.K.)'yi seç: Promotional Text, Description, Keywords, What's New
+   (en-US §6 metni) gir.
+4. Ekran görüntüleri ve önizleme videoları: **en-US setini (`goldie/out/v4-gece/*/en-US`) yükle.** Boş
+   bırakırsan Apple birincil dilin (Türkçe) görsellerini gösterir.
+
+**Google Play:** Play'de çapraz indeksleme yok; her dil yalnız o dildeki cihazlara gösterilir ve
+**tam açıklama indekslenir**. Her dilde: Kısa açıklama aşağıdaki "Play kısa açıklama", tam açıklama
+aynı dilin Description metni. **Türkçe için ayrı, anahtar kelime yoğun Play tam açıklaması var**, onu
+kullan. en-GB Play'e eklenmez.
+
+**Ölçüm:** keyword değişikliğinden sonra Apple sıralamayı yeniden hesaplar; ilk 2-3 gün düşüş normal.
+Yayından 14 gün sonra App Store Connect › Analytics › Sources › App Store Search, ülke filtresi
+Türkiye: gösterim ve indirme, yayın öncesi 14 günle karşılaştır.
+
+> **Çince notu:** mağaza metni Geleneksel Çince, ama uygulamanın `zh` arayüzü Basitleştirilmiş Çince
+> (`忠实读者`, `设置`). Tayvan/Hong Kong kullanıcısı için ayrı bir `zh-Hant` arayüzü 4.1'e not.
+
+### Türkçe · `tr`
+
+İndekslendiği yer: Türkiye (en-GB ile birlikte), Kıbrıs.
+
+Name `Bluma: Hikaye Oku ve Yaz` · Subtitle `Ücretsiz aşk romanı, fanfic` (değişmiyor)
+
+**Keywords** (100/100)
+```
+hikayeler,öyküler,romantik,fantastik,fanfik,okuma,yazarlık,korku,gizem,mafya,vampir,macera,dram,lise
+```
+
+**Promotional Text** (158/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0 geldi: her bölümün bir şarkısı var, yeni bölümü okurlarla aynı anda okuyorsun. Akış, Sadık Okurlar ve Yazara Sor da burada. Hâlâ ücretsiz, jetonsuz.
+```
+
+**Description** (2027/4000) · *App Store*
+```
+Ücretsiz. Reklamsız. Jetonsuz. Bluma'da bir hikâyeye başladıysan sonuna kadar okursun: kilitli bölüm yok, bekleme yok, "bölümü aç" ekranı yok.
+
+Bluma, okumayı ve yazmayı sevenlerin Türkçe hikâye topluluğu. Aşk romanları, fanfic, fantastik, gizem, korku ve daha fazlası. İstersen kendi hikâyeni yaz, bölüm bölüm yayınla, ilk okurunla bugün tanış.
+
+YENİ: HER BÖLÜMÜN BİR ŞARKISI VAR
+Yazar bölümüne bir şarkı ekler, sen okurken dinlersin. Bluma'dan çıkmadan dinle ya da Apple Music, YouTube veya Spotify'da aç. Yağmur, şömine, kafe, gece ve deniz sesleriyle okuma ortamını sen kur.
+
+YENİ: OKURLARLA AYNI ANDA OKU
+Yazar yeni bölümü prömiyerle yayınlar: geri sayım başlar, sen Hatırlat'a basarsın. Bölüm açılınca bitirenler bir saatlik canlı sohbette buluşur. Spoiler yok: sohbete yalnız bölümü bitirenler girer.
+
+YENİ: SEVDİĞİN CÜMLEYE YORUM BIRAK
+Bir satır sana dokunduysa tam oraya yorum yaz. Diğer okurların hangi cümlelere yorum bıraktığını gör.
+
+YENİ: AKIŞ
+Yazarlar ve okurlar tek yerde: yeni bölümler, alıntılar, teoriler ve anketler. Takip ettiklerinden ve gündemden.
+
+YENİ: SADIK OKURLAR VE YAZARA SOR
+Bir hikâyeyi en çok okuyan beş kişi o hikâyenin Sadık Okuru olur ve rozetini taşır. Sevdiğin yazara soru sor, istersen adını gizle, cevabı Akış'ta oku.
+
+KENDİ HİKÂYENİ YAZ
+Dikkat dağıtmayan bir yazı stüdyosunda bölüm bölüm yaz. Taslak olarak sakla, hazır olunca tek dokunuşla yayınla ya da yayın saatini planla. Yayınlamak için takipçi sayısına ya da onaya gerek yok.
+
+KALDIĞIN YERDEN DEVAM ET
+Okuma ilerlemen hesabına kaydedilir; telefonunu değiştirsen bile bıraktığın satırdan devam edersin. Hikâyeleri indirip internetsiz de okuyabilirsin.
+
+SENİN OKUMA AYARLARIN
+Yazı boyutu, satır aralığı ve tema sana kalmış. Gece okumak için tasarlanmış karanlık tema.
+
+11 DİLDE ARAYÜZ
+Türkçe, İngilizce, İspanyolca, Portekizce, Endonezce, Arapça, Almanca, Japonca, Korece ve Çince.
+
+Bluma yeni ve hızla büyüyen bir topluluk. Eksik bulduğun ya da olmasını istediğin bir şey varsa Ayarlar > Yardım & Destek'ten yaz. Hepsini okuyoruz.
+```
+
+**Play tam açıklama** (2414/4000) · *Play'de indekslenir, anahtar kelime yoğun*
+```
+Bluma: ücretsiz hikaye oku, kendi hikayeni yaz.
+
+Bluma, hikaye okumayı ve hikaye yazmayı sevenler için yapılmış Türkçe hikaye uygulaması. Aşk romanı, fanfic, fantastik kurgu, korku, gizem, gerilim ve gençlik hikayeleri tamamen ücretsiz. Reklam yok, jeton yok, bölüm kilidi yok.
+
+YENİ: BÖLÜM ŞARKILARI VE OKUMA SESLERİ
+Yazar her bölüme bir şarkı ekleyebilir. Hikaye okurken şarkıyı uygulamadan çıkmadan dinlersin ya da Apple Music, YouTube veya Spotify'da açarsın. Yağmur, şömine, kafe, gece ve deniz sesleriyle kitap okuma keyfini kendin kur.
+
+YENİ: PRÖMİYER VE CANLI SOHBET
+Sevdiğin yazar yeni bölümü prömiyerle yayınlar: geri sayım başlar, sen Hatırlat'a basarsın. Bölüm yayınlanınca okuyup bitirenler bir saatlik canlı prömiyer sohbetinde buluşur. Sohbete yalnız bölümü bitirenler girer, spoiler yok.
+
+YENİ: PARAGRAF YORUMLARI
+Romanda bir cümle seni vurduysa tam o satıra yorum yaz, diğer okurların neler yazdığını gör.
+
+YENİ: AKIŞ
+Yazarlar ve okurlar tek yerde: yeni bölümler, alıntılar, teoriler ve anketler. Takip ettiklerin ve gündemdeki hikayeler.
+
+YENİ: SADIK OKURLAR VE YAZARA SOR
+Bir hikayeyi en çok okuyan 5 kişi Sadık Okur rozetini taşır. Sevdiğin yazara soru sor, istersen adını gizle, cevabı Akış'ta oku.
+
+ÜCRETSİZ HİKAYE OKU
+Romantik hikayeler, aşk romanları, fanfik, fantastik, korku, gerilim, gizem, macera, polisiye, bilim kurgu, mafya ve vampir hikayeleri, şiir ve öyküler. Başladığın hikayeyi sonuna kadar oku; bölüm açmak için ödeme yapmazsın, reklam izlemezsin.
+
+KENDİ HİKAYENİ YAZ VE YAYINLA
+Bluma aynı zamanda bir hikaye yazma ve yazarlık uygulaması. Dikkat dağıtmayan yazı stüdyosunda bölüm bölüm yaz, taslak olarak sakla, tek dokunuşla yayınla ya da yayın saatini planla. Hikaye yazmaya başlamak için takipçi sayısına ya da editör onayına gerek yok.
+
+KALDIĞIN YERDEN DEVAM ET
+Okuma ilerlemen hesabına kaydedilir; telefon değiştirsen bile bıraktığın satırdan devam edersin. Hikayeleri indir, internetsiz oku.
+
+OKUMA DENEYİMİ SENİN
+Yazı boyutu, satır aralığı ve tema senin tercihine göre. Gece hikaye okumak için tasarlanmış karanlık tema.
+
+11 DİLDE ARAYÜZ
+Türkçe, İngilizce, İspanyolca, Portekizce, Endonezce, Arapça, Almanca, Japonca, Korece ve Çince.
+
+Ücretsiz hikaye okumak, aşk romanı okumak, fanfic okumak ya da kendi romanını yazıp yayınlamak istiyorsan Bluma tam sana göre.
+
+Eksik bulduğun ya da olmasını istediğin bir şey varsa Ayarlar > Yardım & Destek'ten yaz. Hepsini okuyoruz.
+```
+
+**Play kısa açıklama** (73/80) · *Play'de indekslenir*
+```
+Ücretsiz aşk romanı, fanfic ve hikaye oku; kendi hikâyeni yaz ve yayınla.
+```
+
+
+### English (U.K.) · `en-GB` · **YENİ YEREL AYAR, Türkiye için**
+
+İndekslendiği yer: **Türkiye'nin varsayılan dili**; ayrıca Endonezya, Suudi Arabistan, BAE, Mısır'da varsayılan, Brezilya, Meksika, İspanya, Almanya, Kore, Tayvan'da ikinci dil.
+
+**Name (App Information)** (27/30)
+```
+Bluma: Read & Write Stories
+```
+
+**Subtitle (App Information)** (28/30)
+```
+Free romance, fanfic, novels
+```
+
+**Keywords** (96/100) · *Türkçe, bilerek. Türkiye'de tr alanının devamı*
+```
+kurgu,gerilim,polisiye,bilimkurgu,gençkurgu,gençlik,romanlar,şiir,edebiyat,yazma,okumak,kurtadam
+```
+
+**Promotional Text ve Description:** en-US ile aynı (aşağıda). What's New: §6 English.
+
+### English (U.S.) · `en-US`
+
+İndekslendiği yer: ABD, Japonya (ikinci dil), Kanada, Avustralya ve İngilizce varsayılan diğer ülkeler.
+
+Name `Bluma: Read & Write Stories` · Subtitle `Free romance, fanfic, novels` (değişmiyor)
+
+**Keywords** (97/100)
+```
+fanfiction,werewolf,vampire,mafia,billionaire,romantasy,fantasy,mystery,horror,teen,drama,fiction
+```
+
+**Promotional Text** (166/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0 is here: every chapter has a song, and you read new chapters live with other readers. Plus the Feed, Loyal Readers and Ask the Author. Still free, no coins.
+```
+
+**Description** (2180/4000) · *App Store + Play tam açıklama*
+```
+Free. No ads. No coins. On Bluma, if you start a story you finish it: no locked chapters, no waiting, no "unlock this part" screen.
+
+Bluma is a community for people who love reading and writing stories. Romance, fanfic, fantasy, mystery, horror and more. Have a story of your own? Write it here, publish it chapter by chapter, and meet your first reader today.
+
+NEW: EVERY CHAPTER HAS A SONG
+The author adds a song to the chapter and you listen while you read. Play it without leaving Bluma, or open it in Apple Music, YouTube or Spotify. Set the mood with rain, fireplace, café, night or sea sounds.
+
+NEW: READ WITH OTHER READERS, LIVE
+Authors can release a chapter as a premiere, with a countdown and a reminder. When it drops, everyone who finishes it meets in a one-hour live chat. No spoilers: only readers who finished the chapter can join.
+
+NEW: COMMENT ON THE LINE THAT GOT YOU
+If a sentence hits you, comment right there. See which lines other readers are commenting on.
+
+NEW: THE FEED
+Writers and readers in one place: new chapters, quotes, theories and polls from the people you follow and what's trending.
+
+NEW: LOYAL READERS AND ASK THE AUTHOR
+The five people who read a story the most become its Loyal Readers and carry the badge. Ask your favorite author a question, with your name hidden if you like, and read the answer in the Feed.
+
+WRITE YOUR OWN STORY
+Write chapter by chapter in a quiet, distraction-free studio. Save drafts, publish with one tap or schedule the time. No follower count and no approval needed.
+
+PICK UP WHERE YOU LEFT OFF
+Your reading progress is saved to your account, so you continue from the same line on a new phone. Download stories and read offline.
+
+READING, YOUR WAY
+Font size, line spacing and theme are yours to set. A dark theme built for reading at night.
+
+11 LANGUAGES
+Turkish, English, Spanish, Portuguese, Indonesian, Arabic, German, Japanese, Korean and Chinese. Most stories on Bluma are in Turkish for now; the English community is just starting, and your story could be one of the first.
+
+Bluma is young and growing fast. If something is missing or broken, write to us from Settings > Help & Support. We read every message.
+```
+
+**Play kısa açıklama** (74/80) · *Play'de indekslenir*
+```
+Read free romance, fanfic and novels, or write and publish your own story.
+```
+
+
+### Español (México) · `es-MX` (Play: `es-419`)
+
+İndekslendiği yer: Meksika, Arjantin, Kolombiya, Şili, Peru ve diğer Latin Amerika; **ABD'de de indekslenir**.
+
+Name `Bluma: Lee y Escribe Historias` · Subtitle `Novelas románticas y fanfic` (değişmiyor)
+
+**Keywords** (97/100)
+```
+romance,amor,gratis,lobos,mafia,vampiros,millonario,juvenil,fantasía,terror,misterio,cuentos,leer
+```
+
+**Promotional Text** (166/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0: cada capítulo tiene su canción y los estrenos se leen en vivo con otros lectores. Además: Feed, Lectores fieles y Pregúntale al autor. Gratis, sin monedas.
+```
+
+**Description** (2275/4000) · *App Store + Play tam açıklama*
+```
+Gratis. Sin anuncios. Sin monedas. En Bluma, si empiezas una historia la terminas: nada de capítulos bloqueados, esperas ni pantallas de "desbloquear".
+
+Bluma es una comunidad para quienes aman leer y escribir historias. Novelas románticas, fanfic, fantasía, misterio, terror y mucho más. Y si tienes una historia propia, escríbela aquí, publícala capítulo a capítulo y conoce hoy a tu primer lector.
+
+NUEVO: CADA CAPÍTULO TIENE SU CANCIÓN
+El autor añade una canción al capítulo y tú la escuchas mientras lees. Escúchala sin salir de Bluma o ábrela en Apple Music, YouTube o Spotify. Crea el ambiente con sonidos de lluvia, chimenea, café, noche o mar.
+
+NUEVO: LEE EN VIVO CON OTROS LECTORES
+El autor puede lanzar un capítulo como estreno, con cuenta regresiva y recordatorio. Cuando sale, quienes lo terminan se reúnen en un chat en vivo de una hora. Sin spoilers: solo entra quien terminó el capítulo.
+
+NUEVO: COMENTA LA FRASE QUE TE ATRAPÓ
+Si una línea te llega, coméntala justo ahí. Mira qué frases comentan los demás lectores.
+
+NUEVO: FEED
+Autores y lectores en un solo lugar: capítulos nuevos, citas, teorías y encuestas de la gente que sigues y de lo que es tendencia.
+
+NUEVO: LECTORES FIELES Y PREGÚNTALE AL AUTOR
+Las cinco personas que más leen una historia se convierten en sus Lectores fieles y llevan la insignia. Hazle una pregunta a tu autor favorito, con tu nombre oculto si quieres, y lee su respuesta en el Feed.
+
+ESCRIBE TU PROPIA HISTORIA
+Escribe capítulo a capítulo en un estudio tranquilo y sin distracciones. Guarda borradores, publica con un toque o programa la hora. No necesitas seguidores ni aprobación.
+
+CONTINÚA DONDE LO DEJASTE
+Tu progreso se guarda en tu cuenta: cambia de teléfono y sigue desde la misma línea. Descarga historias y léelas sin conexión.
+
+LEER A TU MANERA
+Tamaño de letra, interlineado y tema a tu gusto. Tema oscuro pensado para leer de noche.
+
+11 IDIOMAS
+Turco, inglés, español, portugués, indonesio, árabe, alemán, japonés, coreano y chino. Por ahora la mayoría de las historias de Bluma están en turco; la comunidad en español está empezando y tu historia puede ser de las primeras.
+
+Bluma es joven y crece rápido. Si falta algo o algo no funciona, escríbenos desde Configuración > Ayuda y soporte. Leemos todos los mensajes.
+```
+
+**Play kısa açıklama** (79/80) · *Play'de indekslenir*
+```
+Lee novelas románticas, fanfic e historias gratis. O escribe y publica la tuya.
+```
+
+
+### Español (España) · `es-ES`
+
+İndekslendiği yer: İspanya.
+
+Name `Bluma: Lee y Escribe Historias` · Subtitle `Novelas románticas y fanfic` (değişmiyor)
+
+**Keywords** (97/100)
+```
+romance,amor,gratis,lobo,mafia,vampiros,juvenil,fantasía,terror,misterio,relatos,cuentos,escribir
+```
+
+**Promotional Text** (166/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0: cada capítulo tiene su canción y los estrenos se leen en vivo con otros lectores. Además: Feed, Lectores fieles y Pregúntale al autor. Gratis, sin monedas.
+```
+
+**Description:** es-MX ile aynı (yukarıda). Play `es-ES` tam açıklaması da aynı metin.
+
+**Play kısa açıklama** (79/80) · *Play'de indekslenir*
+```
+Lee novelas románticas, fanfic e historias gratis. O escribe y publica la tuya.
+```
+
+
+### Português (Brasil) · `pt-BR`
+
+İndekslendiği yer: Brezilya; **ABD'de de indekslenir**.
+
+Name `Bluma: Ler e Escrever Romance` · Subtitle `Histórias, fanfics e contos` (değişmiyor)
+
+**Keywords** (100/100)
+```
+gratis,amor,lobisomem,vampiro,máfia,bilionário,juvenil,drama,fantasia,terror,mistério,ficção,leitura
+```
+
+**Promotional Text** (162/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0: cada capítulo tem sua música e as estreias são lidas ao vivo com outros leitores. E mais: Feed, Leitores fiéis e Pergunte ao autor. Grátis, sem moedas.
+```
+
+**Description** (2224/4000) · *App Store + Play tam açıklama*
+```
+Grátis. Sem anúncios. Sem moedas. No Bluma, se você começa uma história, vai até o fim: nada de capítulos bloqueados, espera ou telas de "desbloquear".
+
+O Bluma é uma comunidade para quem ama ler e escrever histórias. Romance, fanfic, fantasia, mistério, terror e muito mais. E se você tem uma história sua, escreva aqui, publique capítulo por capítulo e conheça hoje o seu primeiro leitor.
+
+NOVO: CADA CAPÍTULO TEM SUA MÚSICA
+O autor adiciona uma música ao capítulo e você ouve enquanto lê. Ouça sem sair do Bluma ou abra no Apple Music, no YouTube ou no Spotify. Monte o clima com sons de chuva, lareira, café, noite ou mar.
+
+NOVO: LEIA AO VIVO COM OUTROS LEITORES
+O autor pode lançar um capítulo como estreia, com contagem regressiva e lembrete. Quando ele sai, quem termina de ler entra num chat ao vivo de uma hora. Sem spoilers: só entra quem terminou o capítulo.
+
+NOVO: COMENTE A FRASE QUE TE PEGOU
+Se uma linha mexeu com você, comente bem ali. Veja quais frases os outros leitores estão comentando.
+
+NOVO: FEED
+Autores e leitores num só lugar: capítulos novos, citações, teorias e enquetes de quem você segue e do que está em alta.
+
+NOVO: LEITORES FIÉIS E PERGUNTE AO AUTOR
+As cinco pessoas que mais leem uma história viram seus Leitores fiéis e ganham o selo. Mande uma pergunta para o seu autor favorito, com o nome oculto se quiser, e leia a resposta no Feed.
+
+ESCREVA SUA PRÓPRIA HISTÓRIA
+Escreva capítulo por capítulo num estúdio tranquilo e sem distrações. Salve rascunhos, publique com um toque ou agende o horário. Não precisa de seguidores nem de aprovação.
+
+CONTINUE DE ONDE PAROU
+Seu progresso fica salvo na sua conta: troque de celular e continue da mesma linha. Baixe histórias e leia offline.
+
+LEITURA DO SEU JEITO
+Tamanho da letra, espaçamento e tema do seu jeito. Tema escuro pensado para ler à noite.
+
+11 IDIOMAS
+Turco, inglês, espanhol, português, indonésio, árabe, alemão, japonês, coreano e chinês. Por enquanto a maioria das histórias do Bluma está em turco; a comunidade em português está começando, e a sua história pode ser uma das primeiras.
+
+O Bluma é novo e cresce rápido. Se faltar algo ou algo não funcionar, escreva para nós em Configurações > Ajuda e suporte. Lemos todas as mensagens.
+```
+
+**Play kısa açıklama** (79/80) · *Play'de indekslenir*
+```
+Leia romances, fanfics e contos de graça. Ou escreva e publique a sua história.
+```
+
+
+### Português (Portugal) · `pt-PT`
+
+İndekslendiği yer: Portekiz.
+
+Name `Bluma: Ler e Escrever Romance` · Subtitle `Histórias, fanfics e contos` (değişmiyor)
+
+**Keywords** (95/100)
+```
+grátis,amor,lobisomem,vampiro,máfia,juvenil,jovem,drama,fantasia,terror,mistério,ficção,leitura
+```
+
+**Promotional Text** (165/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0: cada capítulo tem a sua música e as estreias leem-se em direto com outros leitores. E ainda: Feed, Leitores fiéis e Pergunta ao autor. Grátis, sem moedas.
+```
+
+**Description** (2236/4000) · *App Store + Play tam açıklama*
+```
+Grátis. Sem anúncios. Sem moedas. No Bluma, se começas uma história, chegas ao fim: nada de capítulos bloqueados, esperas ou ecrãs de "desbloquear".
+
+O Bluma é uma comunidade para quem gosta de ler e escrever histórias. Romance, fanfic, fantasia, mistério, terror e muito mais. E se tens uma história tua, escreve-a aqui, publica-a capítulo a capítulo e conhece hoje o teu primeiro leitor.
+
+NOVO: CADA CAPÍTULO TEM A SUA MÚSICA
+O autor junta uma música ao capítulo e tu ouves enquanto lês. Ouve-a sem sair do Bluma ou abre-a no Apple Music, no YouTube ou no Spotify. Cria o ambiente com sons de chuva, lareira, café, noite ou mar.
+
+NOVO: LÊ EM DIRETO COM OUTROS LEITORES
+O autor pode lançar um capítulo como estreia, com contagem decrescente e lembrete. Quando sai, quem o termina entra num chat em direto de uma hora. Sem spoilers: só entra quem acabou o capítulo.
+
+NOVO: COMENTA A FRASE QUE TE PRENDEU
+Se uma linha te tocou, comenta mesmo ali. Vê que frases os outros leitores estão a comentar.
+
+NOVO: FEED
+Autores e leitores num só sítio: capítulos novos, citações, teorias e sondagens de quem segues e do que está em destaque.
+
+NOVO: LEITORES FIÉIS E PERGUNTA AO AUTOR
+As cinco pessoas que mais leem uma história tornam-se os seus Leitores fiéis e recebem o distintivo. Faz uma pergunta ao teu autor favorito, com o nome oculto se quiseres, e lê a resposta no Feed.
+
+ESCREVE A TUA PRÓPRIA HISTÓRIA
+Escreve capítulo a capítulo num estúdio calmo e sem distrações. Guarda rascunhos, publica com um toque ou agenda a hora. Não precisas de seguidores nem de aprovação.
+
+CONTINUA ONDE FICASTE
+O teu progresso fica guardado na tua conta: muda de telemóvel e continua na mesma linha. Descarrega histórias e lê sem ligação.
+
+LEITURA À TUA MANEIRA
+Tamanho da letra, espaçamento e tema à tua escolha. Tema escuro pensado para ler à noite.
+
+11 IDIOMAS
+Turco, inglês, espanhol, português, indonésio, árabe, alemão, japonês, coreano e chinês. Por agora a maioria das histórias do Bluma está em turco; a comunidade em português está a começar e a tua história pode ser uma das primeiras.
+
+O Bluma é novo e está a crescer depressa. Se faltar alguma coisa ou algo não funcionar, escreve-nos em Definições > Ajuda e suporte. Lemos todas as mensagens.
+```
+
+**Play kısa açıklama** (74/80) · *Play'de indekslenir*
+```
+Lê romances, fanfics e contos grátis. Ou escreve e publica a tua história.
+```
+
+
+### Bahasa Indonesia · `id`
+
+İndekslendiği yer: Endonezya (varsayılan dil orada en-GB; Endonezce ikinci dil).
+
+Name `Bluma: Baca & Tulis Cerita` · Subtitle `Novel, fanfiksi, cerpen gratis` (değişmiyor)
+
+**Keywords** (97/100)
+```
+romantis,cinta,remaja,fantasi,horor,misteri,serigala,vampir,mafia,ceo,penulis,drama,cerbung,kisah
+```
+
+**Promotional Text** (170/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0: setiap bab punya lagunya sendiri, dan bab baru bisa dibaca langsung bareng pembaca lain. Plus Feed, Pembaca Setia, dan Tanya Penulis. Tetap gratis, tanpa koin.
+```
+
+**Description** (2353/4000) · *App Store + Play tam açıklama*
+```
+Gratis. Tanpa iklan. Tanpa koin. Di Bluma, cerita yang kamu mulai bisa kamu baca sampai tamat: tidak ada bab terkunci, tidak perlu menunggu, tidak ada layar "buka bab".
+
+Bluma adalah komunitas untuk kamu yang suka membaca dan menulis cerita. Novel romantis, fanfiksi, fantasi, misteri, horor, dan banyak lagi. Punya cerita sendiri? Tulis di sini, terbitkan bab demi bab, dan temui pembaca pertamamu hari ini.
+
+BARU: SETIAP BAB PUNYA LAGU
+Penulis menambahkan lagu ke babnya, dan kamu mendengarkannya sambil membaca. Putar tanpa keluar dari Bluma, atau buka di Apple Music, YouTube, atau Spotify. Bangun suasana dengan suara hujan, perapian, kafe, malam, atau laut.
+
+BARU: BACA LANGSUNG BARENG PEMBACA LAIN
+Penulis bisa merilis bab sebagai premiere, lengkap dengan hitung mundur dan pengingat. Saat bab terbit, yang sudah selesai membaca berkumpul di obrolan langsung selama satu jam. Tanpa spoiler: hanya yang sudah menamatkan bab yang bisa masuk.
+
+BARU: KOMENTARI KALIMAT FAVORITMU
+Kalau satu kalimat bikin kamu baper, tulis komentar tepat di situ. Lihat kalimat mana yang dikomentari pembaca lain.
+
+BARU: FEED
+Penulis dan pembaca di satu tempat: bab baru, kutipan, teori, dan polling dari orang yang kamu ikuti dan yang sedang tren.
+
+BARU: PEMBACA SETIA DAN TANYA PENULIS
+Lima orang yang paling banyak membaca sebuah cerita menjadi Pembaca Setia-nya dan mendapat lencana. Kirim pertanyaan ke penulis favoritmu, sembunyikan namamu kalau mau, lalu baca jawabannya di Feed.
+
+TULIS CERITAMU SENDIRI
+Tulis bab demi bab di studio yang tenang tanpa gangguan. Simpan draf, terbitkan dengan sekali ketuk, atau jadwalkan jamnya. Tidak perlu pengikut atau persetujuan.
+
+LANJUTKAN DARI TERAKHIR KALI
+Progres bacamu tersimpan di akunmu: ganti HP pun kamu lanjut dari baris yang sama. Unduh cerita dan baca secara offline.
+
+MEMBACA SESUAI SELERAMU
+Ukuran huruf, jarak baris, dan tema bisa kamu atur. Tema gelap yang nyaman untuk membaca malam hari.
+
+11 BAHASA
+Turki, Inggris, Spanyol, Portugis, Indonesia, Arab, Jerman, Jepang, Korea, dan Mandarin. Saat ini sebagian besar cerita di Bluma masih berbahasa Turki; komunitas berbahasa Indonesia baru dimulai, dan ceritamu bisa jadi salah satu yang pertama.
+
+Bluma masih baru dan berkembang cepat. Kalau ada yang kurang atau tidak berfungsi, tulis ke kami dari Pengaturan > Bantuan & Dukungan. Kami membaca setiap pesan.
+```
+
+**Play kısa açıklama** (78/80) · *Play'de indekslenir*
+```
+Baca novel romantis, fanfiksi, dan cerpen gratis. Atau tulis ceritamu sendiri.
+```
+
+
+### Deutsch · `de-DE`
+
+İndekslendiği yer: Almanya, Avusturya, İsviçre.
+
+Name `Bluma: Storys lesen, schreiben` · Subtitle `Liebesromane, Fanfiction` (değişmiyor)
+
+**Keywords** (94/100)
+```
+geschichten,kostenlos,werwolf,vampir,fantasy,romantasy,jugendbuch,krimi,thriller,liebe,romanze
+```
+
+**Promotional Text** (165/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0: Jedes Kapitel hat seinen Song, neue Kapitel liest du live mit anderen. Dazu der Feed, Treue Leser und Fragen an Autoren. Weiterhin kostenlos, ohne Münzen.
+```
+
+**Description** (2450/4000) · *App Store + Play tam açıklama*
+```
+Kostenlos. Ohne Werbung. Ohne Münzen. Wenn du auf Bluma eine Geschichte anfängst, liest du sie zu Ende: keine gesperrten Kapitel, kein Warten, kein „Kapitel freischalten“.
+
+Bluma ist eine Community für alle, die gern Geschichten lesen und schreiben. Liebesromane, Fanfiction, Fantasy, Mystery, Horror und mehr. Du hast selbst eine Geschichte? Schreib sie hier, veröffentliche sie Kapitel für Kapitel und triff noch heute deine ersten Leser.
+
+NEU: JEDES KAPITEL HAT SEINEN SONG
+Wer schreibt, hängt einen Song an das Kapitel, und du hörst ihn beim Lesen. Hör ihn direkt in Bluma oder öffne ihn in Apple Music, YouTube oder Spotify. Dazu Klänge von Regen, Kamin, Café, Nacht oder Meer für die passende Stimmung.
+
+NEU: LIES LIVE MIT ANDEREN
+Neue Kapitel können als Premiere erscheinen, mit Countdown und Erinnerung. Sobald das Kapitel da ist, treffen sich alle, die es fertig gelesen haben, eine Stunde lang im Live-Chat. Keine Spoiler: Rein kommt nur, wer das Kapitel beendet hat.
+
+NEU: KOMMENTIERE DEN SATZ, DER DICH PACKT
+Ein Satz trifft dich? Kommentiere genau dort. Sieh, welche Sätze andere kommentieren.
+
+NEU: FEED
+Autoren und Leser an einem Ort: neue Kapitel, Zitate, Theorien und Umfragen von Leuten, denen du folgst, und aus den Trends.
+
+NEU: TREUE LESER UND FRAGEN AN AUTOREN
+Die fünf Menschen, die eine Geschichte am meisten lesen, werden ihre Treuen Leser und tragen das Abzeichen. Stell deinen Lieblingsautoren eine Frage, auf Wunsch ohne Namen, und lies die Antwort im Feed.
+
+SCHREIB DEINE EIGENE GESCHICHTE
+Schreib Kapitel für Kapitel in einem ruhigen Studio ohne Ablenkung. Speichere Entwürfe, veröffentliche mit einem Tipp oder plane die Uhrzeit. Du brauchst weder Follower noch eine Freigabe.
+
+LIES WEITER, WO DU AUFGEHÖRT HAST
+Dein Lesefortschritt wird in deinem Konto gespeichert: neues Handy, gleiche Zeile. Lade Geschichten herunter und lies offline.
+
+LESEN, WIE DU WILLST
+Schriftgröße, Zeilenabstand und Design stellst du selbst ein. Ein dunkles Design, gemacht zum Lesen bei Nacht.
+
+11 SPRACHEN
+Türkisch, Englisch, Spanisch, Portugiesisch, Indonesisch, Arabisch, Deutsch, Japanisch, Koreanisch und Chinesisch. Die meisten Geschichten auf Bluma sind derzeit auf Türkisch; die deutschsprachige Community fängt gerade erst an, und deine Geschichte kann eine der ersten sein.
+
+Bluma ist jung und wächst schnell. Wenn dir etwas fehlt oder nicht funktioniert, schreib uns über Einstellungen > Hilfe & Support. Wir lesen jede Nachricht.
+```
+
+**Play kısa açıklama** (77/80) · *Play'de indekslenir*
+```
+Lies Liebesromane, Fanfiction und Kurzgeschichten gratis, oder schreib deine.
+```
+
+
+### العربية · `ar` (Play: `ar`)
+
+İndekslendiği yer: Suudi Arabistan, BAE, Mısır (varsayılan dil orada en-GB; Arapça ikinci dil); **ABD'de de indekslenir**.
+
+Name `بلوما: اقرأ واكتب القصص` · Subtitle `روايات رومانسية وقصص مجانية` (değişmiyor)
+
+**Keywords** (94/100)
+```
+فانفيك,خيال,رعب,غموض,ذئب,مصاصي,قراءة,كاتب,فصول,مراهقين,حب,دراما,مغامرة,عشق,أدب,حكايات,قصة,علمي
+```
+
+**Promotional Text** (145/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+بلوما 4.0: لكل فصل أغنيته، والفصول الجديدة تقرؤها مباشرةً مع قرّاء آخرين. وأيضًا: Feed والقرّاء الأوفياء واسأل الكاتب. ما زال مجانيًا وبلا عملات.
+```
+
+**Description** (1856/4000) · *App Store + Play tam açıklama*
+```
+مجاني. بلا إعلانات. بلا عملات. في بلوما، إذا بدأت قصة فستكملها حتى النهاية: لا فصول مقفلة، ولا انتظار، ولا شاشات "افتح الفصل".
+
+بلوما مجتمع لكل من يحب قراءة القصص وكتابتها. روايات رومانسية، فانفيك، فانتازيا، غموض، رعب وأكثر. وإن كانت لديك قصتك الخاصة، فاكتبها هنا وانشرها فصلًا بعد فصل، وتعرّف اليوم على أول قارئ لك.
+
+جديد: لكل فصل أغنيته
+يضيف الكاتب أغنية إلى الفصل وتستمع إليها وأنت تقرأ. استمع إليها دون مغادرة بلوما، أو افتحها في Apple Music أو YouTube أو Spotify. واصنع أجواءك بأصوات المطر والمدفأة والمقهى والليل والبحر.
+
+جديد: اقرأ مباشرةً مع قرّاء آخرين
+يستطيع الكاتب إطلاق الفصل كعرض أول مع عدّ تنازلي وتذكير. وعند صدوره يجتمع من أنهوا قراءته في دردشة مباشرة لمدة ساعة. بلا حرق للأحداث: لا يدخل الدردشة إلا من أنهى الفصل.
+
+جديد: علّق على الجملة التي أسرتك
+إذا لمستك جملة، فاكتب تعليقك عندها مباشرة، وشاهد الجمل التي يعلّق عليها القرّاء الآخرون.
+
+جديد: Feed
+الكتّاب والقرّاء في مكان واحد: فصول جديدة واقتباسات ونظريات واستطلاعات ممن تتابعهم ومن الأكثر رواجًا.
+
+جديد: القرّاء الأوفياء واسأل الكاتب
+الأشخاص الخمسة الأكثر قراءةً لقصة ما يصبحون قرّاءها الأوفياء ويحملون الشارة. أرسل سؤالًا إلى كاتبك المفضل، مع إخفاء اسمك إن شئت، واقرأ الإجابة في Feed.
+
+اكتب قصتك
+اكتب فصلًا بعد فصل في استوديو هادئ بلا مشتتات. احفظ المسودات، وانشر بلمسة واحدة أو حدّد موعد النشر. لا تحتاج إلى متابعين ولا إلى موافقة.
+
+أكمل من حيث توقفت
+يُحفظ تقدّمك في القراءة في حسابك: غيّر هاتفك وأكمل من السطر نفسه. نزّل القصص واقرأها دون اتصال.
+
+القراءة على طريقتك
+حجم الخط وتباعد الأسطر والمظهر كما تحب. مظهر داكن مصمم للقراءة ليلًا.
+
+11 لغة
+التركية والإنجليزية والإسبانية والبرتغالية والإندونيسية والعربية والألمانية واليابانية والكورية والصينية. معظم القصص في بلوما حاليًا باللغة التركية؛ مجتمع القرّاء والكتّاب بالعربية في بدايته، وقد تكون قصتك من أوائل القصص.
+
+بلوما تطبيق جديد ينمو بسرعة. إن وجدت شيئًا ناقصًا أو لا يعمل، راسلنا من الإعدادات > المساعدة والدعم. نقرأ كل رسالة.
+```
+
+**Play kısa açıklama** (71/80) · *Play'de indekslenir*
+```
+اقرأ روايات رومانسية وفانفيك وقصصًا قصيرة مجانًا، أو اكتب قصتك وانشرها.
+```
+
+
+### 日本語 · `ja` (Play: `ja-JP`)
+
+İndekslendiği yer: Japonya (en-US ikinci dil).
+
+Name `Bluma: 小説を読む・書く` · Subtitle `恋愛小説・二次創作が無料` (değişmiyor)
+
+**Keywords** (92/100)
+```
+ファンタジー,ラノベ,ホラー,ミステリー,ウェブ小説,読書,執筆,連載,青春,異世界,悪役令嬢,短編,BL,ロマンス,溺愛,夢小説,オリジナル,SF,純愛,学園,創作,ネット小説,恋愛
+```
+
+**Promotional Text** (72/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0：すべての章に一曲、新しい章はほかの読者とリアルタイムで。Feed、常連読者、作者への質問も登場。これからも無料、コインなし。
+```
+
+**Description** (1029/4000) · *App Store + Play tam açıklama*
+```
+無料。広告なし。コインなし。Blumaでは、読み始めた物語を最後まで読めます。ロックされた話も、待ち時間も、「この話を解放」画面もありません。
+
+Blumaは、物語を読むのも書くのも好きな人のためのコミュニティです。恋愛小説、二次創作、ファンタジー、ミステリー、ホラーなど。自分の物語があるなら、ここで書いて一話ずつ公開し、今日最初の読者に出会いましょう。
+
+新機能：すべての章に一曲を
+作者が章に曲を添え、あなたは読みながら聴けます。Blumaから離れずに再生することも、Apple Music、YouTube、Spotifyで開くこともできます。雨、暖炉、カフェ、夜、海の環境音で読書の雰囲気も作れます。
+
+新機能：ほかの読者とリアルタイムで読む
+作者は新しい章をカウントダウンとリマインダー付きのプレミア公開にできます。公開されたら、読み終えた人同士で1時間のライブチャット。ネタバレなし：チャットに入れるのは章を読み終えた人だけです。
+
+新機能：心に刺さった一文にコメント
+響いた一文に、その場でコメント。ほかの読者がどの文にコメントしているかも見られます。
+
+新機能：Feed
+作者と読者が一つの場所に。新しい章、引用、考察、アンケートを、フォロー中の人とトレンドから。
+
+新機能：常連読者と作者への質問
+ある作品を最も多く読んだ5人が、その作品の常連読者としてバッジを持ちます。好きな作者に質問を送り（名前は隠せます）、答えはFeedで読めます。
+
+あなたの物語を書こう
+気が散らない静かなスタジオで一話ずつ執筆。下書きを保存し、ワンタップで公開、または公開時間を予約。フォロワー数も審査も必要ありません。
+
+続きからすぐ読める
+読書の進み具合はアカウントに保存。機種変更しても同じ行から続けられます。作品をダウンロードしてオフラインでも読めます。
+
+自分好みの読書
+文字サイズ、行間、テーマを自由に設定。夜の読書のためのダークテーマ。
+
+11言語に対応
+トルコ語、英語、スペイン語、ポルトガル語、インドネシア語、アラビア語、ドイツ語、日本語、韓国語、中国語。現在Blumaの作品の多くはトルコ語です。日本語のコミュニティはこれからなので、あなたの作品が最初の一つになるかもしれません。
+
+Blumaは生まれたばかりで、急成長中です。足りない機能や不具合があれば、設定 > ヘルプとサポートからお知らせください。すべてのメッセージを読んでいます。
+```
+
+**Play kısa açıklama** (38/80) · *Play'de indekslenir*
+```
+恋愛小説・二次創作・短編が無料で読み放題。自分の小説を書いて公開もできます。
+```
+
+
+### 한국어 · `ko` (Play: `ko-KR`)
+
+İndekslendiği yer: Kore; **ABD'de de indekslenir**.
+
+Name `Bluma: 웹소설 읽고 쓰기` · Subtitle `로맨스·판타지·팬픽 무료` (değişmiyor)
+
+**Keywords** (93/100)
+```
+소설,연재,로판,미스터리,공포,독서,글쓰기,단편,BL,현판,무협,학원물,성장물,힐링,판타지소설,이야기,책,연애소설,추리소설,창작,소설쓰기,첫사랑,로맨스판타지,회귀,빙의
+```
+
+**Promotional Text** (86/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0: 회차마다 한 곡, 새 회차는 다른 독자와 실시간으로. Feed, 단골 독자, 작가에게 질문하기도 추가됐어요. 여전히 무료, 코인 없음.
+```
+
+**Description** (1174/4000) · *App Store + Play tam açıklama*
+```
+무료. 광고 없음. 코인 없음. Bluma에서는 읽기 시작한 이야기를 끝까지 읽을 수 있어요. 잠긴 회차도, 기다림도, '회차 열기' 화면도 없어요.
+
+Bluma는 이야기를 읽고 쓰는 걸 좋아하는 사람들의 커뮤니티예요. 로맨스, 팬픽, 판타지, 미스터리, 공포 등. 나만의 이야기가 있다면 여기서 쓰고, 한 회씩 연재하고, 오늘 첫 독자를 만나 보세요.
+
+새 기능: 회차마다 한 곡
+작가가 회차에 노래를 붙이면 읽으면서 들을 수 있어요. Bluma를 떠나지 않고 듣거나 Apple Music, YouTube, Spotify에서 열 수 있어요. 비, 벽난로, 카페, 밤, 바다 소리로 읽는 분위기도 만들 수 있어요.
+
+새 기능: 다른 독자와 실시간으로 읽기
+작가는 새 회차를 카운트다운과 알림이 있는 프리미어로 공개할 수 있어요. 공개되면 다 읽은 사람들이 1시간 동안 라이브 채팅에서 만나요. 스포일러 걱정 없어요: 회차를 다 읽은 사람만 들어올 수 있어요.
+
+새 기능: 마음에 남은 문장에 댓글
+와닿은 문장에 바로 댓글을 남기고, 다른 독자들이 어떤 문장에 댓글을 다는지 보세요.
+
+새 기능: Feed
+작가와 독자가 한곳에: 새 회차, 인용, 추측, 투표를 팔로우한 사람들과 인기 소식에서.
+
+새 기능: 단골 독자와 작가에게 질문하기
+한 작품을 가장 많이 읽은 5명이 그 작품의 단골 독자가 되어 배지를 달아요. 좋아하는 작가에게 질문을 보내고(이름은 숨길 수 있어요), 답은 Feed에서 읽어요.
+
+나만의 이야기 쓰기
+방해 없는 조용한 스튜디오에서 한 회씩 써 보세요. 임시저장하고, 한 번에 발행하거나 시간을 예약할 수 있어요. 팔로워 수도 승인도 필요 없어요.
+
+읽던 곳부터 이어서
+읽기 진행 상황은 계정에 저장돼요. 휴대폰을 바꿔도 같은 줄부터 이어서 읽을 수 있어요. 작품을 다운로드해 오프라인으로도 읽어요.
+
+내 방식대로 읽기
+글자 크기, 줄 간격, 테마를 원하는 대로. 밤에 읽기 좋은 다크 테마.
+
+11개 언어 지원
+터키어, 영어, 스페인어, 포르투갈어, 인도네시아어, 아랍어, 독일어, 일본어, 한국어, 중국어. 현재 Bluma의 작품은 대부분 터키어예요. 한국어 커뮤니티는 이제 막 시작했으니 당신의 작품이 첫 작품이 될 수도 있어요.
+
+Bluma는 새롭고 빠르게 성장하고 있어요. 부족하거나 안 되는 게 있다면 설정 > 도움말 및 지원에서 알려 주세요. 모든 메시지를 읽어요.
+```
+
+**Play kısa açıklama** (42/80) · *Play'de indekslenir*
+```
+로맨스·판타지·팬픽 웹소설을 무료로 읽고, 내 소설도 직접 쓰고 연재하세요.
+```
+
+
+### 繁體中文 · `zh-Hant` (Play: `zh-TW`)
+
+İndekslendiği yer: Tayvan, Hong Kong; **ABD'de de indekslenir**. Çin anakarası kapalı kalır (NPPA)..
+
+Name `Bluma: 小說閱讀與寫作` · Subtitle `言情·奇幻·同人 免費看` (değişmiyor)
+
+**Keywords** (93/100)
+```
+網文,連載,恐怖,懸疑,古言,現言,短篇,穿越,重生,校園,總裁,原創,輕小說,故事,愛情,虐戀,甜寵,爽文,追更,宮鬥,武俠,青春,治癒,現代言情,古代言情,言情小說,奇幻小說,同人文
+```
+
+**Promotional Text** (62/170) · *inceleme gerektirmez, istediğin an değiştir*
+```
+Bluma 4.0：每一章都有一首歌，新章節和其他讀者即時一起讀。還有 Feed、忠實讀者和向作者提問。依然免費、沒有代幣。
+```
+
+**Description** (799/4000) · *App Store + Play tam açıklama*
+```
+免費。無廣告。無代幣。在 Bluma，開始讀的故事就能讀到最後：沒有鎖住的章節、不用等待，也沒有「解鎖本章」畫面。
+
+Bluma 是喜歡讀故事、寫故事的人的社群。言情、同人、奇幻、懸疑、恐怖等各種類型。如果你也有自己的故事，就在這裡寫下來，一章一章發表，今天就遇見你的第一位讀者。
+
+新功能：每一章都有一首歌
+作者可以為章節配上一首歌，讓你邊讀邊聽。不用離開 Bluma 就能播放，也可以在 Apple Music、YouTube 或 Spotify 開啟。還能用雨聲、壁爐、咖啡館、夜晚和海浪的聲音營造閱讀氛圍。
+
+新功能：和其他讀者即時一起讀
+作者可以用倒數計時和提醒，把新章節設為首映。章節發布後，讀完的人會在一小時的即時聊天室相聚。不怕劇透：只有讀完該章的人才能進入。
+
+新功能：在打動你的句子留言
+被某一句話打動了？就在那句留言，也能看到其他讀者在哪些句子留言。
+
+新功能：Feed
+作者和讀者都在這裡：新章節、摘句、推理和投票，來自你追蹤的人和熱門話題。
+
+新功能：忠實讀者與向作者提問
+讀某部作品最多的五個人，會成為它的忠實讀者並獲得徽章。向喜歡的作者提問（可以隱藏名字），在 Feed 看回答。
+
+寫你自己的故事
+在安靜、不受干擾的寫作室一章一章寫。儲存草稿，一鍵發表或預約時間。不需要追蹤者，也不需要審核。
+
+從上次的地方繼續
+閱讀進度會存在你的帳號裡，換手機也能從同一行繼續。下載故事，離線也能讀。
+
+用你的方式閱讀
+字體大小、行距和主題隨你調整。專為夜間閱讀設計的深色主題。
+
+支援 11 種語言
+土耳其語、英語、西班牙語、葡萄牙語、印尼語、阿拉伯語、德語、日語、韓語和中文。目前 Bluma 上的故事大多是土耳其語；中文社群才剛起步，你的故事可能是第一批。
+
+Bluma 很新，也成長得很快。如果有缺少的功能或問題，請到「設置 › 幫助與支持」告訴我們。每則訊息我們都會讀。
+```
+
+**Play kısa açıklama** (29/80) · *Play'de indekslenir*
+```
+免費閱讀言情、奇幻、同人小說，也能自己寫作、一章一章發表。
+```
+
 
 ---
 
