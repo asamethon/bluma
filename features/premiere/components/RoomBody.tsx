@@ -26,7 +26,8 @@ export function RoomBody({ view, onComments }: Props) {
   return (
     // Kaldırma stili hep bağlı: koşullu bırakılırsa Reanimated son transform'u tutar (oda klavye
     // açıkken kapanınca gövde yukarıda takılı kalıyordu). Yazma alanı gidince klavye kapanır, pay 0'a iner.
-    <Animated.View style={[styles.root, keyboard.lift]}>
+    // Android'de edge-to-edge yüzünden pencere klavyeyle küçülmez: `resize` gövdeyi klavye kadar daraltır.
+    <Animated.View style={[styles.root, keyboard.lift, keyboard.resize]}>
       {open ? <RoomPresence view={view} /> : <RoomClosedBanner view={view} onComments={onComments} />}
       <MessageList chapterId={view.chapterId} onMore={actions.onMore} />
       {open ? (
