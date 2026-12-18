@@ -48,6 +48,8 @@ export const createCommentsChromeStyles = (colors: Theme['colors']) =>
       color: colors.textSecondary,
     },
     activeFilterText: { color: '#fff' },
+    // Liste + yazma alanı kabuğu (Android'de klavye kadar daralır, bkz. useKeyboardLift).
+    body: { flex: 1 },
     commentsList: {
       flex: 1,
       paddingHorizontal: 20,

@@ -31,6 +31,6 @@ export function useScrollToComment(listRef: RefObject<List>, rows: readonly Thre
       subscription.remove();
       scrollListTo(listRef.current, at);
     });
-    setTimeout(() => subscription.remove(), 1500);
+    setTimeout(() => subscription.remove(), 3000);
   }, [listRef, rows]);
 }

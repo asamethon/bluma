@@ -509,7 +509,6 @@
       "failed": "댓글을 불러오지 못했어요.",
       "placeholder": "이 문단에 댓글 쓰기…",
       "replyPlaceholder": "답글 쓰기…",
-      "replyingTo": "{{name}}님에게 답글",
       "reply": "답글",
       "author": "작가",
       "send": "보내기",
@@ -596,7 +595,7 @@
     "viewReplies_other": "답글 {{count}}개 더 보기",
     "hideReplies": "답글 숨기기",
     "sending": "보내는 중…",
-    "replyingToHandle": "{{name}}님에게 답글 작성 중",
+    "replyingTo": "{{name}}님에게 답글",
     "deleteThreadConfirm": "이 댓글과 모든 답글을 삭제할까요?"
   },
   "storyScreen": {

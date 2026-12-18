@@ -12,7 +12,11 @@ interface StoryState {
   currentStory: Story | null;
   storyComments: Comment[];
   storyCommentsHasMore: boolean;
-  /** Silinmekte olan yorumlar: listelerden iyimser olarak gizlenir, hata olursa geri gelir. */
+  /**
+   * Silinen ya da silinmekte olan yorumlar: listelerden anında gizlenir. Başarıda kayıt
+   * kalır (belge yok; dinleyici yeni listeyi geç getirse de eski hâl bir an bile görünmez),
+   * hata olursa silinir ve yorum geri gelir.
+   */
   deletingComments: Record<string, true>;
   /** Okurun beğendiği yorumlar (kalp dolu): yorum dinleyicisi `likes/{uid}` kaydından okur. */
   likedComments: Record<string, true>;
@@ -64,7 +68,7 @@ const storySlice = createSlice({
     commentDeleteStarted(state, action: PayloadAction<string>) {
       state.deletingComments[action.payload] = true;
     },
-    commentDeleteSettled(state, action: PayloadAction<string>) {
+    commentDeleteFailed(state, action: PayloadAction<string>) {
       delete state.deletingComments[action.payload];
     },
     commentLikesLoaded(state, action: PayloadAction<string[]>) {
@@ -78,7 +82,7 @@ const storySlice = createSlice({
 });
 
 export const {
-  patchStory, setDownloadProgress, clearDownloadProgress, commentDeleteStarted, commentDeleteSettled,
+  patchStory, setDownloadProgress, clearDownloadProgress, commentDeleteStarted, commentDeleteFailed,
   commentLikesLoaded, commentLikeSet,
 } = storySlice.actions;
 export default storySlice.reducer;

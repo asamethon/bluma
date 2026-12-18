@@ -26,7 +26,7 @@ describe('paragraf yorumu beğenisi (optimistic)', () => {
     let state = reduce(initialParagraphComments, { type: 'comments', value: [comment(1)] });
     state = reduce(state, { type: 'sort', value: 'recent' });
     expect(state.comments).toBeNull();
-    state = reduce({ ...state, draft: 'x', replyTo: { rootId: 'c0', commentId: 'c0', name: '@a' } }, { type: 'sent', id: 'n1' });
+    state = reduce({ ...state, draft: 'x', replyTo: { rootId: 'c0', commentId: 'c0', name: 'A' } }, { type: 'send', comment: { id: 'n1' } as Comment });
     expect(state.draft).toBe('');
     expect(state.replyTo).toBeNull();
   });
@@ -34,7 +34,7 @@ describe('paragraf yorumu beğenisi (optimistic)', () => {
 
 describe('paragraf yorumu thread kuralları (genel listeyle aynı)', () => {
   it('yanıta yanıt: hedef thread kökü, girdinin başına @etiket; iptalde etiket gider', () => {
-    const target = { rootId: 'root', commentId: 'r1', name: '@ayse' };
+    const target = { rootId: 'root', commentId: 'r1', name: 'Ayşe Kaya', mention: 'ayse' };
     let state = reduce(initialParagraphComments, { type: 'reply', value: target, mention: 'ayse' });
     expect(state.replyTo?.rootId).toBe('root');
     expect(state.draft).toBe('@ayse ');
@@ -46,7 +46,19 @@ describe('paragraf yorumu thread kuralları (genel listeyle aynı)', () => {
     expect(state.expanded).toEqual({ root: true });
     state = reduce(state, { type: 'toggle', rootId: 'root' });
     expect(state.expanded).toEqual({});
-    state = reduce(state, { type: 'sent', id: 'n1' });
+    state = reduce(state, { type: 'send', comment: { id: 'n1' } as Comment });
     expect(state.mine).toEqual(['n1']);
+  });
+  it('iyimser gönderim: satır hemen eklenir, onayda bekleyenden düşer, hatada metin ve hedef geri gelir', () => {
+    const replyTo = { rootId: 'root', commentId: 'r1', name: 'Ayşe', mention: 'ayse' };
+    let state = reduce({ ...initialParagraphComments, draft: '@ayse selam', replyTo }, { type: 'send', comment: { id: 'n1' } as Comment });
+    expect(state.sending.map(item => item.id)).toEqual(['n1']);
+    expect(state.draft).toBe('');
+    expect(reduce(state, { type: 'sent', id: 'n1' }).sending).toEqual([]);
+    state = reduce(state, { type: 'sendFailed', id: 'n1', content: '@ayse selam', replyTo });
+    expect(state.sending).toEqual([]);
+    expect(state.mine).toEqual([]);
+    expect(state.draft).toBe('@ayse selam');
+    expect(state.replyTo).toEqual(replyTo);
   });
 });

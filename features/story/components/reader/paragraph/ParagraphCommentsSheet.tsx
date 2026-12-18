@@ -7,6 +7,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useParagraphComments } from '../../../hooks/useParagraphComments';
+import { useReplyFocus } from '../../../hooks/useReplyFocus';
 import { FOLD_AFTER, visibleReplies } from '../../../utils/commentThreads';
 import { RepliesToggle } from '../../comments/RepliesToggle';
 import type { ParagraphTarget } from '../../../utils/paragraphComments';
@@ -36,7 +37,13 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
   const data = useParagraphComments({ storyId, chapterId, chapterIndex, target });
   const [reporting, setReporting] = useState<Comment | null>(null);
   const palette = { surface: colors.surface, text: colors.text, textSecondary: colors.textSecondary, border: colors.border };
-  const { userId, like, remove, confirmRemove, reply, toggle } = data;
+  const { userId, like, remove, confirmRemove, reply: replyTo, toggle } = data;
+  const { listRef, inputRef, focus } = useReplyFocus(data.thread);
+  const reply = useCallback((comment: Comment) => {
+    if (!userId) return replyTo(comment); // Misafir: giriş kapısı açılır, odak yok.
+    replyTo(comment);
+    focus(comment);
+  }, [focus, replyTo, userId]);
   const pinned = new Set(data.mine);
 
   // iOS iç içe Alert'i düşürür (ilki kapanırken ikincisi açılmaz): kendi yorumunda menü
@@ -67,6 +74,7 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
           authorId={authorId}
           likes={data.likesOf(item)}
           liked={data.isLiked(item.id)}
+          sending={data.sendingIds.has(item.id)}
           onLike={like}
           onReply={reply}
           onMore={more}
@@ -79,6 +87,7 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
             authorId={authorId}
             likes={data.likesOf(child)}
             liked={data.isLiked(child.id)}
+            sending={data.sendingIds.has(child.id)}
             reply
               onLike={like}
             onReply={reply}
@@ -112,7 +121,9 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
         <ActivityIndicator style={styles.state} color={colors.textSecondary} />
       ) : (
         <FlatList
+          ref={listRef}
           data={data.thread}
+          onScrollToIndexFailed={() => listRef.current?.scrollToEnd({ animated: true })}
           keyExtractor={item => item.id}
           renderItem={renderItem}
           keyboardShouldPersistTaps="handled"
@@ -137,12 +148,12 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
         colors={colors}
         draft={data.draft}
         replyTo={data.replyTo}
-        submitting={data.submitting}
         guest={!userId}
         onFocusGuest={() => requireAuth('comment')}
         onChange={data.setDraft}
+        inputRef={inputRef}
         onCancelReply={data.cancelReply}
-        onSubmit={() => void data.submit()}
+        onSubmit={data.submit}
       />
       <ReportSheet
         visible={!!reporting}

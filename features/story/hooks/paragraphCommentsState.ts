@@ -1,6 +1,7 @@
 import type { Comment, User } from '@/types';
 import { nextLike, settleLikes as settle, shownLikes, type PendingLike } from '../utils/commentLikes';
 import { draftForReply, type ReplyTarget } from '../utils/commentReply';
+import { sendFailed, sendSettled, sendStarted } from '../utils/commentSending';
 import type { ParagraphSort } from '../utils/paragraphComments';
 
 export type ParagraphCommentsState = {
@@ -12,10 +13,10 @@ export type ParagraphCommentsState = {
   pending: Record<string, PendingLike>;
   replyTo: ReplyTarget | null;
   draft: string;
-  submitting: boolean;
   /** Açılmış thread'ler (kök kimliği). */
   expanded: Record<string, true>;
-  /** Okurun bu oturumda yazdığı yanıtlar: katlı thread'de de görünür kalır. */
+  /** İyimser gönderimler ve okurun bu oturumda yazdıkları (ana ekranla aynı: `commentSending`). */
+  sending: Comment[];
   mine: string[];
 };
 
@@ -31,12 +32,13 @@ export type ParagraphCommentsAction =
   | { type: 'reply'; value: ReplyTarget | null; mention?: string }
   | { type: 'toggle'; rootId: string }
   | { type: 'draft'; value: string }
-  | { type: 'submitting'; value: boolean }
-  | { type: 'sent'; id: string };
+  | { type: 'send'; comment: Comment }
+  | { type: 'sent'; id: string }
+  | { type: 'sendFailed'; id: string; content: string; replyTo: ReplyTarget | null };
 
 export const initialParagraphComments: ParagraphCommentsState = {
   sort: 'popular', comments: null, failed: false, users: {}, liked: {}, pending: {},
-  replyTo: null, draft: '', submitting: false, expanded: {}, mine: [],
+  replyTo: null, draft: '', expanded: {}, sending: [], mine: [],
 };
 
 export function paragraphCommentsReducer(
@@ -87,8 +89,9 @@ export function paragraphCommentsReducer(
       return { ...state, expanded };
     }
     case 'draft': return { ...state, draft: action.value };
-    case 'submitting': return { ...state, submitting: action.value };
-    case 'sent': return { ...state, draft: '', replyTo: null, mine: [...state.mine, action.id] };
+    case 'send': return { ...state, ...sendStarted(state, action.comment), draft: '' };
+    case 'sent': return { ...state, ...sendSettled(state, action.id) };
+    case 'sendFailed': return { ...state, ...sendFailed(state, state.draft, action) };
   }
 }
 

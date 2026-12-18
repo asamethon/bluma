@@ -531,7 +531,6 @@
       "failed": "Yorumlar yüklenemedi.",
       "placeholder": "Bu paragrafa yorum yaz…",
       "replyPlaceholder": "Yanıtını yaz…",
-      "replyingTo": "{{name}} adlı kişiye yanıt",
       "reply": "Yanıtla",
       "author": "Yazar",
       "send": "Gönder",
@@ -618,7 +617,7 @@
     "viewReplies_other": "{{count}} yanıtı gör",
     "hideReplies": "Yanıtları gizle",
     "sending": "Gönderiliyor…",
-    "replyingToHandle": "{{name}} kişisine yanıt veriyorsun",
+    "replyingTo": "Yanıtlanan: {{name}}",
     "deleteThreadConfirm": "Bu yorum ve altındaki bütün yanıtlar silinsin mi?"
   },
   "storyScreen": {

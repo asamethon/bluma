@@ -18,6 +18,8 @@ type Props = {
   liked: boolean;
   /** Yanıt satırı: genel listeyle aynı ölçüler (24 avatar, tek sabit girinti, küçük yazı). */
   reply?: boolean;
+  /** İyimser gönderim: soluk, "gönderiliyor", aksiyonsuz (ana ekranla aynı). */
+  sending: boolean;
   onLike: (comment: Comment) => void;
   onReply: (comment: Comment) => void;
   onMore: (comment: Comment) => void;
@@ -30,16 +32,18 @@ type Props = {
  * Sadık Okur rozeti hikâyenin listesinden (PR 4.11, karar §10-11).
  */
 export const ParagraphCommentRow = memo(function ParagraphCommentRow(props: Props) {
-  const { comment, colors, reply } = props;
+  const { comment, colors, reply, sending } = props;
   const { t } = useTranslation();
   const name = comment.user.displayName || comment.user.username || t('common.anonymous');
   const isAuthor = !!props.authorId && comment.userId === props.authorId;
 
   return (
     <Pressable
-      onLongPress={() => props.onMore(comment)}
+      // Uzun basış ek kısayol: satır tek erişilebilirlik öğesine birleşmesin, düğmeler ayrı okunsun.
+      accessible={false}
+      onLongPress={sending ? undefined : () => props.onMore(comment)}
       delayLongPress={350}
-      style={[styles.row, reply && styles.reply]}
+      style={[styles.row, reply && styles.reply, sending && styles.sending]}
     >
       <Avatar uri={comment.user.profileImage} name={name} size={reply ? CommentLayout.replyAvatar : CommentLayout.rootAvatar} shape="circle" />
       <View style={styles.body}>
@@ -50,19 +54,21 @@ export const ParagraphCommentRow = memo(function ParagraphCommentRow(props: Prop
               <Text variant="labelSm" color={colors.onAccentSoft}>{t('reader.paragraphSheet.author')}</Text>
             </View>
           ) : <LoyalReaderBadge storyId={comment.storyId} userId={comment.userId} />}
-          <Text variant="caption" color={colors.textSecondary}>· {formatRelativeTime(comment.createdAt)}</Text>
+          <Text variant="caption" color={colors.textSecondary}>
+            {sending ? t('commentsScreen.sending') : `· ${formatRelativeTime(comment.createdAt)}`}
+          </Text>
           <View style={styles.spacer} />
-          <Pressable
+          {sending ? null : <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('reader.paragraphSheet.more')}
             hitSlop={12}
             onPress={() => props.onMore(comment)}
           >
             <Ionicons name="ellipsis-horizontal" size={16} color={colors.textSecondary} />
-          </Pressable>
+          </Pressable>}
         </View>
         <Text variant="body" color={colors.text} style={[styles.content, reply && styles.replyContent]}>{comment.content}</Text>
-        <View style={styles.actions}>
+        {sending ? <View style={styles.actions} /> : <View style={styles.actions}>
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ selected: props.liked }}
@@ -86,7 +92,7 @@ export const ParagraphCommentRow = memo(function ParagraphCommentRow(props: Prop
           >
             <Text variant="caption" color={colors.textSecondary}>{t('reader.paragraphSheet.reply')}</Text>
           </Pressable>
-        </View>
+        </View>}
       </View>
     </Pressable>
   );
@@ -102,6 +108,7 @@ const styles = StyleSheet.create({
   spacer: { flex: 1 },
   content: { marginTop: 2 },
   replyContent: { fontSize: 14, lineHeight: 20 },
+  sending: { opacity: 0.55 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 18, height: 34 },
   action: { flexDirection: 'row', alignItems: 'center', gap: 5 },
 });

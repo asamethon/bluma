@@ -1,6 +1,7 @@
 import type { Comment } from '@/types';
 import { nextLike, type PendingLike } from '../utils/commentLikes';
 import { draftForReply, type ReplyTarget } from '../utils/commentReply';
+import { sendFailed, sendSettled, sendStarted } from '../utils/commentSending';
 
 export type { ReplyTarget };
 export type ReportTarget = { targetId: string; reportedUserId?: string } | null;
@@ -8,9 +9,7 @@ export type ReportTarget = { targetId: string; reportedUserId?: string } | null;
 export type CommentsScreenState = {
   content: string;
   replyTo: ReplyTarget | null;
-  /** İyimser gönderimler: sunucu onaylayana kadar listede "gönderiliyor". */
   sending: Comment[];
-  /** Bu oturumda gönderilenler: katlı thread'de de görünür kalır. */
   mine: string[];
   expanded: Record<string, true>;
   likes: Record<string, PendingLike>;
@@ -49,22 +48,12 @@ export function commentsScreenReducer(state: CommentsScreenState, action: Commen
       replyTo: action.value,
       content: draftForReply(state.content, state.replyTo, action.value, action.mention),
     };
-    case 'send': return {
-      ...state,
-      sending: [...state.sending, action.comment],
-      mine: [...state.mine, action.comment.id],
-      content: '',
-      replyTo: null,
-    };
-    case 'sent': return { ...state, sending: state.sending.filter(item => item.id !== action.id) };
-    // Gönderilemedi: satır kalkar, metin ve yanıt hedefi girdiye geri konur.
-    case 'sendFailed': return {
-      ...state,
-      sending: state.sending.filter(item => item.id !== action.id),
-      mine: state.mine.filter(id => id !== action.id),
-      content: state.content.trim() ? state.content : action.content,
-      replyTo: state.content.trim() ? state.replyTo : action.replyTo,
-    };
+    case 'send': return { ...state, ...sendStarted(state, action.comment), content: '' };
+    case 'sent': return { ...state, ...sendSettled(state, action.id) };
+    case 'sendFailed': {
+      const { draft, ...rest } = sendFailed(state, state.content, action);
+      return { ...state, ...rest, content: draft };
+    }
     case 'toggle': return {
       ...state,
       expanded: state.expanded[action.rootId] ? without(state.expanded, action.rootId) : { ...state.expanded, [action.rootId]: true },
@@ -78,25 +67,4 @@ export function commentsScreenReducer(state: CommentsScreenState, action: Commen
     case 'report': return { ...state, reportTarget: action.value };
     case 'filter': return { ...state, filterChapter: action.value };
   }
-}
-
-/**
- * İyimser gönderimleri thread'lere katar: kök yorum en üste, yanıt thread'inin sonuna.
- * Dinleyici aynı kimliği getirdiyse (yerel yazım) bekleyen kopya eklenmez. Kökü listede
- * olmayan yanıt (süzülmüş thread) gösterilmez. Eklenecek yoksa aynı dizi döner.
- */
-export function withSending(roots: Comment[], sending: readonly Comment[]): Comment[] {
-  if (!sending.length) return roots;
-  const present = new Set(roots.flatMap(root => [root.id, ...(root.replies ?? []).map(reply => reply.id)]));
-  const fresh = sending.filter(item => !present.has(item.id));
-  if (!fresh.length) return roots;
-  const replies = new Map<string, Comment[]>();
-  for (const item of fresh) {
-    if (item.parentId) replies.set(item.parentId, [...(replies.get(item.parentId) ?? []), item]);
-  }
-  const top = fresh.filter(item => !item.parentId).reverse();
-  return [
-    ...top,
-    ...roots.map(root => (replies.has(root.id) ? { ...root, replies: [...(root.replies ?? []), ...replies.get(root.id)!] } : root)),
-  ];
 }

@@ -509,7 +509,6 @@
       "failed": "Komentar tidak bisa dimuat.",
       "placeholder": "Komentari paragraf ini…",
       "replyPlaceholder": "Tulis balasanmu…",
-      "replyingTo": "Membalas {{name}}",
       "reply": "Balas",
       "author": "Penulis",
       "send": "Kirim",
@@ -596,7 +595,7 @@
     "viewReplies_other": "Lihat {{count}} balasan lagi",
     "hideReplies": "Sembunyikan balasan",
     "sending": "Mengirim…",
-    "replyingToHandle": "Membalas {{name}}",
+    "replyingTo": "Membalas {{name}}",
     "deleteThreadConfirm": "Hapus komentar ini beserta semua balasannya?"
   },
   "storyScreen": {

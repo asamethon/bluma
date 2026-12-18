@@ -509,7 +509,6 @@
       "failed": "تعذّر تحميل التعليقات.",
       "placeholder": "علّق على هذه الفقرة…",
       "replyPlaceholder": "اكتب ردّك…",
-      "replyingTo": "الرد على {{name}}",
       "reply": "ردّ",
       "author": "الكاتب",
       "send": "إرسال",
@@ -596,7 +595,7 @@
     "viewReplies_other": "عرض {{count}} ردود أخرى",
     "hideReplies": "إخفاء الردود",
     "sending": "جارٍ الإرسال…",
-    "replyingToHandle": "ترد على {{name}}",
+    "replyingTo": "ردًا على {{name}}",
     "deleteThreadConfirm": "هل تريد حذف هذا التعليق وجميع الردود عليه؟"
   },
   "storyScreen": {

@@ -2,8 +2,8 @@ import type { Comment } from '@/types';
 import {
   commentsScreenReducer as reduce,
   initialCommentsScreen,
-  withSending,
 } from '@/features/story/hooks/commentsScreenState';
+import { withSending } from '@/features/story/utils/commentSending';
 import { nextLike, shownLikes } from '@/features/story/utils/commentLikes';
 
 const comment = (id: string, parentId?: string, replies: Comment[] = []): Comment => ({
@@ -74,11 +74,11 @@ describe('iyimser beğeni', () => {
 });
 
 describe('yanıt hedefi', () => {
-  const target = { rootId: 'a', commentId: 'a1', name: '@ayse' };
+  const target = { rootId: 'a', commentId: 'a1', name: 'Ayşe Kaya', mention: 'ayse' };
   test('yanıta yanıt: başa @etiket, önceki etiket değişir, yazılan kalır', () => {
     let state = reduce({ ...initialCommentsScreen(false), content: 'harika' }, { type: 'reply', value: target, mention: 'ayse' });
     expect(state.content).toBe('@ayse harika');
-    state = reduce(state, { type: 'reply', value: { ...target, name: '@mert' }, mention: 'mert' });
+    state = reduce(state, { type: 'reply', value: { ...target, name: 'Mert', mention: 'mert' }, mention: 'mert' });
     expect(state.content).toBe('@mert harika');
   });
   test('köke yanıt metne dokunmaz', () => {
@@ -87,7 +87,7 @@ describe('yanıt hedefi', () => {
 });
 
 describe('yanıt iptali', () => {
-  const target = { rootId: 'a', commentId: 'a1', name: '@ayse' };
+  const target = { rootId: 'a', commentId: 'a1', name: 'Ayşe Kaya', mention: 'ayse' };
   test('yalnız otomatik @etiket kaldıysa girdi temizlenir; yazılan kalır', () => {
     const tagged = reduce(initialCommentsScreen(false), { type: 'reply', value: target, mention: 'ayse' });
     expect(reduce(tagged, { type: 'reply', value: null }).content).toBe('');

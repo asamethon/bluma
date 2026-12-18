@@ -509,7 +509,6 @@
       "failed": "无法加载评论。",
       "placeholder": "评论这一段…",
       "replyPlaceholder": "写下你的回复…",
-      "replyingTo": "回复 {{name}}",
       "reply": "回复",
       "author": "作者",
       "send": "发送",
@@ -596,7 +595,7 @@
     "viewReplies_other": "查看另外 {{count}} 条回复",
     "hideReplies": "隐藏回复",
     "sending": "发送中…",
-    "replyingToHandle": "正在回复 {{name}}",
+    "replyingTo": "回复 {{name}}",
     "deleteThreadConfirm": "删除这条评论及其所有回复？"
   },
   "storyScreen": {

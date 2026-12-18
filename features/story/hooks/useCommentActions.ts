@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 import { shownLikes } from '../utils/commentLikes';
 import { replyTargetOf } from '../utils/commentReply';
+import { pendingComment } from '../utils/commentSending';
 import type { CommentsScreenAction, CommentsScreenState } from './commentsScreenState';
 import { useCommentDelete } from './useCommentDelete';
 
@@ -67,12 +68,11 @@ export function useCommentActions({ storyId, chapterIndex, chapterId, roots, sta
     if (!content || !user?.id || !requireUser('commentsScreen.commentLoginRequired')) return;
     const replyTo = state.replyTo;
     const id = storyActions.newCommentId(storyId);
-    dispatch({ type: 'send', comment: {
-      id, storyId, userId: user.id, user, content, likesCount: 0, createdAt: new Date(), sending: true, replies: [],
-      ...(replyTo ? { parentId: replyTo.rootId } : {}),
+    dispatch({ type: 'send', comment: pendingComment({
+      id, storyId, userId: user.id, user, content,
       ...(typeof chapterIndex === 'number' ? { chapterIndex } : {}),
       ...(chapterId ? { chapterId } : {}),
-    } });
+    }, replyTo) });
     const failed = (message?: string) => {
       dispatch({ type: 'sendFailed', id, content: state.content, replyTo });
       Alert.alert(t('common.error'), message || t('conversations.commentFailed'));

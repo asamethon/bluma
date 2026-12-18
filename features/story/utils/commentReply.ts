@@ -1,8 +1,11 @@
 import type { Comment } from '@/types';
 import { threadOf } from './commentThreads';
 
-/** Yanıt hedefi: yazılacak `parentId` her zaman thread kökü; `name` şeritte görünen ad. */
-export type ReplyTarget = { rootId: string; commentId: string; name: string };
+/**
+ * Yanıt hedefi: yazılacak `parentId` her zaman thread kökü. `name` şeritteki ad ("Yanıtlanan:
+ * {{name}}": görünen ad, yoksa @kullanıcıadı); `mention` girdiye eklenen @etiketin kullanıcı adı.
+ */
+export type ReplyTarget = { rootId: string; commentId: string; name: string; mention?: string };
 
 /**
  * "Yanıtla"ya basılan yorumun hedefi (genel liste ve paragraf sayfası ortak). Yanıta yanıt
@@ -15,9 +18,10 @@ export function replyTargetOf(
 ): { value: ReplyTarget; mention?: string } {
   const rootId = comment.parentId ? (threadOf(roots, comment.id)?.id ?? comment.parentId) : comment.id;
   const handle = comment.user.username;
-  const value = { rootId, commentId: comment.id, name: handle ? `@${handle}` : comment.user.displayName };
-  const mention = comment.parentId && handle && comment.userId !== viewerId;
-  return mention ? { value, mention: handle } : { value };
+  const name = comment.user.displayName?.trim() || (handle ? `@${handle}` : '');
+  const target = { rootId, commentId: comment.id, name };
+  if (!comment.parentId || !handle || comment.userId === viewerId) return { value: target };
+  return { value: { ...target, mention: handle }, mention: handle };
 }
 
 /**
@@ -31,5 +35,5 @@ export function draftForReply(
   mention?: string,
 ): string {
   if (mention) return `@${mention} ${draft.replace(/^@[\w.]+\s*/, '')}`;
-  return !next && previous && draft.trim() === previous.name ? '' : draft;
+  return !next && previous?.mention && draft.trim() === `@${previous.mention}` ? '' : draft;
 }

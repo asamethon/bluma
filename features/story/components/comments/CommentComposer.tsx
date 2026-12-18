@@ -37,7 +37,7 @@ export function CommentComposer(props: Props) {
         {props.replyingToName && (
           <View style={props.styles.replyingToContainer}>
             <Text style={props.styles.replyingToText} numberOfLines={1}>
-              {t('commentsScreen.replyingToHandle', { name: props.replyingToName })}
+              {t('commentsScreen.replyingTo', { name: props.replyingToName })}
             </Text>
             <TouchableOpacity onPress={props.onCancelReply} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('common.cancel')}>
               <Ionicons name="close" size={16} color={colors.textSecondary} />

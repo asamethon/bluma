@@ -509,7 +509,6 @@
       "failed": "Kommentare konnten nicht geladen werden.",
       "placeholder": "Kommentiere diesen Absatz…",
       "replyPlaceholder": "Schreib deine Antwort…",
-      "replyingTo": "Antwort an {{name}}",
       "reply": "Antworten",
       "author": "Autor:in",
       "send": "Senden",
@@ -596,7 +595,7 @@
     "viewReplies_other": "{{count}} weitere Antworten ansehen",
     "hideReplies": "Antworten ausblenden",
     "sending": "Wird gesendet…",
-    "replyingToHandle": "Du antwortest {{name}}",
+    "replyingTo": "Antwort an {{name}}",
     "deleteThreadConfirm": "Diesen Kommentar und alle Antworten darauf löschen?"
   },
   "storyScreen": {

@@ -531,7 +531,6 @@
       "failed": "Couldn't load comments.",
       "placeholder": "Comment on this paragraph…",
       "replyPlaceholder": "Write your reply…",
-      "replyingTo": "Replying to {{name}}",
       "reply": "Reply",
       "author": "Author",
       "send": "Send",
@@ -618,7 +617,7 @@
     "viewReplies_other": "View {{count}} more replies",
     "hideReplies": "Hide replies",
     "sending": "Sending…",
-    "replyingToHandle": "Replying to {{name}}",
+    "replyingTo": "Replying to {{name}}",
     "deleteThreadConfirm": "Delete this comment and all of its replies?"
   },
   "storyScreen": {

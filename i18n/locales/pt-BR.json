@@ -509,7 +509,6 @@
       "failed": "Não foi possível carregar os comentários.",
       "placeholder": "Comente este parágrafo…",
       "replyPlaceholder": "Escreva sua resposta…",
-      "replyingTo": "Respondendo a {{name}}",
       "reply": "Responder",
       "author": "Autor",
       "send": "Enviar",
@@ -596,7 +595,7 @@
     "viewReplies_other": "Ver mais {{count}} respostas",
     "hideReplies": "Ocultar respostas",
     "sending": "Enviando…",
-    "replyingToHandle": "Respondendo a {{name}}",
+    "replyingTo": "Respondendo a {{name}}",
     "deleteThreadConfirm": "Excluir este comentário e todas as respostas?"
   },
   "storyScreen": {
