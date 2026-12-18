@@ -1,96 +1,70 @@
 #!/usr/bin/env node
-// 4.0.0 önizleme videoları (App Store Connect API). 13 dilin her birinde 6.9" (IPHONE_67) seti.
+// 4.0.0 önizleme videoları (App Store Connect API). 13 dilin her birinde iki yuva:
+// IPHONE_67 (6.9") ve IPHONE_61 (6.1"), ikisine aynı video. zh-Hans gibi listemiz dışındaki
+// dillere dokunulmaz.
 //   node scripts/store/upload-previews.cjs --dry   → hiçbir şey değiştirmeden planı listeler
 //   node scripts/store/upload-previews.cjs         → yükler
 // tr → tr videosu, diğer 12 dil → en-US videosu. Poster karesi 00:00:02:00.
-// Güvenli sıra: yeni video önce yüklenir; COMPLETE olursa eskiler silinir, FAILED olursa eskiler
-// kalır ve başarısız yükleme silinir. Sette zaten 3 video varsa (Apple sınırı) önce eskiler silinir.
+// Her yuvada önce eski önizleme silinir, sonra yenisi yüklenir ve işlenmesi beklenir.
+// 6.1 yuvasında 886×1920 reddedilirse (6.9 aynı dilde kabul edilmişken) o dilde 61 REDDEDİLDİ
+// olur; sonraki dillerde 61'e dokunulmaz (eski videoları silinmez).
 const fs = require('fs');
 const path = require('path');
-const { createClient, findVersion, runUploadOperations, md5, sleep } = require('./lib/ascClient.cjs');
+const { createClient, findVersion } = require('./lib/ascClient.cjs');
 const { LOCALES } = require('./lib/asoParse.cjs');
-const { previewSets } = require('./lib/ascSets.cjs');
+const { printUntouched } = require('./lib/ascSets.cjs');
+const { findSet, createSet, uploadPreview, waitProcessed } = require('./lib/ascPreview.cjs');
 const { PREVIEW, defaultMediaDir, previewFile } = require('./lib/storeMedia.cjs');
 
 const VERSION = '4.0.0';
-const PREVIEW_TYPE = 'IPHONE_67'; // appPreviewSets.previewType (görsellerdeki APP_IPHONE_67'nin karşılığı)
+const SLOTS = [
+  { key: '67', type: 'IPHONE_67' },
+  { key: '61', type: 'IPHONE_61' },
+];
 const DRY = process.argv.includes('--dry');
-const WAIT_MS = 20 * 60 * 1000;
-
 const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;
-const deliveryState = (p) => (p.attributes.assetDeliveryState || {}).state || '?';
+const run = { reject61From: null }; // 61'i reddeden ilk dil
 
-async function ensureSet(api, locId) {
-  const found = (await previewSets(api, locId)).find((s) => s.type === PREVIEW_TYPE);
-  if (found || DRY) return found;
-  const res = await api.request('POST', '/v1/appPreviewSets', {
-    data: {
-      type: 'appPreviewSets',
-      attributes: { previewType: PREVIEW_TYPE },
-      relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: locId } } },
-    },
-  });
-  return { id: res.data.id, type: PREVIEW_TYPE, previews: [] };
-}
-
-async function upload(api, setId, file) {
-  const size = fs.statSync(file).size;
-  const created = await api.request('POST', '/v1/appPreviews', {
-    data: {
-      type: 'appPreviews',
-      attributes: { fileName: path.basename(file), fileSize: size, mimeType: 'video/mp4', previewFrameTimeCode: PREVIEW.frameTimeCode },
-      relationships: { appPreviewSet: { data: { type: 'appPreviewSets', id: setId } } },
-    },
-  });
-  const id = created.data.id;
-  await runUploadOperations(file, created.data.attributes.uploadOperations);
-  await api.request('PATCH', `/v1/appPreviews/${id}`, {
-    data: {
-      type: 'appPreviews',
-      id,
-      attributes: { uploaded: true, sourceFileChecksum: md5(file), previewFrameTimeCode: PREVIEW.frameTimeCode },
-    },
-  });
-  return id;
-}
-
-// assetDeliveryState COMPLETE ya da FAILED olana (veya süre dolana) kadar bekler
-async function waitProcessed(api, id, label) {
-  const start = Date.now();
-  let last = '';
-  for (;;) {
-    const p = (await api.request('GET', `/v1/appPreviews/${id}`)).data;
-    const state = deliveryState(p);
-    const video = (p.attributes.videoDeliveryState || {}).state;
-    const shown = video ? `${state} / video ${video}` : state;
-    if (shown !== last) console.log(`  ${label}: ${shown}`);
-    last = shown;
-    if (state === 'FAILED' || video === 'FAILED') {
-      const errs = (p.attributes.assetDeliveryState.errors || []).map((e) => e.description || e.code).join('; ');
-      return { state: 'FAILED', detail: errs };
-    }
-    if (state === 'COMPLETE' && (!video || video === 'COMPLETE')) return { state: 'COMPLETE' };
-    if (Date.now() - start > WAIT_MS) return { state: 'TIMEOUT', detail: `son durum ${shown}` };
-    await sleep(10000);
+// Bir yuva: eskiyi sil, yeniyi yükle. Bekleme çağırana kalır. { id } ya da { result }
+async function startSlot(api, loc, locId, slot, file) {
+  if (slot.key === '61' && run.reject61From) {
+    return { result: { state: 'ATLANDI', detail: `61, ${run.reject61From} dilinde reddedildi; dokunulmadı` } };
+  }
+  const set = await findSet(api, locId, slot.type);
+  const old = set ? set.previews : [];
+  const oldNames = old.map((p) => (p.attributes ? p.attributes.fileName : p.id)).join(', ') || 'yok';
+  console.log(`${loc.asc.padEnd(8)} ${slot.key}: set ${set ? set.id : 'OLUŞTURULACAK'} · silinecek eski: ${oldNames} · yeni: ${path.basename(file)} (${mb(fs.statSync(file).size)})`);
+  if (DRY) return { result: { state: 'PLAN', detail: `${old.length} eski silinecek, 1 yüklenecek` } };
+  for (const p of old) await api.request('DELETE', `/v1/appPreviews/${p.id}`);
+  try {
+    const target = set || (await createSet(api, locId, slot.type));
+    return { id: await uploadPreview(api, target.id, file, PREVIEW.frameTimeCode) };
+  } catch (e) {
+    return { result: { state: 'FAILED', detail: e.message } };
   }
 }
 
 async function processLocale(api, loc, v, file) {
-  if (!v) return { state: 'ATLANDI', detail: 'sürümde bu dil yok (önce deliver)' };
-  const set = await ensureSet(api, v.id);
-  const old = set ? set.previews : [];
-  const oldNames = old.map((p) => (p.attributes ? p.attributes.fileName : p.id)).join(', ') || 'yok';
-  console.log(`${loc.asc}: set ${set ? set.id : 'OLUŞTURULACAK'} · eski: ${oldNames} · yeni: ${path.basename(file)} (${mb(fs.statSync(file).size)})`);
-  if (DRY) return { state: 'PLAN', detail: `${old.length} eski silinecek, 1 yüklenecek` };
-
-  const deleteOld = () => Promise.all(old.map((p) => api.request('DELETE', `/v1/appPreviews/${p.id}`)));
-  const full = old.length >= 3;
-  if (full) await deleteOld();
-  const id = await upload(api, set.id, file);
-  const result = await waitProcessed(api, id, loc.asc);
-  if (result.state === 'COMPLETE' && !full) await deleteOld();
-  if (result.state === 'FAILED') await api.request('DELETE', `/v1/appPreviews/${id}`);
-  return result;
+  if (!v) {
+    const skip = { state: 'ATLANDI', detail: 'sürümde bu dil yok' };
+    return { 67: skip, 61: skip };
+  }
+  const started = {};
+  for (const slot of SLOTS) started[slot.key] = await startSlot(api, loc, v.id, slot, file);
+  const out = {};
+  await Promise.all(
+    SLOTS.map(async (slot) => {
+      const s = started[slot.key];
+      out[slot.key] = s.result || (await waitProcessed(api, s.id, `${loc.asc} ${slot.key}`));
+      if (s.id && out[slot.key].state === 'FAILED') await api.request('DELETE', `/v1/appPreviews/${s.id}`);
+    })
+  );
+  // Aynı video 67'de kabul, 61'de ret → yuvaya özgü ret
+  if (out[61].state === 'FAILED' && out[67].state === 'COMPLETE') {
+    out[61] = { state: 'REDDEDİLDİ', detail: out[61].detail };
+    run.reject61From = loc.asc;
+  }
+  return out;
 }
 
 async function main() {
@@ -101,24 +75,32 @@ async function main() {
   const api = createClient();
   const { version, byLocale } = await findVersion(api, VERSION);
   const vState = version.attributes.appVersionState || version.attributes.appStoreState;
-  console.log(`iOS ${VERSION} (${vState}) · ${DRY ? 'KURU ÇALIŞMA, hiçbir şey değişmez' : 'YÜKLENİYOR'} · poster ${PREVIEW.frameTimeCode}\n`);
+  console.log(`iOS ${VERSION} (${vState}) · ${DRY ? 'KURU ÇALIŞMA, hiçbir şey değişmez' : 'YÜKLENİYOR'} · yuvalar 67 + 61 · poster ${PREVIEW.frameTimeCode}\n`);
 
   const results = [];
   for (const loc of LOCALES) {
+    let r;
     try {
-      results.push({ loc: loc.asc, media: loc.media, ...(await processLocale(api, loc, byLocale[loc.asc], files[loc.media])) });
+      r = await processLocale(api, loc, byLocale[loc.asc], files[loc.media]);
     } catch (e) {
-      results.push({ loc: loc.asc, media: loc.media, state: 'FAILED', detail: e.message });
+      r = { 67: { state: 'FAILED', detail: e.message }, 61: { state: 'FAILED', detail: e.message } };
     }
+    results.push({ loc: loc.asc, media: loc.media, ...r });
   }
+  printUntouched(byLocale, LOCALES);
 
-  console.log('\ndil      video  durum     ayrıntı');
-  console.log('-------  -----  --------  -------');
-  for (const r of results) console.log(`${r.loc.padEnd(7)}  ${r.media.padEnd(5)}  ${r.state.padEnd(8)}  ${r.detail || ''}`);
-  // Kuru çalışmada eksik dil beklenir (deliver henüz oluşturmamış olabilir)
-  const ok = DRY ? ['PLAN', 'ATLANDI'] : ['COMPLETE'];
-  const bad = results.filter((r) => !ok.includes(r.state));
-  if (bad.length) process.exit(1);
+  console.log('\ndil      video  67          61          ayrıntı');
+  console.log('-------  -----  ----------  ----------  -------');
+  for (const r of results) {
+    const detail = [r[67].detail && `67: ${r[67].detail}`, r[61].detail && `61: ${r[61].detail}`].filter(Boolean).join(' · ');
+    console.log(`${r.loc.padEnd(7)}  ${r.media.padEnd(5)}  ${r[67].state.padEnd(10)}  ${r[61].state.padEnd(10)}  ${detail}`);
+  }
+  if (run.reject61From) console.log(`\n⚠ 6.1 yuvası 886×1920'yi reddetti (ilk: ${run.reject61From}); sonraki dillerde 61 atlandı.`);
+
+  // Kuru çalışmada eksik dil beklenir; gerçek çalışmada 67 her dilde COMPLETE olmalı, 61 ret/atlama raporlanır
+  const ok67 = DRY ? ['PLAN', 'ATLANDI'] : ['COMPLETE'];
+  const ok61 = DRY ? ['PLAN', 'ATLANDI'] : ['COMPLETE', 'REDDEDİLDİ', 'ATLANDI'];
+  if (results.some((r) => !ok67.includes(r[67].state) || !ok61.includes(r[61].state))) process.exit(1);
 }
 
 main().catch((e) => {

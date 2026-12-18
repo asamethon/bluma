@@ -5,7 +5,7 @@
 // görsel setleri, önizleme videoları, en-US gizlilik URL'si.
 const { createClient, findVersion } = require('./lib/ascClient.cjs');
 const { LOCALES } = require('./lib/asoParse.cjs');
-const { screenshotSets, previewSets, isIphoneAppSet, isIpadSet, summarize } = require('./lib/ascSets.cjs');
+const { screenshotSets, previewSets, isIphoneAppSet, isIpadSet, summarize, untouchedLocales } = require('./lib/ascSets.cjs');
 
 const VERSION = '4.0.0';
 
@@ -24,13 +24,13 @@ async function main() {
   const a = version.attributes;
   console.log(`Uygulama ${app.attributes.name} (${app.id}) · iOS ${VERSION}: ${a.appVersionState || a.appStoreState}\n`);
 
-  const rows = [['dil', 'sürüm', 'ad (App Info)', 'iPhone görsel', 'iPad görsel', 'önizleme']];
+  const rows = [['dil', 'sürüm', 'ad (App Info)', 'alt başlık', 'iPhone görsel', 'iPad görsel', 'önizleme']];
   let ipadTotal = 0;
   for (const loc of LOCALES) {
     const v = byLocale[loc.asc];
     const info = infoLocs[loc.asc];
     if (!v) {
-      rows.push([loc.asc, 'YOK', info ? info.name : 'YOK', '-', '-', '-']);
+      rows.push([loc.asc, 'YOK', info ? info.name : 'YOK', info ? info.subtitle || '-' : 'YOK', '-', '-', '-']);
       continue;
     }
     const sets = await screenshotSets(api, v.id);
@@ -41,6 +41,7 @@ async function main() {
       loc.asc,
       'var',
       info ? info.name : 'YOK',
+      info ? info.subtitle || '-' : 'YOK',
       summarize(sets.filter((s) => isIphoneAppSet(s.type))),
       summarize(ipad),
       previews.map((p) => `${p.type}:${p.previews.length}`).join(' ') || '-',
@@ -52,11 +53,13 @@ async function main() {
     if (i === 0) console.log(widths.map((w) => '-'.repeat(w)).join('  '));
   });
 
-  const ours = new Set(LOCALES.map((l) => l.asc));
   const missing = LOCALES.filter((l) => !byLocale[l.asc]).map((l) => l.asc);
-  const extra = Object.keys(byLocale).filter((l) => !ours.has(l));
+  const extra = untouchedLocales(byLocale, LOCALES);
   console.log(`\nSürümde olmayan (deliver oluşturacak): ${missing.join(', ') || 'yok'}`);
   console.log(`App Information'da adı olmayan: ${LOCALES.filter((l) => !infoLocs[l.asc]).map((l) => l.asc).join(', ') || 'yok'}`);
+  const trName = (infoLocs.tr || {}).name;
+  const trNamed = LOCALES.filter((l) => l.asc !== 'tr' && trName && (infoLocs[l.asc] || {}).name === trName);
+  console.log(`Türkçe adla duran (deliver yerel adla değiştirir): ${trNamed.map((l) => l.asc).join(', ') || 'yok'}`);
   console.log(`Listemiz dışında açık diller (dokunulmaz): ${extra.join(', ') || 'yok'}`);
   console.log(`iPad görseli toplam: ${ipadTotal} (clear-iphone-screenshots bunlara dokunmaz)`);
   console.log(`en-US gizlilik URL'si: ${(infoLocs['en-US'] || {}).privacyPolicyUrl || '-'}`);

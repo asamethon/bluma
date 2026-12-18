@@ -93,6 +93,12 @@ function parseAso(md) {
       continue;
     }
     if (!cur) continue;
+    // "Name `X` · Subtitle `Y` (değişmiyor)": mağazadaki güncel ad, çapraz kontrol için
+    const now = /^Name `([^`]+)` · Subtitle `([^`]+)`/.exec(line);
+    if (now) {
+      out[cur].current = { name: now[1], subtitle: now[2] };
+      continue;
+    }
     const ref = /^\*\*([^*]+?):\*\*\s*`?([A-Za-z]{2,3}(?:-[A-Za-z]+)?)`? ile aynı/.exec(line);
     if (ref) {
       for (const label of ref[1].split(' ve ')) {
@@ -117,8 +123,9 @@ function parseAso(md) {
   return out;
 }
 
-// 13 yerel ayar için yüklenecek metinler. Eksik alan varsa hata fırlatır.
-function buildStoreTexts(md) {
+// 13 yerel ayar için yüklenecek metinler. names: buildAppInfoNames() çıktısı (isteğe bağlı).
+// Eksik alan varsa hata fırlatır.
+function buildStoreTexts(md, names) {
   const notes = parseWhatsNew(md);
   const aso = parseAso(md);
   return LOCALES.map((loc) => {
@@ -127,7 +134,9 @@ function buildStoreTexts(md) {
     const n = notes[loc.notes];
     if (!n) throw new Error(`§6'da What's New yok: ${loc.notes}`);
     const fields = { keywords: a.keywords, promotionalText: a.promotionalText, description: a.description, releaseNotes: n };
-    if (loc.asc === 'en-GB') Object.assign(fields, { name: a.name, subtitle: a.subtitle });
+    // Name/Subtitle: tr dışındaki 12 dil, kaynak 3.0.0 belgesi (appInfoParse.cjs)
+    const nm = names && names[loc.asc];
+    if (nm) Object.assign(fields, { name: nm.name, subtitle: nm.subtitle });
     for (const [k, v] of Object.entries(fields)) {
       if (!v || !v.text.trim()) throw new Error(`${loc.asc}: ${k} boş`);
     }
