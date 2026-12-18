@@ -190,6 +190,28 @@ operasyon kaydına ekleyin; yalnızca “son grup” ifadesine güvenmeyin.
 
 ## v4 4.0.0: mağazadan önce production OTA (Aralık 2026)
 
+> **19 Aralık 2026 — Android 4.0.0 (28), iOS 4.0.0 (34) aynı kalır.** Android'den
+> ön plan hizmeti izinleri (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`,
+> `android.blockedPermissions`) ve expo-audio'nun `AudioControlsService` kaydı
+> (app.config.js modu) çıkarıldı: hizmet hiç başlamıyordu, Play beyanı gerekmesin.
+> Runtime'lar: iOS `8ee9e651347a45ab48efbe28fa39dfbe82319658` (34, değişmedi),
+> Android `e55572d6971326f73f4d183ed647468375edf245` (28).
+>
+> **iOS-Android dondurması (GEÇİCİ).** Expo fingerprint'i iOS için de app.json'un
+> `android` bölümünü hash'liyor; versionCode 27→28 tek başına iOS'u `01ace57c`'ye
+> kaydırıyordu. `fingerprint.config.js` › `fileHookTransform` YALNIZ iOS hesabında
+> `expoConfig.android`'i 7121a4b'deki (34/27) hâliyle sayar
+> (`scripts/ota/ios-frozen-android-config.json`); Android hesabına dokunmaz.
+> Platform süreç argümanından (`--platform ios`, build'de `createUpdatesResources.js ios`)
+> kesin okunamazsa dönüşüm uygulanmaz, tam hash çıkar ve iOS OTA koruması durur.
+> Ölçüldü (temiz kurulum): `fingerprint:generate`, `release.cjs record-build`/`store-match`
+> ve `eas update`'in yolu (`expo-updates runtimeversion:resolve --platform ios`)
+> hepsi iOS'ta 8ee9e651. Sonuç: iOS 34'e v4/native'den OTA gitmeye devam eder.
+> **Bir sonraki iOS native build'inde (4.1, SDK 57) fingerprint.config.js'teki
+> iOS-Android dondurması kaldırılacak** (`fileHookTransform`, dondurma JSON'u ve
+> `__tests__/fingerprintIosFreeze.test.ts`); kaldırmadan iOS build'i alınmaz.
+> Android bölümünü değiştiren her PR'da iOS hâlâ 8ee9e651 mi, kontrol edin.
+
 > **18 Aralık 2026 — 4.0.0 (32/25) kaydı geçersiz.** Güncelleme artık soğuk
 > açılışta native taraf tarafından yüklenir (bkz. "Güncellemenin uygulanması");
 > bu `app.json` değişikliği native, fingerprint'i değiştirdi. Sürüm 4.0.0 kalır,
@@ -228,21 +250,22 @@ fingerprint girdisi, betik eklemek runtime'ı kaydırır (denendi: iOS
 ### 1. Kayıt (her yeni 4.0.0 build'inden sonra bir kez)
 
 Build'ler bittikten sonra, OTA klasöründe, build'in commit'inde, temiz kurulumla.
-`--runtime` değerini EAS build sayfasından alın; beklenen iOS `303f4f88…`,
-Android `b7ea766f…`.
+`--runtime` değerini EAS build sayfasından alın; beklenen iOS 4.0.0 (34)
+`8ee9e651…`, Android 4.0.0 (28) `e55572d6…`. iOS 34 7121a4b'den alındı ama
+dondurma sayesinde Android 28'in commit'inde de aynı runtime'ı verir; ikisi
+aynı commit'te kaydedilir. 33/26 kayıtları silinir (tek 4.0.0 kaydı kuralı).
 
 ```bash
 cd ~/Desktop/fantasy/bluma-faz3 && git fetch origin && git checkout --detach origin/v4/native
 yarn install --frozen-lockfile && git status --porcelain   # çıktı boş olmalı
-# Kuru çalıştırma: yazmadan, kaydedilecek listeyi basar.
-node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (33)" --runtime 303f4f8876649d3b3904d45ef16d5b9f507641ea --dry-run
-node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (33)" --runtime 303f4f8876649d3b3904d45ef16d5b9f507641ea
-node scripts/ota/release.cjs record-build --platform android --build "4.0.0 (26)" --runtime b7ea766f26b01b51e3144950950997447eb9b8d9
-node scripts/ota/release.cjs store-match --platform all   # "ios … 4.0.0 (33) ile aynı", "android … 4.0.0 (26) ile aynı"
-git switch -c v4/ota-kayit-4.0.0-33
+node -e "const f='scripts/ota/store-runtimes.json',s=require('./'+f);for(const p of ['ios','android'])s[p]=s[p].filter(e=>!e.build.startsWith('4.0.0'));require('fs').writeFileSync(f,JSON.stringify(s,null,2)+'\\n')"
+node scripts/ota/release.cjs record-build --platform ios --build "4.0.0 (34)" --runtime 8ee9e651347a45ab48efbe28fa39dfbe82319658
+node scripts/ota/release.cjs record-build --platform android --build "4.0.0 (28)" --runtime <EAS'taki Android 28 runtime'ı>
+node scripts/ota/release.cjs store-match --platform all   # "ios … 4.0.0 (34) ile aynı", "android … 4.0.0 (28) ile aynı"
+git switch -c v4/ota-kayit-4.0.0-34-28
 git add scripts/ota/store-runtimes.json scripts/ota/fingerprints
-git commit -m "chore(ota): v4 4.0.0 mağaza runtime kaydı (iOS 33, Android 26)"
-git push -u origin v4/ota-kayit-4.0.0-33 && gh pr create --base v4/native --fill
+git commit -m "chore(ota): v4 4.0.0 mağaza runtime kaydı (iOS 34, Android 28)"
+git push -u origin v4/ota-kayit-4.0.0-34-28 && gh pr create --base v4/native --fill
 ```
 
 Listede 4.0.0 için tek kayıt olmalı (`--store-build 4.0.0` tek eşleşme ister);

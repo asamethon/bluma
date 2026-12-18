@@ -1,0 +1,43 @@
+{
+  "adaptiveIcon": {
+    "backgroundImage": "./assets/app-icons/karli-cicek/android-background.png",
+    "foregroundImage": "./assets/app-icons/karli-cicek/android-foreground.png",
+    "monochromeImage": "./assets/app-icons/karli-cicek/android-monochrome.png"
+  },
+  "intentFilters": [
+    {
+      "action": "VIEW",
+      "autoVerify": true,
+      "category": [
+        "BROWSABLE",
+        "DEFAULT"
+      ],
+      "data": [
+        {
+          "host": "bluma-dc10e.web.app",
+          "pathPrefix": "/d/",
+          "scheme": "https"
+        },
+        {
+          "host": "bluma-dc10e.web.app",
+          "pathPrefix": "/story",
+          "scheme": "https"
+        },
+        {
+          "host": "bluma-dc10e.web.app",
+          "pathPrefix": "/user",
+          "scheme": "https"
+        }
+      ]
+    }
+  ],
+  "package": "com.d4tecompany.bluma",
+  "permissions": [
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.RECORD_AUDIO"
+  ],
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=com.d4tecompany.bluma",
+  "versionCode": 27
+}
