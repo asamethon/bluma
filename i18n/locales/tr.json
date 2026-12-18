@@ -610,11 +610,16 @@
     "reply": "Yanıtla",
     "thisChapter": "Bu Bölüm (Bölüm {{chapter}})",
     "emptyMessage": "İlk yorumu sen yap ve tartışmayı başlat!",
-    "replyingTo": "Yanıtlıyorsun: {{name}}",
     "replyPlaceholder": "Yanıtını yaz...",
     "commentPlaceholder": "Yorumunu yaz...",
     "mentionHint": "Bir kullanıcı seç",
-    "loadMore": "Daha fazla yorum yükle"
+    "loadMore": "Daha fazla yorum yükle",
+    "viewReplies_one": "{{count}} yanıtı gör",
+    "viewReplies_other": "{{count}} yanıtı gör",
+    "hideReplies": "Yanıtları gizle",
+    "sending": "Gönderiliyor…",
+    "replyingToHandle": "{{name}} kişisine yanıt veriyorsun",
+    "deleteThreadConfirm": "Bu yorum ve altındaki bütün yanıtlar silinsin mi?"
   },
   "storyScreen": {
     "loading": "Hikaye yükleniyor...",

@@ -7,6 +7,8 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useParagraphComments } from '../../../hooks/useParagraphComments';
+import { FOLD_AFTER, visibleReplies } from '../../../utils/commentThreads';
+import { RepliesToggle } from '../../comments/RepliesToggle';
 import type { ParagraphTarget } from '../../../utils/paragraphComments';
 import type { ReaderColors } from '../types';
 import { ParagraphCommentRow } from './ParagraphCommentRow';
@@ -34,11 +36,8 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
   const data = useParagraphComments({ storyId, chapterId, chapterIndex, target });
   const [reporting, setReporting] = useState<Comment | null>(null);
   const palette = { surface: colors.surface, text: colors.text, textSecondary: colors.textSecondary, border: colors.border };
-  const { userId, like, remove, confirmRemove, setReplyTo } = data;
-
-  const reply = useCallback((comment: Comment) => {
-    if (requireAuth('comment')) setReplyTo(comment.parentId ? null : comment);
-  }, [requireAuth, setReplyTo]);
+  const { userId, like, remove, confirmRemove, reply, toggle } = data;
+  const pinned = new Set(data.mine);
 
   // iOS iç içe Alert'i düşürür (ilki kapanırken ikincisi açılmaz): kendi yorumunda menü
   // yok, doğrudan silme onayı; yazarın menüsünde yıkıcı "Sil" seçimi onayın kendisidir.
@@ -54,35 +53,50 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
     ]);
   }, [authorId, confirmRemove, remove, t, userId]);
 
-  const renderItem = ({ item, index }: { item: Comment; index: number }) => (
-    <View>
-      <ParagraphCommentRow
-        comment={item}
-        colors={colors}
-        authorId={authorId}
-        likes={data.likesOf(item)}
-        liked={data.isLiked(item.id)}
-        divider={!item.replies?.length && index < (data.thread?.length ?? 0) - 1}
-        onLike={like}
-        onReply={reply}
-        onMore={more}
-      />
-      {item.replies?.map((child, at) => (
+  const renderItem = ({ item, index }: { item: Comment; index: number }) => {
+    const replies = item.replies ?? [];
+    const expanded = !!data.expanded[item.id];
+    const { shown, hidden } = visibleReplies(replies, expanded, pinned);
+    const toggleShown = replies.length > FOLD_AFTER;
+    const last = index === (data.thread?.length ?? 0) - 1;
+    return (
+      <View style={!last && [styles.thread, { borderBottomColor: colors.border }]}>
         <ParagraphCommentRow
-          key={child.id}
-          comment={child}
+          comment={item}
           colors={colors}
           authorId={authorId}
-          likes={data.likesOf(child)}
-          liked={data.isLiked(child.id)}
-          reply
-          divider={at === item.replies!.length - 1 && index < (data.thread?.length ?? 0) - 1}
+          likes={data.likesOf(item)}
+          liked={data.isLiked(item.id)}
           onLike={like}
+          onReply={reply}
           onMore={more}
         />
-      ))}
-    </View>
-  );
+        {shown.map(child => (
+          <ParagraphCommentRow
+            key={child.id}
+            comment={child}
+            colors={colors}
+            authorId={authorId}
+            likes={data.likesOf(child)}
+            liked={data.isLiked(child.id)}
+            reply
+              onLike={like}
+            onReply={reply}
+            onMore={more}
+          />
+        ))}
+        {toggleShown ? (
+          <RepliesToggle
+            hidden={hidden}
+            expanded={expanded}
+            onPress={() => toggle(item.id)}
+            color={colors.textSecondary}
+            inset={Spacing.screenX}
+          />
+        ) : null}
+      </View>
+    );
+  };
 
   return (
     <Sheet
@@ -127,7 +141,7 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
         guest={!userId}
         onFocusGuest={() => requireAuth('comment')}
         onChange={data.setDraft}
-        onCancelReply={() => setReplyTo(null)}
+        onCancelReply={data.cancelReply}
         onSubmit={() => void data.submit()}
       />
       <ReportSheet
@@ -142,6 +156,7 @@ export function ParagraphCommentsSheet({ storyId, authorId, chapterId, chapterIn
 const styles = StyleSheet.create({
   list: { flex: 1 },
   listContent: { paddingBottom: Spacing.md },
+  thread: { borderBottomWidth: StyleSheet.hairlineWidth, paddingBottom: Spacing.xs },
   center: { textAlign: 'center' },
   state: { paddingVertical: Spacing.xxxl, paddingHorizontal: Spacing.screenX, gap: Spacing.xs, alignItems: 'center' },
 });

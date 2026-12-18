@@ -1,9 +1,9 @@
 import { Text } from '@/components/ui';
 import { Motion, Radius, Spacing, useTheme } from '@/constants/theme';
-import type { Comment } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import type { ReplyTarget } from '../../../utils/commentReply';
 import type { ReaderColors } from '../types';
 
 const MAX_LENGTH = 1000;
@@ -11,7 +11,7 @@ const MAX_LENGTH = 1000;
 type Props = {
   colors: ReaderColors;
   draft: string;
-  replyTo: Comment | null;
+  replyTo: ReplyTarget | null;
   submitting: boolean;
   /** Misafirde alan yerine dokunulabilir yer tutucu: giriş kapısını açar. */
   guest: boolean;
@@ -26,9 +26,7 @@ export function ParagraphComposer(props: Props) {
   const { colors } = props;
   const { fonts } = useTheme();
   const { t } = useTranslation();
-  const replyName = props.replyTo
-    ? props.replyTo.user.displayName || props.replyTo.user.username || t('common.anonymous')
-    : null;
+  const replyName = props.replyTo ? props.replyTo.name || t('common.anonymous') : null;
   const canSend = !!props.draft.trim() && !props.submitting;
 
   return (

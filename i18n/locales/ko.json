@@ -588,11 +588,16 @@
     "reply": "답글",
     "thisChapter": "이 챕터 ({{chapter}}화)",
     "emptyMessage": "가장 먼저 댓글을 남기고 대화를 시작해보세요!",
-    "replyingTo": "답글 대상: {{name}}",
     "replyPlaceholder": "답글을 입력하세요...",
     "commentPlaceholder": "댓글을 입력하세요...",
     "mentionHint": "사용자 선택",
-    "loadMore": "댓글 더 보기"
+    "loadMore": "댓글 더 보기",
+    "viewReplies_one": "답글 {{count}}개 더 보기",
+    "viewReplies_other": "답글 {{count}}개 더 보기",
+    "hideReplies": "답글 숨기기",
+    "sending": "보내는 중…",
+    "replyingToHandle": "{{name}}님에게 답글 작성 중",
+    "deleteThreadConfirm": "이 댓글과 모든 답글을 삭제할까요?"
   },
   "storyScreen": {
     "loading": "스토리를 불러오는 중...",

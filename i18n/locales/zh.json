@@ -588,11 +588,16 @@
     "reply": "回复",
     "thisChapter": "本章（第 {{chapter}} 章）",
     "emptyMessage": "来发表第一条评论，开始讨论吧！",
-    "replyingTo": "回复：{{name}}",
     "replyPlaceholder": "写下你的回复…",
     "commentPlaceholder": "写下你的评论…",
     "mentionHint": "选择用户",
-    "loadMore": "加载更多评论"
+    "loadMore": "加载更多评论",
+    "viewReplies_one": "查看另外 {{count}} 条回复",
+    "viewReplies_other": "查看另外 {{count}} 条回复",
+    "hideReplies": "隐藏回复",
+    "sending": "发送中…",
+    "replyingToHandle": "正在回复 {{name}}",
+    "deleteThreadConfirm": "删除这条评论及其所有回复？"
   },
   "storyScreen": {
     "loading": "故事加载中…",

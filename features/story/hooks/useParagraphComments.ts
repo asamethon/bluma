@@ -10,6 +10,7 @@ import { Alert } from 'react-native';
 import { listenParagraphComments, loadLikedComments } from '../services/paragraphComments';
 import { trackParagraphCommentCreate, trackParagraphCommentsOpen } from '../services/readerEvents';
 import { withoutDeleting } from '../utils/deletingComments';
+import { replyTargetOf } from '../utils/commentReply';
 import { countWithReplies, threadComments, type ParagraphSort, type ParagraphTarget } from '../utils/paragraphComments';
 import { displayedLikes, initialParagraphComments, paragraphCommentsReducer } from './paragraphCommentsState';
 import { useCommentDelete } from './useCommentDelete';
@@ -75,7 +76,7 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     if (!requireAuth('comment')) return;
     const liked = !state.liked[comment.id];
     dispatch({ type: 'like', id: comment.id, liked, base: comment.likesCount || 0 });
-    void storyActions.likeComment(storyId, comment.id)
+    void storyActions.likeComment(storyId, comment.id, liked)
       .then(result => { if (!result.success) dispatch({ type: 'likeFailed', id: comment.id }); })
       .catch(() => dispatch({ type: 'likeFailed', id: comment.id }));
   }, [requireAuth, state.liked, storyId]);
@@ -85,14 +86,16 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     if (!content || !target || !chapterId || state.submitting || !requireAuth('comment')) return;
     dispatch({ type: 'submitting', value: true });
     try {
-      const result = await storyActions.addComment(storyId, content, state.replyTo?.id, chapterIndex, chapterId, {
+      // Kimlik önceden: okurun yanıtı katlı thread'de de görünür kalsın (`mine`).
+      const id = storyActions.newCommentId(storyId);
+      const result = await storyActions.addComment(storyId, content, state.replyTo?.rootId, chapterIndex, chapterId, {
         paragraphKey: target.anchor, paragraphOrder: target.order, paragraphExcerpt: target.excerpt,
-      });
+      }, id);
       if (!result.success) {
         Alert.alert(t('common.error'), result.error || t('conversations.commentFailed'));
         return;
       }
-      dispatch({ type: 'sent' });
+      dispatch({ type: 'sent', id });
       trackParagraphCommentCreate(target?.source ?? 'sheet');
       void offerPushPrompt('comment');
     } catch (error) {
@@ -101,13 +104,20 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     } finally {
       dispatch({ type: 'submitting', value: false });
     }
-  }, [chapterId, chapterIndex, requireAuth, state.draft, state.replyTo?.id, state.submitting, storyId, t, target]);
+  }, [chapterId, chapterIndex, requireAuth, state.draft, state.replyTo?.rootId, state.submitting, storyId, t, target]);
+
+  const reply = useCallback((comment: Comment) => {
+    if (!requireAuth('comment')) return;
+    dispatch({ type: 'reply', ...replyTargetOf(thread ?? [], comment, userId) });
+  }, [requireAuth, thread, userId]);
+  const toggle = useCallback((rootId: string) => dispatch({ type: 'toggle', rootId }), []);
+  const cancelReply = useCallback(() => dispatch({ type: 'reply', value: null }), []);
 
   const deleteComment = useCommentDelete(storyId);
   const remove = useCallback((comment: Comment) => deleteComment(comment.id), [deleteComment]);
   const confirmRemove = useCallback((comment: Comment) => Alert.alert(
     t('commentsScreen.deleteTitle'),
-    t('commentsScreen.deleteConfirm'),
+    t(comment.replies?.length ? 'commentsScreen.deleteThreadConfirm' : 'commentsScreen.deleteConfirm'),
     [
       { text: t('common.cancel'), style: 'cancel' },
       { text: t('common.delete'), style: 'destructive', onPress: () => remove(comment) },
@@ -127,7 +137,11 @@ export function useParagraphComments({ storyId, chapterId, chapterIndex, target 
     likesOf: (comment: Comment) => displayedLikes(state, comment),
     setSort: (value: ParagraphSort) => dispatch({ type: 'sort', value }),
     setDraft: (value: string) => dispatch({ type: 'draft', value }),
-    setReplyTo: (value: Comment | null) => dispatch({ type: 'reply', value }),
+    expanded: state.expanded,
+    mine: state.mine,
+    reply,
+    toggle,
+    cancelReply,
     like,
     remove,
     confirmRemove,

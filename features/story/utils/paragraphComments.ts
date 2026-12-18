@@ -1,4 +1,5 @@
 import type { Comment } from '@/types';
+import { flattenThreads } from './commentThreads';
 import { matchAnchors, type ChapterLine } from './paragraphAnchors';
 
 /** Paragraf yorumları sayfasının açıldığı satır (PR 3.10). */
@@ -54,28 +55,15 @@ const time = (value: unknown): number => {
 
 /**
  * Düz yorum listesini dizer: üst yorumlar seçilen sıraya göre (Popüler: beğeni,
- * eşitlikte yeni önce; Yeni: tarih), yanıtlar ebeveynin altında eskiden yeniye.
- * Ebeveyni listede olmayan yanıt gösterilmez: 3.0.1'in paralel silmesinden kalan yetimler
- * başkasının yorumu gibi üst düzeyde görünmesin (reconcile-counters onları temizler).
+ * eşitlikte yeni önce; Yeni: tarih), altlarında bütün soyu İKİ seviyede, eskiden yeniye
+ * (genel listeyle aynı `flattenThreads`). Atası listede olmayan yanıt gösterilmez:
+ * 3.0.1'in paralel silmesinden kalan yetimler üst düzeyde görünmesin.
  */
 export function threadComments(list: readonly Comment[], sort: ParagraphSort): Comment[] {
-  const ids = new Set(list.map(comment => comment.id));
-  const replies = new Map<string, Comment[]>();
-  const top: Comment[] = [];
-  for (const comment of list) {
-    if (!comment.parentId) top.push(comment);
-    else if (ids.has(comment.parentId)) {
-      replies.set(comment.parentId, [...(replies.get(comment.parentId) ?? []), comment]);
-    }
-  }
   const byTime = (a: Comment, b: Comment) => time(b.createdAt) - time(a.createdAt);
-  top.sort(sort === 'popular' ? (a, b) => (b.likesCount || 0) - (a.likesCount || 0) || byTime(a, b) : byTime);
-  return top.map(comment => ({
-    ...comment,
-    replies: (replies.get(comment.id) ?? []).sort((a, b) => time(a.createdAt) - time(b.createdAt)),
-  }));
+  const top = flattenThreads(list);
+  return top.sort(sort === 'popular' ? (a, b) => (b.likesCount || 0) - (a.likesCount || 0) || byTime(a, b) : byTime);
 }
-
 
 /**
  * Bölüm kimliği → o bölümde satırı yerinde duran çapalar. `lost`: bölüm artık

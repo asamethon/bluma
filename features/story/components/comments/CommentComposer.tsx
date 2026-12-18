@@ -6,14 +6,15 @@ import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { createCommentsStyles } from '../../styles/commentsStyles';
 
 type Props = {
   user: User | null;
   content: string;
   replyingToName?: string;
-  submitting: boolean;
+  /** Yanıtla'ya basınca klavyeyi açmak için. */
+  inputRef: RefObject<TextInput | null>;
   styles: ReturnType<typeof createCommentsStyles>;
   onChange: (value: string) => void;
   onCancelReply: () => void;
@@ -26,7 +27,8 @@ export function CommentComposer(props: Props) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const keyboard = useKeyboardLift();
-  const enabled = !!props.content.trim() && !props.submitting;
+  // Gönderim iyimser: girdi hiç kilitlenmez, metin anında listeye düşer.
+  const enabled = !!props.content.trim();
 
   return (
     <Animated.View style={[props.styles.keyboardAvoidingView, keyboard.lift]}>
@@ -34,10 +36,10 @@ export function CommentComposer(props: Props) {
       <Animated.View style={[props.styles.commentInputContainer, keyboard.pad]}>
         {props.replyingToName && (
           <View style={props.styles.replyingToContainer}>
-            <Text style={props.styles.replyingToText}>
-              {t('commentsScreen.replyingTo', { name: props.replyingToName })}
+            <Text style={props.styles.replyingToText} numberOfLines={1}>
+              {t('commentsScreen.replyingToHandle', { name: props.replyingToName })}
             </Text>
-            <TouchableOpacity onPress={props.onCancelReply}>
+            <TouchableOpacity onPress={props.onCancelReply} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('common.cancel')}>
               <Ionicons name="close" size={16} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
@@ -51,6 +53,7 @@ export function CommentComposer(props: Props) {
             )}
           </View>
           <TextInput
+            ref={props.inputRef}
             testID="comment-input"
             style={props.styles.commentInput}
             placeholder={props.replyingToName ? t('commentsScreen.replyPlaceholder') : t('commentsScreen.commentPlaceholder')}
@@ -59,7 +62,6 @@ export function CommentComposer(props: Props) {
             onChangeText={props.onChange}
             multiline
             maxLength={500}
-            editable={!props.submitting}
           />
           <TouchableOpacity
             testID="comment-send"

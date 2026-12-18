@@ -14,6 +14,10 @@ interface StoryState {
   storyCommentsHasMore: boolean;
   /** Silinmekte olan yorumlar: listelerden iyimser olarak gizlenir, hata olursa geri gelir. */
   deletingComments: Record<string, true>;
+  /** Okurun beğendiği yorumlar (kalp dolu): yorum dinleyicisi `likes/{uid}` kaydından okur. */
+  likedComments: Record<string, true>;
+  /** Yorum listesinin hikâyesinin yazarı: "Yazar" etiketi. */
+  storyCommentsAuthorId: string | null;
   isLoading: boolean;
   storiesLoaded: boolean;
   continueReading: { story: Story; chapterIndex: number }[];
@@ -34,6 +38,8 @@ const initialState: StoryState = {
   storyComments: [],
   storyCommentsHasMore: false,
   deletingComments: {},
+  likedComments: {},
+  storyCommentsAuthorId: null,
   isLoading: false,
   storiesLoaded: false,
   continueReading: [],
@@ -61,10 +67,18 @@ const storySlice = createSlice({
     commentDeleteSettled(state, action: PayloadAction<string>) {
       delete state.deletingComments[action.payload];
     },
+    commentLikesLoaded(state, action: PayloadAction<string[]>) {
+      for (const id of action.payload) state.likedComments[id] = true;
+    },
+    commentLikeSet(state, action: PayloadAction<{ id: string; liked: boolean }>) {
+      if (action.payload.liked) state.likedComments[action.payload.id] = true;
+      else delete state.likedComments[action.payload.id];
+    },
   },
 });
 
 export const {
   patchStory, setDownloadProgress, clearDownloadProgress, commentDeleteStarted, commentDeleteSettled,
+  commentLikesLoaded, commentLikeSet,
 } = storySlice.actions;
 export default storySlice.reducer;

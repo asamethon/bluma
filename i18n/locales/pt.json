@@ -588,11 +588,16 @@
     "reply": "Responder",
     "thisChapter": "Este capítulo (Capítulo {{chapter}})",
     "emptyMessage": "Sê o primeiro a comentar e a começar a conversa!",
-    "replyingTo": "A responder a: {{name}}",
     "replyPlaceholder": "Escreve a tua resposta...",
     "commentPlaceholder": "Escreve o teu comentário...",
     "mentionHint": "Selecione um usuário",
-    "loadMore": "Carregar mais comentários"
+    "loadMore": "Carregar mais comentários",
+    "viewReplies_one": "Ver mais {{count}} resposta",
+    "viewReplies_other": "Ver mais {{count}} respostas",
+    "hideReplies": "Ocultar respostas",
+    "sending": "A enviar…",
+    "replyingToHandle": "A responder a {{name}}",
+    "deleteThreadConfirm": "Eliminar este comentário e todas as respostas?"
   },
   "storyScreen": {
     "loading": "A carregar história...",

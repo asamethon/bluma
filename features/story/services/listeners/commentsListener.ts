@@ -1,9 +1,12 @@
 import { store } from '@/store';
 import { moderationActions } from '@/store/moderationStore';
-import { patchStory } from '@/store/slices/storySlice';
+import { commentLikesLoaded, patchStory } from '@/store/slices/storySlice';
 import type { Comment } from '@/types';
 import { logger } from '@/utils/logger';
 import { collection, getFirestore, limit, onSnapshot, orderBy, query } from '@react-native-firebase/firestore';
+import { flattenThreads } from '../../utils/commentThreads';
+import { loadLikedComments } from '../paragraphComments';
+import { getStoryForShelf } from '../storyReads';
 import { getUserById } from '../userCache';
 
 const PAGE_SIZE = 50;
@@ -12,13 +15,10 @@ const FOCUS_MAX_PAGE = 800;
 const listener = {
   pageSize: PAGE_SIZE, storyId: null as string | null, focusId: null as string | null,
   unsubscribe: null as (() => void) | null,
+  /** Beğeni kaydı okunmuş yorumlar (dinleyici ömrü boyunca tekrar okunmaz). */
+  checked: new Set<string>(),
 };
 const emptyUser = { id: '', email: '', displayName: '', authProvider: 'email' as const };
-
-const toMillis = (value: any) => {
-  const date = value?.toDate?.() ?? new Date(value);
-  return date.getTime();
-};
 
 async function enrichComments(documents: any[]) {
   return Promise.all(documents.map(async item => {
@@ -28,21 +28,23 @@ async function enrichComments(documents: any[]) {
   }));
 }
 
-function buildTree(comments: Comment[]) {
-  const byId = new Map(comments.map(comment => [comment.id, comment]));
-  const roots: Comment[] = [];
-  comments.forEach(comment => {
-    const parent = comment.parentId ? byId.get(comment.parentId) : undefined;
-    if (parent) parent.replies?.push(comment);
-    // Ebeveyni olmayan yanıt gizlenir (3.0.1 silme yarışının yetimi ya da ebeveyni sonraki
-    // sayfada): üst düzey yorum gibi görünmez; ebeveyn yüklenince altında belirir.
-    else if (!comment.parentId) roots.push(comment);
-  });
-  roots.forEach(comment => comment.replies?.sort((a, b) => toMillis(a.createdAt) - toMillis(b.createdAt)));
-  return moderationActions.filterBlocked(roots).map(comment => ({
+/** İki seviye (bkz. utils/commentThreads): eski derin zincirler kök atasına bağlanır. */
+function buildThreads(comments: Comment[]) {
+  return moderationActions.filterBlocked(flattenThreads(comments)).map(comment => ({
     ...comment,
     replies: comment.replies ? moderationActions.filterBlocked(comment.replies) : comment.replies,
   }));
+}
+
+/** Okurun beğenileri: yalnız henüz bakılmamış yorumlar için `likes/{uid}` okunur. */
+function loadLikes(storyId: string, comments: readonly Comment[]) {
+  const { user, isGuest } = store.getState().auth;
+  const unchecked = comments.map(comment => comment.id).filter(id => !listener.checked.has(id));
+  if (!user?.id || isGuest || !unchecked.length) return;
+  unchecked.forEach(id => listener.checked.add(id));
+  void loadLikedComments(storyId, unchecked, user.id).then(ids => {
+    if (ids.length && listener.storyId === storyId) store.dispatch(commentLikesLoaded(ids));
+  });
 }
 
 /**
@@ -53,7 +55,14 @@ function buildTree(comments: Comment[]) {
 export function setupCommentsListener(storyId: string, pageSize = PAGE_SIZE, focusId?: string) {
   if (listener.unsubscribe && listener.storyId === storyId && listener.pageSize === pageSize) return;
   listener.unsubscribe?.();
-  if (listener.storyId !== storyId) listener.focusId = focusId ?? null;
+  if (listener.storyId !== storyId) {
+    listener.focusId = focusId ?? null;
+    listener.checked.clear();
+    store.dispatch(patchStory({ likedComments: {}, storyCommentsAuthorId: null }));
+    void getStoryForShelf(storyId).then(story => {
+      if (listener.storyId === storyId) store.dispatch(patchStory({ storyCommentsAuthorId: story?.authorId ?? null }));
+    });
+  }
   listener.storyId = storyId;
   listener.pageSize = pageSize;
   try {
@@ -72,7 +81,8 @@ export function setupCommentsListener(storyId: string, pageSize = PAGE_SIZE, foc
       }
       listener.focusId = null;
       void enrichComments(documents).then(comments => {
-        store.dispatch(patchStory({ storyComments: buildTree(comments), storyCommentsHasMore: hasMore }));
+        store.dispatch(patchStory({ storyComments: buildThreads(comments), storyCommentsHasMore: hasMore }));
+        loadLikes(storyId, comments);
       });
     }, error => logger.error('Comments listener error:', error));
   } catch (error) {
@@ -90,5 +100,6 @@ export function cleanupCommentsListener() {
   listener.storyId = null;
   listener.focusId = null;
   listener.pageSize = PAGE_SIZE;
-  store.dispatch(patchStory({ storyComments: [], storyCommentsHasMore: false }));
+  listener.checked.clear();
+  store.dispatch(patchStory({ storyComments: [], storyCommentsHasMore: false, likedComments: {}, storyCommentsAuthorId: null }));
 }

@@ -20,3 +20,12 @@ describe('withoutDeleting (iyimser yorum silme)', () => {
     expect(result[1]).toBe(list[1]);
   });
 });
+
+describe('withoutDeleting (düzleştirilmiş eski zincir)', () => {
+  const reply = (id: string, parentId: string) => ({ id, parentId } as unknown as Comment);
+  const list = [c('a', [reply('a1', 'a'), reply('a2', 'a1'), reply('a3', 'a2'), reply('a4', 'a')])];
+
+  test('silinen yanıtın dolaylı yanıtları da gizlenir, kardeşi kalır', () => {
+    expect(withoutDeleting(list, { a1: true })[0].replies?.map(item => item.id)).toEqual(['a4']);
+  });
+});

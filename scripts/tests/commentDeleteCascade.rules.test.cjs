@@ -137,3 +137,36 @@ test('kimse başkasının yorumunu ya da başka bir yorumun altındakileri silem
   // Hikâye yazarı her şeyi silebilir (önceki gibi).
   assert.equal(await remove(author, `${comments}/n2/likes/${fan}`), 200);
 });
+
+test('eski derin zincir (4 seviye): kök sahibi soyu en derinden başlayarak siler', async () => {
+  // 3.x yanıta yanıtı o yanıtın altına yazıyordu: d → d1 → d2 → d3 → d4, her halka başkasının.
+  const chain = ['d', 'd1', 'd2', 'd3', 'd4'];
+  const owners = [owner, fan, other, fan, other];
+  const batch = db.batch();
+  chain.forEach((id, index) => batch.set(db.doc(`${comments}/${id}`), comment(owners[index], chain[index - 1] ?? null)));
+  batch.set(db.doc(`${comments}/d3/likes/${other}`), { userId: other });
+  await batch.commit();
+  // Yabancı (yazar değil, zincirde değil) hiçbir halkayı silemez.
+  const stranger = `${runId}-stranger`;
+  assert.equal(await remove(stranger, `${comments}/d4`), 403);
+  // Zincirin ortasındaki (d1'in sahibi fan) kendi altını silebilir, kökü silemez.
+  assert.equal(await remove(fan, `${comments}/d`), 403);
+  // Kök sahibi: en derinden köke, beğeni kayıtları dahil.
+  assert.equal(await remove(owner, `${comments}/d3/likes/${other}`), 200);
+  for (const id of [...chain].reverse()) assert.equal(await remove(owner, `${comments}/${id}`), 200, id);
+  assert.deepEqual((await db.collection(comments).get()).docs.map(item => item.id).filter(id => id.startsWith('d')), []);
+});
+
+test('ara halkanın sahibi kendi soyunu (torunlar dahil) silebilir', async () => {
+  const batch = db.batch();
+  batch.set(db.doc(`${comments}/m`), comment(owner));
+  batch.set(db.doc(`${comments}/m1`), comment(fan, 'm'));
+  batch.set(db.doc(`${comments}/m2`), comment(other, 'm1'));
+  batch.set(db.doc(`${comments}/m3`), comment(owner, 'm2'));
+  await batch.commit();
+  assert.equal(await remove(fan, `${comments}/m3`), 200);
+  assert.equal(await remove(fan, `${comments}/m2`), 200);
+  assert.equal(await remove(fan, `${comments}/m1`), 200);
+  assert.equal(await remove(fan, `${comments}/m`), 403);
+  await db.recursiveDelete(db.doc(`${comments}/m`));
+});

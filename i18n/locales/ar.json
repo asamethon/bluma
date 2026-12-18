@@ -588,11 +588,16 @@
     "reply": "رد",
     "thisChapter": "هذا الفصل (الفصل {{chapter}})",
     "emptyMessage": "كن أول من يعلّق ويبدأ النقاش!",
-    "replyingTo": "ردًا على: {{name}}",
     "replyPlaceholder": "اكتب ردك...",
     "commentPlaceholder": "اكتب تعليقك...",
     "mentionHint": "اختر مستخدمًا",
-    "loadMore": "تحميل المزيد من التعليقات"
+    "loadMore": "تحميل المزيد من التعليقات",
+    "viewReplies_one": "عرض {{count}} رد آخر",
+    "viewReplies_other": "عرض {{count}} ردود أخرى",
+    "hideReplies": "إخفاء الردود",
+    "sending": "جارٍ الإرسال…",
+    "replyingToHandle": "ترد على {{name}}",
+    "deleteThreadConfirm": "هل تريد حذف هذا التعليق وجميع الردود عليه؟"
   },
   "storyScreen": {
     "loading": "جارٍ تحميل القصة...",
