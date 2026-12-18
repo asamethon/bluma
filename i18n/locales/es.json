@@ -413,6 +413,7 @@
     "ambienceMixing": "Ambiente · {{n}} sonidos mezclados",
     "stopAll": "Detener todo",
     "ambienceNote": "El ambiente suena en segundo plano sin límite y continúa al cambiar de capítulo. El volumen de la canción se ajusta con los botones del teléfono.",
+    "ambienceNoteAndroid": "El ambiente continúa al cambiar de capítulo. Puede detenerse poco después de salir de la app o bloquear la pantalla. El volumen de la canción se ajusta con los botones del teléfono.",
     "ambienceVolume": "Volumen de {{sound}}",
     "moodMatches": "Va con el capítulo",
     "moodTitle": "Ambiente de este capítulo: {{mood}}",

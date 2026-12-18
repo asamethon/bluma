@@ -413,6 +413,7 @@
     "ambienceMixing": "Suasana · {{n}} suara dicampur",
     "stopAll": "Hentikan semua",
     "ambienceNote": "Suara suasana diputar di latar tanpa batas dan tetap berlanjut saat bab berganti. Volume lagu diatur dengan tombol volume ponsel.",
+    "ambienceNoteAndroid": "Suara suasana tetap berlanjut saat bab berganti. Suaranya bisa berhenti tak lama setelah kamu keluar dari aplikasi atau mengunci layar. Volume lagu diatur dengan tombol volume ponsel.",
     "ambienceVolume": "Volume {{sound}}",
     "moodMatches": "Cocok dengan bab",
     "moodTitle": "Suasana bab ini: {{mood}}",

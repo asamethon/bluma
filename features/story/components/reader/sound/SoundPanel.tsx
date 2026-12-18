@@ -3,12 +3,18 @@ import { Spacing } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
 import type { ReaderMood } from '@/types';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { AMBIENCE_SOUNDS } from '../../../services/ambience/ambienceCatalog';
 import { stopAllAmbience } from '../../../services/ambience/ambienceEngine';
 import type { ReaderColors } from '../types';
 import { AmbienceRow } from './AmbienceRow';
 import { SoundPanelSong } from './SoundPanelSong';
+
+/**
+ * Android'de ön plan hizmeti yok (4.0.0 / 28): ambiyans arka planda sistem
+ * uygulamayı dondurunca (~1 dk) durur. iOS'ta arka plan sesi sınırsız.
+ */
+const AMBIENCE_NOTE_KEY = Platform.OS === 'android' ? 'reader.ambienceNoteAndroid' : 'reader.ambienceNote';
 
 type Props = { visible: boolean; colors: ReaderColors; mood: ReaderMood | null; onClose: () => void };
 
@@ -45,7 +51,7 @@ export function SoundPanel({ visible, colors, mood, onClose }: Props) {
             divider={index < AMBIENCE_SOUNDS.length - 1}
           />
         ))}
-        <Text variant="caption" color={colors.textSecondary} style={styles.note}>{t('reader.ambienceNote')}</Text>
+        <Text variant="caption" color={colors.textSecondary} style={styles.note}>{t(AMBIENCE_NOTE_KEY)}</Text>
       </ScrollView>
     </Sheet>
   );

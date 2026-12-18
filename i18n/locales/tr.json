@@ -435,6 +435,7 @@
     "ambienceMixing": "Ambiyans · {{n}} ses karışıyor",
     "stopAll": "Hepsini durdur",
     "ambienceNote": "Ambiyans arka planda sınırsız çalar, bölüm değişince sürer. Şarkının sesi telefonun ses tuşlarıyla ayarlanır.",
+    "ambienceNoteAndroid": "Ambiyans bölüm değişince sürer. Uygulamadan çıkınca ya da ekranı kilitleyince kısa süre sonra durabilir. Şarkının sesi telefonun ses tuşlarıyla ayarlanır.",
     "ambienceVolume": "{{sound}} ses seviyesi",
     "moodMatches": "Bölüme uygun",
     "moodTitle": "Bu bölümün ruh hali: {{mood}}",
