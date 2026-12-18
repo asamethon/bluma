@@ -2651,7 +2651,7 @@
   "appIcon": {
     "prompt": {
       "title": "새해 아이콘 고르기",
-      "body": "홈 화면의 Bluma를 축제 분위기로 바꿔 보세요. 세 가지 아이콘 중 하나를 고를 수 있고, 언제든 설정에서 되돌릴 수 있어요.",
+      "body": "홈 화면의 Bluma를 축제 분위기로 바꿔 보세요. 두 가지 아이콘 중 하나를 고를 수 있고, 언제든 설정에서 되돌릴 수 있어요.",
       "accept": "고르기",
       "dismiss": "나중에"
     },
@@ -2663,9 +2663,9 @@
       "sub": "홈 화면의 Bluma 아이콘을 골라 보세요. 새해 아이콘은 시즌이 끝나면 원래대로 돌아가요."
     },
     "option": {
-      "default": "기본",
+      "default": "눈꽃",
+      "klasik": "클래식 Bluma",
       "kis-gecesi": "겨울밤",
-      "karli-cicek": "눈꽃",
       "kislik-bluma": "겨울 Bluma",
       "sade": "심플",
       "katmanli": "레이어",

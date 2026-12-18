@@ -73,6 +73,13 @@ Sabit tarihler: **20 Ara** Wrapped push'u (o güne kadar push-worker'a dokunulma
 | 7.3 | 5 ambiyans ses dosyası (`DATA_DIR/sounds/`) | Samet | `ambience` öncesi | — | |
 | 7.4 | Resmî marka rozeti görselleri (Apple Music, Spotify, YouTube) → `brandBadges.ts` eşlemesi | Samet (dosya), Claude Code (eşleme) | `chapterSong` öncesi | — | |
 
+## Ocak: 4.0.1 / 4.1 native build'i
+
+| # | İş | Sahip | Zaman | Bağımlılık | Durum |
+|---|---|---|---|---|---|
+| O.1 | **Ana ikonu Klasik'e döndür.** 4.0.0 (iOS 34 / Android 27) mağazaya ana ikon olarak Karlı Çiçek ile çıktı (yılbaşı sezonu). Ocak build'inde: `app.json` `icon`, `ios.icon` (light/dark; tinted'i kaldır) ve `android.adaptiveIcon` yeniden `assets/images/icon.png`, `icon-dark.png`, `adaptive-icon.png` + `backgroundColor: "#ffffff"` olur. `assets/app-icons/icons.json`'da `klasik` alternatifi kaldırılır, `legacy`'ye eklenir (Android'de onu seçmiş cihaz ikonsuz kalmasın; JS onu "default" sayar). Karlı Çiçek mevsimlik ikon olarak `season` koleksiyonuna döner (görselleri yerinde), `legacy`'den çıkar. `features/appIcon/previews.ts` default önizlemesi `assets/images/icon.png`, 11 dilde `appIcon.option.default` yine "Normal"/"Default"…, `appIcon.option.karli-cicek` geri gelir. `withAppIcons` `notificationIcon` seçeneği kaldırılabilir (ana ikon yine klasik olunca bildirim ikonu ondan gelir). Testler: `__tests__/appIconSeason.test.ts` "4.0.0" blokları. | Claude Code (PR), Samet (build) | Ocak build'i | — | |
+| O.2 | Bilerek kabul edilen 4.0.0 davranışı: sezon sonu (7 Oca) sezon ikonundaki cihazı "default"a döndürür; 4.0.0'da default Karlı Çiçek olduğu için kullanıcı yılbaşı bittiğinde de karlı ikonda kalır. O.1 ile düzelir (Ocak build'ini alan default'taki herkes klasiğe geçer). | — | — | — | Kabul (18 Ara) |
+
 ## Doğrulama sorgusu (1.2)
 
 Silinen hesabın uid'i `UID` olsun. Sunucuda:

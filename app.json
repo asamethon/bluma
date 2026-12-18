@@ -14,7 +14,7 @@
       "useEmbeddedUpdate": true
     },
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/app-icons/karli-cicek/ios-light.png",
     "scheme": "bluma",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -22,14 +22,15 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.asamethon.bluma",
       "usesAppleSignIn": true,
-      "buildNumber": "33",
+      "buildNumber": "34",
       "googleServicesFile": "./GoogleService-Info.plist",
       "associatedDomains": [
         "applinks:bluma-dc10e.web.app"
       ],
       "icon": {
-        "light": "./assets/images/icon.png",
-        "dark": "./assets/images/icon-dark.png"
+        "light": "./assets/app-icons/karli-cicek/ios-light.png",
+        "dark": "./assets/app-icons/karli-cicek/ios-dark.png",
+        "tinted": "./assets/app-icons/karli-cicek/ios-tinted.png"
       },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -65,12 +66,13 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/app-icons/karli-cicek/android-foreground.png",
+        "backgroundImage": "./assets/app-icons/karli-cicek/android-background.png",
+        "monochromeImage": "./assets/app-icons/karli-cicek/android-monochrome.png"
       },
       "googleServicesFile": "./google-services.json",
       "package": "com.d4tecompany.bluma",
-      "versionCode": 26,
+      "versionCode": 27,
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.d4tecompany.bluma",
       "intentFilters": [
         {
@@ -150,7 +152,8 @@
       [
         "./plugins/withAppIcons",
         {
-          "android": true
+          "android": true,
+          "notificationIcon": "klasik"
         }
       ],
       [

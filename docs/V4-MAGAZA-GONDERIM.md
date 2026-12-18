@@ -2,7 +2,8 @@
 
 Bu akşam **yalnız gönderiyoruz**; yayın elle yapılacak (App Store "Manually release this version", Play
 "Managed publishing"). Komutların hepsini Samet çalıştırır. Bu belge `v4/native`'e sürüm PR'ıyla girdi
-(4.0.0, iOS build 32, Android versionCode 25). Sırayla git; bir adımı atlama.
+(4.0.0, iOS build 32, Android versionCode 25); 18 Aralık'ta ana ikon Karlı Çiçek olunca numaralar **iOS 34, Android 27** oldu
+(33/26 TestFlight/dahili testte kullanıldı). Sırayla git; bir adımı atlama.
 
 Kaynaklar: `V4-YAYIN-ONCESI.md` (tek liste), ASO metinleri bu belgede §6b, `GIZLILIK-POLITIKASI-V4.md`, `EAS-OTA.md`, `V4-FAZ4-KAPANIS.md`.
 
@@ -89,10 +90,11 @@ cd /Users/sametbalci/Desktop/fantasy/bluma_LATEST/.claude/worktrees/v4-magaza &&
 ```
 
 - Profil `production` → kanal `production`, ortam `production`, `autoIncrement: false`: EAS `app.json`'a
-  yazmaz, ağaç temiz kalır. Numara commit'teki değer: iOS **4.0.0 (32)**, Android **4.0.0 (25)**. Android
+  yazmaz, ağaç temiz kalır. Numara commit'teki değer: iOS **4.0.0 (34)**, Android **4.0.0 (27)**. Android
   çıktısı AAB'dir.
 - Build bitince expo.dev'de build sayfasında **Runtime version** şu olmalı (Claude birleşmiş commit'te
-  ölçtü): iOS `e4bd1ba8594aede016aa43a498baf019f90baaff`, Android `9c086ac9f28fa3bd5a15663409bf4e143d62b84c`.
+  ölçtü, 34/27 ikon PR'ı, temiz `yarn install`): iOS `8ee9e651347a45ab48efbe28fa39dfbe82319658`, Android `90e24dc308f76d02346fe19b47bba2f18bdd7db7`.
+  33/26'nın kayıtlı runtime'larından (`303f4f88…` / `b7ea766f…`) farklı: ikon ve build numarası native girdi.
   Farklıysa göndermeden önce Claude'a söyle (EAS ile yerel fingerprint sapması; OTA o binary'ye inmez).
 - Bu runtime'lar telefondaki preview build'inden (iOS `705b15b`) farklı: izin metinleri ve build numarası
   değişti. `v4/native`'den preview OTA'sı yeni bir preview build alınana kadar koruma tarafından durdurulur.
@@ -1286,7 +1288,7 @@ cd /Users/sametbalci/Desktop/fantasy/bluma_LATEST/.claude/worktrees/v4-magaza &&
 ```
 
 2. App Store Connect › Apps › Bluma › sol üst **+** (iOS App yanında) › **4.0.0** sürümünü oluştur.
-3. Build işlenince (10-30 dk; e-posta gelir) sürüm sayfası › **Build** › **4.0.0 (32)** seç. Şifreleme sorusu
+3. Build işlenince (10-30 dk; e-posta gelir) sürüm sayfası › **Build** › **4.0.0 (34)** seç. Şifreleme sorusu
    çıkmaz (`ITSAppUsesNonExemptEncryption: false`).
 4. Her açık dilde **What's New in This Version** ← adım 6.
 5. **App Review Information** ← adım 7.
@@ -1300,12 +1302,12 @@ cd /Users/sametbalci/Desktop/fantasy/bluma_LATEST/.claude/worktrees/v4-magaza &&
 
 1. **Managed publishing'i önce aç:** Play Console › Bluma › **Publishing overview** › "Managed publishing" ›
    **Turn on** (açıksa geç). Açık değilken incelemeye gönderirsen onaylanınca kendiliğinden yayına girer.
-2. AAB'yi indir: expo.dev › bluma › Builds › Android 4.0.0 (25) › **Download** (ya da `npx eas-cli build:list
+2. AAB'yi indir: expo.dev › bluma › Builds › Android 4.0.0 (27) › **Download** (ya da `npx eas-cli build:list
    --platform android --limit 1` çıktısındaki "Application Archive URL").
 3. Play Console › **Test and release › Production** › **Create new release**.
-4. App bundles › **Upload** › indirilen `.aab`. Play "Version code 25, 4.0.0" göstermeli. (Play App Signing
+4. App bundles › **Upload** › indirilen `.aab`. Play "Version code 27, 4.0.0" göstermeli. (Play App Signing
    açık; yükleme anahtarı EAS'taki.)
-5. Release name: `4.0.0 (25)`. **Release notes**: adım 6'daki metinler, dil etiketleriyle:
+5. Release name: `4.0.0 (27)`. **Release notes**: adım 6'daki metinler, dil etiketleriyle:
 
 ```
 <tr-TR>
@@ -1329,10 +1331,10 @@ cd /Users/sametbalci/Desktop/fantasy/bluma_LATEST/.claude/worktrees/v4-magaza &&
 
 | # | Kontrol | Sonuç | Durum |
 |---|---|---|---|
-| 1 | Sürüm numaraları | 4.0.0 · iOS **32** · Android **25**. Tüm dallarda en büyük: `release/3.0.2` 31/24; v4/native'de 30/23 duruyordu. | ✅ PR ile |
+| 1 | Sürüm numaraları | 4.0.0 · iOS **34** · Android **27** (18 Ara, ana ikon Karlı Çiçek; 32/25 ve 33/26 önceki build'lerde kullanıldı). Tüm dallarda en büyük: `release/3.0.2` 31/24; v4/native'de 30/23 duruyordu. | ✅ PR ile |
 | 2 | `autoIncrement` + `appVersionSource: local` | `autoIncrement: true` EAS'ın `app.json`'u yerelde artırıp commit'lenmemiş bırakması demek: ağaç kirlenir, 30/23 → 31/24 çakışır, build numarası fingerprint'e girdiği için (iOS 705b15b → f744f74 ölçüldü) binary'nin runtime'ı commit'ten üretilemez. `false` yapıldı; numara elle, PR'da artırılır. | ✅ PR ile |
 | 3 | EXPO_PUBLIC_* (production vs preview) | Kodda kullanılanlar: `FEED_API_URL`, `SENTRY_DSN`, `META_APP_ID`, `KLIPY_API_KEY` (olmalı); `USE_FIREBASE_EMULATORS`, `FIREBASE_EMULATOR_HOST`, `LOCAL_FEED_API_URL` (olmamalı). Değerleri yalnız `env:list` gösterir. | ⏳ Samet, adım 1 |
-| 4 | Kanal ve runtime | production build → kanal `production`, runtime fingerprint (iOS `e4bd1ba…`, Android `9c086ac…`). 3.0.x OTA'ları aynı kanal ve `production` dalında ama runtime'ları farklı (3.0.1 iOS `0e6c0a0…`, Android `6faea22…`); EAS güncellemeyi runtime'a göre eşlediği için çakışma yok. | ✅ |
+| 4 | Kanal ve runtime | production build → kanal `production`, runtime fingerprint (iOS `8ee9e65…`, Android `90e24dc…`, 34/27). 3.0.x OTA'ları aynı kanal ve `production` dalında ama runtime'ları farklı (3.0.1 iOS `0e6c0a0…`, Android `6faea22…`); EAS güncellemeyi runtime'a göre eşlediği için çakışma yok. | ✅ |
 | 5 | `scripts/ota/release.cjs` v4 için | `release/3.0.2`'deki çoklu runtime listesi (a3e6d5d) v4/native'e taşındı: `store-runtimes.json` 3.0.1 ile 4.0.0'ı birlikte tutar, v4 paketi yalnız 4.0.0'a iner, 3.0.1 OTA'larına dokunmaz. Mağaza yayınını beklemeden, TestFlight production kanalı için `record-build --runtime <hash>` ile kaydedilir, `promote/rollout/rollback --store-build 4.0.0` yanlış grubu reddeder. `ota:record-build` yarn betiği kasten yok (package.json scripts fingerprint girdisi). Komutlar: docs/EAS-OTA.md › v4 4.0.0. | ⚠️ kayıt Samet'te |
 | 6 | Bölüm kimliği göçü (§9) | Uygulandığına dair kanıt yok (yalnız 2 Ara kuru çalıştırması, `applied: false`). Sunucuda kuru çalıştırma → uygulama → tekrar kuru (sıfırlar). | ⏳ Samet, yayından önce (R3) |
 | 7 | `assetlinks.json` | Yer tutucu değil: `A4:60:C5:…:F8:7B`, `main`'deki "Play uygulama imzası" commit'iyle aynı, hosting'de canlı. Play Console › App integrity › App signing key SHA-256 ile bir kez göz kararı karşılaştır. | ✅ |

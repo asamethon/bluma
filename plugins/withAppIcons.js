@@ -15,6 +15,16 @@
  * Başlatıcılar ana ekran kısayolunu bileşen adıyla tuttuğu için 3.0.1 → 3.0.2
  * güncellemesinde ikon yerinde kalır. Alternatifler `.AppIcon_<id>` (kapalı).
  * Gerçek aktivite hedef olduğu için hiçbir zaman kapatılmaz.
+ *
+ * `legacy`: binary'den çıkarılmış eski alternatifler. iOS'ta set yazılmaz.
+ * Android'de ikonsuz (uygulamanın ana ikonunu gösteren), kapalı bir alias
+ * kalır: o ikonu seçmiş cihazda `.MainActivity` kapalıdır; alias silinseydi
+ * güncellemeden sonra başlatıcıda hiç ikon kalmazdı. Uygulama bu kimliği
+ * "default" sayar (features/appIcon/constants.ts).
+ *
+ * `notificationIcon` (Android): bildirim küçük ikonu bu ikonun kaynağına
+ * bağlanır. Verilmezse expo-notifications uygulama ikonunu (`ic_launcher`)
+ * kullanır; ana ikon değişince bildirim ikonu da değişirdi.
  */
 const { withAndroidManifest, withDangerousMod, withMainActivity, withXcodeProject } = require('expo/config-plugins');
 const fs = require('fs');
@@ -24,13 +34,18 @@ const ICON_DIR = 'assets/app-icons';
 const MAIN = '.MainActivity';
 const IMPL = '.MainActivityImpl';
 
-function readIcons(projectRoot) {
-  const { icons } = JSON.parse(fs.readFileSync(path.join(projectRoot, ICON_DIR, 'icons.json'), 'utf8'));
-  for (const icon of icons) {
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(icon.id)) throw new Error(`withAppIcons: geçersiz ikon kimliği "${icon.id}"`);
+const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+function readConfig(projectRoot) {
+  const { icons, legacy = [] } = JSON.parse(fs.readFileSync(path.join(projectRoot, ICON_DIR, 'icons.json'), 'utf8'));
+  for (const id of [...icons.map(icon => icon.id), ...legacy]) {
+    if (!ID.test(id)) throw new Error(`withAppIcons: geçersiz ikon kimliği "${id}"`);
+    if (legacy.includes(id) && icons.some(icon => icon.id === id)) throw new Error(`withAppIcons: "${id}" hem ikon hem legacy`);
   }
-  return icons;
+  return { icons, legacy };
 }
+
+const readIcons = projectRoot => readConfig(projectRoot).icons;
 
 const iosName = id => `AppIcon-${id}`;
 const androidAlias = id => `.AppIcon_${id.replace(/-/g, '_')}`;
@@ -93,9 +108,9 @@ const isLauncher = filter =>
   (filter.action ?? []).some(a => a.$['android:name'] === 'android.intent.action.MAIN')
   && (filter.category ?? []).some(c => c.$['android:name'] === 'android.intent.category.LAUNCHER');
 
-function withAndroidAliases(config) {
+function withAndroidAliases(config, notificationIcon) {
   return withAndroidManifest(config, config => {
-    const icons = readIcons(config.modRequest.projectRoot);
+    const { icons, legacy } = readConfig(config.modRequest.projectRoot);
     const app = config.modResults.manifest.application[0];
     const main = app.activity.find(a => a.$['android:name'] === MAIN || a.$['android:name'] === IMPL);
     if (!main) throw new Error('withAppIcons: MainActivity bulunamadı');
@@ -116,7 +131,17 @@ function withAndroidAliases(config) {
     app['activity-alias'] = [
       alias(MAIN, true),
       ...icons.map(({ id }) => alias(androidAlias(id), false, androidRes(id))),
+      ...legacy.map(id => alias(androidAlias(id), false)),
     ];
+    if (notificationIcon) {
+      if (!icons.some(icon => icon.id === notificationIcon)) throw new Error(`withAppIcons: bildirim ikonu "${notificationIcon}" yok`);
+      const value = `@mipmap/${androidRes(notificationIcon)}`;
+      const keys = ['expo.modules.notifications.default_notification_icon', 'com.google.firebase.messaging.default_notification_icon'];
+      app['meta-data'] = [
+        ...(app['meta-data'] ?? []).filter(entry => !keys.includes(entry.$['android:name'])),
+        ...keys.map(name => ({ $: { 'android:name': name, 'android:resource': value } })),
+      ];
+    }
     return config;
   });
 }
@@ -169,11 +194,11 @@ function withAndroidIconResources(config) {
   }]);
 }
 
-module.exports = function withAppIcons(config, { android = false } = {}) {
+module.exports = function withAppIcons(config, { android = false, notificationIcon } = {}) {
   config = withIosIconSets(config);
   config = withIosBuildSetting(config);
   if (!android) return config;
   config = withRenamedMainActivity(config);
-  config = withAndroidAliases(config);
+  config = withAndroidAliases(config, notificationIcon);
   return withAndroidIconResources(config);
 };
