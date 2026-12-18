@@ -5,6 +5,12 @@
       "build": "3.0.1 (29)",
       "nativeCommit": "6d96f37",
       "configHash": "2a5b8633915f7be8dc88a8c8d0c6257a4eeb9ae012fd2c5c41ea103352aaa77f"
+    },
+    {
+      "runtime": "303f4f8876649d3b3904d45ef16d5b9f507641ea",
+      "build": "4.0.0 (33)",
+      "nativeCommit": "ad9f013d14a9d0db3abe247816959b5049e658c0",
+      "configHash": "b19628be4ee4248f8a19db298a8dd1c906a426f8af24ce8d217b79132c795383"
     }
   ],
   "android": [
@@ -13,6 +19,12 @@
       "build": "3.0.1 (22)",
       "nativeCommit": "6d96f37",
       "configHash": "2a5b8633915f7be8dc88a8c8d0c6257a4eeb9ae012fd2c5c41ea103352aaa77f"
+    },
+    {
+      "runtime": "b7ea766f26b01b51e3144950950997447eb9b8d9",
+      "build": "4.0.0 (26)",
+      "nativeCommit": "ad9f013d14a9d0db3abe247816959b5049e658c0",
+      "configHash": "b19628be4ee4248f8a19db298a8dd1c906a426f8af24ce8d217b79132c795383"
     }
   ]
 }
