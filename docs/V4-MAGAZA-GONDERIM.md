@@ -93,7 +93,8 @@ cd /Users/sametbalci/Desktop/fantasy/bluma_LATEST/.claude/worktrees/v4-magaza &&
   yazmaz, ağaç temiz kalır. Numara commit'teki değer: iOS **4.0.0 (34)**, Android **4.0.0 (27)**. Android
   çıktısı AAB'dir.
 - Build bitince expo.dev'de build sayfasında **Runtime version** şu olmalı (Claude birleşmiş commit'te
-  ölçtü): iOS `e4bd1ba8594aede016aa43a498baf019f90baaff`, Android `9c086ac9f28fa3bd5a15663409bf4e143d62b84c`.
+  ölçtü, 34/27 ikon PR'ı, temiz `yarn install`): iOS `8ee9e651347a45ab48efbe28fa39dfbe82319658`, Android `90e24dc308f76d02346fe19b47bba2f18bdd7db7`.
+  33/26'nın kayıtlı runtime'larından (`303f4f88…` / `b7ea766f…`) farklı: ikon ve build numarası native girdi.
   Farklıysa göndermeden önce Claude'a söyle (EAS ile yerel fingerprint sapması; OTA o binary'ye inmez).
 - Bu runtime'lar telefondaki preview build'inden (iOS `705b15b`) farklı: izin metinleri ve build numarası
   değişti. `v4/native`'den preview OTA'sı yeni bir preview build alınana kadar koruma tarafından durdurulur.
@@ -1333,7 +1334,7 @@ cd /Users/sametbalci/Desktop/fantasy/bluma_LATEST/.claude/worktrees/v4-magaza &&
 | 1 | Sürüm numaraları | 4.0.0 · iOS **34** · Android **27** (18 Ara, ana ikon Karlı Çiçek; 32/25 ve 33/26 önceki build'lerde kullanıldı). Tüm dallarda en büyük: `release/3.0.2` 31/24; v4/native'de 30/23 duruyordu. | ✅ PR ile |
 | 2 | `autoIncrement` + `appVersionSource: local` | `autoIncrement: true` EAS'ın `app.json`'u yerelde artırıp commit'lenmemiş bırakması demek: ağaç kirlenir, 30/23 → 31/24 çakışır, build numarası fingerprint'e girdiği için (iOS 705b15b → f744f74 ölçüldü) binary'nin runtime'ı commit'ten üretilemez. `false` yapıldı; numara elle, PR'da artırılır. | ✅ PR ile |
 | 3 | EXPO_PUBLIC_* (production vs preview) | Kodda kullanılanlar: `FEED_API_URL`, `SENTRY_DSN`, `META_APP_ID`, `KLIPY_API_KEY` (olmalı); `USE_FIREBASE_EMULATORS`, `FIREBASE_EMULATOR_HOST`, `LOCAL_FEED_API_URL` (olmamalı). Değerleri yalnız `env:list` gösterir. | ⏳ Samet, adım 1 |
-| 4 | Kanal ve runtime | production build → kanal `production`, runtime fingerprint (iOS `e4bd1ba…`, Android `9c086ac…`). 3.0.x OTA'ları aynı kanal ve `production` dalında ama runtime'ları farklı (3.0.1 iOS `0e6c0a0…`, Android `6faea22…`); EAS güncellemeyi runtime'a göre eşlediği için çakışma yok. | ✅ |
+| 4 | Kanal ve runtime | production build → kanal `production`, runtime fingerprint (iOS `8ee9e65…`, Android `90e24dc…`, 34/27). 3.0.x OTA'ları aynı kanal ve `production` dalında ama runtime'ları farklı (3.0.1 iOS `0e6c0a0…`, Android `6faea22…`); EAS güncellemeyi runtime'a göre eşlediği için çakışma yok. | ✅ |
 | 5 | `scripts/ota/release.cjs` v4 için | `release/3.0.2`'deki çoklu runtime listesi (a3e6d5d) v4/native'e taşındı: `store-runtimes.json` 3.0.1 ile 4.0.0'ı birlikte tutar, v4 paketi yalnız 4.0.0'a iner, 3.0.1 OTA'larına dokunmaz. Mağaza yayınını beklemeden, TestFlight production kanalı için `record-build --runtime <hash>` ile kaydedilir, `promote/rollout/rollback --store-build 4.0.0` yanlış grubu reddeder. `ota:record-build` yarn betiği kasten yok (package.json scripts fingerprint girdisi). Komutlar: docs/EAS-OTA.md › v4 4.0.0. | ⚠️ kayıt Samet'te |
 | 6 | Bölüm kimliği göçü (§9) | Uygulandığına dair kanıt yok (yalnız 2 Ara kuru çalıştırması, `applied: false`). Sunucuda kuru çalıştırma → uygulama → tekrar kuru (sıfırlar). | ⏳ Samet, yayından önce (R3) |
 | 7 | `assetlinks.json` | Yer tutucu değil: `A4:60:C5:…:F8:7B`, `main`'deki "Play uygulama imzası" commit'iyle aynı, hosting'de canlı. Play Console › App integrity › App signing key SHA-256 ile bir kez göz kararı karşılaştır. | ✅ |
