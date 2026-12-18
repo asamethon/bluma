@@ -30,4 +30,11 @@ async function previewSets(api, locId) {
 // "APP_IPHONE_67:8 APP_IPAD_PRO_3GEN_129:5" gibi kısa özet
 const summarize = (sets) => sets.map((s) => `${s.type.replace(/^APP_/, '')}:${s.count}`).join(' ') || '-';
 
-module.exports = { isIphoneAppSet, isIpadSet, screenshotSets, previewSets, summarize };
+// Sürümde açık ama 13 dilimizin dışında olan diller (ör. zh-Hans): hiçbir script dokunmaz
+const untouchedLocales = (byLocale, locales) => Object.keys(byLocale).filter((l) => !locales.some((x) => x.asc === l));
+
+function printUntouched(byLocale, locales) {
+  for (const l of untouchedLocales(byLocale, locales)) console.log(`${l.padEnd(8)} dokunulmaz (13 dilimizin dışında)`);
+}
+
+module.exports = { isIphoneAppSet, isIpadSet, screenshotSets, previewSets, summarize, untouchedLocales, printUntouched };

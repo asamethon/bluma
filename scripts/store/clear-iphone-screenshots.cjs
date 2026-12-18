@@ -6,7 +6,7 @@
 //   node scripts/store/clear-iphone-screenshots.cjs         → siler
 const { createClient, findVersion } = require('./lib/ascClient.cjs');
 const { LOCALES } = require('./lib/asoParse.cjs');
-const { screenshotSets, isIphoneAppSet, summarize } = require('./lib/ascSets.cjs');
+const { screenshotSets, isIphoneAppSet, summarize, printUntouched } = require('./lib/ascSets.cjs');
 
 const VERSION = '4.0.0';
 const DRY = process.argv.includes('--dry');
@@ -32,6 +32,7 @@ async function main() {
     if (DRY) continue;
     for (const s of iphone) await api.request('DELETE', `/v1/appScreenshotSets/${s.id}`);
   }
+  printUntouched(byLocale, LOCALES);
   console.log(`\n${DRY ? 'Silinecek' : 'Silinen'} iPhone görseli: ${total}`);
   if (DRY) console.log('Gerçekten silmek için --dry olmadan çalıştır.');
 }
