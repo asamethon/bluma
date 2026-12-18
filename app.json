@@ -72,7 +72,11 @@
       },
       "googleServicesFile": "./google-services.json",
       "package": "com.d4tecompany.bluma",
-      "versionCode": 27,
+      "versionCode": 28,
+      "blockedPermissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ],
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.d4tecompany.bluma",
       "intentFilters": [
         {
