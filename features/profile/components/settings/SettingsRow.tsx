@@ -11,10 +11,11 @@ type Props = {
   /** Grubun son satırında ayraç çizilmez. */
   noBorder?: boolean;
   onPress?: () => void;
+  onLongPress?: () => void;
   right?: ReactNode;
 };
 
-export const SettingsRow = memo(function SettingsRow({ icon, label, color, noBorder, onPress, right }: Props) {
+export const SettingsRow = memo(function SettingsRow({ icon, label, color, noBorder, onPress, onLongPress, right }: Props) {
   const { colors } = useTheme();
   return (
     <ListRow
@@ -24,6 +25,7 @@ export const SettingsRow = memo(function SettingsRow({ icon, label, color, noBor
       destructive={color === colors.error}
       divider={!noBorder}
       onPress={onPress}
+      onLongPress={onLongPress}
       right={right}
     />
   );

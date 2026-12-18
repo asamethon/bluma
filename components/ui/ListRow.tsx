@@ -20,6 +20,7 @@ export function ListRow({
   showChevron = true,
   divider = true,
   onPress,
+  onLongPress,
   style,
 }: {
   icon?: keyof typeof Ionicons.glyphMap;
@@ -33,12 +34,14 @@ export function ListRow({
   showChevron?: boolean;
   divider?: boolean;
   onPress?: () => void;
+  /** Uzun basış (ör. destek için panoya kopyalama); tek başına satırı etkileşimli yapar ama ok çizmez. */
+  onLongPress?: () => void;
   style?: StyleProp<ViewStyle>;
 }) {
   const { colors } = useTheme();
   const tint = destructive ? colors.error : (iconColor ?? colors.primary);
   const titleColor = destructive ? colors.error : colors.text;
-  const interactive = !!onPress && !disabled;
+  const interactive = (!!onPress || !!onLongPress) && !disabled;
 
   const content = (
     <View style={styles.row}>
@@ -65,7 +68,7 @@ export function ListRow({
         </Text>
       )}
       {right}
-      {interactive && showChevron && !right && (
+      {interactive && !!onPress && showChevron && !right && (
         <Ionicons name="chevron-forward" size={17} color={colors.textLight} />
       )}
     </View>
@@ -76,6 +79,7 @@ export function ListRow({
       {interactive ? (
         <Pressable
           onPress={onPress}
+          onLongPress={onLongPress}
           accessibilityRole="button"
           style={({ pressed }) => ({ opacity: pressed ? Motion.pressOpacity : 1 })}
         >
