@@ -2,6 +2,7 @@ import { StyleSheet, UIManager, Text, type TextStyle } from 'react-native';
 import RNUITextViewChild from 'react-native-uitextview/src/RNUITextViewChildNativeComponent';
 import RNUITextView from 'react-native-uitextview/src/RNUITextViewNativeComponent';
 import { toRect, type SelectableTextProps } from './types';
+import { wellFormed } from './wellFormed';
 
 /** Yamalı react-native-uitextview binary'de mi? Yoksa düz RN Text'e düşülür. */
 export const isSelectionMenuAvailable = UIManager.hasViewManagerConfig('RNUITextView');
@@ -61,7 +62,8 @@ export function SelectableText(props: SelectableTextProps) {
       {props.spans.map((span, index) => (
         <RNUITextViewChild
           key={index}
-          text={span.text}
+          // Yarım emoji native'de NULL UTF-8'e düşüp drawRect'te çökertebilir.
+          text={wellFormed(span.text)}
           style={nativeStyle({ ...base, ...StyleSheet.flatten(span.style) })}
         />
       ))}

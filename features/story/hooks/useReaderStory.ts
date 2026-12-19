@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { chapterIndexOf, resolveChapterId } from '../utils/chapterIdentity';
 import { resumePlan, type PendingScroll } from '../utils/scrollRestore';
+import { asText } from '../utils/readerSafeText';
 import { buildReaderParagraphs, estimateReadingMinutes, splitStoryChapters } from '../utils/readerContent';
 
 type Params = {
@@ -97,14 +98,14 @@ export function useReaderStory({ storyId, requestedChapter, isGuest }: Params) {
   const legacyChapters = useMemo(() => (
     !story || story.chaptersInSubcollection
       ? []
-      : splitStoryChapters(story.content, story.chapterTitles?.length || story.chaptersCount)
+      : splitStoryChapters(asText(story.content), story.chapterTitles?.length || story.chaptersCount)
   ), [story]);
   // Bölüm alt koleksiyondan geliyorsa metin gelene kadar `null` durur; bu,
   // "içerik yok" ile "henüz yüklenmedi" ayrımını korur.
   const isChapterLoading = !!story?.chaptersInSubcollection && chapterBody === null && !chapterUnavailable;
   const content = story?.chaptersInSubcollection
     ? chapterBody ?? ''
-    : legacyChapters[chapterIndex] || story?.content || '';
+    : legacyChapters[chapterIndex] || asText(story?.content);
   const readerContent = useMemo(() => ({
     ...buildReaderParagraphs(content, isGuest),
     readingMinutes: estimateReadingMinutes(content),

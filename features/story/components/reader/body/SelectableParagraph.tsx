@@ -4,6 +4,7 @@ import { View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 're
 import type { LineMarker } from '../../../hooks/useParagraphMarkers';
 import { readerStyles as styles } from '../../../styles/readerStyles';
 import type { LineSlot } from '../../../utils/readerSelection';
+import { splitDropCap } from '../../../utils/readerSafeText';
 import { SelectableLine, type LineShared } from './SelectableLine';
 
 type Props = {
@@ -25,7 +26,9 @@ type Props = {
  * satırı aşamaz: "Yorum yaz" seçimin satırına bağlanır.
  */
 export const SelectableParagraph = memo(function SelectableParagraph({ shared, text, paragraph, slots, markers, dropCap, style, onLayout }: Props) {
-  const lines = (dropCap ? text.slice(1) : text).split('\n');
+  // Baş harf yalnız harf/rakamsa ayrılır (ReaderBody de aynı kuralla dropCap verir).
+  const cap = dropCap ? splitDropCap(text) : null;
+  const lines = (cap ? cap.rest : text).split('\n');
   const body = lines.map((line, index) => (
     <SelectableLine
       key={index}
@@ -36,13 +39,13 @@ export const SelectableParagraph = memo(function SelectableParagraph({ shared, t
       anchor={slots[index]?.anchor ?? null}
       order={slots[index]?.order ?? 0}
       marker={markers?.get(index)}
-      prefix={dropCap && index === 0 ? text.charAt(0) : undefined}
+      prefix={cap && index === 0 ? cap.cap : undefined}
     />
   ));
-  if (!dropCap) return <View style={style} onLayout={onLayout}>{body}</View>;
+  if (!cap || !dropCap) return <View style={style} onLayout={onLayout}>{body}</View>;
   return (
     <View style={[styles.dropCapRow, style]} onLayout={onLayout}>
-      <Text style={[styles.dropCap, dropCap]}>{text.charAt(0)}</Text>
+      <Text style={[styles.dropCap, dropCap]}>{cap.cap}</Text>
       <View style={styles.flexText}>{body}</View>
     </View>
   );

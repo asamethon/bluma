@@ -11,7 +11,9 @@ import { useSelectionMenuEnabled } from '../../hooks/useReaderFeatureGates';
 import { lineLayout, type LineSlot } from '../../utils/readerSelection';
 import { findParagraphTarget, type ParagraphTarget } from '../../utils/paragraphComments';
 import { readerStyles as styles } from '../../styles/readerStyles';
+import { splitDropCap } from '../../utils/readerSafeText';
 import { markedParagraph } from './body/MarkedParagraph';
+import { ParagraphBoundary } from './body/ParagraphBoundary';
 import { SelectableParagraph } from './body/SelectableParagraph';
 import type { LineShared } from './body/SelectableLine';
 import type { ReaderColors } from './types';
@@ -98,49 +100,58 @@ export const ReaderBody = memo(function ReaderBody(props: Props) {
     );
   }
 
+  const item = (paragraph: string, index: number) => {
+    const media = parseMediaToken(paragraph);
+    if (media) return <StoryMedia key={`media-${index}`} media={media} />;
+    // Hedef paragraf yeni anahtarla yeniden bağlanır: onLayout ölçümü kesin gelir.
+    const focused = index === props.focusParagraph;
+    const key = focused ? `focus-${index}` : index;
+    const onLayout = focused ? props.onFocusLayout : undefined;
+    if (slots) {
+      // Emoji/noktalama ile başlayan paragrafta baş harf ayrılmaz (vekil çifti bölünmez).
+      const first = index === props.firstTextIndex && !!splitDropCap(paragraph);
+      return (
+        <SelectableParagraph
+          key={key}
+          onLayout={onLayout}
+          shared={shared}
+          text={paragraph}
+          paragraph={index}
+          slots={slots[index] ?? NO_SLOTS}
+          markers={markers?.[index]}
+          dropCap={first ? dropCap : undefined}
+          style={first ? undefined : gapStyle}
+        />
+      );
+    }
+    const cap = index === props.firstTextIndex ? splitDropCap(paragraph) : null;
+    if (cap) {
+      return (
+        <View key={key} style={styles.dropCapRow} onLayout={onLayout}>
+          <Text style={[styles.dropCap, dropCap]}>{cap.cap}</Text>
+          <Text style={[styles.bodyText, textStyle, styles.flexText]}>{content(cap.rest, index)}</Text>
+        </View>
+      );
+    }
+    return (
+      <Text key={key} onLayout={onLayout} style={[styles.bodyText, textStyle, { marginTop: props.fontSize }]}>
+        {content(paragraph, index)}
+      </Text>
+    );
+  };
+
+  // Tek paragrafın beklenmedik verisi bölümü düşürmez: o parça düz metin olarak kalır.
   return (
     <View style={styles.storyBody}>
-      {props.paragraphs.map((paragraph, index) => {
-        const media = parseMediaToken(paragraph);
-        if (media) return <StoryMedia key={`media-${index}`} media={media} />;
-        // Hedef paragraf yeni anahtarla yeniden bağlanır: onLayout ölçümü kesin gelir.
-        const focused = index === props.focusParagraph;
-        const key = focused ? `focus-${index}` : index;
-        const onLayout = focused ? props.onFocusLayout : undefined;
-        if (slots) {
-          const first = index === props.firstTextIndex;
-          return (
-            <SelectableParagraph
-              key={key}
-              onLayout={onLayout}
-              shared={shared}
-              text={paragraph}
-              paragraph={index}
-              slots={slots[index] ?? NO_SLOTS}
-              markers={markers?.[index]}
-              dropCap={first ? dropCap : undefined}
-              style={first ? undefined : gapStyle}
-            />
-          );
-        }
-        if (index === props.firstTextIndex) {
-          return (
-            <View key={key} style={styles.dropCapRow} onLayout={onLayout}>
-              <Text style={[styles.dropCap, { color: props.accentColor, fontFamily: fonts.serif }]}>
-                {paragraph.charAt(0)}
-              </Text>
-              <Text style={[styles.bodyText, textStyle, styles.flexText]}>
-                {content(paragraph.slice(1), index)}
-              </Text>
-            </View>
-          );
-        }
-        return (
-          <Text key={key} onLayout={onLayout} style={[styles.bodyText, textStyle, { marginTop: props.fontSize }]}>
-            {content(paragraph, index)}
-          </Text>
-        );
-      })}
+      {props.paragraphs.map((paragraph, index) => (
+        <ParagraphBoundary
+          key={index === props.focusParagraph ? `focus-${index}` : index}
+          text={paragraph}
+          style={[styles.bodyText, textStyle, { marginTop: props.fontSize }]}
+        >
+          {item(paragraph, index)}
+        </ParagraphBoundary>
+      ))}
     </View>
   );
 });
