@@ -4,6 +4,7 @@ import { imageUploadService } from '@/services/imageUploadService';
 import {
   checkGifAsset,
   checkVideoAsset,
+  isGifAsset,
   mediaRejectionKey,
   VIDEO_MAX_SECONDS,
   type MediaRejection,
@@ -30,7 +31,7 @@ export function useMediaInsert(insertSnippet: (snippet: string) => void) {
   const run = async (
     pick: () => Promise<PickedMedia | null>,
     check: (asset: PickedMedia) => MediaRejection | null,
-    upload: (uri: string) => Promise<string>,
+    upload: (asset: PickedMedia) => Promise<string>,
     errorKey: string,
   ) => {
     try {
@@ -45,7 +46,7 @@ export function useMediaInsert(insertSnippet: (snippet: string) => void) {
         return;
       }
       setUploading(true);
-      insertSnippet(await upload(asset.uri));
+      insertSnippet(await upload(asset));
     } catch (error) {
       Alert.alert(i18n.t('common.error'), error instanceof Error ? error.message : i18n.t(errorKey));
     } finally {
@@ -69,19 +70,22 @@ export function useMediaInsert(insertSnippet: (snippet: string) => void) {
     insertImage: () => run(
       pickImage,
       noCheck,
-      async uri => buildImageToken(await imageUploadService.uploadStoryContentImage(uri)),
+      async ({ uri }) => buildImageToken(await imageUploadService.uploadStoryContentImage(uri)),
       'imageUpload.contentError',
     ),
     insertGif: () => run(
       pickStoryGif,
       checkGifAsset,
-      async uri => buildImageToken(await uploadStoryGif(uri)),
+      // Fotoğraf seçildiyse görsel hattı: yön normalleşir, GIF hattı yan çevirmez.
+      async asset => buildImageToken(await (isGifAsset(asset)
+        ? uploadStoryGif(asset.uri)
+        : imageUploadService.uploadStoryContentImage(asset.uri))),
       'mediaUpload.gifError',
     ),
     insertVideo: () => run(
       pickStoryVideo,
       checkVideoAsset,
-      async uri => {
+      async ({ uri }) => {
         const { poster, video } = await uploadStoryVideo(uri);
         return buildVideoToken(poster, video);
       },

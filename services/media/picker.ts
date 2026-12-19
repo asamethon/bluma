@@ -4,7 +4,12 @@ import * as ImagePicker from 'expo-image-picker';
 import { VIDEO_MAX_SECONDS } from './limits';
 
 /** Sınır kontrolü için süre ve boyut da gerekir, yalnızca adres değil. */
-export type PickedMedia = { uri: string; duration?: number | null; fileSize?: number | null };
+export type PickedMedia = {
+  uri: string;
+  duration?: number | null;
+  fileSize?: number | null;
+  mimeType?: string | null;
+};
 
 // İzin hatası kullanıcıya olduğu gibi gösterilmeli; bu yüzden seçim
 // hatalarını saran try/catch'in DIŞINDA fırlatılır.
@@ -20,7 +25,7 @@ async function pick(
     if (result.canceled) return null;
     const asset = result.assets?.[0];
     if (!asset?.uri) throw new Error('Picker returned no asset');
-    return { uri: asset.uri, duration: asset.duration, fileSize: asset.fileSize };
+    return { uri: asset.uri, duration: asset.duration, fileSize: asset.fileSize, mimeType: asset.mimeType };
   } catch (error) {
     logger.error('Media pick error:', error);
     throw new Error(i18n.t(errorKey));

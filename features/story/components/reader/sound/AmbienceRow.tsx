@@ -3,11 +3,11 @@ import { Radius, Spacing } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
 import type { ReaderMood } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { AMBIENCE_ICONS } from '../../../services/ambience/ambienceCatalog';
-import { changeAmbienceVolume, startAmbience, stopAmbience } from '../../../services/ambience/ambienceEngine';
+import { changeAmbienceVolume, previewAmbienceVolume, startAmbience, stopAmbience } from '../../../services/ambience/ambienceEngine';
 import { trackAmbiencePlay } from '../../../services/readerEvents';
 import type { ReaderColors } from '../types';
 
@@ -17,7 +17,10 @@ type Props = { sound: ReaderMood; colors: ReaderColors; suggested: boolean; divi
 export const AmbienceRow = memo(function AmbienceRow({ sound, colors, suggested, divider }: Props) {
   const { t } = useTranslation();
   const channel = useAppSelector(state => state.readerAudio.ambience[sound]);
-  const volume = useAppSelector(state => state.readerAudio.volumes[sound]);
+  const stored = useAppSelector(state => state.readerAudio.volumes[sound]);
+  // Sürüklerken yüzde etiketi için geçici değer; bırakınca store'daki değer döner.
+  const [preview, setPreview] = useState<number | null>(null);
+  const volume = preview ?? stored;
   const on = !!channel;
   const name = t(`reader.moods.${sound}`);
 
@@ -49,8 +52,15 @@ export const AmbienceRow = memo(function AmbienceRow({ sound, colors, suggested,
           <Ionicons name="volume-low-outline" size={14} color={colors.textSecondary} />
           <View style={styles.slider}>
             <Slider
-              value={volume}
-              onChange={value => changeAmbienceVolume(sound, value)}
+              value={stored}
+              onPreview={value => {
+                setPreview(value);
+                previewAmbienceVolume(sound, value);
+              }}
+              onChange={value => {
+                setPreview(null);
+                changeAmbienceVolume(sound, value);
+              }}
               accessibilityLabel={t('reader.ambienceVolume', { sound: name })}
               fill={colors.accent}
               track={colors.border}

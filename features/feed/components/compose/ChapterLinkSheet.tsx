@@ -111,7 +111,7 @@ export function ChapterLinkSheet({ visible, preferredStoryId, onLink, onClose }:
 
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingHorizontal: Spacing.screenX, paddingTop: Spacing.xs },
-  cover: { width: 40, height: 60 },
+  cover: { width: 40 },
   headCopy: { flex: 1, minWidth: 0, gap: 2 },
   question: { paddingHorizontal: Spacing.screenX, paddingTop: Spacing.lg, paddingBottom: Spacing.sm },
   chapters: { maxHeight: CHAPTER_ROW_HEIGHT * VISIBLE_ROWS, borderTopWidth: StyleSheet.hairlineWidth },

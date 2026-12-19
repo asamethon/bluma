@@ -3,7 +3,9 @@ import { Spacing } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
 import type { ReaderMood } from '@/types';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+// Gesture-handler'ın ScrollView'ı: kaydırıcı yatay sürüklenirken liste kaymaz.
+import { ScrollView } from 'react-native-gesture-handler';
 import { AMBIENCE_SOUNDS } from '../../../services/ambience/ambienceCatalog';
 import { stopAllAmbience } from '../../../services/ambience/ambienceEngine';
 import type { ReaderColors } from '../types';

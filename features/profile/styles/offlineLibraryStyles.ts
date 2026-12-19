@@ -85,10 +85,9 @@ export const createOfflineLibraryStyles = (colors: Theme['colors']) =>
       borderWidth: 1,
       borderColor: colors.border,
     },
+    // StoryCover 2:3 → 56 × 84.
     coverImage: {
-      width: 60,
-      height: 80,
-      borderRadius: 8,
+      width: 56,
       marginRight: 12,
     },
     storyInfo: {

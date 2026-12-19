@@ -2680,5 +2680,9 @@
     "collection": {
       "stars": "Yıldızlar"
     }
+  },
+  "imageViewer": {
+    "close": "Kapat",
+    "open": "Görseli tam ekran aç"
   }
 }

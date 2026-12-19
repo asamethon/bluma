@@ -2680,5 +2680,9 @@
     "collection": {
       "stars": "星"
     }
+  },
+  "imageViewer": {
+    "close": "閉じる",
+    "open": "画像を全画面で開く"
   }
 }

@@ -6,7 +6,7 @@ export const countdownStyles = StyleSheet.create({
   wrap: { gap: Spacing.sm },
   card: { borderRadius: Radius.lg, padding: Spacing.md, gap: Spacing.md },
   row: { flexDirection: 'row', gap: Spacing.md },
-  cover: { width: 56, height: 84 },
+  cover: { width: 56 },
   body: { flex: 1, minWidth: 0, gap: 4 },
   when: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   digits: { flexDirection: 'row', gap: 14, marginTop: 2 },

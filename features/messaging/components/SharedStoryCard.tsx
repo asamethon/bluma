@@ -1,8 +1,8 @@
 import { Text } from '@/components/ui';
+import { StoryCover } from '@/components/ui/story-card/StoryCover';
 import { Motion, Radius, Spacing, useTheme } from '@/constants/theme';
 import { SharedStory } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -33,17 +33,12 @@ function SharedStoryCardBase({
         },
       ]}
     >
-      {story.coverImage ? (
-        <Image
-          source={{ uri: story.coverImage }}
-          style={[styles.cover, { backgroundColor: colors.surfaceVariant }]}
-          contentFit="cover"
-        />
-      ) : (
-        <View style={[styles.cover, styles.coverFallback, { backgroundColor: colors.surfaceVariant }]}>
-          <Ionicons name="book-outline" size={20} color={colors.primary} />
-        </View>
-      )}
+      <StoryCover
+        story={{ id: story.id, coverImage: story.coverImage, isCompleted: false, chaptersCount: 0 }}
+        radius={Radius.xs}
+        showChapterBadge={false}
+        style={styles.cover}
+      />
 
       <View style={styles.body}>
         <Text variant="overline" color={colors.primary}>{t('common.story')}</Text>
@@ -67,8 +62,7 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     borderRadius: Radius.md,
   },
-  cover: { width: 46, height: 64, borderRadius: Radius.xs },
-  coverFallback: { alignItems: 'center', justifyContent: 'center' },
+  cover: { width: 44 },
   body: { flex: 1, minWidth: 0, gap: 2 },
 });
 

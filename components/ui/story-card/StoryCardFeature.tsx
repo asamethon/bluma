@@ -17,7 +17,7 @@ type Props = {
   footer?: ReactNode;
 };
 
-/** Öne çıkan hikâye: ortak kitap kapağının geniş vitrin varyantı. */
+/** Öne çıkan hikâye: 2:3 kapak solda, başlık ve künye yanında. */
 function StoryCardFeatureView({ story, onPress, footer }: Props) {
   const { t } = useTranslation();
 
@@ -34,7 +34,7 @@ function StoryCardFeatureView({ story, onPress, footer }: Props) {
           {story.title}
         </Text>
         {!!story.description && (
-          <Text variant="body" tone="textSecondary" numberOfLines={2} style={{ marginTop: Spacing.xxs }}>
+          <Text variant="body" tone="textSecondary" numberOfLines={3} style={{ marginTop: Spacing.xxs }}>
             {story.description}
           </Text>
         )}
@@ -44,8 +44,8 @@ function StoryCardFeatureView({ story, onPress, footer }: Props) {
           <Text variant="label" tone="textSecondary" numberOfLines={1} style={{ flexShrink: 1 }}>
             {story.author?.displayName || t('common.anonymous')}
           </Text>
-          <View style={styles.featureStats}><StoryMetrics story={story} /></View>
         </View>
+        <View style={styles.featureStats}><StoryMetrics story={story} /></View>
         {footer}
       </View>
     </Pressable>

@@ -1,5 +1,5 @@
 import i18n from '@/i18n';
-import { checkGifAsset, mediaRejectionKey, VIDEO_MAX_SECONDS } from '@/services/media/limits';
+import { checkGifAsset, isGifAsset, mediaRejectionKey, VIDEO_MAX_SECONDS } from '@/services/media/limits';
 import { pickFeedImages, pickStoryGif } from '@/services/media/picker';
 import { uploadFeedImage, uploadStoryGif } from '@/services/media/upload';
 import { useState } from 'react';
@@ -65,7 +65,9 @@ export function useComposer(options: { replyTo?: string; initial?: Partial<Draft
       const item: DraftMediaItem = { localUri: asset.uri, width: 1, height: 1, status: 'uploading' };
       patch({ media: { kind: 'gif', items: [item] } });
       try {
-        updateItem(asset.uri, { url: await uploadStoryGif(asset.uri), status: 'done' });
+        // Fotoğraf seçildiyse görsel hattı (yön düzeltilir); bkz. isGifAsset.
+        const uploaded = isGifAsset(asset) ? { url: await uploadStoryGif(asset.uri) } : await uploadFeedImage(asset.uri);
+        updateItem(asset.uri, { ...uploaded, status: 'done' });
       } catch (error) {
         updateItem(asset.uri, null);
         alertError(error, 'mediaUpload.gifError');

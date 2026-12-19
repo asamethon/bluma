@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   root: { paddingHorizontal: Spacing.screenX, paddingTop: Spacing.lg, paddingBottom: 18 },
   label: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10 },
   box: { flexDirection: 'row', gap: 14, padding: Spacing.md, borderRadius: Radius.lg },
-  cover: { width: 80, height: 120 },
+  cover: { width: 80 },
   copy: { flex: 1, minWidth: 0 },
   title: { marginTop: 3, fontSize: 19, lineHeight: 25 },
   handle: { marginTop: 2 },

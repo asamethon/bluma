@@ -2680,5 +2680,9 @@
     "collection": {
       "stars": "星星"
     }
+  },
+  "imageViewer": {
+    "close": "关闭",
+    "open": "全屏查看图片"
   }
 }
