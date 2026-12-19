@@ -68,7 +68,7 @@ export const AmbienceRow = memo(function AmbienceRow({ sound, colors, suggested,
               thumbBorder={colors.border}
             />
           </View>
-          <Text variant="caption" color={colors.textSecondary} style={styles.percent}>
+          <Text variant="caption" color={colors.textSecondary} style={styles.percent} numberOfLines={1}>
             {`%${Math.round(volume * 100)}`}
           </Text>
         </View>
@@ -85,5 +85,6 @@ const styles = StyleSheet.create({
   badge: { height: 22, paddingHorizontal: 7, borderRadius: 6, justifyContent: 'center' },
   level: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 52, marginTop: Spacing.xs },
   slider: { flex: 1 },
-  percent: { width: 36, textAlign: 'right', fontVariant: ['tabular-nums'] },
+  // En büyük yazı boyutunda "%100" iki satıra kırılmasın: genişlik metinle büyür.
+  percent: { minWidth: 36, textAlign: 'right', fontVariant: ['tabular-nums'] },
 });
