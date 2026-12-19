@@ -15,7 +15,7 @@ export function ParagraphQuote({ colors, target, chapter }: { colors: ReaderColo
         {target.excerpt}
       </Text>
       <Text variant="caption" color={colors.textSecondary} style={styles.where}>
-        {t('reader.paragraphSheet.where', { paragraph: target.paragraph, chapter })}
+        {t('reader.paragraphSheet.where', { paragraph: target.textParagraph ?? target.paragraph, chapter })}
       </Text>
     </View>
   );

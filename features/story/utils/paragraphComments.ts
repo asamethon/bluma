@@ -12,6 +12,8 @@ export type ParagraphTarget = {
   excerpt: string;
   /** Görsel paragraf numarası (1'den), "2. paragraf" künyesi için. */
   paragraph: number;
+  /** Künyede gösterilen metin paragrafı numarası (medya sayılmaz); yoksa `paragraph`. Yalnız etiket. */
+  textParagraph?: number;
   /** İşaretteki yorum sayısı (açılış ölçümü için). */
   count: number;
   /** Sayfa seçim menüsünden ("Yorum yaz") açıldı: yazılan yorumun ölçümü için. */

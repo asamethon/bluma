@@ -43,6 +43,14 @@ export function buildReaderParagraphs(content: string, preview: boolean) {
   };
 }
 
+/**
+ * Künyedeki paragraf numarası (1'den): önündeki görsel/video paragrafları sayılmaz.
+ * `visual` görsel sıradır (medya dahil); çapa ve kaydırma o sırayla kalır, bu yalnız etiket.
+ */
+export function textParagraphNumber(paragraphs: readonly string[], visual: number): number {
+  return paragraphs.slice(0, visual).filter(paragraph => !parseMediaToken(paragraph)).length || visual;
+}
+
 export const estimateReadingMinutes = (content: string) => Math.max(
   1,
   Math.ceil(stripMediaTokens(content).split(/\s+/).filter(Boolean).length / 200),
