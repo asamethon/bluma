@@ -55,7 +55,7 @@ export function HomeScreen() {
   const { t } = useTranslation();
   const feed = useHomeFeed();
   const category = useCategoryFeed(feed.stories);
-  const home = useHomeSections(feed.stories, feed.following, feed.isGuest);
+  const home = useHomeSections(feed.stories, feed.following, feed.isGuest, feed.refreshing);
   const endless = useEndlessFeed();
   useHomeLiveReaders(category.stories ? [] : home.sections, category.stories ?? home.rest);
   const impressions = useSectionImpressions();

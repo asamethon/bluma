@@ -3,15 +3,16 @@ import { readingProgressActions } from '@/features/story/services/readingProgres
 import { initNetworkStatus } from '@/hooks/useNetworkStatus';
 import { authActions } from '@/store/authStore';
 import { useAppSelector } from '@/store/hooks';
+import type { RootState } from '@/store';
 import { storyActions } from '@/store/storyStore';
 import { Image } from 'expo-image';
 import { useCallback, useEffect, useState } from 'react';
 import { canRevealApp } from '../utils/bootReadiness';
+import { prefetchCoverKey } from '../utils/prefetchCovers';
 
 /** Açılış ekranının en fazla bekleyeceği süre. */
 const SPLASH_TIMEOUT_MS = 3000;
-/** Açılışta ön belleğe alınacak kapak sayısı. */
-const PREFETCH_COUNT = 12;
+const selectPrefetchCovers = (state: RootState) => prefetchCoverKey(state.story.stories, state.story.continueReading);
 
 /**
  * Açılış akışı: oturum + akış dinleyicileri, ilk kapakların ön yüklemesi ve
@@ -25,8 +26,9 @@ export function useBootSequence(fontsLoaded: boolean, banChecked: boolean) {
   const userId = useAppSelector(state => state.auth.user?.id);
   const storiesLoaded = useAppSelector(state => state.story.storiesLoaded);
   const continueReadingLoaded = useAppSelector(state => state.story.continueReadingLoaded);
-  const stories = useAppSelector(state => state.story.stories);
-  const continueReading = useAppSelector(state => state.story.continueReading);
+  // Kök düzen bütün havuza abone olmaz (her patchStory'de Stack ve sayfalar yeniden
+  // çizilirdi); yalnız ön yüklenecek kapak adresleri, ilkel anahtar olarak.
+  const coverKey = useAppSelector(selectPrefetchCovers);
 
   const [splashTimedOut, setSplashTimedOut] = useState(false);
   const [introFinished, setIntroFinished] = useState(false);
@@ -52,13 +54,9 @@ export function useBootSequence(fontsLoaded: boolean, banChecked: boolean) {
   // Kapaklar ön belleğe alınır ama açılış ekranı BUNU BEKLEMEZ: ağaç zaten
   // perdenin arkasında kurulduğu için görseller o sırada yükleniyor.
   useEffect(() => {
-    if (!storiesLoaded || !continueReadingReady) return;
-    const uris = [...new Set([
-      ...continueReading.map(entry => entry.story.coverImage),
-      ...stories.slice(0, PREFETCH_COUNT).map(story => story.coverImage),
-    ].filter((uri): uri is string => !!uri))];
-    uris.forEach(uri => { void Image.prefetch(uri).catch(() => false); });
-  }, [storiesLoaded, continueReadingReady, stories, continueReading]);
+    if (!storiesLoaded || !continueReadingReady || !coverKey) return;
+    coverKey.split('\n').forEach(uri => { void Image.prefetch(uri).catch(() => false); });
+  }, [storiesLoaded, continueReadingReady, coverKey]);
 
   const dataReady = canRevealApp({
     fontsLoaded,
