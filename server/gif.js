@@ -39,7 +39,12 @@ export async function processGif(buffer) {
     }
   }
 
+  // EXIF yönünü uygula: bu uca GIF yerine fotoğraf (JPEG/HEIC) da gelebiliyor
+  // (eski istemciler fotoğrafı GIF seçicisinden olduğu gibi gönderir). Yön
+  // yalnız etikette durur; webp'e çevirirken etiket atılır ve döndürülmezse
+  // görsel yan kalır. Gerçek GIF'te etiket yoktur, rotate() dokunmaz.
   const encoded = await sharp(buffer, { animated: true })
+    .rotate()
     .resize({ width: OUT_WIDTH, withoutEnlargement: true })
     .webp({ quality: 70, effort: 4 })
     .toBuffer();
