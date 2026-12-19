@@ -1,0 +1,2063 @@
+{
+  "sources": [
+    {
+      "type": "file",
+      "filePath": ".gitignore",
+      "reasons": [
+        "bareGitIgnore"
+      ],
+      "hash": "af4a32733e653fe90c039fb27b8194286327f4ed"
+    },
+    {
+      "type": "file",
+      "filePath": "eas.json",
+      "reasons": [
+        "easBuild"
+      ],
+      "hash": "09c4d7648c2d5b6eb58457afafde85fcae7f90ed"
+    },
+    {
+      "type": "file",
+      "filePath": "assets/app-icons/karli-cicek/ios-dark.png",
+      "reasons": [
+        "expoConfigExternalFile"
+      ],
+      "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+      "hash": "09ac3f47313df921c91ed04c7bf2a75fc1568abb"
+    },
+    {
+      "type": "file",
+      "filePath": "assets/app-icons/karli-cicek/ios-tinted.png",
+      "reasons": [
+        "expoConfigExternalFile"
+      ],
+      "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+      "hash": "5bb3c84ab4bd8b7c4f27d39fb6b4ceffdb8d82e2"
+    },
+    {
+      "type": "file",
+      "filePath": "assets/images/splash-mark.png",
+      "reasons": [
+        "expoConfigExternalFile"
+      ],
+      "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+      "hash": "62828817ccfac62de1ff54784bf81afb3fdd0c85"
+    },
+    {
+      "type": "file",
+      "filePath": "GoogleService-Info.plist",
+      "reasons": [
+        "expoConfigExternalFile"
+      ],
+      "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+      "hash": "f9e879f85813111a021d71579f6ec86917e5efe2"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "4209d5b8a78ddabbc489b6d5e5b244a3ebe98bf3"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/colorset/custom-color-from-css.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "d83f664e7fb19544cf8aa7fcaf7fa43e49e78e95"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/colorset/with-ios-colorset.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "07eb993def5d110489e4dc17a2b61efc97c8eb2d"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/config-plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "d082e2de9fa7e08a4523d077b93240c3c047e991"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/configuration-list.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1c98397a6c97470dc4d0c5757df00d5f86af5aa2"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/entitlements.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6b088dfc3b847f59c2ea1f9add35e422b1b6b12a"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/icon/with-image-asset.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "67b7a850797ef365b4fcc230ed286a5797d6b0de"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/icon/with-ios-icon.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1db7da0f022aa9526bd18365f525514963159a05"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/symbolset/with-ios-symbolset.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1f0ee5917d19d7760dc3ce0d32e0c6659ed50d74"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/target.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "bec0543ae8b6534f147effa6eaa889b35444fd38"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/util.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "9e93f919133ebdb491c08af257dc4b1b5b98e0c5"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/with-bacons-xcode.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "68d6e5d76317da4e4b4614171616dbc83e1c1b33"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/with-eas-credentials.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "bff8f8770924c9fb8836e0fc9c5688aed867e5bb"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/with-pod-target-extension.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b97b657e03679cabaebceeb7e0f51107aabc12e8"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/with-widget.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "bb30efcd92072189bb6cb144abcf318523cf4ea3"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/apple-targets/build/with-xcode-changes.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "71bae4118843575d88aa3f8eba7e8ecd55e0e0e9"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/AbstractGroup.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "ce0b828ec49eca454373f2f1e82c94942ef1bbd8"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/AbstractObject.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "75e30388babb8db46c3ecca9c5413ffd9f256b44"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/AbstractTarget.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "85585a7e3fdd59453d94850d470c279c149c7760"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/IDEWorkspaceChecks.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "a9fc2eb0d956bb88cfbd65d419ecc578efe7b62f"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "8e226dcdb78aa74dae6cf6634b0f98d2d67a7f63"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXAggregateTarget.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "9da5f5b654eaebb05d2bc1c664eae5d60a86d140"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXBuildFile.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b447d06d089a74f9317935bf69a89338434fc894"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXBuildRule.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6d0bba9c6c187fbe1c68c14a3fee68269737bf05"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXContainerItemProxy.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "e6933862f6f3b15bf14474e590f93171d30f3e92"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXFileReference.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c372f8bfd29f93ef663c36a7c1a93941ccff5b1c"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXFileSystemSynchronizedBuildFileExceptionSet.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c3ec648df5d4e2661d9f41da2625adfa3ca82bb5"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "20d46801b233b0143b68c449251b0a26d95b7545"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXFileSystemSynchronizedRootGroup.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "a3da5b55bc396b5893232e454709092d91d9f934"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXLegacyTarget.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b54f5ac878d55833aa287ff05b145d9f4ede4a1f"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXNativeTarget.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "8da2db92ffc7a29045b541bdfb1daf95eb277420"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXProject.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "ed9816bf5bdee7fd1ef7c5ca06f34ae1a91312d2"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXReferenceProxy.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6df5e153635816b78d7c17a442356bba3afe1701"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXSourcesBuildPhase.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "73eb271808bde77f05cf1a740b4bb2d655f15dbe"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXTargetDependency.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "058f65cfefb76acfc5405314cc700645f1a79aca"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/PBXVariantGroup.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "50582d407aa0816c6fd1e91e9d64f921e40c424a"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/utils/array.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "4af6ad67a2b3d54ef1972c9f01be322c5806a7c0"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/utils/constants.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6b8878d2fa0501badb151783ec3c75cbe1713668"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/utils/paths.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1d58b4039d73e8c2038cc9aeb44821b3650702e3"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/utils/resolveBuildSettings.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "199d5ca391f0246b3de10c28b1f1287068da52af"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCBuildConfiguration.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "cca3d2c7f904d90786e4bb9fad691236b4d33808"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCConfigurationList.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "ebca57da6971de5deef94749b15611a9a4c50a2d"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCLocalSwiftPackageReference.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "8543dcd7f00504cf99d184dcf79fbf7fb565ffad"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XcodeProject.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1a557ea6db238b443470ae0da3f0da65d3cef2ec"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCRemoteSwiftPackageReference.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "3c96f1d9686266743eaa45ba1758f9321a8584dc"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCScheme.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6497ba920a167c385bf3f272e90261b1fdb42aa4"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCSharedData.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "4259a38aa55d287b799d8dd39fc12ebd44b3959c"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCSwiftPackageProductDependency.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "3af3845ce58922e477a140685d9b8380eb745214"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCVersionGroup.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "9d66b3e44570d5ad7b9594606ebecd2456fb9425"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/api/XCWorkspace.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "217409015f45bc83395a6faccd62f48b9de5fd4a"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/breakpoints/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "a5bb871397f1c8bcf0d7416b9956f3922d0d271e"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/breakpoints/parser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b119d87881ab94c89db38dc952d3a8397ee6b9b0"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/breakpoints/types.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "83598a014798811d62a330eb617750eb049ab590"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/breakpoints/writer.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "a9f110f16aa9a095519c4d77102418fc87cbc9f0"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "99fc81d59598d0f68549e4475c19fe799496b138"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/json/comments.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "59113bc0a4861e73c27efab0bd955a27ad61f22b"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/json/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "406859368b0d9061c6eb09d883fa292975361e67"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/json/parser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "48e0e3e6b8ecd5fe21df4f4079362d4517b1ebdf"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/json/types.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b07c9bb3672e8abac98b2cbb4694bb68a20c3de3"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/json/writer.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b090ef2db0952b15556e7a3eb821364e38724863"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/scheme/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "69d8dfc4b29da47d3c99bf1605da5556d90ec49b"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/scheme/management.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "33e5ebc56431fe0e8bcfd4612bd9bf886f0de9dd"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/scheme/parser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "7ca7342974fb36b45e32d6ebe871b5bfb710765f"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/scheme/types.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "bda44a213b16b3a69a69dc7ee8aa3f0cfc7bce01"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/scheme/writer.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1b08e7745480a524507e0549289d040af764f5f9"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/settings/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c9aadccad25ff5aeb25e1e43796707896b6d6b11"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/settings/parser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "86a69cc3c55c51d30f5e1412b2e630ca234240c3"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/settings/types.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "7ddacbdddea6712051d07ebfc3276343190fb8fc"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/settings/writer.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1a2333f75a0c69c03f9b59a46dee646983de50ee"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/workspace/checks.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "f78252e03b9439149492cb48314f0d5047eb43eb"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/workspace/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "742fdb7364d4eaac5e70fddc25c6a8bb873fff6c"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/workspace/parser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "235f6ae869b30e8fd57e7266536c7fdaf8c941dd"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/workspace/types.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "f522c570de99cce518647c5c0fd3af87761ccd91"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/workspace/writer.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6562b3180ec90762718aa8063f77b43ec13003fa"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/xcconfig/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "724e2042bba0bc55022de16b32e2b548bd5f3fc1"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/xcconfig/parser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "9a55a01931d8d1a323baeb26ccd5603d8315f76e"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/xcconfig/types.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6b307b898a3f1a43eb5f02e7036d912874b8e033"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@bacons/xcode/build/xcconfig/writer.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "48ed754766537ee9a3cde0b34f7a4e5b7ebfa1e4"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "bcc014be0593c8e6381b40e871cd45345a2aa2e8"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/android/applyPlugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c152f05b7fc9d159aab82fdb0c0c2dd8dd072a54"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/android/buildscriptDependency.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1c3c4c6ee48ff7430874d12513487965b957b50d"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/android/constants.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "865d509f59bfec8ec96860bd23ab2d00abd101f8"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/android/copyGoogleServices.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "ebae39a6eed1f503f00977e0a2e6061f41d510e8"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/android/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "68654ce060d381489465a573421df2b24672d043"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "4abef9a8a74da294a35f8eba82a40f2a0b0ddcc9"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/ios/appDelegate.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "ced9a11377f0e098be4be80ba800e97d2c3d54de"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/ios/googleServicesPlist.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "4a281edcf41cc049e30be66b3b48a61ef3f116fe"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/app/plugin/build/ios/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "78ec1226f9f68005369db98ba2dde12d8ab7533d"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/auth/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "54f9d45bf30f617d709f6867c0f843d299dadc3c"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/auth/plugin/build/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "058a7be58c6806402bf0d47f40984ff3789e72ef"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/auth/plugin/build/ios/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "20a96bf3cd28809f74c32bf7399122513eb3e08b"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/auth/plugin/build/ios/openUrlFix.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6693926b62b56502b3d4c3ad16db5004de83b3f4"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@react-native-firebase/auth/plugin/build/ios/urlTypes.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "548d1f8f24a94c56bbb968de5415b25c7d903f95"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@sentry/react-native/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "815f877c65062d9d7bd3184f826f81aac83889eb"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@sentry/react-native/plugin/build/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "947f0c4d019bc60b73c4a32906f7ed5090b0f0bc"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@sentry/react-native/plugin/build/utils.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "ea821bbf495760fd9c068716101b06ab29759ce8"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@sentry/react-native/plugin/build/withSentry.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "a510e5f6b661f74feb1b896e421aa15d0829381e"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@sentry/react-native/plugin/build/withSentryAndroid.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "aca35bf05906321b6d6206931c56ca6f3a49db5a"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@sentry/react-native/plugin/build/withSentryAndroidGradlePlugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "cac2e54981fbc328725f0739adbc13a207aeec61"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@sentry/react-native/plugin/build/withSentryIOS.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "5a6230e1314dc2fb4ae3f601c9029a23c307bd2a"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@xmldom/xmldom/lib/conventions.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "2c10041e35846191ce334d19aacc9c31d3d12b3e"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@xmldom/xmldom/lib/dom-parser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "585f7011d35bb0f95098d2cf97b52dd7d753da55"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@xmldom/xmldom/lib/dom.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "dca1f2ea36d0e1c855f468530c9200a74f2cf888"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@xmldom/xmldom/lib/entities.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "d74f17f4d64e9885a54b9f93ae7e8387bdfa3962"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@xmldom/xmldom/lib/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "f0811dc45369d4a72e292c9e9fa8822058058c77"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/@xmldom/xmldom/lib/sax.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "05037339a1489e85d0630c531fce8ca13b71ffeb"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/balanced-match/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "12161cfaa33be93568ec9a6fd3d9c357991a6a76"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/bplist-parser/bplistParser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c1e95333be94a8420cdf10e66f9f6ce7bdceff93"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-apple-authentication/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "53f34b1027874703ef8a4532031537c9797e6fec"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-apple-authentication/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "47924434e802e012927cae11187ec7e12f28cc87"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-apple-authentication/plugin/build/withAppleAuth.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "d7257b00932e031ad7a8e13f7bad4ccf0a708cf7"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-apple-authentication/plugin/build/withAppleAuthIOS.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "fda0643ed221249f2794c34e534fdcab4e2db4e7"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-audio/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "3dbd978deab632da60f26c34d6bf5b5af85f9b5a"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-audio/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "5c3134be6070397ecceedcc0e05a1bbbb8e5a8da"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-audio/plugin/build/withAudio.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "07d9edcbd1706f96d2b19d58926c6704aa7d0025"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-build-properties/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1a5d7672b16206ac757b118553974288c4bb3e13"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-build-properties/build/android.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "37cf7c1fa36658a2a80ac151f5699a9eefc0beb2"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-build-properties/build/androidPCHTemplates.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "99e750f6035b1641367387009ef70a44dc4d05cd"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-build-properties/build/androidQueryUtils.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c26bb466fb10a7a1f0d942f37dd00dc7ad9f4dfb"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-build-properties/build/fileContentsUtils.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b260a8fc9f25a782de3de950382fe95bb65a7e5c"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-build-properties/build/ios.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "8d7fad14761e085ddea590072f75d5c3b0b42150"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-build-properties/build/pluginConfig.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b7d68c0ea287a6717dc180bb6476c4db37d89495"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-build-properties/build/withBuildProperties.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "7d12c3f7cd2455f924b7846e8cd137f9e20dca6c"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-font/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "7d6bdc5b3ca92994eb4bac7fd0816f33ad016fdc"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-font/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "82a1051c1d73cd00ea326c94809c02dae3102664"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-font/plugin/build/utils.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "97d761ce67e097ee52f1255832dcfb1aba347dea"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-font/plugin/build/withFonts.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "a5b344b65ebbdfb831019fefc918388e763709bc"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-font/plugin/build/withFontsAndroid.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "2a6100d4f16a1bd150a05741babb887cb6c872ee"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-font/plugin/build/withFontsIos.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "43eaf15d277e6c67010f933fb2fc1d74083cc349"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-image/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "877b5d26e325699de339200ffaa336311d1cda29"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-image/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "9981d8f6bf4ec7217779e23e665ece07295f6533"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-image/plugin/build/withExpoImage.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "8dde7024f9ad52d4f0c68b3a7b60306e67f334ca"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-localization/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "5378e16be441cf42ec78e172868a8cf5d65d4915"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-localization/plugin/build/withExpoLocalization.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c749506901dd3b8819ffbecc866f1f2bc6a8fcdf"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-router/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "94d2a78cd11a7d7e3a2f62ddac4062e7f620c476"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-router/plugin/build/withRouter.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "be4dd04f11885d27e2d2297587b7de68bd3b428e"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-router/plugin/options.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "140d48a5f5bfd20c423ff22679407e85fa91139d"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-secure-store/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c04a907e49099df7825e6b3d9b0f9cd8a817861f"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-secure-store/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "77dd77deba9cc68747395e584af47ae4d994507f"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-secure-store/plugin/build/withSecureStore.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "9b1069511fcba425f4de1621595666286e89fb32"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "a1ee5d63c270f7ea390eebdf723274d81e921353"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "f3386efbca3d693ce18b41275e3e0abefdb24d30"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/getAndroidSplashConfig.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b792b053b075a67a02a8babfdaa4586d730cafdf"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/getIosSplashConfig.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "53b499c7282d4cb1af5de9b4999664aaabd45db6"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/InterfaceBuilder.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1bb0d4f3779a219cfc3ba343469302d3098c0897"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withAndroidSplashDrawables.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "df56688bede02033dfbf5c6168b057f84ef54f4b"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withAndroidSplashImages.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "576605c31519fa9684cbaf683cd77869452217c0"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withAndroidSplashMainActivity.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "886a7a34b57f747cee430a6aeae799df9e5b6d30"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withAndroidSplashScreen.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "33a4f27e1e094dc71ee25eb65e5d31e14ad6e1da"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withAndroidSplashStrings.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "2eedd53a73f663e0be991844a799fe4071f117cb"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withAndroidSplashStyles.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "29204aa086a120532217058d983d0934d4b4d26c"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withIosSplashAssets.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c4d6dab378daff931874430ca3b0fa4f623d7dc5"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withIosSplashColors.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "e72c45ca432f4e3981f16d7f7a4e0c998546df9b"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withIosSplashInfoPlist.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "93014a3e849ed679114e8ec762150fb91904a61f"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withIosSplashScreen.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b6edbaca48a48f2443d2a1e5887320b483c1a1ef"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withIosSplashScreenStoryboard.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c953ed41705bb503420d49d7b09869ffb57ec6fb"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withIosSplashScreenStoryboardImage.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "42e7e241dd5f9104062ea9460c03cea520c2639e"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withIosSplashXcodeProject.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1607dc9bbccda4228d19f73ddda036dd064dc885"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-splash-screen/plugin/build/withSplashScreen.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "2cb462984089719de1adaad8d7c35f522b190640"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-status-bar/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "d7e2ecbbe698cf058707181d620209ff98729957"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-status-bar/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "866c0cf37020920c343c0594ee4b30d4fc15b0df"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-status-bar/plugin/build/withStatusBar.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1bc62dcbcc73683ac5c33f60634ad6f9d25e41c1"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-web-browser/app.plugin.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "0c8af681b310549785ac9718a9253025244de42e"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-web-browser/package.json",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "3e192b1397f17fef65595c85354074e166b3eec3"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-web-browser/plugin/build/withWebBrowser.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "2b3a552c4350e4d4ba6f848cd018a129d8e21ffb"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/expo-web-browser/plugin/build/withWebBrowserAndroid.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "60e898fb0b8be70a0832f911da71cf81856ddbe9"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/minipass/dist/commonjs/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b60a3f194bb06e650627ebb1f0662baf7d939e86"
+    },
+    {
+      "type": "file",
+      "filePath": "node_modules/react-native-share/plugin/build/index.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "21af20a242a32be9b8d2f0016270027b755e5751"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withAndroidSplashBackgroundFix.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "5fc1fc558558ca93ba8a4ecc3304e3a844526f20"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withAppIcons.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "949e4a6a629341d83be3aa3a8a87972e4ab92fa7"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withExpoModulesJsiXcodeFix.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "fba96b8fefd6d5ed51a72707c89841bb293a0a93"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withFmtConstevalFix.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "eceb44eb83186a436fbe41423507f34b4042f3f9"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withIosDetachedWriteTab.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "1fda6f4295ff759fa501508c5794c1492d251813"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withIosPodDeploymentTarget.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "2e864418e9da0f3e1a2214112b330ece778a2718"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withIosSceneLifecycle.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "678d006225e71e2ee6c0a7526fe369b32ee29608"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withLocalFirebase.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "c4886e7f33d35af5a1165e4b3153dd1bcddf41fa"
+    },
+    {
+      "type": "file",
+      "filePath": "plugins/withWriteTabIcon.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "b0641224f0f25a3a23bc22a6e19ead0c086d85f9"
+    },
+    {
+      "type": "file",
+      "filePath": "targets/widget/expo-target.config.js",
+      "reasons": [
+        "expoConfigPlugins"
+      ],
+      "hash": "6ada514fa1d9a11bc91f871564d3ec163181759b"
+    },
+    {
+      "type": "dir",
+      "filePath": "assets/app-icons",
+      "reasons": [
+        "bluma-app-icons",
+        "expoConfigExternalFile",
+        "expoConfigExternalFile"
+      ],
+      "hash": "74403ad9d230972d26b6f3dde08c8b1b4c63aa82"
+    },
+    {
+      "type": "dir",
+      "filePath": "modules/bluma-app-icon/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "c491f9f968ad7fcefe6d264590fe3c5ad862f770"
+    },
+    {
+      "type": "dir",
+      "filePath": "modules/bluma-context-menu/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "090d7541abfc74cc3b109f83f26abe23768732fe"
+    },
+    {
+      "type": "dir",
+      "filePath": "modules/bluma-instagram-share/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "e4303dc7461586aed77651ff5957015f44b64eef"
+    },
+    {
+      "type": "dir",
+      "filePath": "modules/bluma-music-kit/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "5026a41a4be0ee36669917b6c9d72223b0f8740d"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@bacons/apple-targets/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "d100a304f98ea85ead11500b23e0e48fcf07d4ca"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@expo/dom-webview/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "31f4bbab7a2ec0090700aea25f7eefccc3e8f077"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@expo/log-box",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "771286e6e9af582cab6c520fcb62240ab30625ce"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@expo/ui/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "8808435f01f8dc585b14287bee3cbc7e16bf9d03"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-async-storage/async-storage",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "c8abbd95b5a4de71497e32dc315b03711023ee53"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-community/netinfo",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "334cd6d4855e7a91245555dab588e11af60b44b8"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-firebase/analytics",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "51e1f67fe62b6eed03a66694a4b6900932162dd5"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-firebase/app",
+      "reasons": [
+        "rncoreAutolinkingIos",
+        "expoConfigPlugins"
+      ],
+      "hash": "a307a3a6bda6a0723a2ae67defd3440d011c4cfb"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-firebase/auth",
+      "reasons": [
+        "rncoreAutolinkingIos",
+        "expoConfigPlugins"
+      ],
+      "hash": "14f9d14381ed426e2761b45e235db1a03bc20da1"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-firebase/firestore",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "3874f93fdce3f348dba8b7fe101a2abbf1441f9b"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-google-signin/google-signin",
+      "reasons": [
+        "rncoreAutolinkingIos",
+        "expoAutolinkingIos"
+      ],
+      "hash": "0d599f142ecd2f0a179c30d20ed5797a19c446e6"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-masked-view/masked-view",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "3b05f6e8002d7ec0d78e9369d2ad84de1f55e06e"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@react-native-menu/menu",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "f2af8059fd5146a685cc4d9c5199bc30a4bd5afc"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/@sentry/react-native",
+      "reasons": [
+        "rncoreAutolinkingIos",
+        "expoConfigPlugins"
+      ],
+      "hash": "0c8c78de16a8b9f6a0aefac6f1ae75f7690c0f33"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo",
+      "reasons": [
+        "expoAutolinkingIos",
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "3dd234fd29299310ef47d9fd9785ba8b21f3c3fe"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-apple-authentication/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "1e29f47c06aa1c131b7eb9234ac836f114c938ef"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-application/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "9821d6803aee557608ef87f25d9b5b3c187c9983"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-asset/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "fff8425593146edfe70ff4ba8f51bcd1f314b9b2"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-audio/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "7314624105ea41d119119e543f67e5a0582e0c7b"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-clipboard/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "70be03396b8744f6bbeeb1223a0912da7a056643"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-constants/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "7f20b1ae2cc848251f4e9251e588ee1bbdf491fe"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-dev-client/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "49c279a0904275131d9d3dd664e1fbb23d63cf01"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-dev-launcher",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "58920f70e5822a92b0185c88960cfdb166d262f5"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-dev-menu",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "3b146824b5592ba84b4a85a22e02762314c1b63a"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-dev-menu-interface/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "78b5b031ddde2dcd8464b14d9294c8b5fe4c5717"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-device/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "babbcebc38bde2e2f17f7934f6fa7a85152f4388"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-eas-client/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "e2eeb51a54d0727e6f3c5789ec007aba717fd929"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-file-system/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "b077f1dc3d6688f2d7c997540605968a32f1ac0b"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-font/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "3c8b5032e42e3f14d71bbb4e2a5d01e35a26689a"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-glass-effect/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "ff46fc109dcb6676e0b58261c209ad4c7d2dcab3"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-image-manipulator/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "6cc7cfded7ff59f39ed5baa8abc5f1656e6dc93a"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-image-picker/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "e717a8a7f5ef7a2d302a1bd67842f47c29d8d463"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-image/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "3f30044dc4b08609a29787560eb87fcf10df1f1c"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-json-utils/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "3a96ebb3b4948df3e553123d59c2c72fcf581ec5"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-keep-awake/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "c5dc7485a20ce31913280591291cbf68f4612e9d"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-linking/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "a4f4d7053665a687b1eeef7722f1d66e1630a048"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-localization/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "8b9ff5d0e95425ae4df0ac16d26cc356156dc104"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-manifests/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "55fe339f3e9cd0ef38172a6c3e6e91c50521f2b3"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-modules-core",
+      "reasons": [
+        "expoAutolinkingIos",
+        "expoAutolinkingIos"
+      ],
+      "hash": "4c8db8b5a43c7ebf0c12a727ed2909384774422f"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-modules-jsi/apple",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "3312cd99125a94330e0811f4e43b33ee46e5c950"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-notifications/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "369b9f28e68adfd1eb5ec770fbdd3d6b479eb1f5"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-router/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "26546935cd132814bf1293b213e9e6991788be16"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-secure-store/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "d7260afb90c7c1b629281f6d44d38c5546e2d7c1"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-splash-screen/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "eba6d6ee1b6c9f666005c53ab3a0dddebabbcfe7"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-store-review/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "c9e3b5a46869ab4b77301f3bb3f2c8de3d38e9ac"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-structured-headers/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "d108653485261096fa4e3a1ffc19003ef6ff7736"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-symbols/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "323ebe745542bb244cad65622c80bec934e62c67"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-system-ui/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "a9b66b7f427825428ac0b4af656d845ffc121fc2"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-updates-interface/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "9c61dd4cfe9cf3259281a715ad6ebd10381bda2e"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-updates/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "a647edfdce707f29997de8ed7c672051edeafba7"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-video/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "5755204e7f9a30380b8f04621a0d086f594d352d"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/expo-web-browser/ios",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "efc045a747b6758727de0507df2c35ccbe64fbad"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-gesture-handler",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "97c06d2461f0b972c7841ee28c0d087cadc68045"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-reanimated",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "fb8e1ddff024a6eb4224767acde16e5c4d490610"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-safe-area-context",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "3570f1b019f47a55be9c8427dc46167151c2134e"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-screens",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "3f61b55d26dc358b88dedf5d0736c25d9755eaee"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-share",
+      "reasons": [
+        "rncoreAutolinkingIos",
+        "expoConfigPlugins"
+      ],
+      "hash": "89e833beaea51bda04edf626818365d339f85e66"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-uitextview",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "84b7e81dc37b27e8d0a034e0a0926ab31605ad3d"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-view-shot",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "986280423b60a13d09d1bbccdfe6fc4c617ac997"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-webview",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "45f31e86062f583d32be347cd66e1b0a04c708c9"
+    },
+    {
+      "type": "dir",
+      "filePath": "node_modules/react-native-worklets",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "e7b27e6c73923e9dd4f0f7f035a5a91f359d4cd9"
+    },
+    {
+      "type": "contents",
+      "id": "expoAutolinkingConfig:ios",
+      "contents": "{\"extraDependencies\":[],\"coreFeatures\":[\"swiftui\",\"compose\"],\"modules\":[{\"packageName\":\"@bacons/apple-targets\",\"pods\":[{\"podName\":\"ExtensionStorage\",\"podspecDir\":\"node_modules/@bacons/apple-targets/ios\"}],\"swiftModuleNames\":[\"ExtensionStorage\"],\"modules\":[{\"name\":null,\"class\":\"ExtensionStorageModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"5.0.0\"},{\"packageName\":\"@expo/dom-webview\",\"pods\":[{\"podName\":\"ExpoDomWebView\",\"podspecDir\":\"node_modules/@expo/dom-webview/ios\"}],\"swiftModuleNames\":[\"ExpoDomWebView\"],\"modules\":[{\"name\":null,\"class\":\"DomWebViewModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.6\"},{\"packageName\":\"@expo/log-box\",\"pods\":[{\"podName\":\"ExpoLogBox\",\"podspecDir\":\"node_modules/@expo/log-box\"}],\"swiftModuleNames\":[\"ExpoLogBox\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.14\"},{\"packageName\":\"@expo/ui\",\"pods\":[{\"podName\":\"ExpoUI\",\"podspecDir\":\"node_modules/@expo/ui/ios\"}],\"swiftModuleNames\":[\"ExpoUI\"],\"modules\":[{\"name\":null,\"class\":\"ExpoUIModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"coreFeatures\":[\"swiftui\",\"compose\"],\"packageVersion\":\"56.0.26\"},{\"packageName\":\"@react-native-google-signin/google-signin\",\"pods\":[{\"podName\":\"ExpoAdapterGoogleSignIn\",\"podspecDir\":\"node_modules/@react-native-google-signin/google-signin/expo/ios\"}],\"swiftModuleNames\":[\"ExpoAdapterGoogleSignIn\"],\"modules\":[],\"appDelegateSubscribers\":[\"GoogleSignInAppDelegate\"],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"16.1.5\"},{\"packageName\":\"bluma-app-icon\",\"pods\":[{\"podName\":\"BlumaAppIcon\",\"podspecDir\":\"modules/bluma-app-icon/ios\"}],\"swiftModuleNames\":[\"BlumaAppIcon\"],\"modules\":[{\"name\":null,\"class\":\"BlumaAppIconModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"\"},{\"packageName\":\"bluma-context-menu\",\"pods\":[{\"podName\":\"BlumaContextMenu\",\"podspecDir\":\"modules/bluma-context-menu/ios\"}],\"swiftModuleNames\":[\"BlumaContextMenu\"],\"modules\":[{\"name\":null,\"class\":\"BlumaContextMenuModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"\"},{\"packageName\":\"bluma-instagram-share\",\"pods\":[{\"podName\":\"BlumaInstagramShare\",\"podspecDir\":\"modules/bluma-instagram-share/ios\"}],\"swiftModuleNames\":[\"BlumaInstagramShare\"],\"modules\":[{\"name\":null,\"class\":\"BlumaInstagramShareModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"\"},{\"packageName\":\"bluma-music-kit\",\"pods\":[{\"podName\":\"BlumaMusicKit\",\"podspecDir\":\"modules/bluma-music-kit/ios\"}],\"swiftModuleNames\":[\"BlumaMusicKit\"],\"modules\":[{\"name\":null,\"class\":\"BlumaMusicKitModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"\"},{\"packageName\":\"expo\",\"pods\":[{\"podName\":\"Expo\",\"podspecDir\":\"node_modules/expo\"}],\"swiftModuleNames\":[\"Expo\"],\"modules\":[{\"name\":null,\"class\":\"ExpoFetchModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.24\"},{\"packageName\":\"expo-apple-authentication\",\"pods\":[{\"podName\":\"ExpoAppleAuthentication\",\"podspecDir\":\"node_modules/expo-apple-authentication/ios\"}],\"swiftModuleNames\":[\"ExpoAppleAuthentication\"],\"modules\":[{\"name\":null,\"class\":\"AppleAuthenticationModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.4\"},{\"packageName\":\"expo-application\",\"pods\":[{\"podName\":\"EXApplication\",\"podspecDir\":\"node_modules/expo-application/ios\"}],\"swiftModuleNames\":[\"EXApplication\"],\"modules\":[{\"name\":null,\"class\":\"ApplicationModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.3\"},{\"packageName\":\"expo-asset\",\"pods\":[{\"podName\":\"ExpoAsset\",\"podspecDir\":\"node_modules/expo-asset/ios\"}],\"swiftModuleNames\":[\"ExpoAsset\"],\"modules\":[{\"name\":null,\"class\":\"AssetModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.25\"},{\"packageName\":\"expo-audio\",\"pods\":[{\"podName\":\"ExpoAudio\",\"podspecDir\":\"node_modules/expo-audio/ios\"}],\"swiftModuleNames\":[\"ExpoAudio\"],\"modules\":[{\"name\":null,\"class\":\"AudioModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.13\"},{\"packageName\":\"expo-clipboard\",\"pods\":[{\"podName\":\"ExpoClipboard\",\"podspecDir\":\"node_modules/expo-clipboard/ios\"}],\"swiftModuleNames\":[\"ExpoClipboard\"],\"modules\":[{\"name\":null,\"class\":\"ClipboardModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.4\"},{\"packageName\":\"expo-constants\",\"pods\":[{\"podName\":\"EXConstants\",\"podspecDir\":\"node_modules/expo-constants/ios\"}],\"swiftModuleNames\":[\"EXConstants\"],\"modules\":[{\"name\":null,\"class\":\"ConstantsModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.27\"},{\"packageName\":\"expo-dev-client\",\"pods\":[{\"podName\":\"expo-dev-client\",\"podspecDir\":\"node_modules/expo-dev-client/ios\"}],\"swiftModuleNames\":[\"expo_dev_client\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.28\"},{\"packageName\":\"expo-dev-launcher\",\"pods\":[{\"podName\":\"expo-dev-launcher\",\"podspecDir\":\"node_modules/expo-dev-launcher\"}],\"swiftModuleNames\":[\"EXDevLauncher\"],\"modules\":[{\"name\":null,\"class\":\"DevLauncherModule\"}],\"appDelegateSubscribers\":[\"ExpoDevLauncherAppDelegateSubscriber\"],\"reactDelegateHandlers\":[\"ExpoDevLauncherReactDelegateHandler\"],\"debugOnly\":true,\"packageVersion\":\"56.0.29\"},{\"packageName\":\"expo-dev-menu\",\"pods\":[{\"podName\":\"expo-dev-menu\",\"podspecDir\":\"node_modules/expo-dev-menu\"}],\"swiftModuleNames\":[\"EXDevMenu\"],\"modules\":[{\"name\":null,\"class\":\"DevMenuModule\"},{\"name\":null,\"class\":\"DevMenuPreferences\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":true,\"packageVersion\":\"56.0.24\"},{\"packageName\":\"expo-dev-menu-interface\",\"pods\":[{\"podName\":\"expo-dev-menu-interface\",\"podspecDir\":\"node_modules/expo-dev-menu-interface/ios\"}],\"swiftModuleNames\":[\"expo_dev_menu_interface\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.1\"},{\"packageName\":\"expo-device\",\"pods\":[{\"podName\":\"ExpoDevice\",\"podspecDir\":\"node_modules/expo-device/ios\"}],\"swiftModuleNames\":[\"ExpoDevice\"],\"modules\":[{\"name\":null,\"class\":\"DeviceModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.4\"},{\"packageName\":\"expo-eas-client\",\"pods\":[{\"podName\":\"EASClient\",\"podspecDir\":\"node_modules/expo-eas-client/ios\"}],\"swiftModuleNames\":[\"EASClient\"],\"modules\":[{\"name\":null,\"class\":\"EASClientModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.1\"},{\"packageName\":\"expo-file-system\",\"pods\":[{\"podName\":\"ExpoFileSystem\",\"podspecDir\":\"node_modules/expo-file-system/ios\"}],\"swiftModuleNames\":[\"ExpoFileSystem\"],\"modules\":[{\"name\":null,\"class\":\"FileSystemModule\"},{\"name\":null,\"class\":\"FileSystemLegacyModule\"}],\"appDelegateSubscribers\":[\"FileSystemBackgroundSessionHandler\"],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.11\"},{\"packageName\":\"expo-font\",\"pods\":[{\"podName\":\"ExpoFont\",\"podspecDir\":\"node_modules/expo-font/ios\"}],\"swiftModuleNames\":[\"ExpoFont\"],\"modules\":[{\"name\":null,\"class\":\"FontLoaderModule\"},{\"name\":null,\"class\":\"FontUtilsModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.7\"},{\"packageName\":\"expo-glass-effect\",\"pods\":[{\"podName\":\"ExpoGlassEffect\",\"podspecDir\":\"node_modules/expo-glass-effect/ios\"}],\"swiftModuleNames\":[\"ExpoGlassEffect\"],\"modules\":[{\"name\":null,\"class\":\"GlassEffectModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.4\"},{\"packageName\":\"expo-image\",\"pods\":[{\"podName\":\"ExpoImage\",\"podspecDir\":\"node_modules/expo-image/ios\"}],\"swiftModuleNames\":[\"ExpoImage\"],\"modules\":[{\"name\":null,\"class\":\"ImageModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.13\"},{\"packageName\":\"expo-image-manipulator\",\"pods\":[{\"podName\":\"ExpoImageManipulator\",\"podspecDir\":\"node_modules/expo-image-manipulator/ios\"}],\"swiftModuleNames\":[\"ExpoImageManipulator\"],\"modules\":[{\"name\":null,\"class\":\"ImageManipulatorModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.26\"},{\"packageName\":\"expo-image-picker\",\"pods\":[{\"podName\":\"ExpoImagePicker\",\"podspecDir\":\"node_modules/expo-image-picker/ios\"}],\"swiftModuleNames\":[\"ExpoImagePicker\"],\"modules\":[{\"name\":null,\"class\":\"ImagePickerModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.25\"},{\"packageName\":\"expo-json-utils\",\"pods\":[{\"podName\":\"EXJSONUtils\",\"podspecDir\":\"node_modules/expo-json-utils/ios\"}],\"swiftModuleNames\":[\"EXJSONUtils\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.0\"},{\"packageName\":\"expo-keep-awake\",\"pods\":[{\"podName\":\"ExpoKeepAwake\",\"podspecDir\":\"node_modules/expo-keep-awake/ios\"}],\"swiftModuleNames\":[\"ExpoKeepAwake\"],\"modules\":[{\"name\":null,\"class\":\"KeepAwakeModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.3\"},{\"packageName\":\"expo-linking\",\"pods\":[{\"podName\":\"ExpoLinking\",\"podspecDir\":\"node_modules/expo-linking/ios\"}],\"swiftModuleNames\":[\"ExpoLinking\"],\"modules\":[{\"name\":null,\"class\":\"ExpoLinkingModule\"}],\"appDelegateSubscribers\":[\"LinkingAppDelegateSubscriber\"],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.19\"},{\"packageName\":\"expo-localization\",\"pods\":[{\"podName\":\"ExpoLocalization\",\"podspecDir\":\"node_modules/expo-localization/ios\"}],\"swiftModuleNames\":[\"ExpoLocalization\"],\"modules\":[{\"name\":null,\"class\":\"LocalizationModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.6\"},{\"packageName\":\"expo-manifests\",\"pods\":[{\"podName\":\"EXManifests\",\"podspecDir\":\"node_modules/expo-manifests/ios\"}],\"swiftModuleNames\":[\"EXManifests\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.4\"},{\"packageName\":\"expo-modules-core\",\"pods\":[{\"podName\":\"ExpoModulesCore\",\"podspecDir\":\"node_modules/expo-modules-core\"},{\"podName\":\"ExpoModulesWorklets\",\"podspecDir\":\"node_modules/expo-modules-core\"}],\"swiftModuleNames\":[\"ExpoModulesCore\",\"ExpoModulesWorklets\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.27\"},{\"packageName\":\"expo-modules-jsi\",\"pods\":[{\"podName\":\"ExpoModulesJSI\",\"podspecDir\":\"node_modules/expo-modules-jsi/apple\"}],\"swiftModuleNames\":[\"ExpoModulesJSI\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.14\"},{\"packageName\":\"expo-notifications\",\"pods\":[{\"podName\":\"ExpoNotifications\",\"podspecDir\":\"node_modules/expo-notifications/ios\"}],\"swiftModuleNames\":[\"ExpoNotifications\"],\"modules\":[{\"name\":null,\"class\":\"BackgroundModule\"},{\"name\":null,\"class\":\"BadgeModule\"},{\"name\":null,\"class\":\"CategoriesModule\"},{\"name\":null,\"class\":\"EmitterModule\"},{\"name\":null,\"class\":\"HandlerModule\"},{\"name\":null,\"class\":\"PermissionsModule\"},{\"name\":null,\"class\":\"PresentationModule\"},{\"name\":null,\"class\":\"PushTokenModule\"},{\"name\":null,\"class\":\"SchedulerModule\"},{\"name\":null,\"class\":\"ServerRegistrationModule\"}],\"appDelegateSubscribers\":[\"NotificationsAppDelegateSubscriber\"],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.26\"},{\"packageName\":\"expo-router\",\"pods\":[{\"podName\":\"ExpoRouter\",\"podspecDir\":\"node_modules/expo-router/ios\"}],\"swiftModuleNames\":[\"ExpoRouter\"],\"modules\":[{\"name\":null,\"class\":\"ExpoHeadModule\"},{\"name\":null,\"class\":\"LinkPreviewNativeModule\"},{\"name\":null,\"class\":\"RouterToolbarModule\"}],\"appDelegateSubscribers\":[\"ExpoHeadAppDelegateSubscriber\"],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.2.22\"},{\"packageName\":\"expo-secure-store\",\"pods\":[{\"podName\":\"ExpoSecureStore\",\"podspecDir\":\"node_modules/expo-secure-store/ios\"}],\"swiftModuleNames\":[\"ExpoSecureStore\"],\"modules\":[{\"name\":null,\"class\":\"SecureStoreModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.4\"},{\"packageName\":\"expo-splash-screen\",\"pods\":[{\"podName\":\"ExpoSplashScreen\",\"podspecDir\":\"node_modules/expo-splash-screen/ios\"}],\"swiftModuleNames\":[\"ExpoSplashScreen\"],\"modules\":[{\"name\":null,\"class\":\"SplashScreenModule\"}],\"appDelegateSubscribers\":[\"SplashScreenAppDelegateSubscriber\"],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.16\"},{\"packageName\":\"expo-store-review\",\"pods\":[{\"podName\":\"ExpoStoreReview\",\"podspecDir\":\"node_modules/expo-store-review/ios\"}],\"swiftModuleNames\":[\"ExpoStoreReview\"],\"modules\":[{\"name\":null,\"class\":\"StoreReviewModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.4\"},{\"packageName\":\"expo-structured-headers\",\"pods\":[{\"podName\":\"EXStructuredHeaders\",\"podspecDir\":\"node_modules/expo-structured-headers/ios\"}],\"swiftModuleNames\":[\"EXStructuredHeaders\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.0\"},{\"packageName\":\"expo-symbols\",\"pods\":[{\"podName\":\"ExpoSymbols\",\"podspecDir\":\"node_modules/expo-symbols/ios\"}],\"swiftModuleNames\":[\"ExpoSymbols\"],\"modules\":[{\"name\":null,\"class\":\"SymbolModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.7\"},{\"packageName\":\"expo-system-ui\",\"pods\":[{\"podName\":\"ExpoSystemUI\",\"podspecDir\":\"node_modules/expo-system-ui/ios\"}],\"swiftModuleNames\":[\"ExpoSystemUI\"],\"modules\":[{\"name\":null,\"class\":\"ExpoSystemUIModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.5\"},{\"packageName\":\"expo-updates\",\"pods\":[{\"podName\":\"EXUpdates\",\"podspecDir\":\"node_modules/expo-updates/ios\"}],\"swiftModuleNames\":[\"EXUpdates\"],\"modules\":[{\"name\":null,\"class\":\"UpdatesModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[\"ExpoUpdatesReactDelegateHandler\"],\"debugOnly\":false,\"packageVersion\":\"56.0.28\"},{\"packageName\":\"expo-updates-interface\",\"pods\":[{\"podName\":\"EXUpdatesInterface\",\"podspecDir\":\"node_modules/expo-updates-interface/ios\"}],\"swiftModuleNames\":[\"EXUpdatesInterface\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.2\"},{\"packageName\":\"expo-video\",\"pods\":[{\"podName\":\"ExpoVideo\",\"podspecDir\":\"node_modules/expo-video/ios\"}],\"swiftModuleNames\":[\"ExpoVideo\"],\"modules\":[{\"name\":null,\"class\":\"VideoModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.1.4\"},{\"packageName\":\"expo-web-browser\",\"pods\":[{\"podName\":\"ExpoWebBrowser\",\"podspecDir\":\"node_modules/expo-web-browser/ios\"}],\"swiftModuleNames\":[\"ExpoWebBrowser\"],\"modules\":[{\"name\":null,\"class\":\"WebBrowserModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"56.0.6\"}]}",
+      "reasons": [
+        "expoAutolinkingIos"
+      ],
+      "hash": "b959b8c9c2e686bafc71f12c962b6a0d89382e1e"
+    },
+    {
+      "type": "contents",
+      "id": "expoConfig",
+      "contents": "{\"android\":{\"adaptiveIcon\":{\"backgroundImage\":\"./assets/app-icons/karli-cicek/android-background.png\",\"foregroundImage\":\"./assets/app-icons/karli-cicek/android-foreground.png\",\"monochromeImage\":\"./assets/app-icons/karli-cicek/android-monochrome.png\"},\"intentFilters\":[{\"action\":\"VIEW\",\"autoVerify\":true,\"category\":[\"BROWSABLE\",\"DEFAULT\"],\"data\":[{\"host\":\"bluma-dc10e.web.app\",\"pathPrefix\":\"/d/\",\"scheme\":\"https\"},{\"host\":\"bluma-dc10e.web.app\",\"pathPrefix\":\"/story\",\"scheme\":\"https\"},{\"host\":\"bluma-dc10e.web.app\",\"pathPrefix\":\"/user\",\"scheme\":\"https\"}]}],\"package\":\"com.d4tecompany.bluma\",\"permissions\":[\"android.permission.FOREGROUND_SERVICE\",\"android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK\",\"android.permission.MODIFY_AUDIO_SETTINGS\",\"android.permission.RECORD_AUDIO\"],\"playStoreUrl\":\"https://play.google.com/store/apps/details?id=com.d4tecompany.bluma\",\"versionCode\":27},\"experiments\":{\"typedRoutes\":true},\"extra\":{\"eas\":{\"build\":{\"experimental\":{\"ios\":{\"appExtensions\":[{\"bundleIdentifier\":\"com.asamethon.bluma.widget\",\"entitlements\":{\"com.apple.security.application-groups\":[\"group.com.asamethon.bluma\"]},\"targetName\":\"BlumaWidget\"}]}}},\"projectId\":\"48225aed-f559-49db-af13-d65c9d2518f0\"},\"router\":{}},\"icon\":\"./assets/app-icons/karli-cicek/ios-light.png\",\"ios\":{\"appStoreUrl\":\"https://apps.apple.com/app/id6749180146?action=write-review\",\"appleTeamId\":\"RUXJ98MZ8W\",\"associatedDomains\":[\"applinks:bluma-dc10e.web.app\"],\"buildNumber\":\"34\",\"bundleIdentifier\":\"com.asamethon.bluma\",\"deploymentTarget\":\"16.4\",\"entitlements\":{\"com.apple.security.application-groups\":[\"group.com.asamethon.bluma\"]},\"icon\":{\"dark\":\"./assets/app-icons/karli-cicek/ios-dark.png\",\"light\":\"./assets/app-icons/karli-cicek/ios-light.png\",\"tinted\":\"./assets/app-icons/karli-cicek/ios-tinted.png\"},\"infoPlist\":{\"CFBundleLocalizations\":[\"ar\",\"de\",\"en\",\"es\",\"id\",\"ja\",\"ko\",\"pt-BR\",\"pt-PT\",\"tr\",\"zh-Hant\"],\"ITSAppUsesNonExemptEncryption\":false,\"LSApplicationQueriesSchemes\":[\"instagram\",\"instagram\",\"instagram-stories\",\"instagram-stories\"],\"NSAppleMusicUsageDescription\":\"Bölüm şarkılarını uygulama içinde çalmak için.\",\"NSCameraUsageDescription\":\"Profil fotoğrafını ya da sohbette göndereceğin fotoğrafı çekebilmen için kameraya erişim gerekir.\",\"NSPhotoLibraryAddUsageDescription\":\"Paylaşım görselini Instagram'da paylaşabilmen için önce fotoğraflarına kaydederiz.\",\"NSPhotoLibraryUsageDescription\":\"Profil fotoğrafı, hikâye kapağı, sohbet ya da Akış görseli seçebilmen için fotoğraflarına erişim gerekir.\"},\"supportsTablet\":true,\"usesAppleSignIn\":true},\"locales\":{\"ar\":\"./i18n/native/ar.json\",\"de\":\"./i18n/native/de.json\",\"en\":\"./i18n/native/en.json\",\"es\":\"./i18n/native/es.json\",\"id\":\"./i18n/native/id.json\",\"ja\":\"./i18n/native/ja.json\",\"ko\":\"./i18n/native/ko.json\",\"pt-BR\":\"./i18n/native/pt-BR.json\",\"pt-PT\":\"./i18n/native/pt-PT.json\",\"tr\":\"./i18n/native/tr.json\",\"zh-Hant\":\"./i18n/native/zh-Hant.json\"},\"name\":\"bluma\",\"orientation\":\"portrait\",\"platforms\":[\"android\",\"ios\",\"web\"],\"plugins\":[\"./plugins/withAndroidSplashBackgroundFix\",\"./plugins/withExpoModulesJsiXcodeFix\",\"./plugins/withFmtConstevalFix\",\"./plugins/withIosDetachedWriteTab\",\"./plugins/withIosPodDeploymentTarget\",\"./plugins/withIosSceneLifecycle\",\"./plugins/withLocalFirebase\",\"./plugins/withWriteTabIcon\",\"@bacons/apple-targets\",\"@react-native-firebase/app\",\"@react-native-firebase/auth\",\"expo-apple-authentication\",\"expo-font\",\"expo-image\",\"expo-localization\",\"expo-router\",\"expo-secure-store\",\"expo-status-bar\",\"expo-web-browser\",[\"./plugins/withAppIcons\",{\"android\":true,\"notificationIcon\":\"klasik\"}],[\"@sentry/react-native/expo\",{\"organization\":\"asamethon\",\"project\":\"react-native\",\"url\":\"https://sentry.io\"}],[\"expo-audio\",{\"enableBackgroundPlayback\":true,\"microphonePermission\":\"Sesli mesaj gönderebilmen için mikrofona erişim gerekir.\"}],[\"expo-build-properties\",{\"ios\":{\"useFrameworks\":\"static\"}}],[\"expo-splash-screen\",{\"backgroundColor\":\"#2A1B52\",\"image\":\"./assets/images/splash-mark.png\",\"imageWidth\":132,\"resizeMode\":\"contain\"}],[\"react-native-share\",{\"android\":[\"com.instagram.android\"],\"ios\":[\"instagram\",\"instagram-stories\"]}]],\"runtimeVersion\":{\"policy\":\"fingerprint\"},\"scheme\":\"bluma\",\"sdkVersion\":\"56.0.0\",\"slug\":\"bluma\",\"updates\":{\"checkAutomatically\":\"ON_LOAD\",\"enabled\":true,\"fallbackToCacheTimeout\":4000,\"url\":\"https://u.expo.dev/48225aed-f559-49db-af13-d65c9d2518f0\",\"useEmbeddedUpdate\":true},\"userInterfaceStyle\":\"automatic\",\"version\":\"4.0.0\",\"web\":{\"bundler\":\"metro\",\"favicon\":\"./assets/images/favicon.png\",\"output\":\"static\"}}",
+      "reasons": [
+        "expoConfig"
+      ],
+      "hash": "925da55659be7cb2518c7d95362c1a0313a26fd2"
+    },
+    {
+      "type": "contents",
+      "id": "package:react-native",
+      "contents": "{\"name\":\"react-native\",\"version\":\"0.85.3\",\"description\":\"A framework for building native apps using React\",\"license\":\"MIT\",\"repository\":{\"type\":\"git\",\"url\":\"git+https://github.com/facebook/react-native.git\",\"directory\":\"packages/react-native\"},\"homepage\":\"https://reactnative.dev/\",\"keywords\":[\"react\",\"react-native\",\"android\",\"ios\",\"mobile\",\"cross-platform\",\"app-framework\",\"mobile-development\"],\"bugs\":\"https://github.com/facebook/react-native/issues\",\"engines\":{\"node\":\"^20.19.4 || ^22.13.0 || ^24.3.0 || >= 25.0.0\"},\"bin\":{\"react-native\":\"cli.js\"},\"main\":\"./index.js\",\"types\":\"types\",\"exports\":{\".\":{\"react-native-strict-api\":\"./types_generated/index.d.ts\",\"types\":\"./types/index.d.ts\",\"default\":\"./index.js\"},\"./*\":{\"react-native-strict-api\":null,\"types\":\"./*.d.ts\",\"default\":\"./*.js\"},\"./*.js\":{\"react-native-strict-api\":null,\"default\":\"./*.js\"},\"./Libraries/*.d.ts\":{\"react-native-strict-api\":null,\"default\":\"./Libraries/*.d.ts\"},\"./scripts/*\":\"./scripts/*\",\"./src/*\":{\"react-native-strict-api\":null,\"default\":\"./src/*.js\"},\"./types/*.d.ts\":{\"react-native-strict-api\":null,\"default\":\"./types/*.d.ts\"},\"./gradle/*\":null,\"./React/*\":null,\"./ReactAndroid/*\":null,\"./ReactApple/*\":null,\"./ReactCommon/*\":null,\"./sdks/*\":null,\"./src/fb_internal/*\":\"./src/fb_internal/*\",\"./third-party-podspecs/*\":null,\"./types/*\":null,\"./types_generated/*\":null,\"./package.json\":\"./package.json\"},\"jest-junit\":{\"outputDirectory\":\"reports/junit\",\"outputName\":\"js-test-results.xml\"},\"files\":[\"build.gradle.kts\",\"cli.js\",\"flow\",\"gradle.properties\",\"gradle/libs.versions.toml\",\"index.js\",\"index.js.flow\",\"interface.js\",\"jest-preset.js\",\"Libraries\",\"LICENSE\",\"React-Core.podspec\",\"React-Core-prebuilt.podspec\",\"react-native.config.js\",\"React.podspec\",\"React\",\"!React/Fabric/RCTThirdPartyFabricComponentsProvider.*\",\"ReactAndroid\",\"!ReactAndroid/.cxx\",\"!ReactAndroid/build\",\"!ReactAndroid/external-artifacts/artifacts\",\"!ReactAndroid/external-artifacts/build\",\"!ReactAndroid/hermes-engine/.cxx\",\"!ReactAndroid/hermes-engine/build\",\"!ReactAndroid/src/main/third-party\",\"!ReactAndroid/src/test\",\"ReactApple\",\"ReactCommon\",\"README.md\",\"rn-get-polyfills.js\",\"scripts/replace-rncore-version.js\",\"scripts/bundle.js\",\"scripts/cocoapods\",\"scripts/codegen\",\"scripts/compose-source-maps.js\",\"scripts/find-node-for-xcode.sh\",\"scripts/generate-codegen-artifacts.js\",\"scripts/generate-provider-cli.js\",\"scripts/generate-specs-cli.js\",\"scripts/hermes/hermes-utils.js\",\"scripts/hermes/prepare-hermes-for-build.js\",\"scripts/ios-configure-glog.sh\",\"scripts/native_modules.rb\",\"scripts/node-binary.sh\",\"scripts/packager-reporter.js\",\"scripts/packager.sh\",\"scripts/react_native_pods_utils/script_phases.rb\",\"scripts/react_native_pods_utils/script_phases.sh\",\"scripts/react_native_pods.rb\",\"scripts/react-native-xcode.sh\",\"scripts/xcode/ccache-clang.sh\",\"scripts/xcode/ccache-clang++.sh\",\"scripts/xcode/ccache.conf\",\"scripts/xcode/with-environment.sh\",\"sdks/.hermesversion\",\"sdks/.hermesv1version\",\"sdks/hermes-engine\",\"sdks/hermesc\",\"settings.gradle.kts\",\"src\",\"!src/private/testing\",\"third-party-podspecs\",\"types\",\"types_generated\",\"!**/__docs__/**\",\"!**/__fixtures__/**\",\"!**/__flowtests__/**\",\"!**/__mocks__/**\",\"!**/__tests__/**\",\"!**/__typetests__/**\"],\"scripts\":{\"prepack\":\"node ./scripts/prepack.js\",\"featureflags\":\"node ./scripts/featureflags/index.js\"},\"peerDependencies\":{\"@react-native/jest-preset\":\"0.85.3\",\"@types/react\":\"^19.1.1\",\"react\":\"^19.2.3\"},\"peerDependenciesMeta\":{\"@types/react\":{\"optional\":true},\"@react-native/jest-preset\":{\"optional\":true}},\"dependencies\":{\"@react-native/assets-registry\":\"0.85.3\",\"@react-native/codegen\":\"0.85.3\",\"@react-native/community-cli-plugin\":\"0.85.3\",\"@react-native/gradle-plugin\":\"0.85.3\",\"@react-native/js-polyfills\":\"0.85.3\",\"@react-native/normalize-colors\":\"0.85.3\",\"@react-native/virtualized-lists\":\"0.85.3\",\"abort-controller\":\"^3.0.0\",\"anser\":\"^1.4.9\",\"ansi-regex\":\"^5.0.0\",\"babel-plugin-syntax-hermes-parser\":\"0.33.3\",\"base64-js\":\"^1.5.1\",\"commander\":\"^12.0.0\",\"flow-enums-runtime\":\"^0.0.6\",\"hermes-compiler\":\"250829098.0.10\",\"invariant\":\"^2.2.4\",\"memoize-one\":\"^5.0.0\",\"metro-runtime\":\"^0.84.3\",\"metro-source-map\":\"^0.84.3\",\"nullthrows\":\"^1.1.1\",\"pretty-format\":\"^29.7.0\",\"promise\":\"^8.3.0\",\"react-devtools-core\":\"^6.1.5\",\"react-refresh\":\"^0.14.0\",\"regenerator-runtime\":\"^0.13.2\",\"scheduler\":\"0.27.0\",\"semver\":\"^7.1.3\",\"stacktrace-parser\":\"^0.1.10\",\"tinyglobby\":\"^0.2.15\",\"whatwg-fetch\":\"^3.0.0\",\"ws\":\"^7.5.10\",\"yargs\":\"^17.6.2\"},\"codegenConfig\":{\"libraries\":[{\"name\":\"FBReactNativeSpec\",\"type\":\"all\",\"ios\":{\"modules\":{\"AccessibilityManager\":{\"unstableRequiresMainQueueSetup\":true},\"Appearance\":{\"unstableRequiresMainQueueSetup\":true},\"AppState\":{\"unstableRequiresMainQueueSetup\":true},\"DeviceInfo\":{\"unstableRequiresMainQueueSetup\":true},\"PlatformConstants\":{\"unstableRequiresMainQueueSetup\":true},\"StatusBarManager\":{\"unstableRequiresMainQueueSetup\":true}}},\"android\":{},\"jsSrcsDir\":\"src\"}]}}",
+      "reasons": [
+        "package:react-native"
+      ],
+      "hash": "7c57f9e97283cadf3893b64537dc8562e98df0e4"
+    },
+    {
+      "type": "contents",
+      "id": "packageJson:scripts",
+      "contents": "{\"start\":\"expo start\",\"postinstall\":\"node scripts/patchNativeDeps.cjs\",\"web\":\"expo start --web\",\"local:emulators\":\"firebase emulators:start --only auth,firestore --project demo-bluma-local --config firebase.emulators.json --import .firebase-local --export-on-exit .firebase-local\",\"local:seed\":\"node scripts/emulators/seed.cjs\",\"local:test\":\"node scripts/emulators/smoke.cjs\",\"qa:ui\":\"node scripts/qa/argent.cjs\",\"local:start\":\"EXPO_PUBLIC_USE_FIREBASE_EMULATORS=1 expo start --dev-client --port 8082\",\"local:ios\":\"node scripts/emulators/native.cjs ios\",\"local:android\":\"node scripts/emulators/native.cjs android\",\"typecheck\":\"tsc --noEmit\",\"lint\":\"eslint app components features modules __tests__ hooks services store constants contexts utils types config scripts plugins --ext .ts,.tsx,.js,.cjs --max-warnings=0\",\"deadcode\":\"knip && knip --directory server && knip --directory server/push-worker\",\"check\":\"yarn typecheck && yarn lint && yarn deadcode\",\"migrate:chapters\":\"node ./scripts/migrateChaptersToSubcollection.js\",\"migrate:chapters:dry-run\":\"node ./scripts/migrateChaptersToSubcollection.js --dry-run\",\"test\":\"jest\",\"ota:check\":\"node scripts/ota/check-config.cjs\",\"ota:publish\":\"node scripts/ota/release.cjs publish\",\"ota:promote\":\"node scripts/ota/release.cjs promote\",\"ota:rollout\":\"node scripts/ota/release.cjs rollout\",\"ota:rollback\":\"node scripts/ota/release.cjs rollback\",\"ota:embedded\":\"node scripts/ota/release.cjs embedded\",\"ota:setup\":\"node scripts/ota/setup.cjs\",\"ota:setup-sentry\":\"node scripts/ota/setup-sentry.cjs\"}",
+      "reasons": [
+        "packageJson:scripts"
+      ],
+      "hash": "d6822a5b13b336d10a2880661c03d6fec47b9eff"
+    },
+    {
+      "type": "contents",
+      "id": "rncoreAutolinkingConfig:ios",
+      "contents": "{\"@react-native-async-storage/async-storage\":{\"root\":\"node_modules/@react-native-async-storage/async-storage\",\"name\":\"@react-native-async-storage/async-storage\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-async-storage/async-storage/RNCAsyncStorage.podspec\",\"version\":\"2.2.0\",\"configurations\":[],\"scriptPhases\":[]}}},\"@react-native-community/netinfo\":{\"root\":\"node_modules/@react-native-community/netinfo\",\"name\":\"@react-native-community/netinfo\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-community/netinfo/react-native-netinfo.podspec\",\"version\":\"12.0.1\",\"configurations\":[],\"scriptPhases\":[]}}},\"@react-native-firebase/analytics\":{\"root\":\"node_modules/@react-native-firebase/analytics\",\"name\":\"@react-native-firebase/analytics\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-firebase/analytics/RNFBAnalytics.podspec\",\"version\":\"24.1.1\",\"configurations\":[],\"scriptPhases\":[]}}},\"@react-native-firebase/app\":{\"root\":\"node_modules/@react-native-firebase/app\",\"name\":\"@react-native-firebase/app\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-firebase/app/RNFBApp.podspec\",\"version\":\"24.1.1\",\"configurations\":[],\"scriptPhases\":[{\"name\":\"[RNFB] Core Configuration\",\"path\":\"./ios_config.sh\",\"execution_position\":\"after_compile\",\"input_files\":[\"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)\"]}]}}},\"@react-native-firebase/auth\":{\"root\":\"node_modules/@react-native-firebase/auth\",\"name\":\"@react-native-firebase/auth\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-firebase/auth/RNFBAuth.podspec\",\"version\":\"24.1.1\",\"configurations\":[],\"scriptPhases\":[]}}},\"@react-native-firebase/firestore\":{\"root\":\"node_modules/@react-native-firebase/firestore\",\"name\":\"@react-native-firebase/firestore\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-firebase/firestore/RNFBFirestore.podspec\",\"version\":\"24.1.1\",\"configurations\":[],\"scriptPhases\":[]}}},\"@react-native-google-signin/google-signin\":{\"root\":\"node_modules/@react-native-google-signin/google-signin\",\"name\":\"@react-native-google-signin/google-signin\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-google-signin/google-signin/RNGoogleSignin.podspec\",\"version\":\"16.1.5\",\"configurations\":[],\"scriptPhases\":[]}}},\"@react-native-masked-view/masked-view\":{\"root\":\"node_modules/@react-native-masked-view/masked-view\",\"name\":\"@react-native-masked-view/masked-view\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-masked-view/masked-view/RNCMaskedView.podspec\",\"version\":\"0.3.2\",\"configurations\":[],\"scriptPhases\":[]}}},\"@react-native-menu/menu\":{\"root\":\"node_modules/@react-native-menu/menu\",\"name\":\"@react-native-menu/menu\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@react-native-menu/menu/react-native-menu.podspec\",\"version\":\"2.0.0\",\"configurations\":[],\"scriptPhases\":[]}}},\"@sentry/react-native\":{\"root\":\"node_modules/@sentry/react-native\",\"name\":\"@sentry/react-native\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/@sentry/react-native/RNSentry.podspec\",\"version\":\"7.11.0\",\"configurations\":[],\"scriptPhases\":[]}}},\"expo\":{\"root\":\"node_modules/expo\",\"name\":\"expo\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/expo/Expo.podspec\",\"version\":\"56.0.24\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-gesture-handler\":{\"root\":\"node_modules/react-native-gesture-handler\",\"name\":\"react-native-gesture-handler\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-gesture-handler/RNGestureHandler.podspec\",\"version\":\"2.31.2\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-reanimated\":{\"root\":\"node_modules/react-native-reanimated\",\"name\":\"react-native-reanimated\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-reanimated/RNReanimated.podspec\",\"version\":\"4.3.1\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-safe-area-context\":{\"root\":\"node_modules/react-native-safe-area-context\",\"name\":\"react-native-safe-area-context\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-safe-area-context/react-native-safe-area-context.podspec\",\"version\":\"5.7.0\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-screens\":{\"root\":\"node_modules/react-native-screens\",\"name\":\"react-native-screens\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-screens/RNScreens.podspec\",\"version\":\"4.26.2\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-share\":{\"root\":\"node_modules/react-native-share\",\"name\":\"react-native-share\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-share/RNShare.podspec\",\"version\":\"12.3.1\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-uitextview\":{\"root\":\"node_modules/react-native-uitextview\",\"name\":\"react-native-uitextview\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-uitextview/react-native-uitextview.podspec\",\"version\":\"2.7.1\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-view-shot\":{\"root\":\"node_modules/react-native-view-shot\",\"name\":\"react-native-view-shot\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-view-shot/react-native-view-shot.podspec\",\"version\":\"5.1.0\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-webview\":{\"root\":\"node_modules/react-native-webview\",\"name\":\"react-native-webview\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-webview/react-native-webview.podspec\",\"version\":\"13.16.1\",\"configurations\":[],\"scriptPhases\":[]}}},\"react-native-worklets\":{\"root\":\"node_modules/react-native-worklets\",\"name\":\"react-native-worklets\",\"platforms\":{\"ios\":{\"podspecPath\":\"node_modules/react-native-worklets/RNWorklets.podspec\",\"version\":\"0.8.3\",\"configurations\":[],\"scriptPhases\":[]}}}}",
+      "reasons": [
+        "rncoreAutolinkingIos"
+      ],
+      "hash": "e38fb0c8f87066d13df1ab658a09335fec52a735"
+    }
+  ],
+  "hash": "8ee9e651347a45ab48efbe28fa39dfbe82319658"
+}
