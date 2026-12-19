@@ -1,0 +1,25 @@
+# EN (en-US) sürümü: v4-*.yaml ile aynı adımlar, İngilizce arayüz ve demo veri (goldie-data/en).
+# v4 sahne 8: Stüdyo, Mavi Kapı 7. bölüm taslağı (Dokuzu Kırk Bir Geçe) → Yayınla → Planla, 21:00, Prömiyer açık.
+# Gerekir: FEATURE_FLAGS'ta publishSheet + scheduledPublish, taslak bölüm 7 (elle yazıldı; goldie-data/fb dışa aktarımında).
+# Planlanmaz: sayfa açık bırakılıp çekilir.
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://story/compose/goldie_mavikapi?ch=6" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Preview" }, timeoutMs: 20000 }
+  - wait: 1200
+  - echo: "Yayınla düğmesi"
+  - tool: gesture-tap
+    args: { x: 0.7, y: 0.928 }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Schedule" }, timeoutMs: 10000 }
+  - wait: 600
+  - echo: "Planla sekmesi"
+  - tool: gesture-tap
+    args: { x: 0.72, y: 0.627 }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Make it a premiere" }, timeoutMs: 10000 }
+  - echo: "21:00: taze cihazda 3. çip. Çip sırası seçim geçmişine bağlı (scheduleChoice.orderedHours); 21 en sık seçilen olunca 1. çip (x 0.113)."
+  - tool: gesture-tap
+    args: { x: 0.393, y: 0.73 }
+  - wait: 1200

@@ -1,0 +1,19 @@
+# EN (en-US) sürümü: v4-*.yaml ile aynı adımlar, İngilizce arayüz ve demo veri (goldie-data/en).
+# v4 sahne 1: okuyucu, Adanın Defteri 18. bölüm başı (yerel emülatör demo verisi, hesap goldie_lal).
+# Derin bağlantı argent open-url ile: sistemin "açılsın mı?" diyaloğu çıkmaz.
+# Uygulama simctl ile açık tutulur (argent launch RNFirebase dinleyicilerini düşürüyor); seçiciler await-ui-element (AX ağacı).
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://story/demo_adanin?chapter=17" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Reading Settings" }, timeoutMs: 20000 }
+  - wait: 1000
+  - echo: "Kaldığı yerden açılır (scrollRatio); bölüm başına dönmek için iki aşağı kaydırma."
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.3, toX: 0.5, toY: 0.9 }
+  - wait: 900
+  - tool: gesture-swipe
+    args: { fromX: 0.5, fromY: 0.3, toX: 0.5, toY: 0.9 }
+  - echo: "Okuyucu metni AX ağacında yok; kaydırmanın oturması için sabit bekleme."
+  - wait: 1200
+  - wait: 1000
