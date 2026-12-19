@@ -4,6 +4,7 @@ import { usePremiereLive } from '@/features/premiere/hooks/usePremiereLive';
 import { useReaderPresence } from '@/features/presence/hooks/useReaderPresence';
 import { useAppSelector } from '@/store/hooks';
 import { useRouter } from '@/features/navigation/hooks/useRouter';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, StatusBar, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,6 +19,7 @@ import { useParagraphDeepLink } from '../../hooks/useParagraphDeepLink';
 import { useReaderCommentCount } from '../../hooks/useReaderCommentCount';
 import { trackChapterEndNext, trackSoundPanelOpen } from '../../services/readerEvents';
 import { readerStyles as styles } from '../../styles/readerStyles';
+import { textParagraphNumber } from '../../utils/readerContent';
 import { ReaderBottomBar } from './ReaderBottomBar';
 import { ReaderCanvas } from './ReaderCanvas';
 import { useReaderGuard } from './ReaderGuard';
@@ -66,6 +68,11 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
     openParagraph: ui.openParagraph,
     focusOn: ui.focusOn,
   });
+  // Künyede görseller paragraf sayılmaz; hedefin çapası ve görsel sırası olduğu gibi kalır.
+  const readerParagraphs = reader.readerContent.paragraphs;
+  const paragraphTarget = useMemo(() => (ui.paragraph
+    ? { ...ui.paragraph, textParagraph: textParagraphNumber(readerParagraphs, ui.paragraph.paragraph) }
+    : null), [readerParagraphs, ui.paragraph]);
   const premiereLive = usePremiereLive(extras.extras?.premiereStartsAt ?? null);
   const commentCount = useReaderCommentCount(reader.story, reader.readerContent.paragraphs, extras.stats);
   useReaderAudioLifecycle(storyId);
@@ -165,7 +172,7 @@ export function ReaderScreen({ storyId, requestedChapter, paragraph, commentId }
         song={extras.extras?.song ?? null}
         chapterKey={extras.chapterKey}
         chapterId={reader.chapterId ?? null}
-        paragraph={ui.paragraph}
+        paragraph={paragraphTarget}
         onCloseParagraph={ui.closeParagraph}
         overlay={ui.overlay}
         onClose={ui.closeOverlay}
