@@ -2680,5 +2680,9 @@
     "collection": {
       "stars": "Bintang"
     }
+  },
+  "imageViewer": {
+    "close": "Tutup",
+    "open": "Buka gambar layar penuh"
   }
 }

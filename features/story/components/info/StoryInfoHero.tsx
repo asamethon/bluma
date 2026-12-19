@@ -1,11 +1,11 @@
-import { GenreTag, Text } from '@/components/ui';
+import { GenreTag, ImageViewer, Text } from '@/components/ui';
+import { StoryCover } from '@/components/ui/story-card/StoryCover';
 import { LiveReadersBadge } from '@/features/presence/components/LiveReadersBadge';
 import { Motion, Spacing, useTheme } from '@/constants/theme';
 import type { StoryInfoStyles } from '@/features/story/styles/storyInfoStyles';
 import type { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -29,14 +29,21 @@ type Props = {
 export const StoryInfoHero = memo(function StoryInfoHero({ story, styles, onAuthorPress }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  // Kapağa dokununca tam ekran görüntüleyici (kapak yoksa dokunuş yok).
+  const [viewing, setViewing] = useState(false);
 
   return (
     <View style={styles.hero}>
-      {story.coverImage ? (
-        <Image source={{ uri: story.coverImage }} style={styles.cover} contentFit="cover" />
-      ) : (
-        <View style={[styles.cover, styles.coverPlaceholder]} />
-      )}
+      <Pressable
+        onPress={() => setViewing(true)}
+        disabled={!story.coverImage}
+        accessibilityRole="imagebutton"
+        accessibilityLabel={t('imageViewer.open')}
+        style={({ pressed }) => ({ opacity: pressed ? Motion.pressOpacity : 1 })}
+      >
+        <StoryCover story={story} showChapterBadge={false} style={styles.cover} />
+      </Pressable>
+      <ImageViewer uri={viewing ? story.coverImage ?? null : null} onClose={() => setViewing(false)} />
       <View style={styles.heroMeta}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <GenreTag category={story.category ?? 'other'} />

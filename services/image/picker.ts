@@ -1,6 +1,7 @@
 import i18n from '@/i18n';
 import { logger } from '@/utils/logger';
 import * as ImagePicker from 'expo-image-picker';
+import { Platform } from 'react-native';
 
 type Source = 'library' | 'camera';
 type PickOptions = { aspect?: [number, number]; quality: number; editing?: boolean };
@@ -45,8 +46,11 @@ async function pick(source: Source, options: PickOptions, errorKey: string): Pro
   }
 }
 
-export const pickImageFromGallery = () => pick('library', { aspect: [3, 4], quality: 0.8 }, 'imageUpload.pickError');
-export const takePhotoWithCamera = () => pick('camera', { aspect: [3, 4], quality: 0.8 }, 'imageUpload.captureError');
+// Kitap kapağı (2:3). iOS kırpıcısı yalnız kare kırptığı için iOS'ta düzenleme
+// kapalı; oran yükleme öncesi `cropToCover` ile merkezden verilir.
+const COVER_PICK: PickOptions = { aspect: [2, 3], quality: 0.8, editing: Platform.OS === 'android' };
+export const pickImageFromGallery = () => pick('library', COVER_PICK, 'imageUpload.pickError');
+export const takePhotoWithCamera = () => pick('camera', COVER_PICK, 'imageUpload.captureError');
 export const pickCommentImage = () => pick('library', { aspect: [4, 3], quality: 0.5 }, 'imageUpload.pickError');
 export const pickContentImage = () => pick('library', { quality: 0.8 }, 'imageUpload.pickError');
 // Sohbette çekilen fotoğraf kırpma ekranından geçmez: kare kırpma sohbet

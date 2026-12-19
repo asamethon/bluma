@@ -10,9 +10,9 @@ export const storyRowStyles = StyleSheet.create({
     padding: Spacing.md,
     borderRadius: Radius.lg,
   },
+  // Yükseklik 2:3 oranından (StoryCover): 80 × 120.
   cover: {
-    width: 82,
-    height: 120,
+    width: 80,
     flexShrink: 0,
   },
   body: { flex: 1, minWidth: 0, minHeight: 120 },

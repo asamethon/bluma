@@ -1,5 +1,5 @@
 import { Text } from '@/components/ui';
-import { StoryCover } from '@/components/ui/story-card/StoryCover';
+import { COVER_ASPECT, StoryCover } from '@/components/ui/story-card/StoryCover';
 import { alpha, Radius, useTheme } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -27,8 +27,9 @@ export function AttachmentCover({ story, large }: { story: FeedStory; large?: bo
 }
 
 const styles = StyleSheet.create({
-  small: { width: 56, height: 84 },
-  large: { width: 64, height: 96 },
+  // Yükseklik StoryCover'ın 2:3 oranından.
+  small: { width: 56, aspectRatio: COVER_ASPECT },
+  large: { width: 64, aspectRatio: COVER_ASPECT },
   veil: { alignItems: 'center', justifyContent: 'center', borderRadius: Radius.sm, margin: 1 },
   mark: { position: 'absolute', top: 6, left: 8, height: 18, paddingHorizontal: 5, borderRadius: Radius.pill, justifyContent: 'center' },
   markText: { fontSize: 10, lineHeight: 14 },

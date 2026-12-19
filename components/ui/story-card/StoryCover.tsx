@@ -13,6 +13,12 @@ export type CoverStory = Pick<Story, 'id' | 'isCompleted' | 'chaptersCount'> & {
   isPremium?: boolean;
 };
 
+/**
+ * Kitap kapağının TEK oranı: 2:3 dikey. Kapak gösterilen her yer bu bileşeni
+ * kullanır ve yalnız genişlik (ya da yalnız yükseklik) verir; oran buradan gelir.
+ */
+export const COVER_ASPECT = 2 / 3;
+
 type Props = {
   story: CoverStory;
   radius?: number;
@@ -20,7 +26,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** Tüm hikâye kartlarının ortak, kitap hissi veren kapak yüzeyi. */
+/** Tüm hikâye kartlarının ortak, kitap hissi veren kapak yüzeyi (2:3, contentFit cover). */
 export function StoryCover({ story, radius = Radius.md, showChapterBadge = true, style }: Props) {
   const { colors, borders } = useTheme();
   const accent = categoryColor(story.category ?? undefined, colors.primary);
@@ -82,7 +88,7 @@ export function StoryCover({ story, radius = Radius.md, showChapterBadge = true,
 }
 
 const styles = StyleSheet.create({
-  root: { overflow: 'hidden' },
+  root: { overflow: 'hidden', aspectRatio: COVER_ASPECT },
   fallback: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   fallbackMark: {
     width: 54, height: 54, borderRadius: Radius.lg,

@@ -4,8 +4,8 @@ import { memo } from 'react';
 import { Pressable, View } from 'react-native';
 import { GenreTag } from '../Chip';
 import { Text } from '../Text';
-import { storyCardStyles as styles } from './styles';
-import { StoryCover } from './StoryCover';
+import { BOOK_DEPTH, storyCardStyles as styles } from './styles';
+import { COVER_ASPECT, StoryCover } from './StoryCover';
 import { StoryByline } from './StoryMeta';
 
 type Props = { story: Story; width?: number; onPress?: () => void };
@@ -19,7 +19,8 @@ function StoryCardSpineView({ story, width = 142, onPress }: Props) {
       onPress={onPress}
       style={({ pressed }) => [{ width, opacity: pressed ? Motion.pressOpacity : 1 }]}
     >
-      <View style={[styles.bookFrame, { height: width * 1.5 }]}>
+      {/* Kapak 2:3 (genişlik − derinlik payı); çerçeve altta o payı bırakır. */}
+      <View style={[styles.bookFrame, { height: (width - BOOK_DEPTH) / COVER_ASPECT + BOOK_DEPTH }]}>
         <View style={[styles.bookDepth, { backgroundColor: colors.borderStrong }]} />
         <StoryCover story={story} style={styles.portraitCover} />
       </View>

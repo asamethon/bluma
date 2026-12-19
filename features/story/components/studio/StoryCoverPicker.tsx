@@ -1,10 +1,9 @@
 import { IconButton } from '@/components/ui';
-import { categoryColor, Spacing, useTheme } from '@/constants/theme';
+import { StoryCover } from '@/components/ui/story-card/StoryCover';
+import { Radius, Spacing, useTheme } from '@/constants/theme';
 import { storyInfoFormStyles as styles } from '@/features/story/styles/storyInfoFormStyles';
 import type { StoryCategory } from '@/types';
-import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 type Props = { coverImage: string | null; category: StoryCategory; onPick: () => void };
 
@@ -15,13 +14,12 @@ export function StoryCoverPicker({ coverImage, category, onPick }: Props) {
   return (
     <View style={{ alignItems: 'center', paddingTop: Spacing.sm }}>
       <View style={styles.coverWrap}>
-        <View style={[styles.cover, { backgroundColor: colors.surfaceVariant, borderColor: colors.border }]}>
-          {coverImage ? (
-            <Image source={{ uri: coverImage }} style={StyleSheet.absoluteFill} contentFit="cover" />
-          ) : (
-            <Ionicons name="book-outline" size={34} color={categoryColor(category)} />
-          )}
-        </View>
+        <StoryCover
+          story={{ id: 'draft', coverImage, category, isCompleted: false, chaptersCount: 0 }}
+          radius={Radius.lg}
+          showChapterBadge={false}
+          style={styles.cover}
+        />
         <IconButton
           icon="camera-outline"
           variant="bloom"

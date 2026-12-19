@@ -31,3 +31,12 @@ export function checkGifAsset(asset: Asset): MediaRejection | null {
 export const mediaRejectionKey = (rejection: MediaRejection) => `mediaUpload.${
   { 'video-too-long': 'videoTooLong', 'video-too-large': 'videoTooLarge', 'gif-too-large': 'gifTooLarge' }[rejection]
 }`;
+
+/**
+ * GIF seçici kalite 1 ve düzenlemesiz açılır; iOS bu durumda dosyayı OLDUĞU
+ * GİBİ kopyalar. Seçilen bir fotoğrafsa (JPEG/HEIC) pikseller döndürülmemiş,
+ * yön yalnız EXIF etiketinde durur ve GIF hattı bu etiketi atınca görsel yan
+ * döner. Gerçek GIF değilse görsel hattına (yön düzeltilerek) gönderilir.
+ */
+export const isGifAsset = (asset: { uri: string; mimeType?: string | null }) =>
+  asset.mimeType ? asset.mimeType.toLowerCase() === 'image/gif' : /\.gif$/i.test(asset.uri.split('?')[0]);

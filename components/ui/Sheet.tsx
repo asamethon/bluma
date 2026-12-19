@@ -9,6 +9,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Radius, Spacing, useTheme } from "@/constants/theme";
 import { IconButton } from "./IconButton";
@@ -68,47 +69,50 @@ export function Sheet({
 
   return (
     <Modal visible transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
-      {/* Klavye açılınca sayfa yukarı kalkar; aksi halde arama alanı klavyenin
-          altında kalıyordu. iOS'ta KeyboardAvoidingView; Android'de pay
-          `useAndroidKeyboardInset`'ten gelir (nedeni orada). */}
-      <KeyboardAvoidingView
-        style={[styles.root, { paddingBottom: androidKeyboard }]}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
-        <Animated.View style={[styles.backdrop, { backgroundColor: colors.overlay }, transition.backdropStyle]}>
-          <Pressable style={styles.fill} accessibilityLabel={title} onPress={onBackdropPress ?? onClose} />
-        </Animated.View>
-        <Animated.View
-          onLayout={transition.onLayout}
-          style={[
-            styles.sheet,
-            shadows.lg,
-            {
-              backgroundColor: palette?.surface ?? colors.surface,
-              borderColor: border,
-              // Güvenli alan kadar; üstüne fazladan boşluk eklenmez.
-              paddingBottom: Math.max(insets.bottom, Spacing.md),
-            },
-            transition.sheetStyle,
-          ]}
+      {/* Modal ayrı bir kök: Android'de içerideki jestler (kaydırıcı) ancak bununla çalışır. */}
+      <GestureHandlerRootView style={styles.fill}>
+        {/* Klavye açılınca sayfa yukarı kalkar; aksi halde arama alanı klavyenin
+            altında kalıyordu. iOS'ta KeyboardAvoidingView; Android'de pay
+            `useAndroidKeyboardInset`'ten gelir (nedeni orada). */}
+        <KeyboardAvoidingView
+          style={[styles.root, { paddingBottom: androidKeyboard }]}
+          behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
-          <View style={[styles.handle, { backgroundColor: border }]} />
-          {title ? (
-            <View style={styles.header}>
-              <View style={styles.headerText}>
-                <Text variant="heading" color={palette?.text} numberOfLines={1}>{title}</Text>
-                {subtitle ? (
-                  <Text variant="caption" color={palette?.textSecondary} tone="textSecondary" numberOfLines={1}>
-                    {subtitle}
-                  </Text>
-                ) : null}
+          <Animated.View style={[styles.backdrop, { backgroundColor: colors.overlay }, transition.backdropStyle]}>
+            <Pressable style={styles.fill} accessibilityLabel={title} onPress={onBackdropPress ?? onClose} />
+          </Animated.View>
+          <Animated.View
+            onLayout={transition.onLayout}
+            style={[
+              styles.sheet,
+              shadows.lg,
+              {
+                backgroundColor: palette?.surface ?? colors.surface,
+                borderColor: border,
+                // Güvenli alan kadar; üstüne fazladan boşluk eklenmez.
+                paddingBottom: Math.max(insets.bottom, Spacing.md),
+              },
+              transition.sheetStyle,
+            ]}
+          >
+            <View style={[styles.handle, { backgroundColor: border }]} />
+            {title ? (
+              <View style={styles.header}>
+                <View style={styles.headerText}>
+                  <Text variant="heading" color={palette?.text} numberOfLines={1}>{title}</Text>
+                  {subtitle ? (
+                    <Text variant="caption" color={palette?.textSecondary} tone="textSecondary" numberOfLines={1}>
+                      {subtitle}
+                    </Text>
+                  ) : null}
+                </View>
+                <IconButton icon="close" size={36} iconSize={20} glass={false} color={palette?.textSecondary} onPress={onClose} />
               </View>
-              <IconButton icon="close" size={36} iconSize={20} glass={false} color={palette?.textSecondary} onPress={onClose} />
-            </View>
-          ) : null}
-          <View style={[styles.content, contentStyle]}>{children}</View>
-        </Animated.View>
-      </KeyboardAvoidingView>
+            ) : null}
+            <View style={[styles.content, contentStyle]}>{children}</View>
+          </Animated.View>
+        </KeyboardAvoidingView>
+      </GestureHandlerRootView>
     </Modal>
   );
 }

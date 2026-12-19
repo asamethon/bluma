@@ -4,15 +4,8 @@ import { StyleSheet } from 'react-native';
 export const storyInfoFormStyles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingHorizontal: Spacing.screenX, paddingBottom: Spacing.sm },
   coverWrap: { position: 'relative' },
-  cover: {
-    width: 108,
-    height: 152,
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
+  // StoryCover 2:3 → 108 × 162; zemin, çerçeve ve yedek ikon bileşenden.
+  cover: { width: 108 },
   coverBtn: { position: 'absolute', right: -6, bottom: -6, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   input: {
     fontFamily: Fonts.sans,

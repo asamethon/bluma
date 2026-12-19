@@ -1,13 +1,19 @@
 import i18n from '@/i18n';
+import { cropToCover } from '@/services/image/coverCrop';
 import { imageUploadService } from '@/services/imageUploadService';
 import { Alert } from 'react-native';
 
-/** Kapak seçimi; izin/seçim hatası kullanıcıya olduğu gibi gösterilir. */
+/**
+ * Kapak seçimi; izin/seçim hatası kullanıcıya olduğu gibi gösterilir. Seçilen
+ * görsel merkezden 2:3'e kırpılır (önizleme de yüklenen de aynı kadraj).
+ */
 export async function pickCoverImage(source: 'gallery' | 'camera'): Promise<string | null> {
   try {
-    return source === 'camera'
+    const picked = source === 'camera'
       ? await imageUploadService.takePhotoWithCamera()
       : await imageUploadService.pickImageFromGallery();
+    // Kırpma başarısızsa kapak kırpılmadan devam eder (StoryCover yine 2:3 gösterir).
+    return picked ? await cropToCover(picked).catch(() => picked) : null;
   } catch (error) {
     const fallback = source === 'camera' ? 'imageUpload.captureError' : 'imageUpload.pickError';
     Alert.alert(i18n.t('common.error'), error instanceof Error ? error.message : i18n.t(fallback));

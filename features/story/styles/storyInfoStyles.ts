@@ -1,4 +1,4 @@
-import { Radius, Spacing, type Theme } from '@/constants/theme';
+import { Spacing, type Theme } from '@/constants/theme';
 import { StyleSheet } from 'react-native';
 
 /**
@@ -23,15 +23,8 @@ export const createStoryInfoStyles = (colors: Theme['colors']) =>
       paddingTop: Spacing.md,
       paddingBottom: Spacing.xl,
     },
-    cover: {
-      width: 100,
-      height: 142,
-      borderRadius: Radius.md,
-      backgroundColor: colors.surfaceVariant,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.border,
-    },
-    coverPlaceholder: { alignItems: 'center', justifyContent: 'center' },
+    // StoryCover: 2:3 → 100 × 150; zemin, çerçeve ve yedek ikon bileşenden.
+    cover: { width: 100 },
     heroMeta: { flex: 1, minWidth: 0, gap: Spacing.xs },
 
     actionsRow: {

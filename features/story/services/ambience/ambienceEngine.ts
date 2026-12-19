@@ -60,6 +60,15 @@ export function stopAmbience(sound: ReaderMood) {
   store.dispatch(setAmbienceChannel({ sound, channel: null }));
 }
 
+/**
+ * Sürüklerken: yalnız çalan sesin seviyesi değişir, store'a yazılmaz
+ * (kaydırıcı bunu seyreltilmiş aralıkla çağırır). Bırakınca changeAmbienceVolume.
+ */
+export function previewAmbienceVolume(sound: ReaderMood, volume: number) {
+  const player = players.get(sound);
+  if (player) player.volume = Math.min(1, Math.max(0, volume));
+}
+
 export function changeAmbienceVolume(sound: ReaderMood, volume: number) {
   store.dispatch(setAmbienceVolume({ sound, volume }));
   const player = players.get(sound);

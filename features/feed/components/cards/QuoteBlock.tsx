@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   mark: { fontFamily: Fonts.serif, fontSize: 40, lineHeight: 48, height: 26, marginTop: -4 },
   quote: { fontFamily: Fonts.serifItalic, fontSize: 18, lineHeight: 28 },
   source: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginTop: 10 },
-  cover: { width: 22, height: 33 },
+  cover: { width: 22 },
   remove: { position: 'absolute', top: 10, right: 10, zIndex: 1 },
   sourceText: { flex: 1 },
 });

@@ -1,10 +1,10 @@
 import { IconButton } from '@/components/ui';
+import { StoryCover } from '@/components/ui/story-card/StoryCover';
 import { useTheme } from '@/constants/theme';
 import type { OfflineLibraryStyles } from '@/features/profile/styles/offlineLibraryStyles';
 import { formatRelativeTime } from '@/features/story/utils/time';
 import type { Story } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -18,7 +18,7 @@ export const OfflineStoryRow = memo(function OfflineStoryRow({ story, styles, on
   const { t } = useTranslation();
   return (
     <TouchableOpacity style={styles.storyCard} onPress={() => onOpen(story.id)}>
-      {story.coverImage ? <Image source={{ uri: story.coverImage }} style={styles.coverImage} contentFit="cover" /> : null}
+      <StoryCover story={story} radius={8} showChapterBadge={false} style={styles.coverImage} />
       <View style={styles.storyInfo}>
         <View style={styles.storyHeader}>
           <Text style={styles.storyTitle} numberOfLines={2}>{story.title}</Text>

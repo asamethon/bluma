@@ -2681,5 +2681,9 @@
     "collection": {
       "stars": "Sterne"
     }
+  },
+  "imageViewer": {
+    "close": "Schließen",
+    "open": "Bild im Vollbild öffnen"
   }
 }

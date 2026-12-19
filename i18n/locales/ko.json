@@ -2680,5 +2680,9 @@
     "collection": {
       "stars": "별"
     }
+  },
+  "imageViewer": {
+    "close": "닫기",
+    "open": "이미지를 전체 화면으로 열기"
   }
 }
