@@ -54,11 +54,20 @@ export function selectionCommentTarget(selection: ReaderSelection): ParagraphTar
   };
 }
 
-/** Satırın çapası (boş satırda null) ve bölümdeki düz sırası. */
-export type LineSlot = { anchor: string | null; order: number };
-
-/** Görsel paragraf → satır yuvaları (`chapterLines` ile aynı bölme, sıra bölüm boyunca artar). */
-export function lineLayout(paragraphs: readonly string[]): LineSlot[][] {
+/**
+ * Her görsel paragrafın ilk satırının bölümdeki düz sırası. Karma hesabı yok:
+ * uzun bölüm seçim menüsüyle de düz metin hızında açılır.
+ */
+export function lineOffsets(paragraphs: readonly string[]): number[] {
   let order = 0;
-  return chapterLines(paragraphs).map(lines => lines.map(line => ({ anchor: line.key, order: order++ })));
+  return paragraphs.map(paragraph => {
+    const first = order;
+    order += paragraph.split('\n').length;
+    return first;
+  });
+}
+
+/** Satırın çapası (boş satırda null); bölümün karması ilk seçimde bir kez hesaplanır. */
+export function lineAnchor(paragraphs: readonly string[], paragraph: number, line: number): string | null {
+  return chapterLines(paragraphs)[paragraph]?.[line]?.key ?? null;
 }

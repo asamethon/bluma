@@ -1,7 +1,7 @@
 import { wellFormed } from '@/modules/bluma-selection-menu/src/wellFormed';
 import { buildChapterList, buildReaderParagraphs, estimateReadingMinutes, splitStoryChapters } from '@/features/story/utils/readerContent';
 import { asText, plainParagraph, splitDropCap } from '@/features/story/utils/readerSafeText';
-import { lineLayout, lineSpans } from '@/features/story/utils/readerSelection';
+import { lineAnchor, lineOffsets, lineSpans } from '@/features/story/utils/readerSelection';
 
 describe('okuyucu kötü veride çökmez', () => {
   it('metin olmayan içerik boş metin sayılır', () => {
@@ -53,8 +53,8 @@ describe('okuyucu kötü veride çökmez', () => {
     ].join('\n\n');
     const { paragraphs, firstTextIndex } = buildReaderParagraphs(content, false);
     expect(firstTextIndex).toBe(0);
-    const slots = lineLayout(paragraphs);
-    expect(slots).toHaveLength(paragraphs.length);
+    expect(lineOffsets(paragraphs)).toHaveLength(paragraphs.length);
+    paragraphs.forEach((_paragraph, index) => expect(() => lineAnchor(paragraphs, index, 0)).not.toThrow());
     paragraphs.forEach(paragraph => paragraph.split('\n').forEach(line => expect(() => lineSpans(line, {})).not.toThrow()));
   });
 });

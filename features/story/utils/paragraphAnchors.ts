@@ -14,6 +14,18 @@ export type ChapterLine = { key: string | null; words: number };
 
 /** Bölümün satırları, görsel paragraf sırasıyla; `lines[p][l]` p. paragrafın l. satırı. */
 export function chapterLines(paragraphs: readonly string[]): ChapterLine[][] {
+  // Aynı paragraf dizisi okuyucuda birkaç yerden istenir (seçimin çapası, işaretler,
+  // yorum sayacı); her satırın simhash'i bir kez hesaplanır.
+  const cached = linesCache.get(paragraphs);
+  if (cached) return cached;
+  const result = computeChapterLines(paragraphs);
+  linesCache.set(paragraphs, result);
+  return result;
+}
+
+const linesCache = new WeakMap<readonly string[], ChapterLine[][]>();
+
+function computeChapterLines(paragraphs: readonly string[]): ChapterLine[][] {
   const split = paragraphs.map(paragraph => paragraph.split('\n'));
   const keys = paragraphKeys(split.flat());
   let cursor = 0;
