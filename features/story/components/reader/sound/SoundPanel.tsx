@@ -35,7 +35,7 @@ export function SoundPanel({ visible, colors, mood, onClose }: Props) {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <SoundPanelSong colors={colors} />
         <View style={styles.header}>
-          <Text variant="overline" color={colors.textSecondary}>
+          <Text variant="overline" color={colors.textSecondary} style={styles.title}>
             {mixing > 1 ? t('reader.ambienceMixing', { n: mixing }) : t('reader.ambience')}
           </Text>
           {mixing ? (
@@ -67,7 +67,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: Spacing.md,
     paddingBottom: Spacing.xs,
+    gap: Spacing.sm,
     minHeight: 44,
   },
+  // Büyük yazıda başlık daralır, "Hepsini durdur" kırpılmaz.
+  title: { flexShrink: 1 },
   note: { marginTop: Spacing.sm },
 });
