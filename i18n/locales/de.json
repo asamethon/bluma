@@ -543,7 +543,9 @@
       "subscribeOn": "Wir sagen Bescheid",
       "subscribedText": "Wir sagen dir Bescheid, sobald ein neues Kapitel erscheint.",
       "subscribeUpgrade": "Aktiviere Mitteilungen, damit du das nächste Kapitel nicht verpasst.",
-      "subscribeEnable": "Mitteilungen aktivieren"
+      "subscribeEnable": "Mitteilungen aktivieren",
+      "unsubscribedText": "Du bekommst keine Mitteilungen mehr zu dieser Geschichte.",
+      "subscribeAgain": "Wieder aktivieren"
     },
     "countdown": {
       "upNext": "Als Nächstes",

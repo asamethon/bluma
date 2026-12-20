@@ -565,7 +565,9 @@
       "subscribeOn": "We'll let you know",
       "subscribedText": "We'll let you know when a new chapter is published.",
       "subscribeUpgrade": "Turn on notifications so you don't miss the next chapter.",
-      "subscribeEnable": "Turn on notifications"
+      "subscribeEnable": "Turn on notifications",
+      "unsubscribedText": "You won't get notifications from this story anymore.",
+      "subscribeAgain": "Turn back on"
     },
     "countdown": {
       "upNext": "Up next",

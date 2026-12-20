@@ -543,7 +543,9 @@
       "subscribeOn": "알려드릴게요",
       "subscribedText": "새 챕터가 올라오면 알려드릴게요.",
       "subscribeUpgrade": "다음 챕터를 놓치지 않도록 알림을 켜 주세요.",
-      "subscribeEnable": "알림 켜기"
+      "subscribeEnable": "알림 켜기",
+      "unsubscribedText": "이제 이 이야기의 알림을 받지 않아요.",
+      "subscribeAgain": "다시 켜기"
     },
     "countdown": {
       "upNext": "다음 화",

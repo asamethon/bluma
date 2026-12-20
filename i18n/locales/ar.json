@@ -543,7 +543,9 @@
       "subscribeOn": "سنُعلمك",
       "subscribedText": "سنُعلمك عند نشر فصل جديد.",
       "subscribeUpgrade": "فعّل الإشعارات حتى لا يفوتك الفصل التالي.",
-      "subscribeEnable": "تفعيل الإشعارات"
+      "subscribeEnable": "تفعيل الإشعارات",
+      "unsubscribedText": "لن تصلك إشعارات من هذه القصة بعد الآن.",
+      "subscribeAgain": "إعادة التفعيل"
     },
     "countdown": {
       "upNext": "الفصل القادم",

@@ -4,12 +4,13 @@ import { useAppSelector } from '@/store/hooks';
 import type { Story } from '@/types';
 import { useCallback, useEffect, useState } from 'react';
 import { trackStorySubscribe } from '../services/readerEvents';
-import { loadStorySubscription, setStorySubscription } from '../services/storySubscriptions';
+import { loadStorySubscription, setStoryNotify } from '../services/storySubscriptions';
 import { chapterEndNotifyMode } from '../utils/chapterEndNotify';
 
 /**
  * Bölüm sonu "Yeni bölüm gelince haber verelim mi?" satırı (kural:
- * `chapterEndNotifyMode`). Dokununca abonelik iyimser açılır; bildirim cihaza
+ * `chapterEndNotifyMode`). Dokununca abonelik iyimser açılır (kapatınca hikâye
+ * susturulur: `setStoryNotify`); bildirim cihaza
  * tam ulaşmıyorsa (sorulmadı, iOS geçici izni, Ayarlar'da kapalı) izin kartı
  * `chapter_end` gerekçesiyle açılır. Misafirde giriş kapısı.
  */
@@ -20,6 +21,7 @@ export function useChapterEndNotify(story: Story, countdownShown: boolean) {
   const signedIn = useAppSelector(state => !state.auth.isGuest && !!state.auth.user?.id);
   // Misafir abone değildir (dokununca giriş kapısı); oturumda kayıt okunana dek undefined.
   const subscribed = useAppSelector(state => (signedIn ? state.authorSchedule.subscribed[storyId] : false));
+  const muted = useAppSelector(state => (signedIn ? state.authorSchedule.muted[storyId] : false));
   const permission = useAppSelector(state => state.notification.pushPermission);
   // Okur bu bölüm sonunda dokundu: onay hâli ("Haber vereceğiz") ekranda kalsın.
   const [touched, setTouched] = useState(false);
@@ -30,19 +32,20 @@ export function useChapterEndNotify(story: Story, countdownShown: boolean) {
     if (!completed && signedIn) void loadStorySubscription(storyId);
   }, [completed, signedIn, storyId]);
 
-  const mode = chapterEndNotifyMode({ completed, ownStory, countdownShown, subscribed, permission, touched });
+  const mode = chapterEndNotifyMode({ completed, ownStory, countdownShown, subscribed, muted, permission, touched });
 
   const press = useCallback(() => {
     if (!requireAuth('follow')) return;
     setTouched(true);
-    const next = mode === 'upgrade' ? true : !subscribed;
-    if (next !== subscribed) {
+    // `on` → kapat; `offer`/`off` → aç; `upgrade` → abone kalır, yalnız izin istenir.
+    const next = mode !== 'on';
+    if (next !== subscribed || next === !!muted) {
       trackStorySubscribe(next, storyId, 'chapter_end');
-      void setStorySubscription(storyId, next, 'chapter_end');
+      void setStoryNotify(storyId, next, 'chapter_end');
     }
     const needsPermission = permission === 'askable' || permission === 'blocked' || permission === 'provisional';
     if (next && needsPermission) void offerPushPrompt('chapter_end');
-  }, [mode, permission, requireAuth, storyId, subscribed]);
+  }, [mode, muted, permission, requireAuth, storyId, subscribed]);
 
   return { mode, press };
 }

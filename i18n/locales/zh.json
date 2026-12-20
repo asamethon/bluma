@@ -543,7 +543,9 @@
       "subscribeOn": "我们会通知你",
       "subscribedText": "新章节发布时我们会通知你。",
       "subscribeUpgrade": "开启通知，不错过下一章。",
-      "subscribeEnable": "开启通知"
+      "subscribeEnable": "开启通知",
+      "unsubscribedText": "你将不再收到这部故事的通知。",
+      "subscribeAgain": "重新开启"
     },
     "countdown": {
       "upNext": "下一章",

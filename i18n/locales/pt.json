@@ -543,7 +543,9 @@
       "subscribeOn": "Vamos avisar-te",
       "subscribedText": "Vamos avisar-te quando sair um capítulo novo.",
       "subscribeUpgrade": "Ativa as notificações para não perderes o próximo capítulo.",
-      "subscribeEnable": "Ativar notificações"
+      "subscribeEnable": "Ativar notificações",
+      "unsubscribedText": "Já não vais receber notificações desta história.",
+      "subscribeAgain": "Voltar a ativar"
     },
     "countdown": {
       "upNext": "A seguir",

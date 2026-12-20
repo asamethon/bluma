@@ -543,7 +543,9 @@
       "subscribeOn": "Akan kami kabari",
       "subscribedText": "Kami akan mengabarimu saat bab baru terbit.",
       "subscribeUpgrade": "Aktifkan notifikasi agar tidak ketinggalan bab berikutnya.",
-      "subscribeEnable": "Aktifkan notifikasi"
+      "subscribeEnable": "Aktifkan notifikasi",
+      "unsubscribedText": "Kamu tidak akan menerima notifikasi dari cerita ini lagi.",
+      "subscribeAgain": "Aktifkan lagi"
     },
     "countdown": {
       "upNext": "Berikutnya",

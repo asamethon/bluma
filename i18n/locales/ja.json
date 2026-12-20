@@ -543,7 +543,9 @@
       "subscribeOn": "お知らせします",
       "subscribedText": "新しい章が公開されたらお知らせします。",
       "subscribeUpgrade": "次の章を見逃さないよう、通知をオンにしましょう。",
-      "subscribeEnable": "通知をオンにする"
+      "subscribeEnable": "通知をオンにする",
+      "unsubscribedText": "この作品の通知は今後届きません。",
+      "subscribeAgain": "再びオンにする"
     },
     "countdown": {
       "upNext": "次の章",

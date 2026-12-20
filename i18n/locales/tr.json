@@ -565,7 +565,9 @@
       "subscribeOn": "Haber vereceğiz",
       "subscribedText": "Yeni bölüm yayınlanınca sana haber vereceğiz.",
       "subscribeUpgrade": "Yeni bölümü kaçırmamak için bildirimleri aç.",
-      "subscribeEnable": "Bildirimleri aç"
+      "subscribeEnable": "Bildirimleri aç",
+      "unsubscribedText": "Bu hikâyeden artık bildirim almayacaksın.",
+      "subscribeAgain": "Tekrar aç"
     },
     "countdown": {
       "upNext": "Sıradaki bölüm",

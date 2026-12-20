@@ -1,7 +1,7 @@
 import { chapterEndNotifyMode, type ChapterEndNotifyInput } from '@/features/story/utils/chapterEndNotify';
 
 const base: ChapterEndNotifyInput = {
-  completed: false, ownStory: false, countdownShown: false, subscribed: false, permission: 'askable', touched: false,
+  completed: false, ownStory: false, countdownShown: false, subscribed: false, muted: false, permission: 'askable', touched: false,
 };
 
 describe('chapterEndNotifyMode', () => {
@@ -34,6 +34,17 @@ describe('chapterEndNotifyMode', () => {
     for (const permission of ['granted', 'unsupported', null] as const) {
       expect(chapterEndNotifyMode({ ...base, subscribed: true, permission })).toBe('hidden');
       expect(chapterEndNotifyMode({ ...base, subscribed: true, permission, touched: true })).toBe('on');
+    }
+  });
+  it('susturma henüz okunmadıysa çizilmez', () => {
+    expect(chapterEndNotifyMode({ ...base, muted: undefined })).toBe('hidden');
+  });
+  it('kapatan okura dürüst hâl: şimdi kapattıysa "artık bildirim yok", sonraki bölümlerde yeniden sorulmaz', () => {
+    for (const subscribed of [false, true]) {
+      for (const permission of ['askable', 'blocked', 'granted', 'provisional', null] as const) {
+        expect(chapterEndNotifyMode({ ...base, subscribed, muted: true, permission, touched: true })).toBe('off');
+        expect(chapterEndNotifyMode({ ...base, subscribed, muted: true, permission })).toBe('hidden');
+      }
     }
   });
 });
