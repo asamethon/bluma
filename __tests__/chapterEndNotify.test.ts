@@ -26,8 +26,12 @@ describe('chapterEndNotifyMode', () => {
     expect(chapterEndNotifyMode({ ...base, subscribed: true, permission: 'askable' })).toBe('upgrade');
     expect(chapterEndNotifyMode({ ...base, subscribed: true, permission: 'provisional' })).toBe('upgrade');
   });
+  it('abone ama Ayarlar\'da kapalı: şimdi dokunduysa izin yolu, önceki oturumdan geliyorsa gizli', () => {
+    expect(chapterEndNotifyMode({ ...base, subscribed: true, permission: 'blocked', touched: true })).toBe('upgrade');
+    expect(chapterEndNotifyMode({ ...base, subscribed: true, permission: 'blocked' })).toBe('hidden');
+  });
   it('abone ve izin tamam: önceki oturumdan geliyorsa gizli, şimdi dokunduysa onay', () => {
-    for (const permission of ['granted', 'unsupported', 'blocked', null] as const) {
+    for (const permission of ['granted', 'unsupported', null] as const) {
       expect(chapterEndNotifyMode({ ...base, subscribed: true, permission })).toBe('hidden');
       expect(chapterEndNotifyMode({ ...base, subscribed: true, permission, touched: true })).toBe('on');
     }
