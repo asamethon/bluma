@@ -19,6 +19,7 @@ export const endStyles = StyleSheet.create({
     marginTop: Spacing.xs, paddingTop: Spacing.md,
   },
   notifyText: { flex: 1 },
+  subscribeRow: { marginTop: 0, paddingBottom: Spacing.md },
   pill: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
     minHeight: 36, paddingHorizontal: Spacing.md, borderRadius: Radius.md,

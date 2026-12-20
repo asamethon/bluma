@@ -559,7 +559,13 @@
       "authorStories_one": "{{count}} hikâye",
       "authorStories_other": "{{count}} hikâye",
       "authorFollowers_one": "{{formatted}} takipçi",
-      "authorFollowers_other": "{{formatted}} takipçi"
+      "authorFollowers_other": "{{formatted}} takipçi",
+      "subscribeText": "Yeni bölüm gelince haber verelim mi?",
+      "subscribe": "Haber ver",
+      "subscribeOn": "Haber vereceğiz",
+      "subscribedText": "Yeni bölüm yayınlanınca sana haber vereceğiz.",
+      "subscribeUpgrade": "Yeni bölümü kaçırmamak için bildirimleri aç.",
+      "subscribeEnable": "Bildirimleri aç"
     },
     "countdown": {
       "upNext": "Sıradaki bölüm",
@@ -1579,7 +1585,12 @@
     "openSettings": "Ayarlar'ı aç",
     "later": "Şimdi değil",
     "bannerTitle": "Bildirimler kapalı",
-    "bannerBody": "Takip ettiğin yazarlar yeni bölüm yayınladığında, yorumuna cevap ya da mesaj geldiğinde haberin olsun."
+    "bannerBody": "Takip ettiğin yazarlar yeni bölüm yayınladığında, yorumuna cevap ya da mesaj geldiğinde haberin olsun.",
+    "chapterEndTitle": "Yeni bölüm gelince haber verelim mi?",
+    "chapterEndSub": "Bu hikâyenin yeni bölümü yayınlandığında sana bildirim gönderelim. İstediğin an hikâyenin menüsünden kapatabilirsin.",
+    "chapterEndProvisionalSub": "Bildirimlerimiz şu an sessizce Bildirim Merkezi'ne düşüyor. Yeni bölümü kilit ekranında görmek için bildirimleri aç.",
+    "settingsRowTitle": "Bildirimler kapalı",
+    "settingsRowBody": "Yeni bölümlerden haberin olsun: Ayarlar'dan aç."
   },
   "milestone": {
     "title": "BLUMA 1K",

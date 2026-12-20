@@ -106,9 +106,11 @@ export interface NotificationSettings {
 /**
  * Cihazın bildirim izni. `askable`: sistem penceresi gösterilebilir.
  * `blocked`: yalnızca telefonun Ayarlar'ından açılır (iOS'ta bir kez
- * reddedilince böyle kalır). `unsupported`: simülatör / yerel emülatör.
+ * reddedilince böyle kalır). `provisional`: iOS geçici izni; bildirim yalnız
+ * Bildirim Merkezi'ne sessizce düşer, tam izne yükseltilebilir.
+ * `unsupported`: simülatör / yerel emülatör.
  */
-export type PushPermission = 'granted' | 'askable' | 'blocked' | 'unsupported';
+export type PushPermission = 'granted' | 'provisional' | 'askable' | 'blocked' | 'unsupported';
 
-/** Yumuşak izin kartını açan an. */
-export type PushPromptReason = 'follow' | 'comment';
+/** Yumuşak izin kartını açan an. `chapter_end`: okur bölüm sonunda "Haber ver" dedi (açık istek). */
+export type PushPromptReason = 'follow' | 'comment' | 'chapter_end';

@@ -537,7 +537,13 @@
       "authorStories_one": "{{count}} قصة",
       "authorStories_other": "{{count}} قصص",
       "authorFollowers_one": "{{formatted}} متابع",
-      "authorFollowers_other": "{{formatted}} متابعين"
+      "authorFollowers_other": "{{formatted}} متابعين",
+      "subscribeText": "هل نُعلمك عند صدور الفصل التالي؟",
+      "subscribe": "أعلمني",
+      "subscribeOn": "سنُعلمك",
+      "subscribedText": "سنُعلمك عند نشر فصل جديد.",
+      "subscribeUpgrade": "فعّل الإشعارات حتى لا يفوتك الفصل التالي.",
+      "subscribeEnable": "تفعيل الإشعارات"
     },
     "countdown": {
       "upNext": "الفصل القادم",
@@ -1579,7 +1585,12 @@
     "openSettings": "فتح الإعدادات",
     "later": "ليس الآن",
     "bannerTitle": "الإشعارات معطلة",
-    "bannerBody": "اعرف عندما ينشر الكتّاب الذين تتابعهم فصولًا جديدة، أو عندما يصلك رد أو رسالة."
+    "bannerBody": "اعرف عندما ينشر الكتّاب الذين تتابعهم فصولًا جديدة، أو عندما يصلك رد أو رسالة.",
+    "chapterEndTitle": "هل نُعلمك عند صدور الفصل التالي؟",
+    "chapterEndSub": "سنرسل لك إشعارًا عندما يُنشر فصل جديد من هذه القصة. يمكنك إيقاف ذلك في أي وقت من قائمة القصة.",
+    "chapterEndProvisionalSub": "تصل إشعاراتنا الآن بهدوء إلى مركز الإشعارات. فعّل الإشعارات لترى الفصول الجديدة على شاشة القفل.",
+    "settingsRowTitle": "الإشعارات معطلة",
+    "settingsRowBody": "لتعرف بالفصول الجديدة: فعّلها من الإعدادات."
   },
   "milestone": {
     "title": "BLUMA 1K",

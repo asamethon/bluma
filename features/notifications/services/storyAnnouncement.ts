@@ -14,22 +14,29 @@ async function followerIds(authorId: string) {
   return snapshot.docs.map(item => item.id);
 }
 
-/** Hikâyeyi en az MIN_READER_VIEWS kez açan okurlar (views/{uid}.count). */
+/**
+ * Okurlar: önce "Haber ver" diyen aboneler (subscribers/{uid}, açık istek),
+ * sonra hikâyeyi en az MIN_READER_VIEWS kez açanlar (views/{uid}.count).
+ * Biri okunamasa öteki ve takipçiler yine duyuruyu alır.
+ */
 async function readerIds(storyId: string) {
-  try {
-    const views = collection(getFirestore(), 'stories', storyId, 'views');
-    const snapshot = await getDocs(query(views, where('count', '>=', MIN_READER_VIEWS), limit(MAX_READER_RECIPIENTS)));
-    return snapshot.docs.map(item => item.id);
-  } catch (error) {
-    // Okur listesi alınamasa da takipçiler duyuruyu alır.
-    logger.error('Announcement readers error:', error);
-    return [];
-  }
+  const story = (name: string) => collection(getFirestore(), 'stories', storyId, name);
+  const ids = (label: string, read: Promise<{ docs: { id: string }[] }>) => read
+    .then(snapshot => snapshot.docs.map(item => item.id))
+    .catch(error => {
+      logger.error(`Announcement ${label} error:`, error);
+      return [] as string[];
+    });
+  const [subscribers, viewers] = await Promise.all([
+    ids('subscribers', getDocs(query(story('subscribers'), limit(MAX_READER_RECIPIENTS)))),
+    ids('readers', getDocs(query(story('views'), where('count', '>=', MIN_READER_VIEWS), limit(MAX_READER_RECIPIENTS)))),
+  ]);
+  return [...subscribers, ...viewers];
 }
 
 /**
- * Yeni hikâye takipçilere, yeni bölüm takipçilere ve hikâyeyi düzenli açan
- * okurlara duyurulur. Çağıran `await` etmez (bildirim gönderimi beklenmez).
+ * Yeni hikâye takipçilere, yeni bölüm takipçilere, abonelere ve hikâyeyi
+ * düzenli açan okurlara duyurulur. Çağıran `await` etmez (bildirim gönderimi beklenmez).
  */
 export async function announceStory(
   authorId: string,

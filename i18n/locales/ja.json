@@ -537,7 +537,13 @@
       "authorStories_one": "作品 {{count}} 件",
       "authorStories_other": "作品 {{count}} 件",
       "authorFollowers_one": "フォロワー {{formatted}}",
-      "authorFollowers_other": "フォロワー {{formatted}}"
+      "authorFollowers_other": "フォロワー {{formatted}}",
+      "subscribeText": "次の章が公開されたらお知らせしますか？",
+      "subscribe": "お知らせを受け取る",
+      "subscribeOn": "お知らせします",
+      "subscribedText": "新しい章が公開されたらお知らせします。",
+      "subscribeUpgrade": "次の章を見逃さないよう、通知をオンにしましょう。",
+      "subscribeEnable": "通知をオンにする"
     },
     "countdown": {
       "upNext": "次の章",
@@ -1579,7 +1585,12 @@
     "openSettings": "設定を開く",
     "later": "今はしない",
     "bannerTitle": "通知がオフです",
-    "bannerBody": "フォロー中の作者が新しい章を公開したときや、返信・メッセージが届いたときにお知らせします。"
+    "bannerBody": "フォロー中の作者が新しい章を公開したときや、返信・メッセージが届いたときにお知らせします。",
+    "chapterEndTitle": "次の章が公開されたらお知らせしますか？",
+    "chapterEndSub": "このストーリーに新しい章が公開されたら通知でお知らせします。ストーリーのメニューからいつでもオフにできます。",
+    "chapterEndProvisionalSub": "現在、通知は通知センターに静かに届いています。新しい章をロック画面で見るには通知をオンにしてください。",
+    "settingsRowTitle": "通知がオフです",
+    "settingsRowBody": "新しい章を見逃さないよう、設定でオンにしましょう。"
   },
   "milestone": {
     "title": "BLUMA 1K",

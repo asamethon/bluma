@@ -559,7 +559,13 @@
       "authorStories_one": "{{count}} story",
       "authorStories_other": "{{count}} stories",
       "authorFollowers_one": "{{formatted}} follower",
-      "authorFollowers_other": "{{formatted}} followers"
+      "authorFollowers_other": "{{formatted}} followers",
+      "subscribeText": "Want to know when the next chapter drops?",
+      "subscribe": "Notify me",
+      "subscribeOn": "We'll let you know",
+      "subscribedText": "We'll let you know when a new chapter is published.",
+      "subscribeUpgrade": "Turn on notifications so you don't miss the next chapter.",
+      "subscribeEnable": "Turn on notifications"
     },
     "countdown": {
       "upNext": "Up next",
@@ -1580,7 +1586,12 @@
     "openSettings": "Open Settings",
     "later": "Not now",
     "bannerTitle": "Notifications are off",
-    "bannerBody": "Get notified when authors you follow publish new chapters, or when you get a reply or a message."
+    "bannerBody": "Get notified when authors you follow publish new chapters, or when you get a reply or a message.",
+    "chapterEndTitle": "Want to know when the next chapter drops?",
+    "chapterEndSub": "We'll notify you when this story gets a new chapter. You can turn it off anytime from the story's menu.",
+    "chapterEndProvisionalSub": "Our notifications are currently delivered quietly to Notification Center. Turn on notifications to see new chapters on your lock screen.",
+    "settingsRowTitle": "Notifications are off",
+    "settingsRowBody": "Hear about new chapters: turn them on in Settings."
   },
   "milestone": {
     "title": "BLUMA 1K",

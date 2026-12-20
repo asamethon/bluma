@@ -16,5 +16,6 @@ export const pushPromptStyles = StyleSheet.create({
   sub: { textAlign: 'center', marginBottom: Spacing.xl, maxWidth: 320 },
   skip: { paddingVertical: 12, marginTop: 4 },
   banner: { marginHorizontal: Spacing.screenX, marginTop: Spacing.md, marginBottom: Spacing.md },
+  settingsRow: { marginHorizontal: Spacing.screenX, marginTop: Spacing.xs },
   bannerActions: { flexDirection: 'row', gap: Spacing.sm, marginTop: Spacing.md },
 });

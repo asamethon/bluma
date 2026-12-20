@@ -537,7 +537,13 @@
       "authorStories_one": "{{count}} historia",
       "authorStories_other": "{{count}} historias",
       "authorFollowers_one": "{{formatted}} seguidor",
-      "authorFollowers_other": "{{formatted}} seguidores"
+      "authorFollowers_other": "{{formatted}} seguidores",
+      "subscribeText": "¿Te avisamos cuando salga el próximo capítulo?",
+      "subscribe": "Avísame",
+      "subscribeOn": "Te avisaremos",
+      "subscribedText": "Te avisaremos cuando se publique un capítulo nuevo.",
+      "subscribeUpgrade": "Activa las notificaciones para no perderte el próximo capítulo.",
+      "subscribeEnable": "Activar notificaciones"
     },
     "countdown": {
       "upNext": "Siguiente",
@@ -1580,7 +1586,12 @@
     "openSettings": "Abrir Ajustes",
     "later": "Ahora no",
     "bannerTitle": "Notificaciones desactivadas",
-    "bannerBody": "Entérate cuando los autores que sigues publiquen capítulos nuevos o cuando recibas una respuesta o un mensaje."
+    "bannerBody": "Entérate cuando los autores que sigues publiquen capítulos nuevos o cuando recibas una respuesta o un mensaje.",
+    "chapterEndTitle": "¿Te avisamos cuando salga el próximo capítulo?",
+    "chapterEndSub": "Te enviaremos una notificación cuando esta historia tenga un capítulo nuevo. Puedes desactivarlo cuando quieras desde el menú de la historia.",
+    "chapterEndProvisionalSub": "Ahora nuestras notificaciones llegan en silencio al Centro de notificaciones. Activa las notificaciones para ver los capítulos nuevos en la pantalla bloqueada.",
+    "settingsRowTitle": "Notificaciones desactivadas",
+    "settingsRowBody": "Entérate de los capítulos nuevos: actívalas en Ajustes."
   },
   "milestone": {
     "title": "BLUMA 1K",

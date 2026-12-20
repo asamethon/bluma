@@ -537,7 +537,13 @@
       "authorStories_one": "{{count}} cerita",
       "authorStories_other": "{{count}} cerita",
       "authorFollowers_one": "{{formatted}} pengikut",
-      "authorFollowers_other": "{{formatted}} pengikut"
+      "authorFollowers_other": "{{formatted}} pengikut",
+      "subscribeText": "Mau kami kabari saat bab baru terbit?",
+      "subscribe": "Kabari aku",
+      "subscribeOn": "Akan kami kabari",
+      "subscribedText": "Kami akan mengabarimu saat bab baru terbit.",
+      "subscribeUpgrade": "Aktifkan notifikasi agar tidak ketinggalan bab berikutnya.",
+      "subscribeEnable": "Aktifkan notifikasi"
     },
     "countdown": {
       "upNext": "Berikutnya",
@@ -1579,7 +1585,12 @@
     "openSettings": "Buka Pengaturan",
     "later": "Nanti saja",
     "bannerTitle": "Notifikasi mati",
-    "bannerBody": "Dapatkan kabar saat penulis yang kamu ikuti menerbitkan bab baru, atau saat kamu menerima balasan atau pesan."
+    "bannerBody": "Dapatkan kabar saat penulis yang kamu ikuti menerbitkan bab baru, atau saat kamu menerima balasan atau pesan.",
+    "chapterEndTitle": "Mau kami kabari saat bab baru terbit?",
+    "chapterEndSub": "Kami akan mengirim notifikasi saat cerita ini punya bab baru. Kamu bisa mematikannya kapan saja dari menu cerita.",
+    "chapterEndProvisionalSub": "Saat ini notifikasi kami masuk diam-diam ke Pusat Notifikasi. Aktifkan notifikasi agar bab baru muncul di layar kunci.",
+    "settingsRowTitle": "Notifikasi nonaktif",
+    "settingsRowBody": "Jangan lewatkan bab baru: aktifkan di Pengaturan."
   },
   "milestone": {
     "title": "BLUMA 1K",
