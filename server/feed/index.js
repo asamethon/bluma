@@ -33,6 +33,11 @@ const flags = (() => {
 const noticeAllowlist = parseAllowlist(process.env.NOTICE_ALLOWLIST);
 console.log(allowlistLogLine(noticeAllowlist));
 
+// Gönderi etkileşim bildirimleri (yanıt, alıntı, bahsetme, beğeni/paylaşım özeti): yalnız
+// FEED_NOTICES=1 iken yazılır (flags.conf, /config'e girmez). Kapalıyken liste uçları yine açık.
+const feedNotices = process.env.FEED_NOTICES === '1';
+console.log(`[notices] gönderi etkileşim bildirimleri ${feedNotices ? 'AÇIK' : 'kapalı'}`);
+
 // YouTube eşleştirmesi: anahtar yoksa uç 503 döner, işler YouTube adımlarını atlar.
 const youtube = createYouTube();
 const dailyLimit = Number(process.env.YOUTUBE_DAILY_SEARCH_LIMIT || 100);
@@ -49,10 +54,11 @@ const app = createApp({
   songs,
   firestore: adminFirestore,
   noticeAllowlist,
+  feedNotices,
 });
 
 startJobs({ pool, notifier: firestoreNotifier, songs: matcher, youtubeEnabled: youtube.enabled });
-startMinuteJobs({ pool, notifier: firestoreNotifier, firestore: adminFirestore, flags, noticeAllowlist });
+startMinuteJobs({ pool, notifier: firestoreNotifier, firestore: adminFirestore, flags, noticeAllowlist, feedNotices });
 startNightlyJobs({ pool, notifier: firestoreNotifier, flags, noticeAllowlist });
 
 const server = app.listen(PORT, HOST, () => console.log(`Bluma Akış servisi ${HOST}:${PORT}`));

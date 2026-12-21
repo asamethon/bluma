@@ -450,6 +450,16 @@ Environment='NOTICE_ALLOWLIST=<UID1>,<UID2>'
 §12-13, §12-14). `/config`'te görünmez; `journalctl -u bluma-feed` açılışta
 `[notices] izin listesi: N uid` yazmalı.
 
+**Gönderi etkileşim bildirimleri (yanıt, alıntı, bahsetme, beğeni/paylaşım özeti):** aynı dosyaya ayrı
+satır; varsayılan kapalı. İzin listesine bağlı değildir (Akış gönderisi yalnız v4'te var).
+
+```ini
+Environment='FEED_NOTICES=1'
+```
+
+Açılışta `journalctl -u bluma-feed` `[notices] gönderi etkileşim bildirimleri AÇIK` yazmalı; kapatmak
+için satırı silip `daemon-reload` + `restart`. Kurallar ve tür tablosu: docs/AKIS-API.md.
+
 ### 8d. Geri alma
 
 Uçlar uygulamada bayrağa bağlı: sorun olursa önce `FEATURE_FLAGS`'ten `feed`'i kaldır

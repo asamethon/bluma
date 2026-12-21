@@ -2,7 +2,7 @@
 // sıralı kimlikleri seçer, sonra burada tek sorguyla doldurur. Görünürlük
 // burada bir kez daha uygulanır: alıntılanan gönderi gibi dolaylı yoldan
 // gelen kimlikler de süzülsün.
-import { notBlocked, visible } from './visibility.js';
+import { engagerCount, notBlocked, visible } from './visibility.js';
 import { serializePost } from './serialize.js';
 
 const SELECT = `
@@ -21,6 +21,9 @@ SELECT p.*,
   (SELECT pv.idx FROM poll_votes pv WHERE pv.post_id = p.id AND pv.user_id = $2) AS my_vote,
   EXISTS (SELECT 1 FROM post_likes l WHERE l.post_id = p.id AND l.user_id = $2) AS liked,
   EXISTS (SELECT 1 FROM reposts r WHERE r.post_id = p.id AND r.user_id = $2) AS reposted,
+  -- Yazarın kendi gönderisinde sayılar, beğenenler/paylaşanlar listesiyle aynı süzgeçten.
+  CASE WHEN p.author_id = $2 THEN ${engagerCount('post_likes', 'p', '$2')} END AS own_likes,
+  CASE WHEN p.author_id = $2 THEN ${engagerCount('reposts', 'p', '$2')} END AS own_reposts,
   (p.is_theory AND EXISTS (SELECT 1 FROM post_likes al
      WHERE al.post_id = p.id AND al.user_id = ls.author_id)) AS author_liked,
   q.body AS q_body, q.anonymous AS q_anonymous,

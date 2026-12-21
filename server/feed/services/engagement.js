@@ -1,7 +1,7 @@
 // Beğeni, yeniden paylaşım, anket oyu, silme ve yanıt izni. Hepsi idempotent:
 // sayaç yalnız gerçekten eklenen/silinen satırda değişir (istemci optimistic).
 import { withTransaction } from '../db.js';
-import { visible } from '../lib/visibility.js';
+import { engagerCount, visible } from '../lib/visibility.js';
 import { HttpError } from './createPost.js';
 
 /** İzleyicinin görebildiği canlı gönderi; yoksa 404. */
@@ -22,7 +22,7 @@ const TABLES = {
 export async function toggle(pool, viewer, id, kind, on) {
   const { table, counter } = TABLES[kind];
   return withTransaction(pool, async tx => {
-    await assertVisible(tx, id, viewer);
+    const post = await assertVisible(tx, id, viewer);
     const { rowCount } = on
       ? await tx.query(`INSERT INTO ${table} (post_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING`, [id, viewer])
       : await tx.query(`DELETE FROM ${table} WHERE post_id = $1 AND user_id = $2`, [id, viewer]);
@@ -30,7 +30,11 @@ export async function toggle(pool, viewer, id, kind, on) {
     const { rows: [row] } = await tx.query(
       `UPDATE posts SET ${counter} = greatest(${counter} + $2, 0) WHERE id = $1 RETURNING ${counter} AS count`,
       [id, delta]);
-    return { active: on, count: row.count };
+    if (post.author_id !== viewer) return { active: on, count: row.count };
+    // Yazarın kendi gönderisi: sayı, beğenenler listesiyle aynı süzgeçten (lib/hydrate.js).
+    const { rows: [own] } = await tx.query(`SELECT ${engagerCount(table, 'p', '$2')} AS count FROM posts p WHERE p.id = $1`,
+      [id, viewer]);
+    return { active: on, count: own.count };
   });
 }
 

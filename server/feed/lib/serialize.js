@@ -111,7 +111,10 @@ export function serializePost(row, quoted) {
     depth: row.depth,
     replyPolicy: row.reply_policy,
     canReply: row.can_reply === true,
-    counts: { likes: row.likes_count, replies: row.replies_count, reposts: row.reposts_count, quotes: row.quotes_count },
+    counts: {
+      likes: row.own_likes ?? row.likes_count, replies: row.replies_count,
+      reposts: row.own_reposts ?? row.reposts_count, quotes: row.quotes_count,
+    },
     viewer: { liked: row.liked === true, reposted: row.reposted === true },
     createdAt: row.created_at.toISOString(),
   };

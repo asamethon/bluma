@@ -32,10 +32,10 @@ const fakeVerify = async req => {
 
 /** Uygulamayı rastgele portta açar; `call(method, path, { as, body })`. */
 export async function startApp(pool, {
-  notifier, songs, firestore, limitScale = 1000, flags = { feed: true }, noticeAllowlist = null,
+  notifier, songs, firestore, limitScale = 1000, flags = { feed: true }, noticeAllowlist = null, feedNotices = false,
 } = {}) {
   const app = createApp({ pool, verifyClaims: fakeVerify, mediaOrigin: MEDIA, flags,
-    limitScale, notifier, songs, firestore, noticeAllowlist });
+    limitScale, notifier, songs, firestore, noticeAllowlist, feedNotices });
   const server = await new Promise(resolve => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
   const base = `http://127.0.0.1:${server.address().port}`;
   const call = async (method, path, { as, body } = {}) => {

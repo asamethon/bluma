@@ -23,7 +23,7 @@ describe('createOnce', () => {
     const collection = fakeCollection(['b']);
     const items = ['a', 'b', 'c'].map(id => ({ id, doc: { userId: id } }));
     const result = await createOnce(collection, items, doc => ({ ...doc, stamped: true }));
-    assert.deepEqual(result, { created: 2, skipped: 1, failed: 0 });
+    assert.deepEqual(result, { created: 2, skipped: 1, failed: 0, failedIds: [] });
     assert.deepEqual(collection.docs.get('a'), { userId: 'a', stamped: true });
     assert.deepEqual(collection.docs.get('b'), { old: true }, 'var olan değişmez');
   });
@@ -32,12 +32,12 @@ describe('createOnce', () => {
     const collection = fakeCollection();
     const items = [{ id: 'x', doc: {} }, { id: 'y', doc: {} }];
     await createOnce(collection, items);
-    assert.deepEqual(await createOnce(collection, items), { created: 0, skipped: 2, failed: 0 });
+    assert.deepEqual(await createOnce(collection, items), { created: 0, skipped: 2, failed: 0, failedIds: [] });
   });
 
   it('başka hata sayılır, kalanlar yazılır; 100 kayıtlık dilimler', async () => {
     const collection = fakeCollection([], ['k3']);
     const items = Array.from({ length: 205 }, (_, i) => ({ id: `k${i}`, doc: {} }));
-    assert.deepEqual(await createOnce(collection, items), { created: 204, skipped: 0, failed: 1 });
+    assert.deepEqual(await createOnce(collection, items), { created: 204, skipped: 0, failed: 1, failedIds: ['k3'] });
   });
 });
