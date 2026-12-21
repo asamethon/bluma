@@ -888,7 +888,21 @@
     "milestoneChaptersTitle": "{{value, number}}화를 발행했어요",
     "milestoneChaptersMessage": "「{{story}}」 {{value, number}}화가 공개됐어요.",
     "loyalReaderTitle": "단골 독자가 되었어요",
-    "loyalReaderMessage": "\"{{story}}\"을(를) 가장 많이 읽은 5명 중 한 명이에요."
+    "loyalReaderMessage": "\"{{story}}\"을(를) 가장 많이 읽은 5명 중 한 명이에요.",
+    "postReplyTitle": "새 답글",
+    "postReplyMessage": "{{name}}님이 회원님의 게시물에 답글을 남겼어요.",
+    "postQuoteTitle": "게시물이 인용되었어요",
+    "postQuoteMessage": "{{name}}님이 회원님의 게시물을 인용했어요.",
+    "postMentionTitle": "회원님이 언급되었어요",
+    "postMentionMessage": "{{name}}님이 게시물에서 회원님을 언급했어요.",
+    "postLikeTitle": "새 좋아요",
+    "postLikeMessage": "{{name}}님이 회원님의 게시물을 좋아해요.",
+    "postLikeTwoMessage": "{{name}}님과 {{other}}님이 회원님의 게시물을 좋아해요.",
+    "postLikeManyMessage": "{{name}}님 외 {{count}}명이 회원님의 게시물을 좋아해요.",
+    "postRepostTitle": "재게시되었어요",
+    "postRepostMessage": "{{name}}님이 회원님의 게시물을 재게시했어요.",
+    "postRepostTwoMessage": "{{name}}님과 {{other}}님이 회원님의 게시물을 재게시했어요.",
+    "postRepostManyMessage": "{{name}}님 외 {{count}}명이 회원님의 게시물을 재게시했어요."
   },
   "comments": {
     "writeOrAttach": "댓글을 작성하거나 이미지를 첨부해주세요.",
@@ -1854,6 +1868,15 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    },
+    "engagers": {
+      "likes": "좋아요한 사람",
+      "reposts": "재게시한 사람",
+      "people_one": "{{count}}명",
+      "people_other": "{{count}}명",
+      "emptyLikes": "아직 좋아요가 없어요",
+      "emptyReposts": "아직 재게시한 사람이 없어요",
+      "error": "목록을 불러오지 못했어요"
     }
   },
   "safety": {

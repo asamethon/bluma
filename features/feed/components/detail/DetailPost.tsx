@@ -52,7 +52,7 @@ export function DetailPost({ postId }: { postId: string }) {
       </SpoilerGate>
       <Text variant="caption" tone="textSecondary" style={styles.time}>{fullTimestamp(post.createdAt, i18n.language)}</Text>
       <Divider style={styles.divider} />
-      <DetailStats counts={post.counts} />
+      <DetailStats postId={post.id} counts={post.counts} />
       <PostActions postId={post.id} />
     </View>
   );

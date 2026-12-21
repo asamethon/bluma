@@ -211,3 +211,17 @@ export interface NewPostInput {
 }
 
 export type FeedTab = 'for_you' | 'following';
+
+/** Beğenen / yeniden paylaşan (yalnız yazara; GET /v1/posts/:id/likes|reposts). */
+export type EngagerKind = 'likes' | 'reposts';
+export interface Engager {
+  user: FeedUser;
+  at: string;
+  /** Yazar bu kişiyi takip ediyor mu (FollowButton'ın ilk hâli). */
+  isFollowing: boolean;
+}
+export interface EngagerPage {
+  items: Engager[];
+  nextCursor: string | null;
+  total: number;
+}

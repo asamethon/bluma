@@ -7,6 +7,8 @@ import type { Notification } from '@/types';
 type NotificationData = Notification['data'] & { type?: string; senderId?: string };
 type Target = { kind: 'route'; value: string } | { kind: 'url'; value: string };
 
+const POST_NOTICE_TYPES: ReadonlySet<string> = new Set(['post_reply', 'post_quote', 'post_mention', 'post_like', 'post_repost']);
+
 const segment = (value: unknown) => typeof value === 'string' && value.length > 0
   ? encodeURIComponent(value) : null;
 
@@ -72,6 +74,9 @@ export function notificationTarget(input: {
   }
   const answerPost = segment(data?.postId);
   if (type === 'question_answered') return route(answerPost ? `/post/${answerPost}` : '/notifications');
+  // Gönderi etkileşimi (FEED_NOTICES): yanıt, alıntı ve bahsetmede o gönderi (yanıtsa yanıtın
+  // kendisi), beğeni/paylaşım özetinde yazarın gönderisi. Sunucu `data.route` yazmaz (3.0.1).
+  if (POST_NOTICE_TYPES.has(type || '')) return route(answerPost ? `/post/${answerPost}` : '/notifications');
   // Sadık Okur (PR 4.11): listeye giren okura kutlama ekranı (kart + Story'de paylaş · Kaydet).
   if (story && type === 'loyal_reader') {
     const title = segment(data?.storyTitle || data?.i18n?.params?.story);

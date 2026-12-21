@@ -7,6 +7,8 @@ import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useKeyboardLift } from '@/features/story/hooks/useKeyboardLift';
 import { usePostThread } from '../../hooks/usePostThread';
 import { DetailPost } from './DetailPost';
 import { ReplyBar } from './ReplyBar';
@@ -19,6 +21,7 @@ export default function PostDetailScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const thread = usePostThread(id);
+  const keyboard = useKeyboardLift();
   // "Yazar" rozeti bağlı hikâyenin (ya da eklenen hikâyenin) yazarına.
   const storyAuthorId = useAppSelector(s => {
     const post = s.feed.posts[id];
@@ -32,7 +35,10 @@ export default function PostDetailScreen() {
   let body: React.ReactNode;
   if (thread.hasPost) {
     body = (
+      // KAV dışta kalır: iOS'ta kendi konumunu üst öğeye göre ölçer, araya kap girerse az kalkar.
+      // Android edge-to-edge: içteki `resizeInset` liste + yanıt çubuğunu klavye kadar daraltır (iOS'ta 0).
       <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <Animated.View style={[styles.root, keyboard.resizeInset]}>
         <FlatList
           data={thread.entries}
           keyExtractor={entry => entry.postId}
@@ -47,6 +53,7 @@ export default function PostDetailScreen() {
           keyboardDismissMode="interactive"
         />
         <ReplyBar postId={id} />
+        </Animated.View>
       </KeyboardAvoidingView>
     );
   } else if (thread.postStatus === 'missing') {

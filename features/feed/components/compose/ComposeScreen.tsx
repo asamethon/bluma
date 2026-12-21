@@ -4,6 +4,8 @@ import { useRouter } from '@/features/navigation/hooks/useRouter';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useKeyboardLift } from '@/features/story/hooks/useKeyboardLift';
 import { useComposer } from '../../hooks/useComposer';
 import { bodyLength, initialDraft, toolEnabled, type ComposeParams, type Tool } from '../../utils/composeDraft';
 import { ChapterLinkFields } from './ChapterLinkFields';
@@ -37,6 +39,7 @@ export default function ComposeScreen() {
   const suggest = useTextSuggestions(draft.body, composer.setBody);
   const [sheet, setSheet] = useState<SheetName | null>(null);
   const closeSheet = () => setSheet(null);
+  const keyboard = useKeyboardLift();
 
   const onTool = (tool: Tool) => {
     if (tool === 'image') void composer.addImages();
@@ -60,7 +63,11 @@ export default function ComposeScreen() {
         onCancel={() => router.back()}
         onSubmit={submit}
       />
+      {/* KAV dışta kalır: iOS'ta kendi konumunu üst öğeye göre ölçer, araya kap girerse az kalkar.
+          Android edge-to-edge: pencere klavyeyle küçülmez; içteki `resizeInset` gövdeyi klavye kadar
+          daraltır (iOS'ta 0). Araç şeridi ve metin klavyenin üstünde kalır. */}
       <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <Animated.View style={[styles.root, keyboard.resizeInset]}>
         <ScrollView style={styles.root} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <ComposeBody
             body={draft.body}
@@ -111,6 +118,7 @@ export default function ComposeScreen() {
           onTool={onTool}
           length={bodyLength(draft.body)}
         />
+      </Animated.View>
       </KeyboardAvoidingView>
       <ChapterLinkSheet
         visible={sheet === 'chapter'}

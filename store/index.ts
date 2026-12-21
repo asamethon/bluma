@@ -9,6 +9,7 @@ import feedReducer from './slices/feedSlice';
 import feedThreadsReducer from './slices/feedThreadSlice';
 import spoilerReducer from './slices/spoilerSlice';
 import discoverReducer from './slices/discoverSlice';
+import engagersReducer from './slices/engagersSlice';
 import safetyReducer from './slices/safetySlice';
 import flagsReducer from './slices/flagsSlice';
 import loyalReducer from './slices/loyalSlice';
@@ -60,6 +61,7 @@ export const store = configureStore({
     loyal: loyalReducer,
     feed: feedReducer,
     feedThreads: feedThreadsReducer,
+    engagers: engagersReducer,
     spoiler: spoilerReducer,
     discover: discoverReducer,
     safety: safetyReducer,

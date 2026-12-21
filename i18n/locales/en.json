@@ -910,7 +910,21 @@
     "milestoneChaptersTitle": "You published chapter {{value, number}}",
     "milestoneChaptersMessage": "Chapter {{value, number}} of \"{{story}}\" is live.",
     "loyalReaderTitle": "You're a Loyal Reader",
-    "loyalReaderMessage": "You're one of the 5 people who read \"{{story}}\" the most."
+    "loyalReaderMessage": "You're one of the 5 people who read \"{{story}}\" the most.",
+    "postReplyTitle": "New reply",
+    "postReplyMessage": "{{name}} replied to your post.",
+    "postQuoteTitle": "Your post was quoted",
+    "postQuoteMessage": "{{name}} quoted your post.",
+    "postMentionTitle": "You were mentioned",
+    "postMentionMessage": "{{name}} mentioned you in a post.",
+    "postLikeTitle": "New like",
+    "postLikeMessage": "{{name}} liked your post.",
+    "postLikeTwoMessage": "{{name}} and {{other}} liked your post.",
+    "postLikeManyMessage": "{{name}} and {{count}} others liked your post.",
+    "postRepostTitle": "Reposted",
+    "postRepostMessage": "{{name}} reposted your post.",
+    "postRepostTwoMessage": "{{name}} and {{other}} reposted your post.",
+    "postRepostManyMessage": "{{name}} and {{count}} others reposted your post."
   },
   "comments": {
     "writeOrAttach": "Please write a comment or attach an image.",
@@ -1855,6 +1869,15 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    },
+    "engagers": {
+      "likes": "Liked by",
+      "reposts": "Reposted by",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "emptyLikes": "No likes yet",
+      "emptyReposts": "No reposts yet",
+      "error": "Couldn't load the list"
     }
   },
   "safety": {

@@ -888,7 +888,21 @@
     "milestoneChaptersTitle": "نشرت الفصل {{value, number}}",
     "milestoneChaptersMessage": "الفصل {{value, number}} من «{{story}}» منشور الآن.",
     "loyalReaderTitle": "أصبحت قارئًا وفيًّا",
-    "loyalReaderMessage": "أنت من أكثر 5 أشخاص قراءةً لـ \"{{story}}\"."
+    "loyalReaderMessage": "أنت من أكثر 5 أشخاص قراءةً لـ \"{{story}}\".",
+    "postReplyTitle": "رد جديد",
+    "postReplyMessage": "ردّ {{name}} على منشورك.",
+    "postQuoteTitle": "تم اقتباس منشورك",
+    "postQuoteMessage": "اقتبس {{name}} منشورك.",
+    "postMentionTitle": "تمت الإشارة إليك",
+    "postMentionMessage": "أشار إليك {{name}} في منشور.",
+    "postLikeTitle": "إعجاب جديد",
+    "postLikeMessage": "أعجب {{name}} بمنشورك.",
+    "postLikeTwoMessage": "أعجب {{name}} و{{other}} بمنشورك.",
+    "postLikeManyMessage": "أعجب {{name}} و{{count}} آخرون بمنشورك.",
+    "postRepostTitle": "أُعيد نشره",
+    "postRepostMessage": "أعاد {{name}} نشر منشورك.",
+    "postRepostTwoMessage": "أعاد {{name}} و{{other}} نشر منشورك.",
+    "postRepostManyMessage": "أعاد {{name}} و{{count}} آخرون نشر منشورك."
   },
   "comments": {
     "writeOrAttach": "يرجى كتابة تعليق أو إرفاق صورة.",
@@ -1854,6 +1868,19 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    },
+    "engagers": {
+      "likes": "المعجبون",
+      "reposts": "أعاد النشر",
+      "people_zero": "{{count}} أشخاص",
+      "people_one": "{{count}} شخص",
+      "people_two": "{{count}} أشخاص",
+      "people_few": "{{count}} أشخاص",
+      "people_many": "{{count}} أشخاص",
+      "people_other": "{{count}} أشخاص",
+      "emptyLikes": "لا إعجابات بعد",
+      "emptyReposts": "لم يُعِد أحد النشر بعد",
+      "error": "تعذّر تحميل القائمة"
     }
   },
   "safety": {

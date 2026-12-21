@@ -888,7 +888,21 @@
     "milestoneChaptersTitle": "第{{value, number}}章を公開しました",
     "milestoneChaptersMessage": "「{{story}}」の第{{value, number}}章が公開されました。",
     "loyalReaderTitle": "常連読者になりました",
-    "loyalReaderMessage": "「{{story}}」を最もよく読む5人のひとりです。"
+    "loyalReaderMessage": "「{{story}}」を最もよく読む5人のひとりです。",
+    "postReplyTitle": "新しい返信",
+    "postReplyMessage": "{{name}}さんがあなたの投稿に返信しました。",
+    "postQuoteTitle": "投稿が引用されました",
+    "postQuoteMessage": "{{name}}さんがあなたの投稿を引用しました。",
+    "postMentionTitle": "メンションされました",
+    "postMentionMessage": "{{name}}さんが投稿であなたをメンションしました。",
+    "postLikeTitle": "新しいいいね",
+    "postLikeMessage": "{{name}}さんがあなたの投稿にいいねしました。",
+    "postLikeTwoMessage": "{{name}}さんと{{other}}さんがあなたの投稿にいいねしました。",
+    "postLikeManyMessage": "{{name}}さんと他{{count}}人があなたの投稿にいいねしました。",
+    "postRepostTitle": "リポストされました",
+    "postRepostMessage": "{{name}}さんがあなたの投稿をリポストしました。",
+    "postRepostTwoMessage": "{{name}}さんと{{other}}さんがあなたの投稿をリポストしました。",
+    "postRepostManyMessage": "{{name}}さんと他{{count}}人があなたの投稿をリポストしました。"
   },
   "comments": {
     "writeOrAttach": "コメントを入力するか、画像を添付してください。",
@@ -1854,6 +1868,15 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    },
+    "engagers": {
+      "likes": "いいねした人",
+      "reposts": "リポストした人",
+      "people_one": "{{count}}人",
+      "people_other": "{{count}}人",
+      "emptyLikes": "まだいいねはありません",
+      "emptyReposts": "まだリポストはありません",
+      "error": "リストを読み込めませんでした"
     }
   },
   "safety": {

@@ -30,6 +30,11 @@ const META: Partial<Record<Notification['type'], Meta>> = {
   announcement: { icon: 'megaphone', color: '#7057D9' },
   verify_email: { icon: 'mail', color: '#E6B95C' },
   report_resolved: { icon: 'shield-checkmark', color: '#7057D9' },
+  post_reply: { icon: 'chatbubble', color: '#2196F3' },
+  post_quote: { icon: 'chatbox-ellipses', color: '#2196F3' },
+  post_mention: { icon: 'at', color: '#E6B95C' },
+  post_like: { icon: 'heart', color: '#DE5B88' },
+  post_repost: { icon: 'repeat', color: '#348D6A' },
 };
 
 export const notificationMeta = (type: Notification['type']) => META[type] || DEFAULT_META;

@@ -23,6 +23,9 @@ const BASE_PADDING = 12;
  *           küçültmüyor; klavye yazma alanını örtüyordu. Boşluk kabuğu klavye
  *           kadar daraltır: yazma alanı klavyeye yapışır, liste de üstünde
  *           kaydırılabilir kalır (iOS'ta 0; orada `lift` + liste iç boşluğu var).
+ * - `resizeInset`: `resize` ile aynı, ama alt güvenli alanı zaten `Screen` (edges: bottom) veren
+ *           kabuklar için: klavye o alanı da kapladığından pay `klavye - güvenli alan` olur
+ *           (Akış oluşturma ve gönderi detayı; iOS'ta 0, orada KeyboardAvoidingView çalışır).
  * - `pad`:  kabuk içindeki alt boşluk: kapalıyken güvenli alan + nefes payı,
  *           klavye yükseldikçe güvenli alan payı kapanır (klavye zaten o alanı
  *           kaplar) ve input klavyeye yapışır.
@@ -43,5 +46,9 @@ export function useKeyboardLift() {
     marginBottom: Platform.OS === 'android' ? keyboard.height.value : 0,
   }));
 
-  return { lift, pad, resize };
+  const resizeInset = useAnimatedStyle(() => ({
+    marginBottom: Platform.OS === 'android' ? Math.max(keyboard.height.value - bottom, 0) : 0,
+  }));
+
+  return { lift, pad, resize, resizeInset };
 }
