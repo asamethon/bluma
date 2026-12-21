@@ -888,7 +888,21 @@
     "milestoneChaptersTitle": "Du hast Kapitel {{value, number}} veröffentlicht",
     "milestoneChaptersMessage": "Kapitel {{value, number}} von „{{story}}“ ist online.",
     "loyalReaderTitle": "Du bist Treuer Leser",
-    "loyalReaderMessage": "Du gehörst zu den 5 Menschen, die \"{{story}}\" am meisten lesen."
+    "loyalReaderMessage": "Du gehörst zu den 5 Menschen, die \"{{story}}\" am meisten lesen.",
+    "postReplyTitle": "Neue Antwort",
+    "postReplyMessage": "{{name}} hat auf deinen Beitrag geantwortet.",
+    "postQuoteTitle": "Dein Beitrag wurde zitiert",
+    "postQuoteMessage": "{{name}} hat deinen Beitrag zitiert.",
+    "postMentionTitle": "Du wurdest erwähnt",
+    "postMentionMessage": "{{name}} hat dich in einem Beitrag erwähnt.",
+    "postLikeTitle": "Neues „Gefällt mir“",
+    "postLikeMessage": "{{name}} gefällt dein Beitrag.",
+    "postLikeTwoMessage": "{{name}} und {{other}} gefällt dein Beitrag.",
+    "postLikeManyMessage": "{{name}} und {{count}} weiteren gefällt dein Beitrag.",
+    "postRepostTitle": "Erneut geteilt",
+    "postRepostMessage": "{{name}} hat deinen Beitrag erneut geteilt.",
+    "postRepostTwoMessage": "{{name}} und {{other}} haben deinen Beitrag erneut geteilt.",
+    "postRepostManyMessage": "{{name}} und {{count}} weitere haben deinen Beitrag erneut geteilt."
   },
   "comments": {
     "writeOrAttach": "Bitte schreibe einen Kommentar oder füge ein Bild an.",
@@ -1855,6 +1869,15 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    },
+    "engagers": {
+      "likes": "Gefällt",
+      "reposts": "Erneut geteilt von",
+      "people_one": "{{count}} Person",
+      "people_other": "{{count}} Personen",
+      "emptyLikes": "Noch keine „Gefällt mir“-Angaben",
+      "emptyReposts": "Noch nicht erneut geteilt",
+      "error": "Liste konnte nicht geladen werden"
     }
   },
   "safety": {

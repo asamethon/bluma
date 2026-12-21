@@ -888,7 +888,21 @@
     "milestoneChaptersTitle": "你发布了第 {{value, number}} 章",
     "milestoneChaptersMessage": "《{{story}}》第 {{value, number}} 章已发布。",
     "loyalReaderTitle": "你成为了忠实读者",
-    "loyalReaderMessage": "你是阅读《{{story}}》最多的 5 个人之一。"
+    "loyalReaderMessage": "你是阅读《{{story}}》最多的 5 个人之一。",
+    "postReplyTitle": "新回复",
+    "postReplyMessage": "{{name}} 回复了你的帖子。",
+    "postQuoteTitle": "你的帖子被引用了",
+    "postQuoteMessage": "{{name}} 引用了你的帖子。",
+    "postMentionTitle": "有人提到了你",
+    "postMentionMessage": "{{name}} 在帖子中提到了你。",
+    "postLikeTitle": "新的赞",
+    "postLikeMessage": "{{name}} 赞了你的帖子。",
+    "postLikeTwoMessage": "{{name}} 和 {{other}} 赞了你的帖子。",
+    "postLikeManyMessage": "{{name}} 和另外 {{count}} 人赞了你的帖子。",
+    "postRepostTitle": "被转发了",
+    "postRepostMessage": "{{name}} 转发了你的帖子。",
+    "postRepostTwoMessage": "{{name}} 和 {{other}} 转发了你的帖子。",
+    "postRepostManyMessage": "{{name}} 和另外 {{count}} 人转发了你的帖子。"
   },
   "comments": {
     "writeOrAttach": "请写下评论或附加图片。",
@@ -1854,6 +1868,14 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    },
+    "engagers": {
+      "likes": "点赞的人",
+      "reposts": "转发的人",
+      "people_other": "{{count}} 人",
+      "emptyLikes": "还没有人点赞",
+      "emptyReposts": "还没有人转发",
+      "error": "无法加载列表"
     }
   },
   "safety": {

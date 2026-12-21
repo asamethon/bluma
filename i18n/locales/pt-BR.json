@@ -888,7 +888,21 @@
     "milestoneChaptersTitle": "Você publicou o capítulo {{value, number}}",
     "milestoneChaptersMessage": "O capítulo {{value, number}} de \"{{story}}\" está no ar.",
     "loyalReaderTitle": "Você é Leitor fiel",
-    "loyalReaderMessage": "Você é uma das 5 pessoas que mais leem \"{{story}}\"."
+    "loyalReaderMessage": "Você é uma das 5 pessoas que mais leem \"{{story}}\".",
+    "postReplyTitle": "Nova resposta",
+    "postReplyMessage": "{{name}} respondeu à sua publicação.",
+    "postQuoteTitle": "Sua publicação foi citada",
+    "postQuoteMessage": "{{name}} citou sua publicação.",
+    "postMentionTitle": "Você foi mencionado",
+    "postMentionMessage": "{{name}} mencionou você em uma publicação.",
+    "postLikeTitle": "Nova curtida",
+    "postLikeMessage": "{{name}} curtiu sua publicação.",
+    "postLikeTwoMessage": "{{name}} e {{other}} curtiram sua publicação.",
+    "postLikeManyMessage": "{{name}} e mais {{count}} pessoas curtiram sua publicação.",
+    "postRepostTitle": "Republicada",
+    "postRepostMessage": "{{name}} republicou sua publicação.",
+    "postRepostTwoMessage": "{{name}} e {{other}} republicaram sua publicação.",
+    "postRepostManyMessage": "{{name}} e mais {{count}} pessoas republicaram sua publicação."
   },
   "comments": {
     "writeOrAttach": "Escreva um comentário ou anexe uma imagem.",
@@ -1855,6 +1869,15 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    },
+    "engagers": {
+      "likes": "Curtidas",
+      "reposts": "Republicado por",
+      "people_one": "{{count}} pessoa",
+      "people_other": "{{count}} pessoas",
+      "emptyLikes": "Ainda sem curtidas",
+      "emptyReposts": "Ninguém republicou ainda",
+      "error": "Não foi possível carregar a lista"
     }
   },
   "safety": {

@@ -36,7 +36,14 @@ type NotificationType =
   | 'announcement'
   | 'verify_email'
   // Akış moderasyonu: şikâyet sonucu (feed API, Admin SDK ile yazar).
-  | 'report_resolved';
+  | 'report_resolved'
+  // Gönderi etkileşimi (Akış servisi, FEED_NOTICES): yanıt, alıntı, bahsetme olay başına;
+  // beğeni ve yeniden paylaşım özet ("X ve N kişi daha"). `data.postId` açılacak gönderi.
+  | 'post_reply'
+  | 'post_quote'
+  | 'post_mention'
+  | 'post_like'
+  | 'post_repost';
 
 export interface Notification {
   id: string;
@@ -65,6 +72,8 @@ export interface Notification {
     /** Yazara Sor (PR 4.10): soru; yanıtta Akış gönderisi; günlük özette `digest` + `count`. */
     questionId?: string;
     postId?: string;
+    /** Gönderi etkileşiminde alıcının etkilenen gönderisi (yanıtlanan / alıntılanan). */
+    targetPostId?: string;
     digest?: boolean;
     count?: number;
     /** Sadık Okur (PR 4.11): listedeki sıra. */

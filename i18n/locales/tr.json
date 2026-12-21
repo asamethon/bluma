@@ -910,7 +910,21 @@
     "milestoneChaptersTitle": "{{value, number}}. bölümünü yayınladın",
     "milestoneChaptersMessage": "\"{{story}}\" hikâyesinin {{value, number}}. bölümü yayında.",
     "loyalReaderTitle": "Sadık Okur oldun",
-    "loyalReaderMessage": "\"{{story}}\" hikâyesini en çok okuyan 5 kişiden birisin."
+    "loyalReaderMessage": "\"{{story}}\" hikâyesini en çok okuyan 5 kişiden birisin.",
+    "postReplyTitle": "Yeni yanıt",
+    "postReplyMessage": "{{name}} gönderine yanıt verdi.",
+    "postQuoteTitle": "Gönderin alıntılandı",
+    "postQuoteMessage": "{{name}} gönderini alıntıladı.",
+    "postMentionTitle": "Senden bahsedildi",
+    "postMentionMessage": "{{name}} bir gönderide senden bahsetti.",
+    "postLikeTitle": "Yeni beğeni",
+    "postLikeMessage": "{{name}} gönderini beğendi.",
+    "postLikeTwoMessage": "{{name}} ve {{other}} gönderini beğendi.",
+    "postLikeManyMessage": "{{name}} ve {{count}} kişi daha gönderini beğendi.",
+    "postRepostTitle": "Yeniden paylaşıldı",
+    "postRepostMessage": "{{name}} gönderini yeniden paylaştı.",
+    "postRepostTwoMessage": "{{name}} ve {{other}} gönderini yeniden paylaştı.",
+    "postRepostManyMessage": "{{name}} ve {{count}} kişi daha gönderini yeniden paylaştı."
   },
   "comments": {
     "writeOrAttach": "Lütfen yorum yazın veya resim ekleyin.",
@@ -1854,6 +1868,14 @@
       "emptyTitle": "Burada henüz teori yok",
       "emptyBody": "Bir bölüme bağlayıp Teori olarak işaretlediğin gönderiler burada toplanır.",
       "open": "Hikâyenin teorilerini açar"
+    },
+    "engagers": {
+      "likes": "Beğenenler",
+      "reposts": "Yeniden paylaşanlar",
+      "people_other": "{{count}} kişi",
+      "emptyLikes": "Henüz beğenen yok",
+      "emptyReposts": "Henüz yeniden paylaşan yok",
+      "error": "Liste yüklenemedi"
     }
   },
   "safety": {

@@ -888,7 +888,21 @@
     "milestoneChaptersTitle": "Kamu menerbitkan bab ke-{{value, number}}",
     "milestoneChaptersMessage": "Bab ke-{{value, number}} \"{{story}}\" sudah terbit.",
     "loyalReaderTitle": "Kamu Pembaca Setia",
-    "loyalReaderMessage": "Kamu salah satu dari 5 orang yang paling banyak membaca \"{{story}}\"."
+    "loyalReaderMessage": "Kamu salah satu dari 5 orang yang paling banyak membaca \"{{story}}\".",
+    "postReplyTitle": "Balasan baru",
+    "postReplyMessage": "{{name}} membalas postinganmu.",
+    "postQuoteTitle": "Postinganmu dikutip",
+    "postQuoteMessage": "{{name}} mengutip postinganmu.",
+    "postMentionTitle": "Kamu disebut",
+    "postMentionMessage": "{{name}} menyebutmu dalam sebuah postingan.",
+    "postLikeTitle": "Suka baru",
+    "postLikeMessage": "{{name}} menyukai postinganmu.",
+    "postLikeTwoMessage": "{{name}} dan {{other}} menyukai postinganmu.",
+    "postLikeManyMessage": "{{name}} dan {{count}} orang lainnya menyukai postinganmu.",
+    "postRepostTitle": "Dibagikan ulang",
+    "postRepostMessage": "{{name}} membagikan ulang postinganmu.",
+    "postRepostTwoMessage": "{{name}} dan {{other}} membagikan ulang postinganmu.",
+    "postRepostManyMessage": "{{name}} dan {{count}} orang lainnya membagikan ulang postinganmu."
   },
   "comments": {
     "writeOrAttach": "Silakan tulis komentar atau lampirkan gambar.",
@@ -1854,6 +1868,14 @@
       "emptyTitle": "No theories here yet",
       "emptyBody": "Posts you link to a chapter and mark as a theory gather here.",
       "open": "Opens this story's theories"
+    },
+    "engagers": {
+      "likes": "Disukai oleh",
+      "reposts": "Dibagikan ulang oleh",
+      "people_other": "{{count}} orang",
+      "emptyLikes": "Belum ada yang menyukai",
+      "emptyReposts": "Belum ada yang membagikan ulang",
+      "error": "Daftar tidak dapat dimuat"
     }
   },
   "safety": {

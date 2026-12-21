@@ -5,7 +5,7 @@
 import { FEED_API_URL } from '@/constants/config';
 import { getAuth, getIdToken } from '@react-native-firebase/auth';
 import type {
-  FeedItem, FeedTab, MuteList, NewCount, NewPostInput, Page, Post, ReplyPolicy, ReplyThread, ReportQueueItem, ReportReason,
+  EngagerKind, EngagerPage, FeedItem, FeedTab, MuteList, NewCount, NewPostInput, Page, Post, ReplyPolicy, ReplyThread, ReportQueueItem, ReportReason,
   TagHeader, TrendingTag,
 } from '../types';
 import { createFeedHttp } from './feedHttp';
@@ -38,6 +38,9 @@ export const feedApi = {
     request<void>('PATCH', `/v1/posts/${enc(id)}`, { body: { replyPolicy }, ...required }),
   react: (id: string, kind: 'like' | 'repost', on: boolean) =>
     request<{ active: boolean; count: number }>(on ? 'POST' : 'DELETE', `/v1/posts/${enc(id)}/${kind}`, required),
+  /** Beğenenler / yeniden paylaşanlar: yalnız gönderinin yazarı (başkasına 403). */
+  engagers: (id: string, kind: EngagerKind, query: PageQuery) =>
+    request<EngagerPage>('GET', `/v1/posts/${enc(id)}/${kind}`, { query, ...required }),
   vote: (id: string, option: number) =>
     request<{ options: { label: string; votes: number }[]; totalVotes: number; myVote: number }>(
       'POST', `/v1/posts/${enc(id)}/vote`, { body: { option }, ...required }),
