@@ -34,6 +34,11 @@ interface ReaderSelectionState {
   touchSelected: boolean;
   /** Şu anki dokunuşun başladığı yer ve an. */
   touchStart: TouchPoint | null;
+  /**
+   * Okuyucunun kaydırma konumu, kaba bantlar hâlinde (bkz. readerViewport):
+   * yalnız bu bandın çevresindeki paragraflar native seçilebilir metindir.
+   */
+  viewportBand: number;
 }
 
 /** Dokunuşun sayfa koordinatı ve zaman damgası (ms). */
@@ -43,7 +48,7 @@ export type TouchPoint = { x: number; y: number; t: number };
 const TAP_MAX_MS = 500;
 const TAP_SLOP = 10;
 
-const initialState: ReaderSelectionState = { active: null, menuHidden: false, clearToken: 0, dropped: {}, touchSelected: false, touchStart: null };
+const initialState: ReaderSelectionState = { active: null, menuHidden: false, clearToken: 0, dropped: {}, touchSelected: false, touchStart: null, viewportBand: 0 };
 
 const readerSelectionSlice = createSlice({
   name: 'readerSelection',
@@ -69,6 +74,9 @@ const readerSelectionSlice = createSlice({
     hideSelectionMenu(state) {
       if (state.active) state.menuHidden = true;
     },
+    viewportBandChanged(state, action: PayloadAction<number>) {
+      state.viewportBand = action.payload;
+    },
     clearReaderSelection(state) {
       state.active = null;
       state.clearToken += 1;
@@ -77,7 +85,7 @@ const readerSelectionSlice = createSlice({
 });
 
 export const {
-  selectionChanged, selectionCleared, pageTouchStarted, hideSelectionMenu, clearReaderSelection,
+  selectionChanged, selectionCleared, pageTouchStarted, hideSelectionMenu, clearReaderSelection, viewportBandChanged,
 } = readerSelectionSlice.actions;
 
 /**

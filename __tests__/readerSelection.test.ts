@@ -1,5 +1,6 @@
+import { chapterLines } from '@/features/story/utils/paragraphAnchors';
 import reducer, { clearReaderSelection, hideSelectionMenu, selectionChanged, selectionCleared, type ReaderSelection } from '@/store/slices/readerSelectionSlice';
-import { QUOTE_LIMIT, lineLayout, lineSpans, quoteText, selectedText, selectionCommentTarget } from '@/features/story/utils/readerSelection';
+import { QUOTE_LIMIT, lineAnchor, lineOffsets, lineSpans, quoteText, selectedText, selectionCommentTarget } from '@/features/story/utils/readerSelection';
 
 const italic = { fontStyle: 'italic' as const };
 const selection = (patch: Partial<ReaderSelection> = {}): ReaderSelection => ({
@@ -28,10 +29,12 @@ describe('readerSelection yardımcıları', () => {
   });
 
   it('satır yuvaları bölüm boyunca sıralı; boş satırın çapası yok', () => {
-    const slots = lineLayout(['Kısa.\n\nBu satır uzun bir satırdır.', 'İkinci paragrafın tek satırı.']);
-    expect(slots.map(lines => lines.map(slot => slot.order))).toEqual([[0, 1, 2], [3]]);
-    expect(typeof slots[0][0].anchor).toBe('string');
-    expect(slots[0][1].anchor).toBeNull();
+    const paragraphs = ['Kısa.\n\nBu satır uzun bir satırdır.', 'İkinci paragrafın tek satırı.'];
+    expect(lineOffsets(paragraphs)).toEqual([0, 3]);
+    expect(typeof lineAnchor(paragraphs, 0, 0)).toBe('string');
+    expect(lineAnchor(paragraphs, 0, 1)).toBeNull();
+    expect(lineAnchor(paragraphs, 1, 0)).toBe(chapterLines(paragraphs)[1][0].key);
+    expect(lineAnchor(paragraphs, 5, 0)).toBeNull();
   });
 
   it('yorum hedefi seçilen cümleyi alıntılar; çapasız satırda hedef yok', () => {

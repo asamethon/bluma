@@ -13,6 +13,7 @@ import { useReaderPageTap } from '../../hooks/useReaderPageTap';
 import { useScrollRestore } from '../../hooks/useScrollRestore';
 import { ChapterOfflineState } from './ChapterOfflineState';
 import { ReaderBody } from './ReaderBody';
+import { trackReaderViewport } from '../../services/readerViewport';
 import { ReaderChapterHeader } from './ReaderChapterHeader';
 import { ReaderChapterTail } from './ReaderChapterTail';
 import { ReaderExtrasPreview } from './ReaderExtrasPreview';
@@ -78,13 +79,18 @@ export function ReaderCanvas({ story, colors: reading, isGuest, reader, chapters
         ui.handleScroll(event);
         reader.saveScroll(event);
         finish.onScroll(event);
+        trackReaderViewport(event.nativeEvent.contentOffset.y);
       }}
       scrollEventThrottle={32}
       onScrollBeginDrag={() => {
         restore.cancel();
         dispatch(hideSelectionMenu());
       }}
-      onLayout={restore.onLayout}
+      onLayout={event => {
+        // Yeni okuyucu sayfası bölüm başından başlar; kaldığı yere dönüş kaydırma olayıyla gelir.
+        trackReaderViewport(0);
+        restore.onLayout(event);
+      }}
       onContentSizeChange={restore.onContentSizeChange}
     >
       <Pressable onTouchStart={pageTap.onTouchStart} onPress={pageTap.onPress} accessibilityLabel={story.title}>

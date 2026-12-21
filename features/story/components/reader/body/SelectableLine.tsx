@@ -4,7 +4,7 @@ import { selectionChanged, selectionCleared } from '@/store/slices/readerSelecti
 import { memo, useMemo, useState } from 'react';
 import { View, type LayoutChangeEvent, type TextStyle } from 'react-native';
 import type { LineMarker } from '../../../hooks/useParagraphMarkers';
-import { lineSpans, selectedText } from '../../../utils/readerSelection';
+import { lineAnchor, lineSpans, selectedText } from '../../../utils/readerSelection';
 import type { ReaderColors } from '../types';
 import { MARKER_DROP, MARKER_HEIGHT, ParagraphCommentMarker, markerSlotWidth } from './ParagraphCommentMarker';
 
@@ -12,11 +12,12 @@ import { MARKER_DROP, MARKER_HEIGHT, ParagraphCommentMarker, markerSlotWidth } f
 export type LineShared = {
   storyId: string;
   chapterIndex: number;
+  /** Bölümün paragrafları: satırın çapası seçim anında bunlardan bulunur. */
+  paragraphs: readonly string[];
   textStyle: TextStyle;
   italicStyle: TextStyle;
   selectionColor: string;
   colors: ReaderColors;
-  onOpen: (anchor: string) => void;
 };
 
 type Props = {
@@ -25,10 +26,11 @@ type Props = {
   /** Görsel paragraf (0'dan) ve paragraf içi satır sırası. */
   paragraph: number;
   line: number;
-  /** Satırın çapası (boş satırda null) ve bölümdeki düz sırası. */
-  anchor: string | null;
+  /** Satırın bölümdeki düz sırası. */
   order: number;
   marker: LineMarker | undefined;
+  /** Yorum işaretine dokununca (yalnız işaretli satırda verilir). */
+  onOpen?: (anchor: string) => void;
   /** Ayrı çizilen büyük baş harf (ilk paragrafın ilk satırı). */
   prefix?: string;
 };
@@ -38,7 +40,7 @@ type Props = {
  * store'a gider (menüyü ReaderSelectionMenu çizer). Yorum işareti metnin içine
  * giremediği için son satırın sonuna konumlanır; sığmazsa alt satıra iner.
  */
-export const SelectableLine = memo(function SelectableLine({ shared, text, paragraph, line, anchor, order, marker, prefix }: Props) {
+export const SelectableLine = memo(function SelectableLine({ shared, text, paragraph, line, order, marker, onOpen, prefix }: Props) {
   const dispatch = useAppDispatch();
   const key = `${shared.storyId}:${shared.chapterIndex}:${paragraph}:${line}`;
   // Yalnız iki sayaca abone olunur; seçim başlarken/sürerken ikisi de değişmez, satır
@@ -61,7 +63,7 @@ export const SelectableLine = memo(function SelectableLine({ shared, text, parag
     dispatch(selectionChanged({
       key, storyId: shared.storyId, chapterIndex: shared.chapterIndex,
       // İşaretli satırın yorumları eşleşen KAYITLI çapada durur (metin biraz değişmiş olabilir).
-      text: selectedText(display, start, end, prefix), anchor: marker?.anchor ?? anchor, order,
+      text: selectedText(display, start, end, prefix), anchor: marker?.anchor ?? lineAnchor(shared.paragraphs, paragraph, line), order,
       paragraph: paragraph + 1, count: marker?.count ?? 0, rect,
     }));
   };
@@ -90,9 +92,9 @@ export const SelectableLine = memo(function SelectableLine({ shared, text, parag
         onSelectionChange={onSelectionChange}
         onLastLine={marker ? setLastLine : undefined}
       />
-      {marker && markerStyle ? (
+      {marker && markerStyle && onOpen ? (
         <View style={[{ position: 'absolute' }, markerStyle]}>
-          <ParagraphCommentMarker count={marker.count} anchor={marker.anchor} colors={shared.colors} onPress={shared.onOpen} />
+          <ParagraphCommentMarker count={marker.count} anchor={marker.anchor} colors={shared.colors} onPress={onOpen} />
         </View>
       ) : null}
     </View>

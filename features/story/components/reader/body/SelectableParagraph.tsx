@@ -3,7 +3,6 @@ import { memo } from 'react';
 import { View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import type { LineMarker } from '../../../hooks/useParagraphMarkers';
 import { readerStyles as styles } from '../../../styles/readerStyles';
-import type { LineSlot } from '../../../utils/readerSelection';
 import { splitDropCap } from '../../../utils/readerSafeText';
 import { SelectableLine, type LineShared } from './SelectableLine';
 
@@ -11,8 +10,11 @@ type Props = {
   shared: LineShared;
   text: string;
   paragraph: number;
-  slots: readonly LineSlot[];
+  /** Paragrafın ilk satırının bölümdeki düz sırası. */
+  firstLine: number;
   markers: ReadonlyMap<number, LineMarker> | undefined;
+  /** Yorum işaretine dokununca; yalnız işaretli satıra geçer (işaretsiz satırın memo'su bozulmaz). */
+  onOpen: (anchor: string) => void;
   /** İlk metin paragrafının büyük baş harfi. */
   dropCap?: { color: string; fontFamily: string };
   style?: StyleProp<ViewStyle>;
@@ -25,7 +27,7 @@ type Props = {
  * arası boşluk eklenmez; düz Text'teki `\n` satırlarıyla aynı görünür. Seçim
  * satırı aşamaz: "Yorum yaz" seçimin satırına bağlanır.
  */
-export const SelectableParagraph = memo(function SelectableParagraph({ shared, text, paragraph, slots, markers, dropCap, style, onLayout }: Props) {
+export const SelectableParagraph = memo(function SelectableParagraph({ shared, text, paragraph, firstLine, markers, onOpen, dropCap, style, onLayout }: Props) {
   // Baş harf yalnız harf/rakamsa ayrılır (ReaderBody de aynı kuralla dropCap verir).
   const cap = dropCap ? splitDropCap(text) : null;
   const lines = (cap ? cap.rest : text).split('\n');
@@ -36,9 +38,9 @@ export const SelectableParagraph = memo(function SelectableParagraph({ shared, t
       text={line}
       paragraph={paragraph}
       line={index}
-      anchor={slots[index]?.anchor ?? null}
-      order={slots[index]?.order ?? 0}
+      order={firstLine + index}
       marker={markers?.get(index)}
+      onOpen={markers?.has(index) ? onOpen : undefined}
       prefix={cap && index === 0 ? cap.cap : undefined}
     />
   ));

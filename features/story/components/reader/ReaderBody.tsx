@@ -8,17 +8,18 @@ import { View, type LayoutChangeEvent } from 'react-native';
 import type { ChapterCommentStats } from '@/types';
 import { useParagraphMarkers } from '../../hooks/useParagraphMarkers';
 import { useSelectionMenuEnabled } from '../../hooks/useReaderFeatureGates';
-import { lineLayout, type LineSlot } from '../../utils/readerSelection';
+import { useSelectableWindow } from '../../hooks/useSelectableWindow';
+import { lineOffsets } from '../../utils/readerSelection';
 import { findParagraphTarget, type ParagraphTarget } from '../../utils/paragraphComments';
 import { readerStyles as styles } from '../../styles/readerStyles';
 import { splitDropCap } from '../../utils/readerSafeText';
-import { markedParagraph } from './body/MarkedParagraph';
 import { ParagraphBoundary } from './body/ParagraphBoundary';
+import { PlainParagraph } from './body/PlainParagraph';
 import { SelectableParagraph } from './body/SelectableParagraph';
 import type { LineShared } from './body/SelectableLine';
 import type { ReaderColors } from './types';
 
-const NO_SLOTS: readonly LineSlot[] = [];
+const noop = () => {};
 const SKELETON_WIDTHS = ['96%', '99%', '92%', '97%', '88%', '99%', '94%', '61%'] as const;
 
 type Props = {
@@ -49,28 +50,20 @@ export const ReaderBody = memo(function ReaderBody(props: Props) {
   const { t } = useTranslation();
   const markers = useParagraphMarkers(props.paragraphs, props.stats);
   const selectable = useSelectionMenuEnabled();
-  const slots = useMemo(() => (selectable ? lineLayout(props.paragraphs) : null), [props.paragraphs, selectable]);
+  const offsets = useMemo(() => (selectable ? lineOffsets(props.paragraphs) : null), [props.paragraphs, selectable]);
+  const selectWindow = useSelectableWindow(selectable, props.paragraphs);
   const italic = useMemo(() => ({ fontFamily: fonts.serifBoldItalic }), [fonts.serifBoldItalic]);
   const { onOpenParagraph, paragraphs } = props;
   const open = useMemo(() => (anchor: string) => {
     const target = markers && findParagraphTarget(paragraphs, markers, anchor);
     if (target) onOpenParagraph(target);
   }, [markers, onOpenParagraph, paragraphs]);
-  const content = (text: string, index: number) => markedParagraph({
-    text, italicStyle: italic, markers: markers?.[index], colors: props.colors, onOpen: open,
-  });
-  const textStyle = {
-    fontSize: props.fontSize,
-    lineHeight: props.fontSize * props.lineHeightMultiplier,
-    color: props.colors.text,
-    fontFamily: props.readingFontFamily,
-  };
   const { fontSize, lineHeightMultiplier, readingFontFamily, colors, storyId, chapterIndex } = props;
   // Satırlar memo: paylaşılan ayar değişmedikçe seçim değişimi bütün bölümü yeniden çizdirmez.
   const shared = useMemo<LineShared>(() => ({
-    storyId, chapterIndex, italicStyle: italic, selectionColor: colors.accent, colors, onOpen: open,
+    storyId, chapterIndex, paragraphs, italicStyle: italic, selectionColor: colors.accent, colors,
     textStyle: { fontSize, lineHeight: fontSize * lineHeightMultiplier, color: colors.text, fontFamily: readingFontFamily },
-  }), [chapterIndex, colors, fontSize, italic, lineHeightMultiplier, open, readingFontFamily, storyId]);
+  }), [chapterIndex, colors, fontSize, italic, lineHeightMultiplier, paragraphs, readingFontFamily, storyId]);
   // Satır stilleri de sabit: satır içi nesne memo'yu her render'da bozardı.
   const gapStyle = useMemo(() => ({ marginTop: fontSize }), [fontSize]);
   const dropCap = useMemo(() => ({ color: props.accentColor, fontFamily: fonts.serif }), [fonts.serif, props.accentColor]);
@@ -94,7 +87,7 @@ export const ReaderBody = memo(function ReaderBody(props: Props) {
 
   if (!props.paragraphs.length) {
     return (
-      <Text style={[styles.bodyText, textStyle, { color: props.colors.textSecondary, fontStyle: 'italic' }]}>
+      <Text style={[styles.bodyText, shared.textStyle, { color: props.colors.textSecondary, fontStyle: 'italic' }]}>
         {t('reader.emptyChapter')}
       </Text>
     );
@@ -102,56 +95,62 @@ export const ReaderBody = memo(function ReaderBody(props: Props) {
 
   const item = (paragraph: string, index: number) => {
     const media = parseMediaToken(paragraph);
-    if (media) return <StoryMedia key={`media-${index}`} media={media} />;
-    // Hedef paragraf yeni anahtarla yeniden bağlanır: onLayout ölçümü kesin gelir.
-    const focused = index === props.focusParagraph;
-    const key = focused ? `focus-${index}` : index;
-    const onLayout = focused ? props.onFocusLayout : undefined;
-    if (slots) {
-      // Emoji/noktalama ile başlayan paragrafta baş harf ayrılmaz (vekil çifti bölünmez).
-      const first = index === props.firstTextIndex && !!splitDropCap(paragraph);
+    if (media) return <StoryMedia media={media} />;
+    // Emoji/noktalama ile başlayan paragrafta baş harf ayrılmaz (vekil çifti bölünmez).
+    const cap = index === props.firstTextIndex && !!splitDropCap(paragraph) ? dropCap : undefined;
+    // İşaretsiz paragraf boş Map yerine undefined alır: sayaçlar gelince yalnız işaretli paragraflar çizilir.
+    const marks = markers?.[index]?.size ? markers[index] : undefined;
+    const onOpen = marks ? open : noop;
+    // Native seçilebilir metin yalnız ekranın çevresinde (bkz. useSelectableWindow).
+    if (offsets && selectWindow.active.has(index)) {
       return (
         <SelectableParagraph
-          key={key}
-          onLayout={onLayout}
           shared={shared}
           text={paragraph}
           paragraph={index}
-          slots={slots[index] ?? NO_SLOTS}
-          markers={markers?.[index]}
-          dropCap={first ? dropCap : undefined}
-          style={first ? undefined : gapStyle}
+          firstLine={offsets[index] ?? 0}
+          markers={marks}
+          onOpen={onOpen}
+          dropCap={cap}
         />
       );
     }
-    const cap = index === props.firstTextIndex ? splitDropCap(paragraph) : null;
-    if (cap) {
-      return (
-        <View key={key} style={styles.dropCapRow} onLayout={onLayout}>
-          <Text style={[styles.dropCap, dropCap]}>{cap.cap}</Text>
-          <Text style={[styles.bodyText, textStyle, styles.flexText]}>{content(cap.rest, index)}</Text>
-        </View>
-      );
-    }
     return (
-      <Text key={key} onLayout={onLayout} style={[styles.bodyText, textStyle, { marginTop: props.fontSize }]}>
-        {content(paragraph, index)}
-      </Text>
+      <PlainParagraph
+        text={paragraph}
+        markers={marks}
+        textStyle={shared.textStyle}
+        italicStyle={italic}
+        colors={colors}
+        onOpen={onOpen}
+        dropCap={cap}
+      />
     );
   };
 
+  // Her paragraf ölçülür (seçilebilir pencere); boşluk sarmalayıcıda, iki yolda aynı.
   // Tek paragrafın beklenmedik verisi bölümü düşürmez: o parça düz metin olarak kalır.
   return (
-    <View style={styles.storyBody}>
-      {props.paragraphs.map((paragraph, index) => (
-        <ParagraphBoundary
-          key={index === props.focusParagraph ? `focus-${index}` : index}
-          text={paragraph}
-          style={[styles.bodyText, textStyle, { marginTop: props.fontSize }]}
-        >
-          {item(paragraph, index)}
-        </ParagraphBoundary>
-      ))}
+    <View style={styles.storyBody} onLayout={selectWindow.onBodyLayout}>
+      {props.paragraphs.map((paragraph, index) => {
+        // Hedef paragraf yeni anahtarla yeniden bağlanır: onLayout ölçümü kesin gelir.
+        const focused = index === props.focusParagraph;
+        const gap = parseMediaToken(paragraph) || (index === props.firstTextIndex && splitDropCap(paragraph));
+        return (
+          <View
+            key={focused ? `focus-${index}` : index}
+            style={gap ? undefined : gapStyle}
+            onLayout={event => {
+              selectWindow.onParagraphLayout(index, event);
+              if (focused) props.onFocusLayout(event);
+            }}
+          >
+            <ParagraphBoundary text={paragraph} style={[styles.bodyText, shared.textStyle]}>
+              {item(paragraph, index)}
+            </ParagraphBoundary>
+          </View>
+        );
+      })}
     </View>
   );
 });
