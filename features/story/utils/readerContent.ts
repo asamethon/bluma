@@ -1,4 +1,5 @@
 import { parseMediaToken, stripMediaTokens } from './mediaToken';
+import { asText } from './readerSafeText';
 
 const CHAPTER_SEPARATOR = '\n§§\n';
 
@@ -59,10 +60,10 @@ export const estimateReadingMinutes = (content: string) => Math.max(
 export type ReaderChapter = { id: string; index: number; title: string | null };
 
 /** Okuyucu içindekiler listesi: başlık yoksa numara künyesi bileşende üretilir. */
-export function buildChapterList(titles: string[] | undefined, total: number): ReaderChapter[] {
+export function buildChapterList(titles: readonly unknown[] | undefined, total: number): ReaderChapter[] {
   return Array.from({ length: Math.max(1, total) }, (_, index) => ({
     id: `chapter-${index}`,
     index,
-    title: titles?.[index]?.trim() || null,
+    title: asText(titles?.[index]).trim() || null,
   }));
 }

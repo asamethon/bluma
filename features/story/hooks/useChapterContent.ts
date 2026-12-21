@@ -1,6 +1,7 @@
 import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { storyActions } from '@/store/storyStore';
 import type { ChapterLoad } from '../services/offline/fallback';
+import { asText } from '../utils/readerSafeText';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 type Params = {
@@ -16,7 +17,7 @@ const SILENT_RETRY_MS = 15_000;
 
 const toLoaded = (index: number, result: ChapterLoad) => ({
   index,
-  text: result.status === 'ok' ? result.chapter.content || '' : '',
+  text: result.status === 'ok' ? asText(result.chapter.content) : '',
   unavailable: result.status === 'unavailable',
 });
 
