@@ -7,18 +7,19 @@ const CHUNK = 100;
 /**
  * `collection`: Firestore koleksiyon referansı (ya da `doc(id).create(data)` sunan eşi).
  * `items`: { id, doc }; `stamp(doc)`: yazılacak alanlar (zaman damgaları eklenir).
- * Dönen: { created, skipped, failed }.
+ * Dönen: { created, skipped, failed, failedIds }.
  */
 export async function createOnce(collection, items, stamp = doc => doc) {
-  const result = { created: 0, skipped: 0, failed: 0 };
+  const result = { created: 0, skipped: 0, failed: 0, failedIds: [] };
   for (let start = 0; start < items.length; start += CHUNK) {
-    const settled = await Promise.allSettled(items.slice(start, start + CHUNK)
-      .map(item => collection.doc(item.id).create(stamp(item.doc))));
-    for (const outcome of settled) {
+    const chunk = items.slice(start, start + CHUNK);
+    const settled = await Promise.allSettled(chunk.map(item => collection.doc(item.id).create(stamp(item.doc))));
+    for (const [index, outcome] of settled.entries()) {
       if (outcome.status === 'fulfilled') result.created += 1;
       else if (outcome.reason?.code === ALREADY_EXISTS) result.skipped += 1;
       else {
         result.failed += 1;
+        result.failedIds.push(chunk[index].id);
         console.error('[reader] bildirim yazılamadı:', outcome.reason?.message);
       }
     }

@@ -41,4 +41,7 @@ export function reportNotice(reporterId, outcome, postId) {
 }
 
 /** Testlerde ve kimlik bilgisi olmayan ortamda: hiçbir şey yazmaz. */
-export const noopNotifier = { reportResolved: async () => {}, readerNotices: async () => {}, questionNotices: async () => {} };
+export const noopNotifier = {
+  reportResolved: async () => {}, readerNotices: async () => {}, questionNotices: async () => {},
+  postNotices: async () => ({ created: 0, skipped: 0, failed: 0, failedIds: [] }), recipientProfiles: async () => new Map(),
+};

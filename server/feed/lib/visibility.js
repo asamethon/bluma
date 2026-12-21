@@ -46,3 +46,12 @@ export const notMuted = (p, v) => `NOT EXISTS (
 /** Senin İçin / etiket / Gündem: herkese açık + canlı + engelsiz + sessiz değil. */
 export const discoverable = (p, u, v) =>
   `${alive(p)} AND ${publicOnly(u)} AND ${notBlocked(`${p}.author_id`, v)} AND ${notMuted(p, v)}`;
+
+/**
+ * Beğenen / yeniden paylaşan sayısı, izleyicinin göreceği listeyle aynı süzgeçten
+ * (services/engagers.js): aynada olmayan (silinmiş) hesaplar ve iki yönlü engel dışarıda.
+ * `table`: post_likes | reposts. Yalnız gönderinin yazarına gösterilir (hydrate.js).
+ */
+export const engagerCount = (table, p, v) => `(SELECT count(*)::int FROM ${table} ec
+    JOIN users ecu ON ecu.id = ec.user_id
+   WHERE ec.post_id = ${p}.id AND ${notBlocked('ec.user_id', v)})`;

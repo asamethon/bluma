@@ -57,4 +57,25 @@ export const firestoreNotifier = {
     await Promise.all(notices.filter(item => item.upsert).map(item => collection.doc(item.id).set(stamp(item.doc))));
     return createOnce(collection, notices.filter(item => !item.upsert), stamp);
   },
+  /** Gönderi etkileşim bildirimleri (lib/postNotices.js): deterministik kimlikle, bir kez. */
+  async postNotices(notices) {
+    return createOnce(adminFirestore().collection('notifications'), notices, doc => ({
+      ...doc,
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    }));
+  },
+  /**
+   * Alıcı başına { language, settings }: push dili `userPushTokens/{uid}.language` (istemci
+   * kaydeder), tercihler `notificationSettings/{uid}`. Tek getAll; belge yoksa alan null.
+   */
+  async recipientProfiles(uids) {
+    const db = adminFirestore();
+    const refs = uids.flatMap(uid => [db.collection('notificationSettings').doc(uid), db.collection('userPushTokens').doc(uid)]);
+    const snapshots = await db.getAll(...refs);
+    return new Map(uids.map((uid, index) => [uid, {
+      settings: snapshots[index * 2].exists ? snapshots[index * 2].data() : null,
+      language: snapshots[index * 2 + 1].exists ? snapshots[index * 2 + 1].data()?.language ?? null : null,
+    }]));
+  },
 };

@@ -16,12 +16,14 @@
 // gecesi değilken. Elle koşu: scripts/loyal-night.js.
 // Dönüm noktaları (PR 4.12): dakikalık turda sync'in tespit ettiği bekleyen eşiklerin bildirimi
 // (services/milestoneDelivery.js). `milestones` bayrağı kapalıyken bekleyenler bildirimsiz kapanır.
+// Gönderi beğeni/paylaşım özetleri (services/postDigest.js): yalnız FEED_NOTICES=1 iken.
 // İzin listesi (PR 4.12b, `noticeAllowlist`): ayarlıysa bu iki tür yalnız listedekilere gider,
 // diğerlerinin satırları bekler (lib/noticeAllowlist.js). `premiere_started` (planlı yayın duyurusu)
 // da listeye bağlı ama bekletilmez (PR 4.12c).
 import { closeExpiredPolls } from './services/chapterRelease.js';
 import { runLoyalNight } from './services/loyalRanking.js';
 import { deliverMilestones } from './services/milestoneDelivery.js';
+import { deliverPostDigests } from './services/postDigest.js';
 import { closeDuePremieres } from './services/premiereClose.js';
 import { cleanupQuestions } from './services/questionAdmin.js';
 import { publishDueChapters } from './services/scheduledPublish.js';
@@ -99,6 +101,20 @@ export async function runMilestoneMinute(context) {
   }
 }
 
+/** Beğeni / yeniden paylaşım özetleri (services/postDigest.js); yalnız FEED_NOTICES=1 iken. */
+export async function runPostNoticesMinute(context) {
+  if (!context.feedNotices) return null;
+  try {
+    const counts = await deliverPostDigests(context);
+    const busy = Object.entries(counts).filter(([, n]) => n).map(([k, n]) => `${k}:${n}`).join(' ');
+    if (busy) console.log(`[jobs] post-notices: ${busy}`);
+    return counts;
+  } catch (error) {
+    console.error('[jobs] post-notices başarısız:', error.message);
+    return null;
+  }
+}
+
 /** `firestore`: Admin Firestore'u döndüren fonksiyon (ilk kullanımda kurulur). */
 export function startMinuteJobs(context) {
   let running = false;
@@ -109,6 +125,7 @@ export function startMinuteJobs(context) {
       await runMinute(context);
       await runPremiereMinute(context);
       await runMilestoneMinute(context);
+      await runPostNoticesMinute(context);
     } finally {
       running = false;
     }

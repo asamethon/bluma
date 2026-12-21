@@ -1,6 +1,6 @@
 # Akış API sözleşmesi (Faz 2 + Faz 3 okuyucu + Faz 4 yazar)
 
-Son gözden geçirme: 11 Aralık 2026, PR 3.15 (`server/feed/routes/*.js` ile uç uca karşılaştırıldı); 12 Aralık: şarkı bildirimi doğrulaması, Yazara Sor (PR 4.10).
+Son gözden geçirme: 11 Aralık 2026, PR 3.15 (`server/feed/routes/*.js` ile uç uca karşılaştırıldı); 12 Aralık: şarkı bildirimi doğrulaması, Yazara Sor (PR 4.10); 21 Aralık: gönderi etkileşim bildirimleri ve beğenenler/yeniden paylaşanlar.
 
 Sunucu: `server/feed` (Express + Postgres). Kurulum ve VPS adımları:
 [server/feed/README.md](../server/feed/README.md), [VPS-KURULUM-FEED.md](VPS-KURULUM-FEED.md) §8.
@@ -154,6 +154,13 @@ Kurallar:
 | `POST` / `DELETE /v1/posts/:id/like` | giriş | `{ "active": true, "count": 89 }` — idempotent |
 | `POST` / `DELETE /v1/posts/:id/repost` | giriş | `{ "active": true, "count": 7 }` — alıntısız paylaşım; alıntılı = `quotedPostId`'li gönderi |
 | `POST /v1/posts/:id/vote` `{ "option": 1 }` | giriş | `{ "options": […], "totalVotes": 129, "myVote": 1 }`; tek oy, değişmez |
+| `GET /v1/posts/:id/likes?cursor=&limit=` | yazar | Beğenenler, en yeni önce: `{ "items": [{ "user": UserRef, "at": "<ISO>", "isFollowing": false }], "nextCursor", "total": 4 }`. Başkası `403 forbidden`, misafir `401`, silinmiş/kaldırılmış gönderi `404 post_not_found`, bozuk imleç `400 bad_cursor`. |
+| `GET /v1/posts/:id/reposts?cursor=&limit=` | yazar | Yeniden paylaşanlar (alıntısız); biçim ve kurallar beğenenlerle aynı. |
+
+**Beğenenler / yeniden paylaşanlar süzgeci:** iki yönlü engel ve aynada olmayan (silinmiş) hesap listede
+yok; sessize alınan kişi listede kalır. `total` aynı süzgeçle sayılır ve **yazarın kendi gönderisinde**
+`counts.likes` / `counts.reposts` (detay, listeler, beğen yanıtındaki `count`) da bu sayıdır; başkasına
+ham sayaç döner (değişmedi). `isFollowing`: yazar o kişiyi takip ediyor mu (FollowButton'ın ilk hâli).
 
 ### Etiket, Teoriler, profil
 
@@ -422,6 +429,38 @@ yazarların satırları işlenir, diğerleri `pending` bekler (plan §12-13; say
 
 Önek istemciye kapalı (`firestore.rules`); test `scripts/tests/milestonePrefixes.rules.test.cjs`. Hesap silme:
 yazarın ve hikâyelerinin satırları gider (`accountPurge.js`).
+
+### Gönderi etkileşim bildirimleri (`FEED_NOTICES=1`)
+
+API biriminin ortamında `FEED_NOTICES=1` (`flags.conf`, /config'e girmez) iken Firestore `notifications`
+dokümanı yazılır; varsayılan kapalı. Kapalıyken liste uçları yine çalışır. Push: push-worker dokümanı
+olduğu gibi gönderir. Kod: `services/postNotices.js` (olay), `services/postDigest.js` (özet),
+`lib/postNotices.js` (kimlik ve metin), `lib/postNoticeCopy.js` (11 dil).
+
+| Tür | Ne zaman | Kimlik | `data` | Dokununca (v4) |
+|---|---|---|---|---|
+| `post_reply` | Gönderine yanıt (yanıtlanan kişiye; 3. seviyede yerleşim kaysa da) | `postReply_<yanıt>_<alıcı>` | `{ postId: <yanıt>, targetPostId }` | yanıt (`/post/<yanıt>`) |
+| `post_quote` | Gönderin alıntılandı | `postQuote_<alıntı>_<alıcı>` | `{ postId: <alıntı>, targetPostId }` | alıntı gönderisi |
+| `post_mention` | Gönderide `@bahsetme` | `postMention_<gönderi>_<alıcı>` | `{ postId }` | bahseden gönderi |
+| `post_like` | Beğeni özeti | `postLikes_<gönderi>_<alıcı>_<tur>` | `{ postId, count }` | gönderin |
+| `post_repost` | Yeniden paylaşım özeti | `postReposts_<gönderi>_<alıcı>_<tur>` | `{ postId, count }` | gönderin |
+
+Ortak alanlar: `userId` alıcı, `senderId` (özette en yeni etkileşen), `senderName`, `senderAvatar`,
+`title`/`message` **alıcının push dilinde** (`userPushTokens/{uid}.language`; yoksa Türkçe), `data.i18n`
+(`notifications.post*Title/Message`, `post*TwoMessage` `{ name, other }`, `post*ManyMessage` `{ name, count }`).
+Aynı kişiye tek olay bildirimi: yanıt > alıntı > bahsetme.
+
+- **Kim almaz:** kendi gönderisine etkileşen; aynada olmayan (silinmiş) hesap; gönderiyi göremeyen
+  (iki yönlü engel, takip etmediği gizli hesap); etkileşeni sessize almış kişi.
+- **Tercihler** (`notificationSettings`): yanıt/alıntı `commentNotifications`, bahsetme
+  `mentionNotifications`, beğeni/paylaşım `likeNotifications`. Kapalıysa doküman `pushSent: true` ile
+  yazılır: listede görünür, push gitmez (bugünkü türlerle aynı anlam).
+- **Özet (beğeni, yeniden paylaşım):** dakikalık iş. Etkileşim 60 sn eskimeden bildirilmez (bu sürede
+  geri alınan HİÇ yazılmaz); aynı gönderiye en çok 30 dk'da bir özet; ilk turda yalnız son 15 dk.
+  Yazılmış özet geri alınmaz. Yanıt, alıntı, bahsetme olay başına ve anında.
+- **Eski istemciler:** `data.route` bilerek yok. 4.0.0 (OTA'sız) ve 3.0.1 türü tanımaz: genel zil
+  ikonu, dokümandaki yazılı metin; dokununca bir yere gitmez (3.0.1'de `/post` rotası yok).
+- Önekler istemciye kapalı (`firestore.rules`); test `scripts/tests/postNoticePrefixes.rules.test.cjs`.
 
 ### Değişmeyenler
 
