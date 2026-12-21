@@ -1872,6 +1872,7 @@
     "engagers": {
       "likes": "Disukai oleh",
       "reposts": "Dibagikan ulang oleh",
+      "people_one": "{{count}} orang",
       "people_other": "{{count}} orang",
       "emptyLikes": "Belum ada yang menyukai",
       "emptyReposts": "Belum ada yang membagikan ulang",

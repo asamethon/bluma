@@ -1872,6 +1872,7 @@
     "engagers": {
       "likes": "Beğenenler",
       "reposts": "Yeniden paylaşanlar",
+      "people_one": "{{count}} kişi",
       "people_other": "{{count}} kişi",
       "emptyLikes": "Henüz beğenen yok",
       "emptyReposts": "Henüz yeniden paylaşan yok",

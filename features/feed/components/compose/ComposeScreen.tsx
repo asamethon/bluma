@@ -63,10 +63,11 @@ export default function ComposeScreen() {
         onCancel={() => router.back()}
         onSubmit={submit}
       />
-      {/* Android edge-to-edge: pencere klavyeyle küçülmez; `resizeInset` gövdeyi klavye kadar daraltır
-          (iOS'ta 0, orada KeyboardAvoidingView). Araç şeridi ve metin klavyenin üstünde kalır. */}
-      <Animated.View style={[styles.root, keyboard.resizeInset]}>
+      {/* KAV dışta kalır: iOS'ta kendi konumunu üst öğeye göre ölçer, araya kap girerse az kalkar.
+          Android edge-to-edge: pencere klavyeyle küçülmez; içteki `resizeInset` gövdeyi klavye kadar
+          daraltır (iOS'ta 0). Araç şeridi ve metin klavyenin üstünde kalır. */}
       <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <Animated.View style={[styles.root, keyboard.resizeInset]}>
         <ScrollView style={styles.root} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <ComposeBody
             body={draft.body}
@@ -117,8 +118,8 @@ export default function ComposeScreen() {
           onTool={onTool}
           length={bodyLength(draft.body)}
         />
-      </KeyboardAvoidingView>
       </Animated.View>
+      </KeyboardAvoidingView>
       <ChapterLinkSheet
         visible={sheet === 'chapter'}
         preferredStoryId={draft.chapterLink?.storyId ?? draft.story?.id ?? null}

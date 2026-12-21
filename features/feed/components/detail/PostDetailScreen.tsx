@@ -35,9 +35,10 @@ export default function PostDetailScreen() {
   let body: React.ReactNode;
   if (thread.hasPost) {
     body = (
-      // Android edge-to-edge: `resizeInset` liste + yanıt çubuğunu klavye kadar daraltır (iOS'ta 0).
-      <Animated.View style={[styles.root, keyboard.resizeInset]}>
+      // KAV dışta kalır: iOS'ta kendi konumunu üst öğeye göre ölçer, araya kap girerse az kalkar.
+      // Android edge-to-edge: içteki `resizeInset` liste + yanıt çubuğunu klavye kadar daraltır (iOS'ta 0).
       <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <Animated.View style={[styles.root, keyboard.resizeInset]}>
         <FlatList
           data={thread.entries}
           keyExtractor={entry => entry.postId}
@@ -52,8 +53,8 @@ export default function PostDetailScreen() {
           keyboardDismissMode="interactive"
         />
         <ReplyBar postId={id} />
+        </Animated.View>
       </KeyboardAvoidingView>
-      </Animated.View>
     );
   } else if (thread.postStatus === 'missing') {
     body = <EmptyState icon="chatbubble-ellipses-outline" title={t('feed.detail.missing')} />;

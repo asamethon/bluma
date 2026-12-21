@@ -1872,6 +1872,7 @@
     "engagers": {
       "likes": "いいねした人",
       "reposts": "リポストした人",
+      "people_one": "{{count}}人",
       "people_other": "{{count}}人",
       "emptyLikes": "まだいいねはありません",
       "emptyReposts": "まだリポストはありません",

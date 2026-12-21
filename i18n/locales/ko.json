@@ -1872,6 +1872,7 @@
     "engagers": {
       "likes": "좋아요한 사람",
       "reposts": "재게시한 사람",
+      "people_one": "{{count}}명",
       "people_other": "{{count}}명",
       "emptyLikes": "아직 좋아요가 없어요",
       "emptyReposts": "아직 재게시한 사람이 없어요",

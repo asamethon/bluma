@@ -1872,6 +1872,7 @@
     "engagers": {
       "likes": "点赞的人",
       "reposts": "转发的人",
+      "people_one": "{{count}} 人",
       "people_other": "{{count}} 人",
       "emptyLikes": "还没有人点赞",
       "emptyReposts": "还没有人转发",
