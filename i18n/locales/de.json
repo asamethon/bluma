@@ -537,7 +537,15 @@
       "authorStories_one": "{{count}} Geschichte",
       "authorStories_other": "{{count}} Geschichten",
       "authorFollowers_one": "{{formatted}} Follower",
-      "authorFollowers_other": "{{formatted}} Follower"
+      "authorFollowers_other": "{{formatted}} Follower",
+      "subscribeText": "Sollen wir dir Bescheid geben, wenn das nächste Kapitel erscheint?",
+      "subscribe": "Benachrichtigen",
+      "subscribeOn": "Wir sagen Bescheid",
+      "subscribedText": "Wir sagen dir Bescheid, sobald ein neues Kapitel erscheint.",
+      "subscribeUpgrade": "Aktiviere Mitteilungen, damit du das nächste Kapitel nicht verpasst.",
+      "subscribeEnable": "Mitteilungen aktivieren",
+      "unsubscribedText": "Du bekommst keine Mitteilungen mehr zu dieser Geschichte.",
+      "subscribeAgain": "Wieder aktivieren"
     },
     "countdown": {
       "upNext": "Als Nächstes",
@@ -1594,7 +1602,12 @@
     "openSettings": "Einstellungen öffnen",
     "later": "Jetzt nicht",
     "bannerTitle": "Benachrichtigungen sind aus",
-    "bannerBody": "Erfahre, wenn Autorinnen und Autoren, denen du folgst, neue Kapitel veröffentlichen oder du eine Antwort oder Nachricht bekommst."
+    "bannerBody": "Erfahre, wenn Autorinnen und Autoren, denen du folgst, neue Kapitel veröffentlichen oder du eine Antwort oder Nachricht bekommst.",
+    "chapterEndTitle": "Sollen wir dir Bescheid geben, wenn das nächste Kapitel erscheint?",
+    "chapterEndSub": "Wir benachrichtigen dich, sobald diese Geschichte ein neues Kapitel bekommt. Du kannst das jederzeit im Menü der Geschichte abschalten.",
+    "chapterEndProvisionalSub": "Unsere Mitteilungen landen gerade still in der Mitteilungszentrale. Aktiviere Mitteilungen, um neue Kapitel auf dem Sperrbildschirm zu sehen.",
+    "settingsRowTitle": "Mitteilungen sind aus",
+    "settingsRowBody": "Verpasse keine neuen Kapitel: Aktiviere sie in den Einstellungen."
   },
   "milestone": {
     "title": "BLUMA 1K",

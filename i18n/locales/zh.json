@@ -537,7 +537,15 @@
       "authorStories_one": "{{count}} 部作品",
       "authorStories_other": "{{count}} 部作品",
       "authorFollowers_one": "{{formatted}} 位关注者",
-      "authorFollowers_other": "{{formatted}} 位关注者"
+      "authorFollowers_other": "{{formatted}} 位关注者",
+      "subscribeText": "下一章发布时要通知你吗？",
+      "subscribe": "通知我",
+      "subscribeOn": "我们会通知你",
+      "subscribedText": "新章节发布时我们会通知你。",
+      "subscribeUpgrade": "开启通知，不错过下一章。",
+      "subscribeEnable": "开启通知",
+      "unsubscribedText": "你将不再收到这部故事的通知。",
+      "subscribeAgain": "重新开启"
     },
     "countdown": {
       "upNext": "下一章",
@@ -1593,7 +1601,12 @@
     "openSettings": "打开设置",
     "later": "暂时不要",
     "bannerTitle": "通知已关闭",
-    "bannerBody": "你关注的作者发布新章节，或你收到回复和私信时，及时告诉你。"
+    "bannerBody": "你关注的作者发布新章节，或你收到回复和私信时，及时告诉你。",
+    "chapterEndTitle": "下一章发布时要通知你吗？",
+    "chapterEndSub": "这个故事更新新章节时，我们会通知你。你可以随时在故事菜单中关闭。",
+    "chapterEndProvisionalSub": "目前我们的通知会静默送达通知中心。开启通知，即可在锁定屏幕上看到新章节。",
+    "settingsRowTitle": "通知已关闭",
+    "settingsRowBody": "不想错过新章节？请在设置中开启通知。"
   },
   "milestone": {
     "title": "BLUMA 1K",

@@ -1,6 +1,7 @@
 import { Button, Sheet, Text } from '@/components/ui';
 import { useTheme } from '@/constants/theme';
 import { useAppSelector } from '@/store/hooks';
+import type { PushPromptReason } from '@/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
@@ -9,7 +10,11 @@ import { answerPushPrompt, finishPushPrompt } from '../services/pushPermission';
 import { pushPromptStyles as styles } from '../styles/pushPromptStyles';
 
 const decline = () => answerPushPrompt(false);
+
 const accept = () => answerPushPrompt(true);
+
+/** Gerekçe → çeviri anahtarı öneki (`pushPrompt.<önek>Title` / `Sub`). */
+const COPY: Record<PushPromptReason, string> = { follow: 'follow', comment: 'comment', chapter_end: 'chapterEnd' };
 
 /**
  * Sistem izni penceresinden ÖNCE gelen kendi kartımız. "Şimdi değil" sistem
@@ -19,10 +24,14 @@ const accept = () => answerPushPrompt(true);
 export function PushPromptSheet() {
   usePushPermissionWatcher();
   const prompt = useAppSelector(state => state.notification.pushPrompt);
-  const blocked = useAppSelector(state => state.notification.pushPermission === 'blocked');
+  const permission = useAppSelector(state => state.notification.pushPermission);
+  const blocked = permission === 'blocked';
   const { colors } = useTheme();
   const { t } = useTranslation();
-  const reason = prompt?.reason ?? 'follow';
+  const copy = COPY[prompt?.reason ?? 'follow'];
+  // iOS geçici izni: bildirimler zaten sessizce geliyor, kart tam izne yükseltmeyi anlatır.
+  const sub = blocked ? 'pushPrompt.blockedHint'
+    : permission === 'provisional' ? 'pushPrompt.chapterEndProvisionalSub' : `pushPrompt.${copy}Sub`;
 
   return (
     <Sheet visible={!!prompt?.open} onClose={decline} onClosed={finishPushPrompt}>
@@ -30,9 +39,9 @@ export function PushPromptSheet() {
         <View style={[styles.iconBox, { backgroundColor: colors.primarySoft }]}>
           <Ionicons name="notifications-outline" size={30} color={colors.primary} />
         </View>
-        <Text variant="title" style={styles.title}>{t(`pushPrompt.${reason}Title`)}</Text>
+        <Text variant="title" style={styles.title}>{t(`pushPrompt.${copy}Title`)}</Text>
         <Text variant="body" tone="textSecondary" style={styles.sub}>
-          {t(blocked ? 'pushPrompt.blockedHint' : `pushPrompt.${reason}Sub`)}
+          {t(sub)}
         </Text>
         <Button
           label={t(blocked ? 'pushPrompt.openSettings' : 'pushPrompt.enable')}

@@ -537,7 +537,15 @@
       "authorStories_one": "작품 {{count}}개",
       "authorStories_other": "작품 {{count}}개",
       "authorFollowers_one": "팔로워 {{formatted}}",
-      "authorFollowers_other": "팔로워 {{formatted}}"
+      "authorFollowers_other": "팔로워 {{formatted}}",
+      "subscribeText": "다음 챕터가 나오면 알려드릴까요?",
+      "subscribe": "알림 받기",
+      "subscribeOn": "알려드릴게요",
+      "subscribedText": "새 챕터가 올라오면 알려드릴게요.",
+      "subscribeUpgrade": "다음 챕터를 놓치지 않도록 알림을 켜 주세요.",
+      "subscribeEnable": "알림 켜기",
+      "unsubscribedText": "이제 이 이야기의 알림을 받지 않아요.",
+      "subscribeAgain": "다시 켜기"
     },
     "countdown": {
       "upNext": "다음 화",
@@ -1593,7 +1601,12 @@
     "openSettings": "설정 열기",
     "later": "나중에",
     "bannerTitle": "알림이 꺼져 있어요",
-    "bannerBody": "팔로우한 작가가 새 챕터를 올리거나 답글, 메시지가 오면 알려드려요."
+    "bannerBody": "팔로우한 작가가 새 챕터를 올리거나 답글, 메시지가 오면 알려드려요.",
+    "chapterEndTitle": "다음 챕터가 나오면 알려드릴까요?",
+    "chapterEndSub": "이 이야기에 새 챕터가 올라오면 알림을 보내드릴게요. 이야기 메뉴에서 언제든 끌 수 있어요.",
+    "chapterEndProvisionalSub": "지금은 알림이 알림 센터에 조용히 전달되고 있어요. 잠금 화면에서 새 챕터를 보려면 알림을 켜 주세요.",
+    "settingsRowTitle": "알림이 꺼져 있어요",
+    "settingsRowBody": "새 챕터 소식을 받으려면 설정에서 알림을 켜 주세요."
   },
   "milestone": {
     "title": "BLUMA 1K",

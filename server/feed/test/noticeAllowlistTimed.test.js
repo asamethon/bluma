@@ -17,8 +17,9 @@ const notifier = {
   questionNotices: async list => { sent.push(...list); },
 };
 const settle = () => new Promise(resolve => setImmediate(resolve));
-const noViews = { collection: () => ({ doc: () => ({ collection: () => ({ where: () => ({ limit: () => ({
-  select: () => ({ get: async () => ({ docs: [] }) }) }) }) }) }) }) };
+const emptyQuery = { where: () => emptyQuery, limit: () => emptyQuery, select: () => emptyQuery,
+  get: async () => ({ docs: [] }) };
+const noViews = { collection: () => ({ doc: () => ({ collection: () => emptyQuery }) }) };
 const ids = () => sent.map(notice => notice.id).sort();
 
 before(async () => {

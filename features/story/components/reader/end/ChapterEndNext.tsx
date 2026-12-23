@@ -5,6 +5,7 @@ import { trackChapterEndNext } from '../../../services/readerEvents';
 import { CountdownCard } from '../../countdown/CountdownCard';
 import type { ReaderChaptersState, ReaderColors } from '../types';
 import { ChapterEndNav } from './ChapterEndNav';
+import { ChapterEndNotify } from './ChapterEndNotify';
 
 type Props = {
   story: Story;
@@ -18,6 +19,7 @@ type Props = {
  * Bölüm sonunda sıradaki bölüm: plan bu bölümün hemen ardındaysa ve süre
  * dolmadıysa CountdownCard; süre dolunca (bölüm listede) sonraki bölüm kartına
  * döner. Süre dolup bölüm henüz gelmediyse geri sayım kartı "birazdan" der.
+ * Geri sayım yoksa bitmemiş hikâyede "Yeni bölüm gelince haber verelim mi?".
  */
 export function ChapterEndNext({ story, colors, chapters, index, extras }: Props) {
   const countdown = useChapterCountdown({
@@ -42,6 +44,7 @@ export function ChapterEndNext({ story, colors, chapters, index, extras }: Props
           onToggleReminder={() => countdown.toggleReminder('chapter_end')}
         />
       )}
+      <ChapterEndNotify story={story} colors={colors} countdownShown={showCountdown} />
       <ChapterEndNav
         colors={colors}
         next={chapters.hasNext && !showCountdown ? link(index + 1) : null}
