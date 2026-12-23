@@ -1,0 +1,30 @@
+# EN (en-US) sürümü: Max'in profilinde "Ask Max a question", soru yazılmış, "Hide my name" açık. Gönderilmez.
+# İngilizce arayüzde alan otomatik odaklanır ve klavye açılır. Simülatörün donanım klavyesi Mac'in Türkçe
+# düzenini izlediği için yazma bozuluyor: metni capture.sh simctl pbcopy ile panoya koyar
+# (goldie-v4/pasteboard/v4en-questions.txt), akış sistem "Paste" menüsünden yapıştırır.
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://user/demo_mert" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "you can ask anonymously" }, timeoutMs: 20000 }
+  - wait: 2500
+  - echo: "Soru kutusu satırındaki Ask düğmesi"
+  - tool: gesture-tap
+    args: { x: 0.877, y: 0.455 }
+  - wait: 1500
+  - echo: "Odaklı soru alanına yeniden dokun: Paste / AutoFill menüsü"
+  - tool: gesture-tap
+    args: { x: 0.3, y: 0.35 }
+  - wait: 900
+  - echo: "Paste"
+  - tool: gesture-tap
+    args: { x: 0.135, y: 0.38 }
+  - wait: 1000
+  - echo: "Alan dışına dokun: klavye kapanır, sayfa alta iner"
+  - tool: gesture-tap
+    args: { x: 0.9, y: 0.473 }
+  - wait: 900
+  - echo: "Hide my name anahtarı"
+  - tool: gesture-tap
+    args: { x: 0.91, y: 0.834 }
+  - wait: 1200
