@@ -221,15 +221,18 @@ operasyon kaydına ekleyin; yalnızca “son grup” ifadesine güvenmeyin.
 > `store-runtimes.json`'dan çıkarıldı (dökümleri `scripts/ota/fingerprints/`'te
 > duruyor); 33/26 alınınca aşağıdaki "1. Kayıt" yeniden yapılır. TestFlight
 > 4.0.0 (32) `v4/native`'den çıkan OTA'ları artık almaz; 33'e güncellenmeli.
+> (Tarihî not: 33/26 da yerini **34/28**'e bıraktı; güncel değerler hemen aşağıda.)
 
 v4 4.0.0 production build'leri mağazada değil, TestFlight / iç testte:
-iOS **4.0.0 (33)**, Android **4.0.0 (26)** (runtime'lar yukarıda). Bu build'ler
+iOS **4.0.0 (34)**, Android **4.0.0 (28)**; runtime'lar iOS
+`8ee9e651347a45ab48efbe28fa39dfbe82319658`, Android
+`e55572d6971326f73f4d183ed647468375edf245`. Bu build'ler
 `production` kanalında; 4.0.0 production OTA'larını buradan alır.
 3.0.1'in production OTA'ları (iOS `0e6c0a0d…`, Android `6faea22a…`) aynı
 `production` dalında yaşar ve bu akıştan etkilenmez:
 
 - **Runtime ayrı.** Bir EAS Update yalnız aynı runtime'ı taşıyan build'e iner.
-  v4 paketi `303f4f88`/`b7ea766f` ile yüklenir; 3.0.1 binary'leri onu hiç görmez.
+  v4 paketi `8ee9e651`/`e55572d6` ile yüklenir; 3.0.1 binary'leri onu hiç görmez.
 - **Kayıt platform başına liste.** `scripts/ota/store-runtimes.json` 3.0.1 ve
   4.0.0'ı birlikte tutar. `publish --channel production-candidate` paketin
   fingerprint'ini listede arar; v4 dalından çıkan paket yalnız 4.0.0 ile eşleşir.
@@ -292,15 +295,15 @@ yarn ota:promote --group CANDIDATE_GROUP_UUID --store-build 4.0.0 --percentage 1
 ```
 
 Promote'un döndürdüğü production grup UUID'sini **v4'ün sağlam grubu** olarak
-ayrı yazın (3.0.1'inkiyle karıştırmayın). TestFlight 4.0.0 (33) ve Android
-4.0.0 (26), sonraki soğuk açılışta paketi alır (splash'te ≤4 sn bekler; yetişmezse
+ayrı yazın (3.0.1'inkiyle karıştırmayın). TestFlight 4.0.0 (34) ve Android
+4.0.0 (28), sonraki soğuk açılışta paketi alır (splash'te ≤4 sn bekler; yetişmezse
 bir sonraki açılışta). Mağaza yayınından (~22 Aralık)
 sonra v4 yayınları da `--percentage 10` ile başlar ve `rollout --store-build
 4.0.0` ile artırılır.
 
-### 2b. TestFlight 4.0.0 (33) kontrolü (native açılış)
+### 2b. TestFlight 4.0.0 (34) kontrolü (native açılış)
 
-1. 33'ü kur, bir kez aç-kapat (ilk açılış yalnız `bluma.ota.lastLaunchedUpdate` kaydı yapar).
+1. 34'ü kur, bir kez aç-kapat (ilk açılış yalnız `bluma.ota.lastLaunchedUpdate` kaydı yapar).
 2. Görünür küçük bir değişiklikle aday yayınla + `promote` (yukarıdaki 2. adım).
 3. Uygulamayı app switcher'dan tamamen kapat, Wi-Fi'de aç: splash en fazla ~4 sn
    kalmalı, uygulama **doğrudan yeni paketle** açılmalı; "Yeni sürüm yükleniyor"
@@ -317,11 +320,12 @@ sonra v4 yayınları da `--percentage 10` ile başlar ve `rollout --store-build
 ### 3. Geri alma (yalnız 4.0.0)
 
 ```bash
-# Önceki sağlam v4 grubu varsa ona dönün:
-yarn ota:rollback --group GOOD_V4_PRODUCTION_GROUP_UUID --store-build 4.0.0 --message "v4: geri alındı"
-# İlk v4 OTA'sıysa (sağlam grup yok) binary'deki pakete dönün, platform başına:
-yarn ota:embedded --platform ios --runtime 303f4f8876649d3b3904d45ef16d5b9f507641ea --message "v4: gömülü pakete dönüş"
-yarn ota:embedded --platform android --runtime b7ea766f26b01b51e3144950950997447eb9b8d9 --message "v4: gömülü pakete dönüş"
+# Önceki sağlam v4 production grubuna dönün (platform başına ayrı grup):
+yarn ota:rollback --group GOOD_V4_IOS_PRODUCTION_GROUP_UUID --platform ios --store-build 4.0.0 --message "v4: geri alındı"
+yarn ota:rollback --group GOOD_V4_ANDROID_PRODUCTION_GROUP_UUID --platform android --store-build 4.0.0 --message "v4: geri alındı"
+# Sağlam grup yoksa ya da o da sorunluysa binary'deki pakete dönün, platform başına:
+yarn ota:embedded --platform ios --runtime 8ee9e651347a45ab48efbe28fa39dfbe82319658 --message "v4: gömülü pakete dönüş"
+yarn ota:embedded --platform android --runtime e55572d6971326f73f4d183ed647468375edf245 --message "v4: gömülü pakete dönüş"
 ```
 
 Bu komutlar yalnız 4.0.0 runtime'ına yazar; 3.0.1 kullanıcıları etkilenmez.
