@@ -24,8 +24,10 @@ export interface ListState {
   error: string | null;
   /** Son sayfa geldi (nextCursor null). */
   exhausted: boolean;
-  /** Listedeki en yeni öğenin zamanı: new-count'un `since`'i. */
+  /** Listedeki en yeni öğenin zamanı. */
   newestAt: string | null;
+  /** Listenin baştan yüklendiği / yenilendiği an (sunucu saati); sonraki sayfalar değiştirmez. */
+  loadedAt: string | null;
 }
 
 interface FeedState {
@@ -40,8 +42,16 @@ interface FeedState {
 const initialState: FeedState = { posts: {}, items: {}, lists: {}, newCounts: {}, scrolled: {} };
 
 export const emptyList: ListState = {
-  keys: [], cursor: null, status: 'idle', error: null, exhausted: false, newestAt: null,
+  keys: [], cursor: null, status: 'idle', error: null, exhausted: false, newestAt: null, loadedAt: null,
 };
+
+/**
+ * new-count'un `since`'i: en yeni öğe ile yükleme anının büyüğü. Skor sıralı
+ * listede en yeni olay kartı ilk sayfanın dışında kalabilir; yalnız `newestAt`
+ * kullanılsa balon her yenilemeden sonra geri gelirdi.
+ */
+export const newSince = ({ newestAt, loadedAt }: ListState) =>
+  (newestAt && loadedAt && loadedAt > newestAt ? loadedAt : newestAt);
 
 const itemTime = (item: FeedItem) =>
   item.type === 'repost' ? item.at : item.type === 'board' ? item.board.createdAt : item.post.createdAt;
@@ -89,6 +99,7 @@ const feedSlice = createSlice({
       // ISO zamanları metin olarak karşılaştırılabilir. Yenilemede baştan hesaplanır.
       list.newestAt = page.items.map(itemTime).reduce<string | null>(
         (max, time) => (!max || time > max ? time : max), mode === 'more' ? list.newestAt : null);
+      if (mode !== 'more') list.loadedAt = page.loadedAt ?? null;
       list.cursor = page.nextCursor;
       list.exhausted = !page.nextCursor;
       list.status = 'idle';

@@ -29,6 +29,14 @@ export interface RequestOptions {
   query?: Query;
   /** required: token yoksa istek atılmaz. */
   auth?: 'optional' | 'required';
+  /** Başarılı yanıtın sunucu saati (`Date` başlığı, ISO); başlık yoksa null. */
+  onServerTime?: (iso: string | null) => void;
+}
+
+/** Cihaz saati şaşabildiği için sunucununki okunur; saniye hassasiyetinde, aşağı yuvarlı. */
+function serverTime(response: Response): string | null {
+  const time = Date.parse(response.headers.get('date') ?? '');
+  return Number.isNaN(time) ? null : new Date(time).toISOString();
 }
 
 export function buildUrl(baseUrl: string, path: string, query?: Query): string {
@@ -81,6 +89,7 @@ export function createFeedHttp({ baseUrl, getToken, fetchImpl = fetch, timeoutMs
       const code = (payload as { error?: unknown } | null)?.error;
       throw new FeedApiError(response.status, typeof code === 'string' ? code : 'http_error');
     }
+    options.onServerTime?.(serverTime(response));
     return payload as T;
   };
 }

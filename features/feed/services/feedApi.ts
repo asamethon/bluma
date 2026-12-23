@@ -24,7 +24,12 @@ const enc = encodeURIComponent;
 const RESOLVE_PATH = { post: 'posts', question: 'questions', premiere_message: 'premiere-messages' } as const;
 
 export const feedApi = {
-  forYou: (query: PageQuery) => request<Page>('GET', '/v1/feed/for-you', { query }),
+  /** `loadedAt`: skor sıralı listede en yeni öğe ilk sayfada olmayabilir; balon sorgusu bunu da kullanır. */
+  async forYou(query: PageQuery): Promise<Page> {
+    let loadedAt: string | null = null;
+    const page = await request<Page>('GET', '/v1/feed/for-you', { query, onServerTime: iso => { loadedAt = iso; } });
+    return { ...page, loadedAt };
+  },
   following: (query: PageQuery) => request<Page>('GET', '/v1/feed/following', { query, ...required }),
   newCount: (tab: FeedTab, since: string) =>
     request<NewCount>('GET', '/v1/feed/new-count', { query: { tab, since }, ...required }),

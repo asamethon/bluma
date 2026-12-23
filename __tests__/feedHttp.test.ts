@@ -33,6 +33,16 @@ describe('feedHttp', () => {
     await expect(request('POST', '/v1/a')).rejects.toMatchObject({ status: 409, code: 'already_voted' });
   });
 
+  it('onServerTime: Date başlığı ISO olarak; başlık yoksa null', async () => {
+    const seen: (string | null)[] = [];
+    for (const date of ['Thu, 24 Dec 2026 04:00:00 GMT', null]) {
+      const response = { ...json(200, {}), headers: { get: () => date } } as unknown as Response;
+      const request = createFeedHttp({ baseUrl: 'https://x', getToken: async () => null, fetchImpl: (async () => response) as unknown as typeof fetch });
+      await request('GET', '/v1/a', { onServerTime: iso => seen.push(iso) });
+    }
+    expect(seen).toEqual(['2026-12-24T04:00:00.000Z', null]);
+  });
+
   it('ağ hatası ve eksik adres ayrı kodlarla döner', async () => {
     const failing = createFeedHttp({ baseUrl: 'https://x', getToken: async () => null, fetchImpl: (async () => { throw new TypeError('offline'); }) as unknown as typeof fetch });
     await expect(failing('GET', '/v1/a')).rejects.toEqual(new FeedApiError(0, 'network'));
