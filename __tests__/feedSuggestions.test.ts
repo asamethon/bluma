@@ -14,17 +14,17 @@ describe('interleaveSuggestions', () => {
   it('az içerikte (1 öğe) öğeden sonra', () => {
     expect(interleaveSuggestions(keys(1), S)).toEqual(['p:0', 's:p:x']);
   });
-  it('2. öğeden sonra, ardından her 5 öğede bir', () => {
-    const rows = interleaveSuggestions(keys(12), S);
-    expect(rows.indexOf('s:p:x')).toBe(2);
-    expect(rows.indexOf('s:p:y')).toBe(8);
-    expect(rows.indexOf('s:p:z')).toBe(14);
+  it('4. öğeden sonra, ardından her 8 öğede bir', () => {
+    const rows = interleaveSuggestions(keys(20), S);
+    expect(rows.indexOf('s:p:x')).toBe(4);
+    expect(rows.indexOf('s:p:y')).toBe(13);
+    expect(rows.indexOf('s:p:z')).toBe(22);
   });
   it('öneri bitince listeyi bozmaz', () => {
     expect(interleaveSuggestions(keys(12), ['s:p:x']).filter(k => k.startsWith('s:'))).toEqual(['s:p:x']);
   });
   it('slot sayısı serpiştirmeyle aynı', () => {
-    for (const n of [0, 1, 2, 3, 7, 12, 30]) {
+    for (const n of [0, 1, 3, 4, 5, 11, 12, 20, 30]) {
       const many = Array.from({ length: 20 }, (_, i) => `s:p:${i}`);
       expect(interleaveSuggestions(keys(n), many).length - n).toBe(suggestionSlots(n));
     }

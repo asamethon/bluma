@@ -236,6 +236,7 @@ npx knip --directory server/feed
 | `MEDIA_ORIGIN` | `https://blumaimg.d4tecompany.com/` | Gönderi görseli yalnız bu önekle kabul edilir |
 | `FOR_YOU_WINDOW_HOURS` | `72` | Senin İçin'in ilk (taze) bölümü |
 | `FOR_YOU_FALLBACK_DAYS` | `30` | Taze bölüm bitince akış bu güne kadar eskilerle sürer |
+| `EVENT_WEIGHT` | `0.25` | Senin İçin'de otomatik olay kartlarının (yeni bölüm/hikâye, tamamlandı) skor çarpanı; kullanıcı gönderisi 1 |
 | `YOUTUBE_API_KEY` | — | YouTube Data API v3 anahtarı (VPS IP'siyle kısıtlı). Yoksa `GET /v1/songs/:id/youtube` 503, YouTube işleri atlanır |
 | `YOUTUBE_DAILY_SEARCH_LIMIT` | `100` | Günlük `search.list` sayısı (100 birim/arama; 10.000 birimlik kotanın tamamı) |
 

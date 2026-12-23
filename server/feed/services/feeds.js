@@ -8,6 +8,8 @@ import { followingItemsSql, hydrateItems } from './items.js';
  * Senin İçin: herkese açık kök gönderiler ve olay kartları, iki bölüm:
  *   0) son 72 saat, skora göre
  *   1) 72 saat - 30 gün arası, aynı formülle (sessiz günlerde akış bitmesin)
+ * Olay kartlarının skoru EVENT_WEIGHT ile çarpılır ve hikâye başına yalnız en
+ * yenisi kalır (event_rank); ikisi de alt sorguda, `asOf`a göre: sayfalar kaymaz.
  * Tek sorgu, tek imleç: (bölüm, skor, id) sırası bölüm sınırında kesintisiz.
  * 30 günde de az içerik varsa liste erken biter; istemci az içerik hâlini gösterir.
  */
@@ -18,14 +20,17 @@ export async function forYou(db, viewer, { cursor: raw, limit }) {
   const { rows } = await db.query(
     `SELECT c.id, c.seg, c.score FROM (
        SELECT p.id, ${scoreSql('p', '$2::timestamptz')} AS score,
-              CASE WHEN p.created_at > $2::timestamptz - make_interval(hours => $3) THEN 0 ELSE 1 END AS seg
+              CASE WHEN p.created_at > $2::timestamptz - make_interval(hours => $3) THEN 0 ELSE 1 END AS seg,
+              CASE WHEN p.kind = 'event' THEN row_number() OVER (
+                PARTITION BY p.kind, p.story_id ORDER BY p.created_at DESC, p.id DESC) ELSE 1 END AS event_rank
          FROM posts p LEFT JOIN users u ON u.id = p.author_id
         WHERE p.depth = 0
           AND p.created_at > $2::timestamptz - make_interval(days => $4)
           AND p.created_at <= $2::timestamptz
           AND ${discoverable('p', 'u', '$1')}) c
-      WHERE $5::int IS NULL OR c.seg > $5::int
-         OR (c.seg = $5::int AND (c.score, c.id) < ($6::float8, $7::bigint))
+      WHERE c.event_rank = 1
+        AND ($5::int IS NULL OR c.seg > $5::int
+          OR (c.seg = $5::int AND (c.score, c.id) < ($6::float8, $7::bigint)))
       ORDER BY c.seg, c.score DESC, c.id DESC
       LIMIT $8`,
     [viewer, asOf, FOR_YOU_WINDOW_HOURS, FOR_YOU_FALLBACK_DAYS, cursor?.seg ?? null, cursor?.s ?? null,

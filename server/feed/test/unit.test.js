@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { decodeCursor, encodeCursor } from '../lib/cursor.js';
-import { forYouScore } from '../lib/ranking.js';
+import { EVENT_WEIGHT, forYouScore } from '../lib/ranking.js';
 import { chapterPosition } from '../lib/serialize.js';
 import { extractMentions, extractTags, normalizeTag } from '../lib/text.js';
 import { parseNewPost } from '../lib/validate.js';
@@ -69,6 +69,13 @@ describe('sıralama', () => {
     assert.equal(forYouScore({ likes: 0, replies: 0, reposts: 0 }, 0), 1 / 2 ** 1.5);
     assert.ok(forYouScore({ likes: 10, replies: 2, reposts: 1 }, 10) > forYouScore({ likes: 0, replies: 0, reposts: 0 }, 0));
     assert.ok(forYouScore({ likes: 3, replies: 0, reposts: 0 }, 48) < forYouScore({ likes: 0, replies: 0, reposts: 0 }, 1));
+  });
+  it('olay kartı EVENT_WEIGHT ile çarpılır: aynı yaşta etkileşimsiz gönderi üstte', () => {
+    const quiet = { likes: 0, replies: 0, reposts: 0 };
+    assert.equal(EVENT_WEIGHT, 0.25);
+    for (const age of [0, 1, 71, 700]) {
+      assert.equal(forYouScore({ ...quiet, kind: 'event' }, age), forYouScore(quiet, age) * EVENT_WEIGHT);
+    }
   });
   it('imleç gidiş-dönüş, bozuğu 400', () => {
     assert.deepEqual(decodeCursor(encodeCursor({ s: 0.1 + 0.2, id: 7 }), { s: 'number', id: 'number' }), { s: 0.1 + 0.2, id: 7 });

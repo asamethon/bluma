@@ -1,7 +1,7 @@
 /**
- * Senin İçin'e serpiştirilen hikâye öneri kartları (docs/V4-KODLAMA-PLANI.md:
- * "her 5-6 gönderide bir, istemcide mevcut keşif verisinden"). Saf: hikâye
- * havuzu ve sıralama arayan tarafından verilir.
+ * Senin İçin'e serpiştirilen hikâye öneri kartları (istemcide, mevcut keşif
+ * verisinden; aralık aşağıda). Saf: hikâye havuzu ve sıralama arayan
+ * tarafından verilir.
  *
  * Satır anahtarı `s:<neden>:<hikâye>`; neden `r` (zevkine göre) ya da `p`
  * (popüler). Anahtar hikâyeye bağlı olduğundan sayfa eklendikçe kart yer
@@ -13,9 +13,9 @@ export type SuggestionReason = 'r' | 'p';
 export type Suggestion = { story: Story; reason: SuggestionReason };
 
 const PREFIX = 's:';
-/** İlk kart ikinci öğeden sonra (az içerikte de görünsün), sonra her 5 öğede bir. */
-const FIRST_AFTER = 2;
-const EVERY = 5;
+/** İlk kart 4. öğeden sonra (daha kısa listede sonda), sonra her 8 öğede bir. */
+const FIRST_AFTER = 4;
+const EVERY = 8;
 
 export const suggestionKey = ({ story, reason }: Suggestion) => `${PREFIX}${reason}:${story.id}`;
 export const isSuggestionKey = (key: string) => key.startsWith(PREFIX);
@@ -52,7 +52,7 @@ export function pickSuggestions(input: {
 }
 
 /**
- * Öneri anahtarlarını listeye serpiştirir: 2. öğeden sonra, ardından her 5
+ * Öneri anahtarlarını listeye serpiştirir: 4. öğeden sonra, ardından her 8
  * öğede bir. Liste boşsa da bir kart çıkar (az içerik hâli).
  */
 export function interleaveSuggestions(keys: string[], suggestionKeys: string[]): string[] {

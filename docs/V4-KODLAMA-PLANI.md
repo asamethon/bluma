@@ -49,7 +49,7 @@ Engelleme bugün Firestore'daysa orada kalır ve Postgres'e yansıtılır; Akı�
   - `POST /presence/:storyId` (şu an okuyor), `GET /presence?storyIds=`
   - `GET|POST /premiere/:chapterId/messages`
   - `POST /questions`, `GET /questions/inbox`, `POST /questions/:id/answer|delete`
-- **Sıralama ("Senin İçin"):** makine öğrenmesi yok. `skor = (beğeni + 2·yanıt + yeniden paylaşım + 1) / (yaş_saat + 2)^1.5`, son 72 saat, sessize alınan ve engellenenler süzülür. Hikâye öneri kartları (her 5-6 gönderide bir) istemcide mevcut keşif verisinden araya eklenir.
+- **Sıralama ("Senin İçin"):** makine öğrenmesi yok. `skor = (beğeni + 2·yanıt + yeniden paylaşım + 1) / (yaş_saat + 2)^1.5` (olay kartında × `EVENT_WEIGHT`, hikâye başına en yeni olay), son 72 saat, sessize alınan ve engellenenler süzülür. Hikâye öneri kartları (4. öğeden sonra, ardından her 8 öğede bir) istemcide mevcut keşif verisinden araya eklenir.
 - **"Takip":** kronolojik, `follows` JOIN, imleçli sayfalama.
 - **Canlılık:** gönderi başına dinleyici yok. Akış ekranı açıkken 45 saniyede bir `new-count`; balon yalnızca liste kaydırılmışken görünür (tasarım notu). Prömiyer sohbeti, oda açıkken 4 saniyede bir yoklar. SSE gerekirse sonra.
 - **Spoiler kalkanı istemcide:** sunucu gönderinin `chapterLink`'ini (hikâye + bölümün kalıcı kimliği, sıra numarası değil; bkz. Faz 1 bölüm kimliği düzeltmesi) döner; örtüye istemci, cihazdaki okuma ilerlemesine bakarak karar verir. Okuma ilerlemesi Postgres'e kopyalanmaz.
