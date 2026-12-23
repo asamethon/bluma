@@ -97,4 +97,30 @@ describe('Senin İçin: olay kartları', () => {
       await pool.query("DELETE FROM posts WHERE event_key LIKE '%:canli%'");
     }
   });
+
+  it('balon akışta görüneni sayar: hikâye başına tek olay, gönderiler tek tek; Takip değişmez', async () => {
+    const countOf = async (tab, hours = 48) => {
+      const since = new Date(Date.now() - hours * 3600_000).toISOString();
+      return (await api.call('GET', `/v1/feed/new-count?tab=${tab}&since=${since}`, { as: 'ali' })).body;
+    };
+    await seed.follow(pool, 'ali', 'mert');
+    for (const [name, hours] of [['a', 5], ['b', 3], ['c', 1]]) await event('s1', name, hours);
+    await event('s2', 'a', 2);
+    await userPost(1); await userPost(4);
+    const forYouCount = await countOf('for_you');
+    assert.equal(forYouCount.count, 4);
+    assert.equal(forYouCount.count, (await feedIds()).length);
+    assert.deepEqual(forYouCount.authors.map(a => a.id).sort(), ['ece', 'mert']);
+    assert.equal((await countOf('for_you', 2.5)).count, 3, 's1 + s2 + 1 gönderi');
+    // Takip: mert'in 4 olayı da ayrı sayılır (ece takip edilmiyor).
+    assert.equal((await countOf('following')).count, 4);
+  });
+
+  it('99 sınırı tekilleştirmeden sonra uygulanır', async () => {
+    for (let i = 0; i < 120; i++) await event('s1', `n${i}`, 1);
+    await userPost(2);
+    const since = new Date(Date.now() - 48 * 3600_000).toISOString();
+    const body = (await api.call('GET', `/v1/feed/new-count?since=${since}`, { as: 'ali' })).body;
+    assert.deepEqual([body.count, body.capped], [2, false]);
+  });
 });

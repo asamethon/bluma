@@ -1,6 +1,6 @@
 // Senin İçin, Takip ve yeni gönderi sayısı.
 import { decodeCursor, encodeCursor } from '../lib/cursor.js';
-import { FOR_YOU_FALLBACK_DAYS, FOR_YOU_WINDOW_HOURS, scoreSql } from '../lib/ranking.js';
+import { FOR_YOU_FALLBACK_DAYS, FOR_YOU_WINDOW_HOURS, eventRankSql, scoreSql } from '../lib/ranking.js';
 import { discoverable } from '../lib/visibility.js';
 import { followingItemsSql, hydrateItems } from './items.js';
 
@@ -21,8 +21,7 @@ export async function forYou(db, viewer, { cursor: raw, limit }) {
     `SELECT c.id, c.seg, c.score FROM (
        SELECT p.id, ${scoreSql('p', '$2::timestamptz')} AS score,
               CASE WHEN p.created_at > $2::timestamptz - make_interval(hours => $3) THEN 0 ELSE 1 END AS seg,
-              CASE WHEN p.kind = 'event' THEN row_number() OVER (
-                PARTITION BY p.kind, p.story_id ORDER BY p.created_at DESC, p.id DESC) ELSE 1 END AS event_rank
+              ${eventRankSql('p')} AS event_rank
          FROM posts p LEFT JOIN users u ON u.id = p.author_id
         WHERE p.depth = 0
           AND p.created_at > $2::timestamptz - make_interval(days => $4)
@@ -68,6 +67,7 @@ const NEW_COUNT_CAP = 99;
 
 /**
  * Liste başından bu yana gelenler (balon için). Kendi gönderilerin sayılmaz.
+ * Senin İçin'de akış gibi hikâye başına yalnız en yeni olay kartı sayılır.
  * `since`: istemcinin elindeki en yeni öğenin zamanı (ISO).
  */
 export async function newCount(db, viewer, { tab, since }) {
@@ -78,11 +78,14 @@ export async function newCount(db, viewer, { tab, since }) {
        SELECT actor_id AS author_id, ts FROM items
         WHERE ts > $2::timestamptz AND actor_id IS DISTINCT FROM $1
         ORDER BY ts DESC LIMIT ${NEW_COUNT_CAP}`
-    : `SELECT p.author_id, p.created_at AS ts FROM posts p LEFT JOIN users u ON u.id = p.author_id
-        WHERE p.depth = 0 AND p.created_at > $2::timestamptz AND p.author_id IS DISTINCT FROM $1
-          AND p.created_at > now() - make_interval(hours => ${FOR_YOU_WINDOW_HOURS})
-          AND ${discoverable('p', 'u', '$1')}
-        ORDER BY p.created_at DESC LIMIT ${NEW_COUNT_CAP}`;
+    : `SELECT c.author_id, c.ts FROM (
+         SELECT p.author_id, p.created_at AS ts, ${eventRankSql('p')} AS event_rank
+           FROM posts p LEFT JOIN users u ON u.id = p.author_id
+          WHERE p.depth = 0 AND p.created_at > $2::timestamptz AND p.author_id IS DISTINCT FROM $1
+            AND p.created_at > now() - make_interval(hours => ${FOR_YOU_WINDOW_HOURS})
+            AND ${discoverable('p', 'u', '$1')}) c
+        WHERE c.event_rank = 1
+        ORDER BY c.ts DESC LIMIT ${NEW_COUNT_CAP}`;
   const { rows } = await db.query(sql, [viewer, sinceDate]);
   // Balon avatarları: en yeni 3 farklı kişi.
   const authorIds = [...new Set(rows.map(row => row.author_id).filter(Boolean))].slice(0, 3);
