@@ -22,5 +22,12 @@ export const scoreSql = (p, asOf) => `(CASE WHEN ${p}.kind = 'event' THEN ${EVEN
   * (${p}.likes_count + 2 * ${p}.replies_count + ${p}.reposts_count + 1)::float8
   / power(greatest(extract(epoch FROM (${asOf} - ${p}.created_at)), 0) / 3600.0 + 2, 1.5))`;
 
+/**
+ * Hikâye başına tek olay kartı: 1 = görünür (kullanıcı gönderisi hep 1; olayda
+ * hikâyenin en yenisi). Senin İçin ve balon sayımı aynı kuralı buradan alır.
+ */
+export const eventRankSql = p => `CASE WHEN ${p}.kind = 'event' THEN row_number() OVER (
+  PARTITION BY ${p}.kind, ${p}.story_id ORDER BY ${p}.created_at DESC, ${p}.id DESC) ELSE 1 END`;
+
 /** Etiket sayfası "Popüler": yaşsız etkileşim toplamı. */
 export const engagementSql = p => `(${p}.likes_count + 2 * ${p}.replies_count + ${p}.reposts_count)`;
