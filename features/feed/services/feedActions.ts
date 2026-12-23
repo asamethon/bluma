@@ -6,8 +6,8 @@
  */
 import { store } from '@/store';
 import {
-  type LoadMode, listFailed, listReceived, listRequested, listKeysRestored, newCountCleared, newCountReceived, pollSet,
-  pollWithVote, postPrepended, postUpserted, postsRemoved, reactionApplied, reactionSettled, scrollChanged,
+  type LoadMode, listFailed, listReceived, listRequested, listKeysRestored, newCountCleared, newCountReceived, newSince,
+  pollSet, pollWithVote, postPrepended, postUpserted, postsRemoved, reactionApplied, reactionSettled, scrollChanged,
 } from '@/store/slices/feedSlice';
 import { logger } from '@/utils/logger';
 import type { FeedTab, NewPostInput, Page, Post, ReportReason } from '../types';
@@ -142,11 +142,12 @@ export const feedActions = {
   },
 
   /**
-   * Yeni gönderi yoklaması: listedeki en yeni öğeden bu yana. Liste başındaysan
+   * Yeni gönderi yoklaması: en yeni öğeden ve son yüklemeden bu yana (newSince). Liste başındaysan
    * balon çıkmaz, liste sessizce yenilenir. Hata yutulur (bir sonraki yoklama).
    */
   async refreshNewCount(tab: FeedTab) {
-    const since = store.getState().feed.lists[tabList(tab)]?.newestAt;
+    const list = store.getState().feed.lists[tabList(tab)];
+    const since = list && newSince(list);
     if (!since) return;
     try {
       const value = await feedApi.newCount(tab, since);

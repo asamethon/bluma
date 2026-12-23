@@ -123,6 +123,8 @@ export type FeedItem =
 export interface Page<T = FeedItem> {
   items: T[];
   nextCursor: string | null;
+  /** Yanıtın sunucu saati (yalnız Senin İçin; feedApi ekler, gövdede gelmez). */
+  loadedAt?: string | null;
 }
 
 export interface NewCount {
