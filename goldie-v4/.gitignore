@@ -1,0 +1,10 @@
+# Üretilen/yerel dosyalar: yeniden üretilir, depoya girmez.
+raw/
+raw-en/
+rec/*.mp4
+*/out/
+geom-*.jsonl
+sim.udid
+preview/
+art/
+build/

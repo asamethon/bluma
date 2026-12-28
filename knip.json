@@ -4,6 +4,7 @@
     "app/**/*.{ts,tsx}",
     "plugins/**/*.js",
     "goldie/*.config.ts",
+    "goldie-v4/*/goldie.config.ts",
     "scripts/**/*.{js,cjs}",
     "targets/*/expo-target.config.js",
     "modules/*/index.ts",

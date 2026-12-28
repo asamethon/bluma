@@ -1,0 +1,7 @@
+# v4 sahne 6: Son Tren Sadık Okurlar listesi; Lal 2. sırada (chapter_finishes + seed-author-demo.js).
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://story/demo_sontren/loyal?title=Son%20Tren&authorId=demo_mert" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "sıradasın" }, timeoutMs: 20000 }
+  - wait: 1500

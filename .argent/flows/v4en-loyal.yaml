@@ -1,0 +1,8 @@
+# EN (en-US) sürümü: v4-*.yaml ile aynı adımlar, İngilizce arayüz ve demo veri (goldie-data/en).
+# v4 sahne 6: Son Tren Loyal Readers list; Lila 2. sırada (chapter_finishes + seed-author-demo.js).
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://story/demo_sontren/loyal?title=The%20Last%20Train&authorId=demo_mert" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "You're #" }, timeoutMs: 20000 }
+  - wait: 1500

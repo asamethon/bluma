@@ -1,0 +1,8 @@
+# EN (en-US) sürümü: v4-*.yaml ile aynı adımlar, İngilizce arayüz ve demo veri (goldie-data/en).
+# v4 sahne 5: Feed, For You (seed-demo.js --viewer goldie_lal).
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://feed" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "For You" }, timeoutMs: 20000 }
+  - wait: 2500

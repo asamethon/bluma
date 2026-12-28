@@ -1,0 +1,23 @@
+# v4 sahne 7: Mert'in profilinde "Mert'e soru sor" sayfası, soru yazılmış, "Adımı gizle" açık. Gönderilmez.
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://user/demo_mert" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "anonim sorabilirsin" }, timeoutMs: 20000 }
+  - wait: 2500
+  - echo: "Soru kutusu satırındaki Sor düğmesi"
+  - tool: gesture-tap
+    args: { x: 0.877, y: 0.455 }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Adımı gizle" }, timeoutMs: 10000 }
+  - wait: 600
+  - echo: "Adımı gizle anahtarı"
+  - tool: gesture-tap
+    args: { x: 0.91, y: 0.834 }
+  - wait: 400
+  - echo: "Soru alanı"
+  - tool: gesture-tap
+    args: { x: 0.5, y: 0.7 }
+  - tool: paste
+    args: { text: "Kondüktörün cebindeki mektubu ilk baştan mı planladın, yoksa yazarken mi ortaya çıktı?" }
+  - wait: 1200

@@ -1,0 +1,11 @@
+# EN (en-US) sürümü: v4-*.yaml ile aynı adımlar, İngilizce arayüz ve demo veri (goldie-data/en).
+# v4 sahne 3: prömiyer sohbeti, Son Tren 12. bölüm. Oda seed-author-demo.js ile açılır ve 60 dk açık kalır:
+# çekimden hemen önce yeniden seed et (bkz. goldie-v4/README.md).
+# Uygulama simctl ile açık tutulur (argent launch RNFirebase dinleyicilerini düşürüyor); seçiciler await-ui-element (AX ağacı).
+steps:
+  - tool: open-url
+    args: { url: "bluma-local://premiere/demo_sontren_c12?story=demo_sontren&title=The%20Last%20Train&n=12&ct=The%20Third%20Stop&src=notification" }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: "Premiere chat" }, timeoutMs: 20000 }
+  - wait: 2000
+  - wait: 1000
