@@ -1,51 +1,57 @@
 import { useAppSelector } from '@/store/hooks';
 import { useCallback, useEffect, useState } from 'react';
-import { requestPushPermission, snoozePushBanner } from '../services/pushPermission';
+import { hidePushSettingsRow, requestPushPermission, snoozePushBanner } from '../services/pushPermission';
 import { trackPromptAnswer, trackPromptShown } from '../services/pushPromptEvents';
 import { readPromptRecord } from '../services/pushPromptStorage';
 import {
   BANNER_SNOOZE_MS,
-  EMPTY_PROMPT_RECORD,
   canShowBanner,
+  canShowSettingsRow,
+  EMPTY_PROMPT_RECORD,
+  type BannerPlace,
   type PushPromptRecord,
 } from '../utils/pushPermissionRules';
 
 /**
- * "Bildirimler kapalı" şeridinin durumu. `snoozable`: ana sayfada "Şimdi
- * değil" ile bir hafta gizlenir; bildirimler ekranında ise izin kapalı
- * olduğu sürece hep görünür (orada tam yerinde).
+ * İzin hatırlatmasının durumu (kural: `pushPermissionRules`). `askable`:
+ * "Bildirimler kapalı" şeridi; ana sayfada "Şimdi değil" bir hafta gizler,
+ * bildirimler ekranında hep görünür. `blocked`: yalnız bildirimler ekranında
+ * kapatılabilen tek "Ayarlardan aç" satırı.
  *
- * `record` üç durumlu: `null` = yerel karar henüz okunmadı, şerit o sırada
- * gösterilmez (açılışta bir an görünüp kaybolmasın).
+ * `record` üç durumlu: `null` = yerel karar henüz okunmadı, o sırada hiçbir
+ * şey gösterilmez (açılışta bir an görünüp kaybolmasın).
  */
-export function usePushBanner(snoozable: boolean) {
+export function usePushBanner(place: BannerPlace) {
   const userId = useAppSelector(state => (state.auth.isGuest ? undefined : state.auth.user?.id));
   const permission = useAppSelector(state => state.notification.pushPermission);
   const [record, setRecord] = useState<PushPromptRecord | null>(null);
 
   useEffect(() => {
-    if (!userId || !snoozable) return;
+    if (!userId) return;
     const lifecycle = { cancelled: false };
     void readPromptRecord(userId).then(value => {
       if (!lifecycle.cancelled) setRecord(value);
     });
     return () => { lifecycle.cancelled = true; };
-  }, [snoozable, userId]);
+  }, [userId]);
 
-  const effective = snoozable ? record : EMPTY_PROMPT_RECORD;
-  const visible = !!userId && !!effective && canShowBanner(effective, permission, Date.now());
+  const ready = !!userId && !!record;
+  const banner = ready && canShowBanner(record, permission, Date.now(), place);
+  const settingsRow = ready && place === 'notifications' && canShowSettingsRow(record, permission);
 
   // Gösterim ölçümü; olay servisi oturum başına bir kez gönderiyor.
   useEffect(() => {
-    if (visible && permission) trackPromptShown('banner', permission);
-  }, [permission, visible]);
+    if (!permission) return;
+    if (banner) trackPromptShown('banner', permission);
+    if (settingsRow) trackPromptShown('settings_row', permission);
+  }, [banner, permission, settingsRow]);
 
   const enable = useCallback(() => {
     trackPromptAnswer('banner', true);
     void requestPushPermission('banner');
   }, []);
 
-  const dismiss = useCallback(() => {
+  const snooze = useCallback(() => {
     if (!userId) return;
     // Optimistic: şerit anında kapanır, kayıt arka planda.
     setRecord(current => ({ ...(current ?? EMPTY_PROMPT_RECORD), bannerUntil: Date.now() + BANNER_SNOOZE_MS }));
@@ -53,5 +59,24 @@ export function usePushBanner(snoozable: boolean) {
     void snoozePushBanner(userId);
   }, [userId]);
 
-  return { visible, blocked: permission === 'blocked', enable, dismiss: snoozable ? dismiss : undefined };
+  const openSettings = useCallback(() => {
+    trackPromptAnswer('settings_row', true);
+    void requestPushPermission('settings_row');
+  }, []);
+
+  const hideSettingsRow = useCallback(() => {
+    if (!userId) return;
+    setRecord(current => ({ ...(current ?? EMPTY_PROMPT_RECORD), settingsRowHidden: true }));
+    trackPromptAnswer('settings_row', false);
+    void hidePushSettingsRow(userId);
+  }, [userId]);
+
+  return {
+    banner,
+    settingsRow,
+    enable,
+    snooze: place === 'home' ? snooze : undefined,
+    openSettings,
+    hideSettingsRow,
+  };
 }

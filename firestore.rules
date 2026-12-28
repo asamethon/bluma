@@ -706,6 +706,22 @@ service cloud.firestore {
           && request.resource.data.count <= 3;
         allow delete: if isStoryAuthor();
       }
+
+      // Hikâye aboneliği ("Yeni bölüm gelince haber ver", 4.0.x OTA): doc id == abone uid,
+      // varsa abone. Sahibi kendi kaydını okur/yazar/siler; yazar yeni bölüm duyurusunda
+      // listeler (istemcinin announceStory'si) ve hikâyeyi silerken temizler. Push-worker /
+      // akış servisi Admin SDK ile okur. Güncelleme yok: aç = oluştur, kapat = sil.
+      match /subscribers/{userId} {
+        allow read: if isOwner(userId) || isStoryAuthor();
+        allow create: if isOwner(userId)
+          && exists(/databases/$(database)/documents/stories/$(storyId))
+          && request.resource.data.keys().hasOnly(['createdAt', 'src'])
+          && request.resource.data.createdAt == request.time
+          && (!('src' in request.resource.data)
+            || (request.resource.data.src is string && request.resource.data.src.size() <= 32));
+        allow update: if false;
+        allow delete: if isOwner(userId) || isStoryAuthor();
+      }
     }
 
     // Conversations — same ownership model as stories.

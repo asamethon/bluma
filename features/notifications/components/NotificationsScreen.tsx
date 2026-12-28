@@ -42,7 +42,7 @@ export function NotificationsScreen() {
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={(
           <>
-            <PushPermissionBanner />
+            <PushPermissionBanner place="notifications" />
             <FollowRequestsBanner count={state.requests.length} />
           </>
         )}

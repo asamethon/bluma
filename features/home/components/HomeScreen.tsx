@@ -127,7 +127,7 @@ export function HomeScreen() {
               selectedCategory={category.category}
               onSelectCategory={category.select}
             />
-            {!category.category && <PushPermissionBanner snoozable />}
+            {!category.category && <PushPermissionBanner place="home" />}
             {!category.category && <WrappedEntryCard />}
             {!category.category && <SeasonalIconCard />}
             {category.category ? (

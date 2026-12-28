@@ -2,8 +2,9 @@
 // (features/notifications/services/storyAnnouncement.ts). Hemen yayında duyuruyu istemci
 // yapar; planlı yayında yazarın istemcisi orada olmadığı için burası (scheduledPublish.js).
 //
-// Alıcılar istemciyle aynı: takipçiler (follows aynası) + hikâyeyi en az MIN_READER_VIEWS
-// kez açan okurlar (Firestore views, en çok MAX_READER_RECIPIENTS). Çıkarılanlar: yazar,
+// Alıcılar istemciyle aynı: takipçiler (follows aynası) + "Haber ver" diyen aboneler
+// (Firestore subscribers) + hikâyeyi en az MIN_READER_VIEWS kez açan okurlar (Firestore
+// views); takipçi olmayan okurlar en çok MAX_READER_RECIPIENTS. Çıkarılanlar: yazar,
 // Hatırlat diyenler (onlara chapter_reminder gider, karar 3: ikisi birden gitmez),
 // hikâyeyi susturanlar (story_mutes, karar 11) ve yazarla arasında engel olanlar.
 // Kimlik deterministik (newChapter_<chapterId>_<uid>): iş yeniden koşsa ikinci bildirim yok.
@@ -32,16 +33,25 @@ export function announcementRecipients(authorId, followerIds, readerIds, maxRead
   return [...recipients];
 }
 
-async function readerIds(firestore, storyId) {
+async function ids(label, read) {
   try {
-    const snapshot = await firestore.collection('stories').doc(storyId).collection('views')
-      .where('count', '>=', MIN_READER_VIEWS).limit(MAX_READER_RECIPIENTS).select().get();
-    return snapshot.docs.map(doc => doc.id);
+    return (await read()).docs.map(doc => doc.id);
   } catch (error) {
-    // Okur listesi alınamasa da takipçiler duyuruyu alır (istemciyle aynı).
-    console.error('[announce] okurlar okunamadı:', error.message);
+    // Biri okunamasa öteki ve takipçiler duyuruyu yine alır (istemciyle aynı).
+    console.error(`[announce] ${label} okunamadı:`, error.message);
     return [];
   }
+}
+
+/** Önce "Haber ver" diyen aboneler (subscribers/{uid}), sonra en az MIN_READER_VIEWS kez açanlar. */
+async function readerIds(firestore, storyId) {
+  const story = firestore.collection('stories').doc(storyId);
+  const [subscribers, viewers] = await Promise.all([
+    ids('aboneler', () => story.collection('subscribers').limit(MAX_READER_RECIPIENTS).select().get()),
+    ids('okurlar', () => story.collection('views')
+      .where('count', '>=', MIN_READER_VIEWS).limit(MAX_READER_RECIPIENTS).select().get()),
+  ]);
+  return [...subscribers, ...viewers];
 }
 
 /** Duyurudan çıkacaklar: susturanlar ve yazarla iki yönlü engelliler. */

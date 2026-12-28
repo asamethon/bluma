@@ -16,11 +16,13 @@ type State = {
   demoSince: number | null;
   /** Hikâye kimliği → bildirimleri kapalı mı (`users/{uid}/storyMutes`). */
   muted: Record<string, boolean>;
+  /** Hikâye kimliği → yeni bölümden haber almaya abone mi (`stories/{id}/subscribers/{uid}`); anahtar yoksa okunmadı. */
+  subscribed: Record<string, boolean>;
   /** Stüdyo › planlı bölüm menüsü açık olan hikâye (satırdaki "…" ya da `schedule_failed` bildirimi). */
   menuStoryId: string | null;
 };
 
-const initialState: State = { byStory: {}, demoSince: null, muted: {}, menuStoryId: null };
+const initialState: State = { byStory: {}, demoSince: null, muted: {}, subscribed: {}, menuStoryId: null };
 
 const slice = createSlice({
   name: 'authorSchedule',
@@ -35,6 +37,9 @@ const slice = createSlice({
     setStoryMuted(state, action: PayloadAction<{ storyId: string; muted: boolean }>) {
       state.muted[action.payload.storyId] = action.payload.muted;
     },
+    setStorySubscribed(state, action: PayloadAction<{ storyId: string; subscribed: boolean }>) {
+      state.subscribed[action.payload.storyId] = action.payload.subscribed;
+    },
     setScheduleMenu(state, action: PayloadAction<string | null>) {
       state.menuStoryId = action.payload;
     },
@@ -43,6 +48,6 @@ const slice = createSlice({
 });
 
 export const {
-  setScheduledChapter, setAuthorDemo, setStoryMuted, setScheduleMenu, resetAuthorSchedule,
+  setScheduledChapter, setAuthorDemo, setStoryMuted, setStorySubscribed, setScheduleMenu, resetAuthorSchedule,
 } = slice.actions;
 export default slice.reducer;

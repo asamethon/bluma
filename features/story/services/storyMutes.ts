@@ -35,19 +35,28 @@ export async function setStoryMute(storyId: string, muted: boolean): Promise<boo
   const before = store.getState().authorSchedule.muted[storyId] ?? false;
   store.dispatch(setStoryMuted({ storyId, muted }));
   try {
-    const ref = muteRef(userId, storyId);
-    if (muted) await setDoc(ref, { createdAt: serverTimestamp() });
-    else {
-      // Önce susturma süresinde gelenleri okundu yap, sonra kaydı sil: liste geri açılınca rozet sıçramaz.
-      await markMutedPeriodRead(userId, storyId, toMillis((await getDoc(ref)).data()?.createdAt));
-      await deleteDoc(ref);
-    }
+    await writeStoryMute(userId, storyId, muted);
     return true;
   } catch (error) {
     logger.warn('Story mute write failed:', error);
     store.dispatch(setStoryMuted({ storyId, muted: before }));
     return false;
   }
+}
+
+/**
+ * Yalnız yazma (store'a dokunmaz, hata fırlatır): menü anahtarı ve bölüm sonu
+ * aboneliği (`setStoryNotify`) aynı yazımı kullanır.
+ */
+export async function writeStoryMute(userId: string, storyId: string, muted: boolean): Promise<void> {
+  const ref = muteRef(userId, storyId);
+  if (muted) {
+    await setDoc(ref, { createdAt: serverTimestamp() });
+    return;
+  }
+  // Önce susturma süresinde gelenleri okundu yap, sonra kaydı sil: liste geri açılınca rozet sıçramaz.
+  await markMutedPeriodRead(userId, storyId, toMillis((await getDoc(ref)).data()?.createdAt));
+  await deleteDoc(ref);
 }
 
 /** Susturma kalkarken: o hikâyenin susturma süresince gelen bildirimleri okundu (listede kalırlar). */

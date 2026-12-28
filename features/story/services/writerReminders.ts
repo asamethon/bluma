@@ -2,6 +2,7 @@ import i18n from '@/i18n';
 import { Story } from '@/types';
 import * as Notifications from 'expo-notifications';
 import { logger } from '@/utils/logger';
+import { deliversPush, toPushPermission } from '@/features/notifications/utils/pushPermissionRules';
 
 const FIRST_STORY_ID = 'writer-first-story';
 const DRAFT_ID = 'writer-draft-reminder';
@@ -17,8 +18,8 @@ export async function syncWriterReminders(stories: Story[]) {
       return;
     }
 
-    const { status } = await Notifications.getPermissionsAsync();
-    if (status !== 'granted') return;
+    // iOS geçici izni de teslim eder (Bildirim Merkezi'ne sessizce).
+    if (!deliversPush(toPushPermission(await Notifications.getPermissionsAsync()))) return;
 
     await Notifications.cancelScheduledNotificationAsync(FIRST_STORY_ID).catch(() => {});
     await Notifications.cancelScheduledNotificationAsync(DRAFT_ID).catch(() => {});

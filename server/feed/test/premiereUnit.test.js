@@ -56,14 +56,15 @@ describe('sayaç ve doğrulama', () => {
 });
 
 describe('planlı prömiyer duyurusu', () => {
-  it('aynı alıcılara new_chapter yerine premiere_started', async () => {
-    
-    const views = { collection: () => ({ doc: () => ({ collection: () => ({ where: () => ({ limit: () => ({ select: () => ({
-      get: async () => ({ docs: [{ id: 'r11' }] }) }) }) }) }) }) }) };
+  it('aynı alıcılara new_chapter yerine premiere_started (aboneler dahil)', async () => {
+    // Aboneler (subscribers) r12 ve r11; okurlar (views) r11. Tekrarsız, aboneler önce.
+    const byName = { subscribers: [{ id: 'r12' }, { id: 'r11' }], views: [{ id: 'r11' }] };
+    const query = docs => { const q = { where: () => q, limit: () => q, select: () => q, get: async () => ({ docs }) }; return q; };
+    const views = { collection: () => ({ doc: () => ({ collection: name => query(byName[name] ?? []) }) }) };
     sent.length = 0;
     await announceScheduledChapter({ pool, firestore: views, notifier }, {
       storyId: 's1', chapterId: 'c3', authorId: 'yazar', storyTitle: 'Son Tren', chapterNumber: 3, premiere: true });
-    assert.deepEqual(sent.map(notice => notice.id).sort(), ['premiereStarted_c3_r10', 'premiereStarted_c3_r11']);
+    assert.deepEqual(sent.map(notice => notice.id).sort(), ['premiereStarted_c3_r10', 'premiereStarted_c3_r11', 'premiereStarted_c3_r12']);
     const doc = sent[0].doc;
     assert.deepEqual([doc.type, doc.title, doc.data.premiere, doc.data.i18n.titleKey],
       ['premiere_started', 'Prömiyer başladı', true, 'notifications.premiereStartedTitle']);

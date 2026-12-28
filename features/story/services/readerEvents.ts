@@ -92,3 +92,8 @@ export function trackChapterShare() {
 export function trackReminderSet(source: 'chapter_end' | 'bottom_bar' | 'story_page') {
   log('reminder_set', { src: source });
 }
+
+/** `story_subscribe` / `story_unsubscribe`: "Yeni bölüm gelince haber ver" açıldı ya da kapatıldı. */
+export function trackStorySubscribe(on: boolean, storyId: string, source: 'chapter_end') {
+  log(on ? 'story_subscribe' : 'story_unsubscribe', { story_id: storyId, src: source });
+}
