@@ -1,4 +1,5 @@
 import { assertEmailVerified } from '@/features/auth/services/emailVerification';
+import { isBlockedTitle } from '@/features/moderation/utils/blockedTitle';
 import i18n from '@/i18n';
 import { store } from '@/store';
 import { notificationActions } from '@/store/notificationStore';
@@ -10,7 +11,7 @@ import { chapterIdentityFields } from '../utils/chapterIdentity';
 import { deleteChapterExtras } from './chapterExtrasWrites';
 import { persistChapterDraft } from './chapterDraftStorage';
 import { changedChapters, reanchorChapters } from './paragraphReanchor';
-import { chapterMetadata, chapterPublication } from './chapterMetadata';
+import { chapterMetadata, chapterPublication, enoughToPublish, MIN_PUBLISH_WORDS } from './chapterMetadata';
 import { chapterCollection, writeChapterSnapshot } from './chapterWrites';
 import { applyStoryChange } from './listeners/storyFeedListeners';
 import { scheduledRef } from './scheduledChapterReads';
@@ -59,6 +60,10 @@ export async function publishChapterDraft(storyId: string, chapters: StudioChapt
       // Plan sürüyorsa yalnız taslak yayınlanır; sunucu planlıyı az önce yayınladıysa o da listede kalır.
       const list = plan?.exists() ? split.draft : withPlanned;
       const publication = chapterPublication(current, list.length);
+      if (publication.firstPublish && isBlockedTitle(current.title)) throw new Error(i18n.t('studio.titleProfanity'));
+      if (publication.firstPublish && !enoughToPublish(list)) {
+        throw new Error(i18n.t('studio.publishTooShort', { min: MIN_PUBLISH_WORDS }));
+      }
       const updates = { ...chapterMetadata(list), ...chapterIdentityFields(list), isPublished: true,
         lastNotifiedChapterCount: publication.lastNotifiedChapterCount };
       writeChapterSnapshot(transaction, chaptersRef, list, existing);

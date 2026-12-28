@@ -1,3 +1,5 @@
+import { isBlockedTitle } from '@/features/moderation/utils/blockedTitle';
+import i18n from '@/i18n';
 import { storyActions } from '@/store/storyStore';
 import type { Story, StoryCategory } from '@/types';
 import { defaultChapterTitle } from '../utils/chapterContent';
@@ -33,6 +35,8 @@ const NEW_STORY_DEFAULTS = {
 export async function saveStoryInfo({ storyId, authorId, draft }: SaveParams): Promise<SaveResult> {
   const title = draft.title.trim();
   const description = draft.description.trim();
+  // Ad ve açıklama ana sayfada herkese görünür; hikâyenin metnine karışılmaz.
+  if (isBlockedTitle(title) || isBlockedTitle(description)) return { success: false, error: i18n.t('studio.titleProfanity') };
 
   if (storyId) {
     const { getFirestore, getDoc, doc } = await import('@react-native-firebase/firestore');

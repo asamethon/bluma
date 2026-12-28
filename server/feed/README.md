@@ -29,6 +29,10 @@ gerçek kaynakları Postgres. Uçlar ve kurallar: [docs/AKIS-API.md](../../docs/
 yeni bölüm, tamamlandı) yazar adına `kind = 'event'` gönderisi üretir
 (`sync/events.js`). İlk kurulumdaki tam eşitlemede üretmez.
 
+Adında ağır küfür olan hikâyeyi sync kendiliğinden gizler (`isHidden`), yazara bildirim yazar ve ad
+düzelince geri açar (`sync/titleGuard.js`). Kelime listesi `../shared/blockedTitle.js`; istemcideki eşi
+`features/moderation/utils/blockedTitle.ts` ile birlikte değişir. Günlük: `journalctl -u bluma-feed-sync | grep titleGuard`.
+
 **Kod düzeni.** `app.js` uçları bağlar; `routes/` HTTP katmanı, `services/`
 sorgular ve transaction'lar, `lib/` saf yardımcılar (doğrulama, görünürlük
 SQL'i, serileştirme). Görünürlük kuralları tek yerde: `lib/visibility.js`.

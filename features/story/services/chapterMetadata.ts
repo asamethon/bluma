@@ -1,5 +1,6 @@
 import type { Story } from '@/types';
 import { joinChapters, type StudioChapter } from '../utils/chapterContent';
+import { stripMediaTokens } from '../utils/mediaToken';
 import { readingMinutes, wordCount } from '../utils/textStats';
 
 export function chapterMetadata(chapters: StudioChapter[]) {
@@ -12,6 +13,14 @@ export function chapterMetadata(chapters: StudioChapter[]) {
     chaptersInSubcollection: true,
   };
 }
+
+/** İlk yayında bütün bölümlerin toplamı: "asdfgh" yazılıp yayınlanan boş kitapları eler. */
+export const MIN_PUBLISH_WORDS = 10;
+
+/** Görsel ya da video taşıyan hikâye kelime sayısına bakılmadan yeterlidir. */
+export const enoughToPublish = (chapters: StudioChapter[]) =>
+  chapters.some(chapter => stripMediaTokens(chapter.content) !== chapter.content)
+  || chapters.reduce((sum, chapter) => sum + wordCount(chapter.content), 0) >= MIN_PUBLISH_WORDS;
 
 export type DraftSummary = ReturnType<typeof chapterMetadata>;
 
