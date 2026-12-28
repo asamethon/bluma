@@ -9,6 +9,7 @@
 //   users/*/blocked    (grup)      → blocks
 //   conversations                  → conversations (profil panosu)
 //   stories (yayındakiler)         → stories + olay kartları (sync/events.js)
+//                                    (adı küfürlüyse gizlenir: sync/titleGuard.js)
 //   stories/*/chapterExtras (grup) → chapter_extras_mirror (v4 Faz 4: soundtrack)
 //   users/*/storyMutes (grup)      → story_mutes (v4 Faz 4: hikâye bildirimlerini kapatma)
 // Dönüm noktaları (v4 Faz 4, PR 4.12): stories ve follows aynası eşik geçişlerini
@@ -22,6 +23,7 @@ import { firestoreReaderCounter, followerMilestoneHooks } from '../services/mile
 import { storyEventHooks } from './events.js';
 import { blockRow, chapterExtrasRow, conversationRow, followRow, storyMuteRow, storyRow, userRow } from './mappers.js';
 import { mirrorSource } from './mirrorSource.js';
+import { hideBlockedTitle, titleGuardHooks } from './titleGuard.js';
 import { userPurgeHooks } from './userHooks.js';
 
 const HEARTBEAT_MS = 60_000;
@@ -44,8 +46,12 @@ const mirrors = [
     hooks: followerMilestoneHooks(pool) }),
   mirrorSource(pool, { source: 'blocks', table: 'blocks', query: firestore.collectionGroup('blocked'), toRow: blockRow }),
   mirrorSource(pool, { source: 'conversations', table: 'conversations', query: firestore.collection('conversations'), toRow: conversationRow }),
-  mirrorSource(pool, { source: 'stories', table: 'stories', query: publishedStories, toRow: storyRow,
-    hooks: storyEventHooks(pool, { notifier: firestoreNotifier, firestore, countReaders: firestoreReaderCounter(firestore) }) }),
+  mirrorSource(pool, { source: 'stories', table: 'stories', query: publishedStories,
+    toRow: doc => hideBlockedTitle(storyRow(doc)),
+    hooks: {
+      ...storyEventHooks(pool, { notifier: firestoreNotifier, firestore, countReaders: firestoreReaderCounter(firestore) }),
+      ...titleGuardHooks(firestore, firestoreNotifier),
+    } }),
   mirrorSource(pool, { source: 'chapterExtras', table: 'chapter_extras_mirror', query: firestore.collectionGroup('chapterExtras'), toRow: chapterExtrasRow }),
   mirrorSource(pool, { source: 'storyMutes', table: 'story_mutes', query: firestore.collectionGroup('storyMutes'), toRow: storyMuteRow }),
 ];

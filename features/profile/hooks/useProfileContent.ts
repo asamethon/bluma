@@ -1,4 +1,5 @@
 import { isBoardGuestPost } from '@/features/conversation/utils/boardPost';
+import { moderationActions } from '@/store/moderationStore';
 import type { Conversation, Story, User } from '@/types';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -49,7 +50,7 @@ export function useProfileContent(user: User | null) {
   }, [userId]);
 
   const stories = useMemo<Story[]>(
-    () => user ? storyRecords.map(story => ({ ...story, author: user })) : [],
+    () => user ? moderationActions.filterHidden(storyRecords).map(story => ({ ...story, author: user })) : [],
     [storyRecords, user],
   );
   // Pano gönderisinin yazarı profil sahibi DEĞİL: dokümandaki künye kopyası

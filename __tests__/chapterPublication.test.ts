@@ -3,6 +3,7 @@ import { loadChapterDraft } from '@/features/story/services/chapterDraftStorage'
 import { getChapter, loadAllChapters } from '@/features/story/services/chapters';
 import { notificationActions } from '@/store/notificationStore';
 import { publishSideEffects } from '@/features/story/services/storyMutations';
+import { buildImageToken } from '@/features/story/utils/mediaToken';
 import { openStory } from '@/features/story/services/storyDraft';
 import { storyActions } from '@/store/storyStore';
 import { documents, resetChapterDatabase, scenario } from './support/chapterFirestore';
@@ -19,7 +20,7 @@ jest.mock('@/features/story/services/listeners/storyFeedListeners', () => ({ app
 jest.mock('@/features/story/services/readerApi', () => ({ readerRequest: jest.fn(async () => undefined) }));
 jest.mock('@/utils/logger', () => ({ logger: { error: jest.fn() } }));
 
-const first = { id: 'one', title: 'İlk bölüm', content: 'Yayındaki metin' };
+const first = { id: 'one', title: 'İlk bölüm', content: 'Yayındaki metin, ilk yayın alt sınırını geçecek kadar uzun bir bölüm metnidir işte' };
 const second = { id: 'two', title: 'İkinci bölüm', content: 'Yeni bölüm metni' };
 beforeEach(() => { jest.clearAllMocks(); resetChapterDatabase(); });
 
@@ -42,7 +43,7 @@ it('ilk yayın gövdeyi ve üstveriyi kaydeder, sayaç ve duyuru bir kez çalı�
   scenario.retryTransaction = true;
   expect((await publishDraft('story', [first])).success).toBe(true);
   expect(documents.get('stories/story')).toMatchObject({
-    isPublished: true, chaptersCount: 1, chapterTitles: [first.title], chapterWordCounts: [2], lastNotifiedChapterCount: 1,
+    isPublished: true, chaptersCount: 1, chapterTitles: [first.title], chapterWordCounts: [13], lastNotifiedChapterCount: 1,
   });
   expect(documents.get('users/writer')?.storiesCount).toBe(1);
   expect(publishSideEffects).toHaveBeenCalledTimes(1);
@@ -101,4 +102,27 @@ it('editör yeniden açıldığında özel taslağı yükler; yayınlanmış sü
   jest.mocked(storyActions.loadAllChapters).mockResolvedValue([first]);
   const opened = await openStory('story', '1');
   expect(opened).toMatchObject({ chapters: [first, second], publishedChapters: [first], index: 1 });
+});
+
+it('ilk yayın: rastgele harf yazılmış hikâye yayınlanmaz; taslak durur, sonraki yayınlar serbest', async () => {
+  const junk = [{ ...first, content: 'asdfgh' }];
+  expect(await publishDraft('story', junk)).toEqual({ success: false, error: 'studio.publishTooShort:{"min":10}' });
+  expect(documents.get('stories/story')?.isPublished).toBe(false);
+  expect(await loadChapterDraft('story')).toEqual(junk);
+  expect(publishSideEffects).not.toHaveBeenCalled();
+  // Yayındaki hikâyenin yazarı kısa bölümle de günceller.
+  await publishDraft('story', [first]);
+  expect((await publishDraft('story', junk)).success).toBe(true);
+});
+
+it('ilk yayın: görselden oluşan hikâyede kelime sayısına bakılmaz', async () => {
+  const comic = [{ ...first, content: buildImageToken('https://blumaimg.d4tecompany.com/a.jpg') }];
+  expect((await publishDraft('story', comic)).success).toBe(true);
+});
+
+it('ilk yayın: adı küfürlü hikâye yayınlanmaz, metindeki küfre karışılmaz', async () => {
+  documents.set('stories/story', { ...documents.get('stories/story'), title: 'yarak' });
+  expect(await publishDraft('story', [first])).toEqual({ success: false, error: 'studio.titleProfanity' });
+  documents.set('stories/story', { ...documents.get('stories/story'), title: 'Gece' });
+  expect((await publishDraft('story', [{ ...first, content: `${first.content} siktir git dedi` }])).success).toBe(true);
 });

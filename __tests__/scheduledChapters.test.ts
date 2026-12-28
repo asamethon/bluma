@@ -22,7 +22,7 @@ jest.mock('@/features/story/services/readerApi', () => ({ readerRequest: jest.fn
 jest.mock('@/utils/logger', () => ({ logger: { error: jest.fn(), warn: jest.fn(), debug: jest.fn() } }));
 
 const HOUR = 3_600_000;
-const first = { id: 'one', title: 'İlk bölüm', content: 'Yayındaki metin' };
+const first = { id: 'one', title: 'İlk bölüm', content: 'Yayındaki metin, ilk yayın alt sınırını geçecek kadar uzun bir bölüm metnidir işte' };
 const second = { id: 'two', title: 'İkinci bölüm', content: 'Planlanacak yeni bölüm' };
 const third = { id: 'three', title: 'Üçüncü bölüm', content: 'Sonradan yazılan taslak' };
 const at = () => Date.now() + 2 * HOUR;
